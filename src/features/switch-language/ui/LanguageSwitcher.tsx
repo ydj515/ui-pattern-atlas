@@ -6,6 +6,7 @@ import {
   LOCALE_NAMES,
   LOCALES,
   localizedHref,
+  storeLocalePreference,
   useLocale,
   type Locale,
 } from "@/shared/i18n/locale";
@@ -87,6 +88,7 @@ export function LanguageSwitcher({ compact = false }: { readonly compact?: boole
               lang={target}
               hrefLang={target}
               aria-current={target === locale ? "true" : undefined}
+              onClick={() => storeLocalePreference(target)}
               className="flex min-h-10 items-center rounded-control px-3 text-caption text-graphite hover:bg-field hover:text-ink aria-[current]:font-medium aria-[current]:text-ink"
             >
               {LOCALE_NAMES[target]}

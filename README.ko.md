@@ -1,0 +1,59 @@
+# UI Pattern Atlas
+
+[![CI](https://github.com/ydj515/ui-pattern-atlas/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/ydj515/ui-pattern-atlas/actions/workflows/ci.yml)
+[![Deploy to Cloudflare Pages](https://github.com/ydj515/ui-pattern-atlas/actions/workflows/deploy-cloudflare.yml/badge.svg?branch=main)](https://github.com/ydj515/ui-pattern-atlas/actions/workflows/deploy-cloudflare.yml)
+[![Sync Development Standards](https://github.com/ydj515/ui-pattern-atlas/actions/workflows/sync-dev-standards.yml/badge.svg)](https://github.com/ydj515/ui-pattern-atlas/actions/workflows/sync-dev-standards.yml)
+![Node.js](https://img.shields.io/badge/Node.js-24.22-339933?logo=nodedotjs&logoColor=white)
+![pnpm](https://img.shields.io/badge/pnpm-11.28-F69220?logo=pnpm&logoColor=white)
+![React](https://img.shields.io/badge/React-19.3-61DAFB?logo=react&logoColor=black)
+![TypeScript](https://img.shields.io/badge/TypeScript-6.0-3178C6?logo=typescript&logoColor=white)
+![Vite](https://img.shields.io/badge/Vite-8.3-646CFF?logo=vite&logoColor=white)
+![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-4.3-06B6D4?logo=tailwindcss&logoColor=white)
+
+[English](README.md) · **한국어**
+
+**현대적인 UI 패턴과 UX 원리를 탐색하고 바로 구현하세요.**
+
+웹사이트: <https://ui-pattern-atlas.pages.dev/>
+
+[![UX 심리·UI 컴포넌트 미리보기를 둘러보고 드롭다운 메뉴 라이브 데모와 React·Tailwind 코드 복사를 시연하는 화면](docs/hero.gif)](https://ui-pattern-atlas.pages.dev/)
+
+UI Pattern Atlas는 React, TypeScript, Tailwind CSS로 만든 오픈소스 UI·UX 패턴 도감입니다. 직접 눌러 보는 인터랙티브 미리보기, 실무 사용 가이드, 별도 라이브러리 없이 바로 복사해 쓸 수 있는 컴포넌트 구현 코드를 함께 제공합니다.
+
+기본 컴포넌트부터 상황별 화면, UX 심리, 디자인 스타일, 헷갈리는 UI 비교까지 원하는 패턴을 빠르게 찾고 동작 원리를 이해해 실제 서비스에 적용할 수 있습니다.
+
+## 주요 기능
+
+- **UI 패턴 카탈로그**: 정확한 용어를 몰라도 한글·영어 이름, 생김새 키워드(`"고정 헤더"`, `"바텀시트"`), 서비스명(`"넷플릭스"`, `"에어비앤비"`)으로 검색하거나 카테고리별로 탐색할 수 있습니다. 모든 카드는 동작을 반복 재생하는 애니메이션 미리보기를 제공합니다.
+- **인터랙티브 미리보기와 가이드**: 각 패턴 페이지에서 클릭·입력·키보드 조작이 가능한 라이브 데모를 바로 써 볼 수 있으며, 언제 써야 하는지·피해야 할 상황·대안 패턴·접근성 체크포인트와 실서비스 비교 예시를 확인할 수 있습니다.
+- **바로 복사해 쓰는 구현 코드**: 컴포넌트 패턴은 React + TypeScript + Tailwind CSS 단일 파일로 구성되어 있습니다. 별도 UI 라이브러리 없이 프로젝트에 그대로 복사해 사용할 수 있습니다.
+
+## 패턴 사용하기
+
+패턴 페이지를 열고 **코드** 탭에서 컴포넌트 파일을 복사하세요. 필요한 의존성은 아래 두 가지뿐입니다.
+
+- React 19
+- Tailwind CSS v4 (기본 팔레트)
+
+옆의 `Usage` 탭에서 데모 사용 예시 코드를 확인할 수 있습니다.
+
+## 로컬 실행
+
+```sh
+mise install
+mise run dev        # 카탈로그 개발 서버
+mise run storybook  # Storybook에서 모든 컴포넌트·상태 확인
+```
+
+[mise](https://mise.jdx.dev/)가 필요합니다. 전체 스크립트, 프로젝트 구조, 새 패턴 추가 방법은 [CONTRIBUTING.md](CONTRIBUTING.md)를 참고하세요.
+
+## 기여하기
+
+새로운 패턴 제안과 오류 수정을 환영합니다.
+
+- 빠진 패턴이나 비교 가이드 제안, 버그 제보는 [GitHub Issues](https://github.com/ydj515/ui-pattern-atlas/issues/new/choose)에 남겨 주세요.
+- Pull Request를 올리기 전에 [CONTRIBUTING.md](CONTRIBUTING.md)를 먼저 확인해 주세요. 프로젝트 규칙은 [AGENTS.md](AGENTS.md), 디자인 규칙은 [DESIGN.md](DESIGN.md)에 정리되어 있습니다.
+
+## 라이선스
+
+[MIT](LICENSE)

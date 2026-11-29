@@ -10,11 +10,13 @@
 ![Vite](https://img.shields.io/badge/Vite-8.3-646CFF?logo=vite&logoColor=white)
 ![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-4.3-06B6D4?logo=tailwindcss&logoColor=white)
 
+**English** · [한국어](README.ko.md)
+
 **Discover, explore, and implement modern UI patterns.**
 
-Website: <https://ui-pattern-atlas.pages.dev/> · English: <https://ui-pattern-atlas.pages.dev/en/>
+Website: <https://ui-pattern-atlas.pages.dev/>
 
-[![Searching the atlas for "snackbar", opening the Toast pattern and trying its live demo](docs/hero.gif)](https://ui-pattern-atlas.pages.dev/en/)
+[![Browsing UX psychology and UI component previews, trying the Dropdown Menu live demo, and copying its React and Tailwind code](docs/hero.gif)](https://ui-pattern-atlas.pages.dev/)
 
 UI Pattern Atlas is an open-source catalog of UI patterns and components, featuring interactive previews, usage guidelines, and reusable implementations built with React, TypeScript, and Tailwind CSS.
 
