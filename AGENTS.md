@@ -61,9 +61,10 @@ language-neutral; switching languages is a full page load.
 - Site copy lives in `src/shared/i18n/messages.ts`; read it with `useMessages()`. Add a key to
   both languages; the type makes English fill every Korean key, and
   `src/shared/i18n/locale.test.ts` fails on Korean left in the English copy.
-- Catalog text for English (pattern summary, description and aliases; topic names and
+- Catalog text for English (pattern summaries and descriptions; topic names and
   descriptions; comparison groups, descriptions and scenarios) lives in
-  `src/entities/pattern/i18n/en/*.json` and loads only on English pages. Each pattern's English
+  `src/entities/pattern/i18n/en/*.json` and loads on English pages. Search in both languages also uses
+  the English terms in `src/entities/pattern/i18n/en/aliases.json`. Each pattern's English
   detail guidance is `src/entities/pattern/i18n/en/guides/<slug>.json`, loaded with its page.
   Adding a pattern, topic or comparison, or changing a Korean guide, means updating the English
   text too; `catalogText.test.ts` fails on anything missing, extra, empty, still in Korean, or

@@ -5,7 +5,14 @@ export const backToTopPattern: Pattern = {
 
   name: "Back to Top",
   nameKo: "맨 위로",
-  aliases: ["위로 가기", "탑 버튼", "scroll to top", "back to top button"],
+  aliases: [
+    "위로 가기",
+    "탑 버튼",
+    "scroll to top",
+    "back to top button",
+    "페이지 맨 위로 한 번에 이동",
+    "스크롤을 처음으로 올리기",
+  ],
   category: "navigation",
   summary: "긴 페이지에서 처음으로 돌아가기",
   description:

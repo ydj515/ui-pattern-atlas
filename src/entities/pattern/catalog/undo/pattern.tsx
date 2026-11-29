@@ -5,7 +5,14 @@ export const undoPattern: Pattern = {
 
   name: "Undo",
   nameKo: "되돌리기",
-  aliases: ["실행 취소", "되돌리기 스낵바", "undo snackbar", "undo toast"],
+  aliases: [
+    "실행 취소",
+    "되돌리기 스낵바",
+    "undo snackbar",
+    "undo toast",
+    "방금 삭제한 항목 되살리기",
+    "삭제 직후 되돌리기",
+  ],
   category: "feedback",
   summary: "삭제 등 작업을 되돌리는 스낵바",
   description:

@@ -12,6 +12,8 @@ export const searchSuggestionsPattern: Pattern = {
     "autocomplete",
     "search autocomplete",
     "typeahead",
+    "검색어를 치면 추천 단어 표시",
+    "입력 중에 검색어 자동완성",
   ],
   category: "search-discovery",
   summary: "입력 중인 검색어를 완성해 제안",

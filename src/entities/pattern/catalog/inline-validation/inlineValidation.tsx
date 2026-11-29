@@ -12,6 +12,8 @@ export const inlineValidationPattern: Pattern = {
     "form validation",
     "error message",
     "text field",
+    "입력칸 바로 아래에 오류 표시",
+    "잘못 입력한 곳에 이유 보여주기",
   ],
   category: "feedback",
   summary: "입력 필드 바로 아래에서 무엇이 잘못됐는지 알려주는 메시지",

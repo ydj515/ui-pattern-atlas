@@ -5,7 +5,15 @@ export const breadcrumbPattern: Pattern = {
 
   name: "Breadcrumb",
   nameKo: "브레드크럼",
-  aliases: ["경로 표시", "빵부스러기", "현재 위치", "location", "trail"],
+  aliases: [
+    "경로 표시",
+    "빵부스러기",
+    "현재 위치",
+    "location",
+    "trail",
+    "지금 어느 메뉴에 있는지 경로 표시",
+    "상위 메뉴로 거슬러 올라가기",
+  ],
   category: "navigation",
   summary: "지금 페이지가 어느 경로 아래에 있는지 보여주는 링크 묶음",
   description:

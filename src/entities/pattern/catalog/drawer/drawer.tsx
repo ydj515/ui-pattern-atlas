@@ -5,7 +5,15 @@ export const drawerPattern: Pattern = {
 
   name: "Drawer",
   nameKo: "드로어",
-  aliases: ["사이드 패널", "슬라이드 패널", "side sheet", "off-canvas", "필터 패널"],
+  aliases: [
+    "사이드 패널",
+    "슬라이드 패널",
+    "side sheet",
+    "off-canvas",
+    "필터 패널",
+    "오른쪽에서 열리는 패널",
+    "옆에서 밀려 나오는 메뉴",
+  ],
   category: "overlay",
   summary: "화면 가장자리에서 밀려 나오는 작업 패널",
   description:

@@ -5,7 +5,15 @@ export const skeletonPattern: Pattern = {
 
   name: "Skeleton",
   nameKo: "스켈레톤",
-  aliases: ["스켈레톤 로딩", "로딩 자리", "placeholder", "shimmer", "로딩"],
+  aliases: [
+    "스켈레톤 로딩",
+    "로딩 자리",
+    "placeholder",
+    "shimmer",
+    "로딩",
+    "로딩 중에 회색 박스 보여주기",
+    "내용이 뜨기 전에 자리 표시",
+  ],
   category: "loading",
   summary: "실제 콘텐츠 모양의 회색 자리로 보여주는 로딩 상태",
   description:

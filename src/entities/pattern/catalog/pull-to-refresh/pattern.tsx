@@ -5,7 +5,13 @@ export const pullToRefreshPattern: Pattern = {
 
   name: "Pull to Refresh",
   nameKo: "당겨서 새로고침",
-  aliases: ["Pull-to-refresh", "새로 고침", "당기기"],
+  aliases: [
+    "Pull-to-refresh",
+    "새로 고침",
+    "당기기",
+    "목록을 아래로 당겨 새로고침",
+    "화면을 끌어내려 다시 불러오기",
+  ],
   category: "gesture",
   summary: "목록 상단을 아래로 당겨 최신 항목을 요청",
   description:

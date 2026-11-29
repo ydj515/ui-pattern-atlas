@@ -5,7 +5,14 @@ export const fileUploadPattern: Pattern = {
 
   name: "File Upload",
   nameKo: "파일 업로드",
-  aliases: ["드래그 앤 드롭", "첨부 파일", "dropzone", "file input"],
+  aliases: [
+    "드래그 앤 드롭",
+    "첨부 파일",
+    "dropzone",
+    "file input",
+    "파일을 끌어다 놓으면 첨부",
+    "여기로 파일 끌어오기",
+  ],
   category: "special-input",
   summary: "끌어다 놓는 업로드 영역",
   description:

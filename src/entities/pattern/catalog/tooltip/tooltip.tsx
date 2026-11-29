@@ -5,7 +5,14 @@ export const tooltipPattern: Pattern = {
 
   name: "Tooltip",
   nameKo: "툴팁",
-  aliases: ["말풍선", "도움말", "hint", "info icon"],
+  aliases: [
+    "말풍선",
+    "도움말",
+    "hint",
+    "info icon",
+    "아이콘에 마우스를 올리면 설명",
+    "버튼 위에 커서를 올려 도움말 보기",
+  ],
   category: "overlay",
   summary: "마우스를 올리거나 포커스하면 나타나는 짧은 설명",
   description:

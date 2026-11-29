@@ -1,3 +1,4 @@
+import englishAliases from "@/entities/pattern/i18n/en/aliases.json";
 import { getCategory, type PatternCategoryId } from "@/entities/pattern/model/category";
 import type { Pattern } from "@/entities/pattern/model/pattern";
 
@@ -37,12 +38,14 @@ export function normalizeSearchText(value: string): string {
     .replace(/[\s\-_]+/g, "");
 }
 
-function scoreToken(pattern: Pattern, token: string): number {
+const englishAliasesBySlug: Readonly<Record<string, readonly string[] | undefined>> =
+  englishAliases;
+
+function scoreToken(pattern: Pattern, aliases: readonly string[], token: string): number {
   const names = [pattern.name, pattern.nameKo].map(normalizeSearchText);
   if (names.includes(token)) return SCORE.exactName;
   if (names.some((name) => name.startsWith(token))) return SCORE.namePrefix;
 
-  const aliases = pattern.aliases.map(normalizeSearchText);
   if (aliases.includes(token)) return SCORE.exactAlias;
   if (names.some((name) => name.includes(token))) return SCORE.nameContains;
   if (aliases.some((alias) => alias.includes(token))) return SCORE.aliasContains;
@@ -78,9 +81,13 @@ export function searchPatterns(patterns: readonly Pattern[], query: PatternQuery
 
   return inCategory
     .map((pattern) => {
-      const tokenScores = tokens.map((token) => scoreToken(pattern, token));
+      const english = englishAliasesBySlug[pattern.slug];
+      const aliases = (
+        english && english !== pattern.aliases ? [...pattern.aliases, ...english] : pattern.aliases
+      ).map(normalizeSearchText);
+      const tokenScores = tokens.map((token) => scoreToken(pattern, aliases, token));
       const matchesAll = tokenScores.every((score) => score > 0);
-      const phraseScore = tokens.length > 1 ? scoreToken(pattern, phrase) : 0;
+      const phraseScore = tokens.length > 1 ? scoreToken(pattern, aliases, phrase) : 0;
       const score = matchesAll ? tokenScores.reduce((sum, value) => sum + value, 0) : phraseScore;
       return { pattern, score: Math.max(score, phraseScore) };
     })

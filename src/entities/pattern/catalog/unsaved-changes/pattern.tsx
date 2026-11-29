@@ -5,7 +5,14 @@ export const unsavedChangesPattern: Pattern = {
 
   name: "Unsaved Changes Warning",
   nameKo: "저장하지 않은 변경 경고",
-  aliases: ["나가기 경고", "변경 사항 저장 확인", "unsaved changes dialog", "leave page warning"],
+  aliases: [
+    "나가기 경고",
+    "변경 사항 저장 확인",
+    "unsaved changes dialog",
+    "leave page warning",
+    "저장 안 하고 나가면 경고",
+    "작성 중에 페이지를 나갈 때 물어보기",
+  ],
   category: "risky-actions",
   summary: "바꾼 내용이 있을 때만 나가기 전에 묻기",
   description:

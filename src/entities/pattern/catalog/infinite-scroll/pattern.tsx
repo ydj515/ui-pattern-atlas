@@ -5,7 +5,14 @@ export const infiniteScrollPattern: Pattern = {
 
   name: "Infinite Scroll",
   nameKo: "무한 스크롤",
-  aliases: ["자동 불러오기", "끝없는 스크롤", "endless scroll", "lazy list"],
+  aliases: [
+    "자동 불러오기",
+    "끝없는 스크롤",
+    "endless scroll",
+    "lazy list",
+    "끝까지 내리면 다음 글 불러오기",
+    "아래로 스크롤하면 계속 나오는 목록",
+  ],
   category: "navigation",
   summary: "끝에 닿으면 이어서 불러오기",
   description:

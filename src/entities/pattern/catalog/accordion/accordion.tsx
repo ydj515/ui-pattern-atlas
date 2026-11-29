@@ -5,7 +5,16 @@ export const accordionPattern: Pattern = {
 
   name: "Accordion",
   nameKo: "아코디언",
-  aliases: ["접이식 목록", "펼치기", "FAQ", "collapse", "disclosure", "expander"],
+  aliases: [
+    "접이식 목록",
+    "펼치기",
+    "FAQ",
+    "collapse",
+    "disclosure",
+    "expander",
+    "질문을 누르면 답변 펼치기",
+    "제목을 눌러 내용을 접었다 펴기",
+  ],
   category: "disclosure",
   summary: "제목을 눌러 내용을 펼치고 접는 세로 목록",
   description:

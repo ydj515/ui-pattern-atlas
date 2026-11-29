@@ -5,7 +5,14 @@ export const passwordFieldPattern: Pattern = {
 
   name: "Password Field",
   nameKo: "비밀번호 입력",
-  aliases: ["비밀번호 보기", "비밀번호 규칙", "password input", "show password"],
+  aliases: [
+    "비밀번호 보기",
+    "비밀번호 규칙",
+    "password input",
+    "show password",
+    "눈 아이콘으로 비밀번호 보기",
+    "입력한 비번 보이게 하기",
+  ],
   category: "text-input",
   summary: "보기/숨기기와 규칙 확인",
   description:

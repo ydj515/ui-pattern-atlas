@@ -5,7 +5,15 @@ export const toastPattern: Pattern = {
 
   name: "Toast",
   nameKo: "토스트",
-  aliases: ["스낵바", "snackbar", "알림 메시지", "완료 메시지", "notification"],
+  aliases: [
+    "스낵바",
+    "snackbar",
+    "알림 메시지",
+    "완료 메시지",
+    "notification",
+    "잠깐 떴다가 사라지는 알림",
+    "저장됐다고 잠깐 알려주기",
+  ],
   category: "feedback",
   summary: "잠깐 나타났다 사라지는 처리 결과 메시지",
   description:

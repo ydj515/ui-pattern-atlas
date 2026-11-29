@@ -5,7 +5,15 @@ export const paginationPattern: Pattern = {
 
   name: "Pagination",
   nameKo: "페이지네이션",
-  aliases: ["페이지 번호", "페이징", "쪽 번호", "pager", "paging"],
+  aliases: [
+    "페이지 번호",
+    "페이징",
+    "쪽 번호",
+    "pager",
+    "paging",
+    "페이지 번호를 눌러 다음 목록 보기",
+    "긴 목록을 페이지별로 나누기",
+  ],
   category: "navigation",
   summary: "긴 목록을 페이지 단위로 나누어 이동하는 번호 버튼",
   description:

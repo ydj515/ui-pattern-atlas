@@ -5,7 +5,15 @@ export const emptyStatePattern: Pattern = {
 
   name: "Empty State",
   nameKo: "빈 화면",
-  aliases: ["빈 상태", "결과 없음", "데이터 없음", "zero state", "no results"],
+  aliases: [
+    "빈 상태",
+    "결과 없음",
+    "데이터 없음",
+    "zero state",
+    "no results",
+    "아직 등록한 항목이 없을 때",
+    "빈 목록에서 첫 항목 추가 안내",
+  ],
   category: "empty-error",
   summary: "보여줄 내용이 없을 때 이유와 다음 행동을 안내하는 화면",
   description:

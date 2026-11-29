@@ -5,7 +5,14 @@ export const copyButtonPattern: Pattern = {
 
   name: "Copy Button",
   nameKo: "복사 버튼",
-  aliases: ["클립보드 복사", "링크 복사", "copy to clipboard", "clipboard"],
+  aliases: [
+    "클립보드 복사",
+    "링크 복사",
+    "copy to clipboard",
+    "clipboard",
+    "누르면 클립보드에 복사",
+    "버튼으로 텍스트 복사하기",
+  ],
   category: "button",
   summary: "눌러서 복사하고 결과 표시",
   description:

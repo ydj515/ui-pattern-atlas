@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 
 import { PATTERNS } from "@/entities/pattern/catalog";
+import { loadCatalogText, localizedPatterns } from "@/entities/pattern/i18n/catalogText";
 
 import {
   normalizeSearchText,
@@ -39,6 +40,29 @@ describe("searchPatterns", () => {
     expect(slugsFor("토글").slice(0, 2)).toEqual(
       expect.arrayContaining(["switch", "toggle-button"]),
     );
+  });
+
+  it.each([
+    ["오른쪽에서 열리는 패널", "drawer"],
+    ["끝까지 내리면", "infinite-scroll"],
+    ["저장 안 하고 나가면", "unsaved-changes"],
+    ["hint 마우스를 올리면", "tooltip"],
+  ])("finds %s on the Korean page", (query, slug) => {
+    expect(slugsFor(query)[0]).toBe(slug);
+  });
+
+  it.each([
+    ["slide-out panel", "drawer"],
+    ["gray placeholders", "skeleton"],
+    ["under the field", "inline-validation"],
+    ["bring back an item", "undo"],
+  ])("finds %s on Korean and English pages", async (text, slug) => {
+    await loadCatalogText("en");
+    for (const locale of ["ko", "en"] as const) {
+      expect(searchPatterns(localizedPatterns(locale), { text, category: "all" })[0]?.slug).toBe(
+        slug,
+      );
+    }
   });
 
   it("matches a multi-word name typed with or without spaces", () => {

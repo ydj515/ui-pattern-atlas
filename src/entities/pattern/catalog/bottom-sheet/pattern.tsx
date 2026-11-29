@@ -5,7 +5,15 @@ export const bottomSheetPattern: Pattern = {
 
   name: "Bottom Sheet",
   nameKo: "바텀시트",
-  aliases: ["하단 시트", "액션 시트", "Action Sheet", "아래에서 올라오는 창", "모달 시트"],
+  aliases: [
+    "하단 시트",
+    "액션 시트",
+    "Action Sheet",
+    "아래에서 올라오는 창",
+    "모달 시트",
+    "아래에서 올라오는 메뉴",
+    "화면 밑에서 선택지 띄우기",
+  ],
   category: "overlay",
   summary: "화면 아래에서 올라오는 작업 패널",
   description:

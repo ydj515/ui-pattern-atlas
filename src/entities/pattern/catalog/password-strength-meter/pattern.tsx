@@ -5,7 +5,14 @@ export const passwordStrengthMeterPattern: Pattern = {
 
   name: "Password Strength Meter",
   nameKo: "비밀번호 강도 표시",
-  aliases: ["비밀번호 강도", "강도 막대", "password meter", "strength indicator"],
+  aliases: [
+    "비밀번호 강도",
+    "강도 막대",
+    "password meter",
+    "strength indicator",
+    "내 비밀번호가 안전한지 표시",
+    "비번 강도를 막대로 보여주기",
+  ],
   category: "indicator",
   summary: "입력한 비밀번호의 강도를 단계와 문구로 안내",
   description:
