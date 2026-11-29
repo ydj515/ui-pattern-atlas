@@ -9,6 +9,10 @@ export interface AddressFormLabels {
   readonly search: string;
   readonly searchButton: string;
   readonly noResults: string;
+  /** Button under "no results" that switches to typing the address by hand. */
+  readonly manualEntry: string;
+  readonly road: string;
+  readonly zip: string;
   readonly picked: string;
   readonly detail: string;
   readonly makeDefault: string;
@@ -27,6 +31,9 @@ const DEFAULT_LABELS: AddressFormLabels = {
   search: "주소 검색",
   searchButton: "검색",
   noResults: "찾는 주소가 없어요. 도로명이나 건물 이름으로 찾아보세요",
+  manualEntry: "직접 입력하기",
+  road: "주소",
+  zip: "우편번호",
   picked: "선택한 주소",
   detail: "상세 주소",
   makeDefault: "기본 배송지로 저장",
@@ -39,7 +46,8 @@ const field =
 /**
  * Delivery address entry: search a road or building name, pick the matching address
  * from the list, then type only the detail part. Picking moves focus to the detail
- * field so the next step is obvious.
+ * field so the next step is obvious. When the search finds nothing, people can switch to
+ * typing the address themselves instead of being stuck at the search.
  */
 export function AddressForm({
   searchAddress,
@@ -50,15 +58,20 @@ export function AddressForm({
 }: AddressFormProps) {
   const id = useId();
   const detailRef = useRef<HTMLInputElement>(null);
+  const roadRef = useRef<HTMLInputElement>(null);
   const [query, setQuery] = useState("");
   const [results, setResults] = useState<readonly AddressResult[] | null>(null);
   const [picked, setPicked] = useState<AddressResult | null>(null);
+  const [manual, setManual] = useState(false);
+  const [manualAddress, setManualAddress] = useState<AddressResult>({ zip: "", road: "" });
+  const address = picked ?? (manual ? manualAddress : null);
   const [detail, setDetail] = useState("");
   const [isDefault, setIsDefault] = useState(true);
 
   function handleSearch(event: FormEvent) {
     event.preventDefault();
     setResults(searchAddress(query.trim()));
+    setManual(false);
   }
 
   return (
@@ -80,11 +93,23 @@ export function AddressForm({
           </button>
         </span>
       </form>
-      {results && !picked ? (
+      {results && !picked && !manual ? (
         results.length === 0 ? (
-          <p role="status" className="text-xs text-slate-500">
-            {labels.noResults}
-          </p>
+          <div className="grid justify-items-start gap-1">
+            <p role="status" className="text-xs text-slate-500">
+              {labels.noResults}
+            </p>
+            <button
+              type="button"
+              onClick={() => {
+                setManual(true);
+                window.setTimeout(() => roadRef.current?.focus());
+              }}
+              className="text-xs font-medium text-slate-700 underline underline-offset-2"
+            >
+              {labels.manualEntry}
+            </button>
+          </div>
         ) : (
           <ul
             aria-label={labels.search}
@@ -108,14 +133,43 @@ export function AddressForm({
           </ul>
         )
       ) : null}
-      {picked ? (
+      {address ? (
         <div className="grid gap-2">
-          <p className="rounded-lg bg-slate-50 px-3 py-2">
-            <span className="block text-xs text-slate-500">
-              {labels.picked} · {picked.zip}
-            </span>
-            {picked.road}
-          </p>
+          {picked ? (
+            <p className="rounded-lg bg-slate-50 px-3 py-2">
+              <span className="block text-xs text-slate-500">
+                {labels.picked} · {picked.zip}
+              </span>
+              {picked.road}
+            </p>
+          ) : (
+            <div className="grid grid-cols-[1fr_6rem] gap-2">
+              <label className="grid gap-1 font-medium text-slate-800">
+                {labels.road}
+                <input
+                  ref={roadRef}
+                  value={manualAddress.road}
+                  autoComplete="address-line1"
+                  onChange={(event) =>
+                    setManualAddress((current) => ({ ...current, road: event.target.value }))
+                  }
+                  className={field}
+                />
+              </label>
+              <label className="grid gap-1 font-medium text-slate-800">
+                {labels.zip}
+                <input
+                  value={manualAddress.zip}
+                  inputMode="numeric"
+                  autoComplete="postal-code"
+                  onChange={(event) =>
+                    setManualAddress((current) => ({ ...current, zip: event.target.value }))
+                  }
+                  className={field}
+                />
+              </label>
+            </div>
+          )}
           <label className="grid gap-1 font-medium text-slate-800">
             {labels.detail}
             <input
@@ -137,8 +191,8 @@ export function AddressForm({
           </label>
           <button
             type="button"
-            disabled={detail.trim() === ""}
-            onClick={() => onSave({ ...picked, detail: detail.trim(), isDefault })}
+            disabled={detail.trim() === "" || address.road.trim() === ""}
+            onClick={() => onSave({ ...address, detail: detail.trim(), isDefault })}
             className="rounded-lg bg-slate-900 py-2 font-semibold text-white disabled:opacity-40"
           >
             {labels.save}

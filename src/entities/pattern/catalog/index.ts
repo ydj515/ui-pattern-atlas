@@ -5,6 +5,20 @@ import { overflowTabsPattern } from "@/entities/pattern/catalog/overflow-tabs/pa
 import { ruleBuilderPattern } from "@/entities/pattern/catalog/rule-builder/pattern";
 import { columnMappingPattern } from "@/entities/pattern/catalog/column-mapping/pattern";
 import { repeatableFieldsPattern } from "@/entities/pattern/catalog/repeatable-fields/pattern";
+import { seatMapPattern } from "@/entities/pattern/catalog/seat-map/pattern";
+import { marqueeSelectionPattern } from "@/entities/pattern/catalog/marquee-selection/pattern";
+import { fillHandlePattern } from "@/entities/pattern/catalog/fill-handle/pattern";
+import { minimapPattern } from "@/entities/pattern/catalog/minimap/pattern";
+import { uploadQueuePattern } from "@/entities/pattern/catalog/upload-queue/pattern";
+import { interactiveTranscriptPattern } from "@/entities/pattern/catalog/interactive-transcript/pattern";
+import { fareCalendarPattern } from "@/entities/pattern/catalog/fare-calendar/pattern";
+import { stayAvailabilityPattern } from "@/entities/pattern/catalog/stay-availability/pattern";
+import { waypointReorderPattern } from "@/entities/pattern/catalog/waypoint-reorder/pattern";
+import { productVariantSelectorPattern } from "@/entities/pattern/catalog/product-variant-selector/pattern";
+import { splitBillPattern } from "@/entities/pattern/catalog/split-bill/pattern";
+import { serviceBookingPattern } from "@/entities/pattern/catalog/service-booking/pattern";
+import { pickupStoreFinderPattern } from "@/entities/pattern/catalog/pickup-store-finder/pattern";
+import { searchThisAreaPattern } from "@/entities/pattern/catalog/search-this-area/pattern";
 import { PATTERN_CATEGORIES } from "@/entities/pattern/model/category";
 import type { Pattern } from "@/entities/pattern/model/pattern";
 import { accordionPattern } from "@/entities/pattern/catalog/accordion/accordion";
@@ -445,6 +459,20 @@ import { dormantAccountPattern } from "@/entities/pattern/catalog/dormant-accoun
 import { updatePromptPattern } from "@/entities/pattern/catalog/update-prompt/pattern";
 
 const UNORDERED_PATTERNS: readonly Pattern[] = [
+  seatMapPattern,
+  marqueeSelectionPattern,
+  fillHandlePattern,
+  minimapPattern,
+  uploadQueuePattern,
+  interactiveTranscriptPattern,
+  fareCalendarPattern,
+  stayAvailabilityPattern,
+  waypointReorderPattern,
+  productVariantSelectorPattern,
+  splitBillPattern,
+  serviceBookingPattern,
+  pickupStoreFinderPattern,
+  searchThisAreaPattern,
   modalDialogPattern,
   drawerPattern,
   popoverPattern,

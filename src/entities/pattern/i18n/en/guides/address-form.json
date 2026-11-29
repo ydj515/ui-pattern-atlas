@@ -24,6 +24,7 @@
   "accessibility": [
     "The search area is a form with role=\"search\".",
     "Search results are a list of buttons, chosen with the keyboard.",
-    "Choosing an address moves focus to the unit details field."
+    "Choosing an address moves focus to the unit details field.",
+    "When the search finds nothing, offer manual entry and move focus to the address field when it is chosen."
   ]
 }

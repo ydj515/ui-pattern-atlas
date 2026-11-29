@@ -1910,5 +1910,61 @@
   "scroll-shadows": {
     "summary": "Shading only the edges where more content is waiting.",
     "description": "Scroll shadows shade the top or bottom edge of a fixed-height scroll area wherever content is hidden. At the start only the bottom is shaded, halfway both edges are, and at the end only the top remains, pointing to where there is more to read."
+  },
+  "seat-map": {
+    "summary": "Picking free seats on the room's layout, reflected in the booking summary.",
+    "description": "A seat map lays out seats as they are in the theatre or cinema; people press free seats to pick or cancel them. Sold seats are marked with a symbol as well as colour, and the chosen seats and price update in the summary below."
+  },
+  "marquee-selection": {
+    "summary": "Dragging a box from empty space to select everything it touches.",
+    "description": "Marquee selection lets people drag a box from empty space among files or photos; every item the box touches is selected. As the box grows or shrinks, items crossing its edge are selected or released and the count follows."
+  },
+  "fill-handle": {
+    "summary": "Dragging the corner of a selection to continue its values.",
+    "description": "A fill handle sits on the corner of the selected cells; dragging it continues the selection's pattern into the next cells. While dragging, the range and the values to be filled are previewed faintly, and releasing writes them."
+  },
+  "minimap": {
+    "summary": "A corner overview of a large canvas with the part in view outlined.",
+    "description": "A minimap shows a small overview of a diagram, map or document larger than the screen, with a rectangle for the part currently in view. Dragging the rectangle moves the main view; zooming in makes the rectangle smaller."
+  },
+  "upload-queue": {
+    "summary": "Per-file upload progress, retrying only the files that failed.",
+    "description": "An upload queue gives each file its own row with progress and outcome. A failed file shows why with its own retry button; retrying restarts only that row, and finished files stay finished."
+  },
+  "interactive-transcript": {
+    "summary": "Highlighting the sentence being played and seeking to any sentence.",
+    "description": "An interactive transcript lists a recording's script with timestamps and highlights the sentence being played. Pressing a sentence seeks there; when people scroll the transcript themselves, following pauses so they keep their place."
+  },
+  "fare-calendar": {
+    "summary": "Showing each day's lowest fare so dates can be compared before choosing.",
+    "description": "A fare calendar shows the lowest price in every date cell. People compare days at a glance before pressing anything, the cheapest day is labelled in words, and choosing a day updates the trip and price below."
+  },
+  "stay-availability": {
+    "summary": "After check-in, leaving only check-outs that do not cross a sold-out night.",
+    "description": "Stay availability picks check-in and check-out against a property's night-by-night inventory. Once check-in is chosen, only check-out dates reachable without crossing a sold-out night remain: if Saturday night is sold out, a Saturday check-out works but Sunday does not."
+  },
+  "waypoint-reorder": {
+    "summary": "Reordering an itinerary so map numbers, route and leg times follow.",
+    "description": "Waypoint reorder lets people drag the stops of a trip or delivery route into a new order; pin numbers, the route line and each leg's travel time redraw together. A selected stop stays selected wherever it moves."
+  },
+  "product-variant-selector": {
+    "summary": "Choosing colour and size against each combination's stock, updating the buy button.",
+    "description": "A product variant selector combines options such as colour and size. Sizes sold out in the chosen colour are marked in words and disabled; when a colour change makes the chosen size unavailable, the size is released with an explanation instead of being swapped silently."
+  },
+  "split-bill": {
+    "summary": "Splitting a total among people so it always adds up, with what is left shown on edits.",
+    "description": "Split bill divides a shared cost among several people. The first split adds up to the exact total, down to the last won; editing one share shows what is left or over right away, and the rest can be re-split among the others."
+  },
+  "service-booking": {
+    "summary": "Keeping staff and time that still fit when the service changes, releasing only what does not.",
+    "description": "Service booking chooses a service, a staff member and a start time that affect each other. Changing the service keeps the staff member and time if they still fit; only what no longer fits is released, with the reason and the next time that works."
+  },
+  "pickup-store-finder": {
+    "summary": "Finding a store that can supply the whole cart, on a map and in a list.",
+    "description": "A pickup store finder shows which stores can supply everything in the cart, as map pins and store cards together. Changing a quantity re-checks every store and shows the same shortage reason on pin and card; the chosen store stays chosen until the person picks another."
+  },
+  "search-this-area": {
+    "summary": "Keeping results while the map moves and replacing them on request.",
+    "description": "Search this area keeps the current results while people move the map, then swaps pins, list and count for the new area together when they press a \"Search this area\" button. Results never shift while people are looking around."
   }
 }

@@ -47931,6 +47931,3066 @@
   }
 }
 
+/* Seat map: pick C4, then C5, then cancel C4. */
+.thumb-seat {
+  --thumb-loop: 6s;
+}
+.thumb-seat-cursor {
+  animation-name: thumb-seat-cursor;
+}
+.thumb-seat-c4 {
+  animation-name: thumb-seat-c4;
+}
+.thumb-seat-c5 {
+  animation-name: thumb-seat-c5;
+}
+.thumb-seat-s0 {
+  animation-name: thumb-seat-s0;
+}
+.thumb-seat-s1 {
+  animation-name: thumb-seat-s1;
+}
+.thumb-seat-s2 {
+  animation-name: thumb-seat-s2;
+}
+.thumb-seat-s3 {
+  animation-name: thumb-seat-s3;
+}
+@keyframes thumb-seat-cursor {
+  0% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+  5% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  16% {
+    transform: translate(84.5px, 51px);
+  }
+  18% {
+    transform: translate(84.5px, 51px) scale(0.75);
+  }
+  20% {
+    transform: translate(84.5px, 51px);
+  }
+  34% {
+    transform: translate(101.5px, 51px);
+  }
+  36% {
+    transform: translate(101.5px, 51px) scale(0.75);
+  }
+  38% {
+    transform: translate(101.5px, 51px);
+  }
+  54% {
+    transform: translate(84.5px, 51px);
+  }
+  56% {
+    transform: translate(84.5px, 51px) scale(0.75);
+  }
+  58% {
+    transform: translate(84.5px, 51px);
+  }
+  74% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  82% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+}
+@keyframes thumb-seat-c4 {
+  0% {
+    opacity: 0;
+  }
+  19.5% {
+    opacity: 0;
+  }
+  20.5% {
+    opacity: 1;
+  }
+  57.5% {
+    opacity: 1;
+  }
+  58.5% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes thumb-seat-c5 {
+  0% {
+    opacity: 0;
+  }
+  37.5% {
+    opacity: 0;
+  }
+  38.5% {
+    opacity: 1;
+  }
+  93% {
+    opacity: 1;
+  }
+  94% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes thumb-seat-s0 {
+  0% {
+    opacity: 1;
+  }
+  20% {
+    opacity: 1;
+  }
+  21% {
+    opacity: 0;
+  }
+  95% {
+    opacity: 0;
+  }
+  96% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+@keyframes thumb-seat-s1 {
+  0% {
+    opacity: 0;
+  }
+  19.5% {
+    opacity: 0;
+  }
+  20.5% {
+    opacity: 1;
+  }
+  38% {
+    opacity: 1;
+  }
+  39% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes thumb-seat-s2 {
+  0% {
+    opacity: 0;
+  }
+  37.5% {
+    opacity: 0;
+  }
+  38.5% {
+    opacity: 1;
+  }
+  57.5% {
+    opacity: 1;
+  }
+  58.5% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes thumb-seat-s3 {
+  0% {
+    opacity: 0;
+  }
+  57% {
+    opacity: 0;
+  }
+  58% {
+    opacity: 1;
+  }
+  93% {
+    opacity: 1;
+  }
+  94% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+/* Marquee selection: drag a box over three photos, then shrink it to two. */
+.thumb-marq {
+  --thumb-loop: 6s;
+}
+.thumb-marq-cursor {
+  animation-name: thumb-marq-cursor;
+}
+.thumb-marq-fill {
+  animation-name: thumb-marq-fill;
+}
+.thumb-marq-top {
+  animation-name: thumb-marq-top;
+}
+.thumb-marq-left {
+  animation-name: thumb-marq-left;
+}
+.thumb-marq-bottom {
+  animation-name: thumb-marq-bottom;
+}
+.thumb-marq-right {
+  animation-name: thumb-marq-right;
+}
+.thumb-marq-t0 {
+  animation-name: thumb-marq-t0;
+}
+.thumb-marq-t1 {
+  animation-name: thumb-marq-t1;
+}
+.thumb-marq-t2 {
+  animation-name: thumb-marq-t2;
+}
+.thumb-marq-c0 {
+  animation-name: thumb-marq-c0;
+}
+.thumb-marq-c1 {
+  animation-name: thumb-marq-c1;
+}
+.thumb-marq-c2 {
+  animation-name: thumb-marq-c2;
+}
+.thumb-marq-c3 {
+  animation-name: thumb-marq-c3;
+}
+.thumb-marq-c2b {
+  animation-name: thumb-marq-c2b;
+}
+@keyframes thumb-marq-cursor {
+  0% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+  6% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  18% {
+    transform: translate(11px, 17px);
+  }
+  20% {
+    transform: translate(11px, 17px) scale(0.75);
+  }
+  26% {
+    transform: translate(41px, 45px) scale(0.75);
+  }
+  34% {
+    transform: translate(81px, 45px) scale(0.75);
+  }
+  42% {
+    transform: translate(141px, 45px) scale(0.75);
+  }
+  50% {
+    transform: translate(141px, 45px) scale(0.75);
+  }
+  58% {
+    transform: translate(106px, 45px) scale(0.75);
+  }
+  64% {
+    transform: translate(106px, 45px) scale(0.75);
+  }
+  66% {
+    transform: translate(106px, 45px);
+  }
+  80% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  86% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+}
+@keyframes thumb-marq-fill {
+  0% {
+    opacity: 0;
+  }
+  19.5% {
+    opacity: 0;
+  }
+  20% {
+    opacity: 1;
+    transform: scale(0.01, 0.01);
+  }
+  26% {
+    opacity: 1;
+    transform: scale(30, 28);
+  }
+  34% {
+    opacity: 1;
+    transform: scale(70, 28);
+  }
+  42% {
+    opacity: 1;
+    transform: scale(130, 28);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(130, 28);
+  }
+  58% {
+    opacity: 1;
+    transform: scale(95, 28);
+  }
+  64% {
+    opacity: 1;
+    transform: scale(95, 28);
+  }
+  65% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes thumb-marq-top {
+  0% {
+    opacity: 0;
+  }
+  19.5% {
+    opacity: 0;
+  }
+  20% {
+    opacity: 1;
+    transform: scaleX(0.01);
+  }
+  26% {
+    opacity: 1;
+    transform: scaleX(30);
+  }
+  34% {
+    opacity: 1;
+    transform: scaleX(70);
+  }
+  42% {
+    opacity: 1;
+    transform: scaleX(130);
+  }
+  50% {
+    opacity: 1;
+    transform: scaleX(130);
+  }
+  58% {
+    opacity: 1;
+    transform: scaleX(95);
+  }
+  64% {
+    opacity: 1;
+    transform: scaleX(95);
+  }
+  65% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes thumb-marq-left {
+  0% {
+    opacity: 0;
+  }
+  19.5% {
+    opacity: 0;
+  }
+  20% {
+    opacity: 1;
+    transform: scaleY(0.01);
+  }
+  26% {
+    opacity: 1;
+    transform: scaleY(28);
+  }
+  34% {
+    opacity: 1;
+    transform: scaleY(28);
+  }
+  42% {
+    opacity: 1;
+    transform: scaleY(28);
+  }
+  50% {
+    opacity: 1;
+    transform: scaleY(28);
+  }
+  58% {
+    opacity: 1;
+    transform: scaleY(28);
+  }
+  64% {
+    opacity: 1;
+    transform: scaleY(28);
+  }
+  65% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes thumb-marq-bottom {
+  0% {
+    opacity: 0;
+  }
+  19.5% {
+    opacity: 0;
+  }
+  20% {
+    opacity: 1;
+    transform: translateY(0.01px) scaleX(0.01);
+  }
+  26% {
+    opacity: 1;
+    transform: translateY(28px) scaleX(30);
+  }
+  34% {
+    opacity: 1;
+    transform: translateY(28px) scaleX(70);
+  }
+  42% {
+    opacity: 1;
+    transform: translateY(28px) scaleX(130);
+  }
+  50% {
+    opacity: 1;
+    transform: translateY(28px) scaleX(130);
+  }
+  58% {
+    opacity: 1;
+    transform: translateY(28px) scaleX(95);
+  }
+  64% {
+    opacity: 1;
+    transform: translateY(28px) scaleX(95);
+  }
+  65% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes thumb-marq-right {
+  0% {
+    opacity: 0;
+  }
+  19.5% {
+    opacity: 0;
+  }
+  20% {
+    opacity: 1;
+    transform: translateX(0.01px) scaleY(0.01);
+  }
+  26% {
+    opacity: 1;
+    transform: translateX(30px) scaleY(28);
+  }
+  34% {
+    opacity: 1;
+    transform: translateX(70px) scaleY(28);
+  }
+  42% {
+    opacity: 1;
+    transform: translateX(130px) scaleY(28);
+  }
+  50% {
+    opacity: 1;
+    transform: translateX(130px) scaleY(28);
+  }
+  58% {
+    opacity: 1;
+    transform: translateX(95px) scaleY(28);
+  }
+  64% {
+    opacity: 1;
+    transform: translateX(95px) scaleY(28);
+  }
+  65% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes thumb-marq-t0 {
+  0% {
+    opacity: 0;
+  }
+  21% {
+    opacity: 0;
+  }
+  22% {
+    opacity: 1;
+  }
+  93% {
+    opacity: 1;
+  }
+  94% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes thumb-marq-t1 {
+  0% {
+    opacity: 0;
+  }
+  30% {
+    opacity: 0;
+  }
+  31% {
+    opacity: 1;
+  }
+  93% {
+    opacity: 1;
+  }
+  94% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes thumb-marq-t2 {
+  0% {
+    opacity: 0;
+  }
+  38% {
+    opacity: 0;
+  }
+  39% {
+    opacity: 1;
+  }
+  55% {
+    opacity: 1;
+  }
+  56% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes thumb-marq-c0 {
+  0% {
+    opacity: 1;
+  }
+  21% {
+    opacity: 1;
+  }
+  22% {
+    opacity: 0;
+  }
+  95% {
+    opacity: 0;
+  }
+  96% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+@keyframes thumb-marq-c1 {
+  0% {
+    opacity: 0;
+  }
+  21% {
+    opacity: 0;
+  }
+  22% {
+    opacity: 1;
+  }
+  30.5% {
+    opacity: 1;
+  }
+  31.5% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes thumb-marq-c2 {
+  0% {
+    opacity: 0;
+  }
+  30.5% {
+    opacity: 0;
+  }
+  31.5% {
+    opacity: 1;
+  }
+  38.5% {
+    opacity: 1;
+  }
+  39.5% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes thumb-marq-c3 {
+  0% {
+    opacity: 0;
+  }
+  38.5% {
+    opacity: 0;
+  }
+  39.5% {
+    opacity: 1;
+  }
+  55% {
+    opacity: 1;
+  }
+  56% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes thumb-marq-c2b {
+  0% {
+    opacity: 0;
+  }
+  55% {
+    opacity: 0;
+  }
+  56% {
+    opacity: 1;
+  }
+  93% {
+    opacity: 1;
+  }
+  94% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+/* Fill handle: drag the corner of 2, 4 to the 5th week; 6, 8, 10 preview then fill. */
+.thumb-fill {
+  --thumb-loop: 6s;
+}
+.thumb-fill-cursor {
+  animation-name: thumb-fill-cursor;
+}
+.thumb-fill-sel01 {
+  animation-name: thumb-fill-sel01;
+}
+.thumb-fill-h01 {
+  animation-name: thumb-fill-h01;
+}
+.thumb-fill-sel04 {
+  animation-name: thumb-fill-sel04;
+}
+.thumb-fill-h04 {
+  animation-name: thumb-fill-h04;
+}
+.thumb-fill-d2 {
+  animation-name: thumb-fill-d2;
+}
+.thumb-fill-d3 {
+  animation-name: thumb-fill-d3;
+}
+.thumb-fill-d4 {
+  animation-name: thumb-fill-d4;
+}
+.thumb-fill-g2 {
+  animation-name: thumb-fill-g2;
+}
+.thumb-fill-g3 {
+  animation-name: thumb-fill-g3;
+}
+.thumb-fill-g4 {
+  animation-name: thumb-fill-g4;
+}
+.thumb-fill-v {
+  animation-name: thumb-fill-v;
+}
+.thumb-fill-idle {
+  animation-name: thumb-fill-idle;
+}
+.thumb-fill-done {
+  animation-name: thumb-fill-done;
+}
+@keyframes thumb-fill-cursor {
+  0% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+  6% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  18% {
+    transform: translate(92px, 58px);
+  }
+  20% {
+    transform: translate(92px, 58px) scale(0.75);
+  }
+  28% {
+    transform: translate(104px, 58px) scale(0.75);
+  }
+  34% {
+    transform: translate(128px, 58px) scale(0.75);
+  }
+  40% {
+    transform: translate(152px, 58px) scale(0.75);
+  }
+  46% {
+    transform: translate(152px, 58px) scale(0.75);
+  }
+  48% {
+    transform: translate(152px, 58px);
+  }
+  70% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  78% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+}
+@keyframes thumb-fill-sel01 {
+  0% {
+    opacity: 1;
+  }
+  48% {
+    opacity: 1;
+  }
+  49% {
+    opacity: 0;
+  }
+  95% {
+    opacity: 0;
+  }
+  96% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+@keyframes thumb-fill-h01 {
+  0% {
+    opacity: 1;
+  }
+  48% {
+    opacity: 1;
+  }
+  49% {
+    opacity: 0;
+  }
+  95% {
+    opacity: 0;
+  }
+  96% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+@keyframes thumb-fill-sel04 {
+  0% {
+    opacity: 0;
+  }
+  47.5% {
+    opacity: 0;
+  }
+  48.5% {
+    opacity: 1;
+  }
+  93% {
+    opacity: 1;
+  }
+  94% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes thumb-fill-h04 {
+  0% {
+    opacity: 0;
+  }
+  47.5% {
+    opacity: 0;
+  }
+  48.5% {
+    opacity: 1;
+  }
+  93% {
+    opacity: 1;
+  }
+  94% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes thumb-fill-d2 {
+  0% {
+    opacity: 0;
+  }
+  22.5% {
+    opacity: 0;
+  }
+  23% {
+    opacity: 1;
+  }
+  31% {
+    opacity: 1;
+  }
+  31.5% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes thumb-fill-d3 {
+  0% {
+    opacity: 0;
+  }
+  31% {
+    opacity: 0;
+  }
+  31.5% {
+    opacity: 1;
+  }
+  37% {
+    opacity: 1;
+  }
+  37.5% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes thumb-fill-d4 {
+  0% {
+    opacity: 0;
+  }
+  37% {
+    opacity: 0;
+  }
+  37.5% {
+    opacity: 1;
+  }
+  48% {
+    opacity: 1;
+  }
+  48.5% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes thumb-fill-g2 {
+  0% {
+    opacity: 0;
+  }
+  22.5% {
+    opacity: 0;
+  }
+  23% {
+    opacity: 1;
+  }
+  48% {
+    opacity: 1;
+  }
+  48.5% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes thumb-fill-g3 {
+  0% {
+    opacity: 0;
+  }
+  31% {
+    opacity: 0;
+  }
+  31.5% {
+    opacity: 1;
+  }
+  48% {
+    opacity: 1;
+  }
+  48.5% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes thumb-fill-g4 {
+  0% {
+    opacity: 0;
+  }
+  37% {
+    opacity: 0;
+  }
+  37.5% {
+    opacity: 1;
+  }
+  48% {
+    opacity: 1;
+  }
+  48.5% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes thumb-fill-v {
+  0% {
+    opacity: 0;
+  }
+  47.5% {
+    opacity: 0;
+  }
+  48.5% {
+    opacity: 1;
+  }
+  93% {
+    opacity: 1;
+  }
+  94% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes thumb-fill-idle {
+  0% {
+    opacity: 1;
+  }
+  48% {
+    opacity: 1;
+  }
+  49% {
+    opacity: 0;
+  }
+  95% {
+    opacity: 0;
+  }
+  96% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+@keyframes thumb-fill-done {
+  0% {
+    opacity: 0;
+  }
+  47.5% {
+    opacity: 0;
+  }
+  48.5% {
+    opacity: 1;
+  }
+  93% {
+    opacity: 1;
+  }
+  94% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+/* Minimap: drag the view rectangle to the far corner, then zoom in and it shrinks. */
+.thumb-mini {
+  --thumb-loop: 7s;
+}
+.thumb-mini-cursor {
+  animation-name: thumb-mini-cursor;
+}
+.thumb-mini-canvas {
+  animation-name: thumb-mini-canvas;
+}
+.thumb-mini-rect {
+  animation-name: thumb-mini-rect;
+}
+@keyframes thumb-mini-cursor {
+  0% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+  5% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  14% {
+    transform: translate(121.8px, 75.8px);
+  }
+  16% {
+    transform: translate(121.8px, 75.8px) scale(0.75);
+  }
+  36% {
+    transform: translate(146.2px, 90.9px) scale(0.75);
+  }
+  38% {
+    transform: translate(146.2px, 90.9px);
+  }
+  50% {
+    transform: translate(157px, 16.5px);
+  }
+  52% {
+    transform: translate(157px, 16.5px) scale(0.75);
+  }
+  54% {
+    transform: translate(157px, 16.5px);
+  }
+  74% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  82% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+}
+@keyframes thumb-mini-canvas {
+  0% {
+    transform: translate(0px, 0px) scale(1);
+  }
+  16% {
+    transform: translate(0px, 0px) scale(1);
+  }
+  36% {
+    transform: translate(-110px, -68px) scale(1);
+  }
+  56% {
+    transform: translate(-110px, -68px) scale(1);
+  }
+  61% {
+    transform: translate(-173.3px, -107.3px) scale(1.3333);
+  }
+  93% {
+    transform: translate(-173.3px, -107.3px) scale(1.3333);
+  }
+  97% {
+    transform: translate(0px, 0px) scale(1);
+  }
+  100% {
+    transform: translate(0px, 0px) scale(1);
+  }
+}
+@keyframes thumb-mini-rect {
+  0% {
+    transform: translate(0px, 0px) scale(1);
+  }
+  16% {
+    transform: translate(0px, 0px) scale(1);
+  }
+  36% {
+    transform: translate(24.4px, 15.1px) scale(1);
+  }
+  56% {
+    transform: translate(24.4px, 15.1px) scale(1);
+  }
+  61% {
+    transform: translate(28.9px, 17.9px) scale(0.75);
+  }
+  93% {
+    transform: translate(28.9px, 17.9px) scale(0.75);
+  }
+  97% {
+    transform: translate(0px, 0px) scale(1);
+  }
+  100% {
+    transform: translate(0px, 0px) scale(1);
+  }
+}
+
+/* Upload queue: one file fails at 60%; retrying restarts only that row. */
+.thumb-upq {
+  --thumb-loop: 7s;
+}
+.thumb-upq-cursor {
+  animation-name: thumb-upq-cursor;
+}
+.thumb-upq-r1bar {
+  animation-name: thumb-upq-r1bar;
+}
+.thumb-upq-r3bar {
+  animation-name: thumb-upq-r3bar;
+}
+.thumb-upq-r2bar {
+  animation-name: thumb-upq-r2bar;
+}
+.thumb-upq-r2red {
+  animation-name: thumb-upq-r2red;
+}
+.thumb-upq-r1up {
+  animation-name: thumb-upq-r1up;
+}
+.thumb-upq-r1done {
+  animation-name: thumb-upq-r1done;
+}
+.thumb-upq-r3up {
+  animation-name: thumb-upq-r3up;
+}
+.thumb-upq-r3done {
+  animation-name: thumb-upq-r3done;
+}
+.thumb-upq-r2up {
+  animation-name: thumb-upq-r2up;
+}
+.thumb-upq-r2fail {
+  animation-name: thumb-upq-r2fail;
+}
+.thumb-upq-r2done {
+  animation-name: thumb-upq-r2done;
+}
+.thumb-upq-s0 {
+  animation-name: thumb-upq-s0;
+}
+.thumb-upq-s1 {
+  animation-name: thumb-upq-s1;
+}
+.thumb-upq-s2 {
+  animation-name: thumb-upq-s2;
+}
+.thumb-upq-s2f {
+  animation-name: thumb-upq-s2f;
+}
+.thumb-upq-s3 {
+  animation-name: thumb-upq-s3;
+}
+@keyframes thumb-upq-cursor {
+  0% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+  5% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  34% {
+    transform: translate(150px, 92px);
+  }
+  44% {
+    transform: translate(151px, 60.5px);
+  }
+  46% {
+    transform: translate(151px, 60.5px) scale(0.75);
+  }
+  48% {
+    transform: translate(151px, 60.5px);
+  }
+  66% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  74% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+}
+@keyframes thumb-upq-r1bar {
+  0% {
+    transform: scaleX(0);
+  }
+  5% {
+    transform: scaleX(0);
+  }
+  20% {
+    transform: scaleX(1);
+  }
+  94% {
+    transform: scaleX(1);
+  }
+  97% {
+    transform: scaleX(0);
+  }
+  100% {
+    transform: scaleX(0);
+  }
+}
+@keyframes thumb-upq-r3bar {
+  0% {
+    transform: scaleX(0);
+  }
+  5% {
+    transform: scaleX(0);
+  }
+  26% {
+    transform: scaleX(1);
+  }
+  94% {
+    transform: scaleX(1);
+  }
+  97% {
+    transform: scaleX(0);
+  }
+  100% {
+    transform: scaleX(0);
+  }
+}
+@keyframes thumb-upq-r2bar {
+  0% {
+    opacity: 1;
+    transform: scaleX(0);
+  }
+  5% {
+    opacity: 1;
+    transform: scaleX(0);
+  }
+  30% {
+    opacity: 1;
+    transform: scaleX(0.6);
+  }
+  30.5% {
+    opacity: 0;
+    transform: scaleX(0.6);
+  }
+  48% {
+    opacity: 0;
+    transform: scaleX(0);
+  }
+  48.5% {
+    opacity: 1;
+    transform: scaleX(0);
+  }
+  72% {
+    opacity: 1;
+    transform: scaleX(1);
+  }
+  94% {
+    opacity: 1;
+    transform: scaleX(1);
+  }
+  97% {
+    opacity: 1;
+    transform: scaleX(0);
+  }
+  100% {
+    opacity: 1;
+    transform: scaleX(0);
+  }
+}
+@keyframes thumb-upq-r2red {
+  0% {
+    opacity: 0;
+  }
+  30% {
+    opacity: 0;
+  }
+  30.5% {
+    opacity: 1;
+  }
+  48% {
+    opacity: 1;
+  }
+  48.5% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes thumb-upq-r1up {
+  0% {
+    opacity: 1;
+  }
+  20% {
+    opacity: 1;
+  }
+  21% {
+    opacity: 0;
+  }
+  95% {
+    opacity: 0;
+  }
+  96% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+@keyframes thumb-upq-r1done {
+  0% {
+    opacity: 0;
+  }
+  19.5% {
+    opacity: 0;
+  }
+  20.5% {
+    opacity: 1;
+  }
+  93% {
+    opacity: 1;
+  }
+  94% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes thumb-upq-r3up {
+  0% {
+    opacity: 1;
+  }
+  26% {
+    opacity: 1;
+  }
+  27% {
+    opacity: 0;
+  }
+  95% {
+    opacity: 0;
+  }
+  96% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+@keyframes thumb-upq-r3done {
+  0% {
+    opacity: 0;
+  }
+  25.5% {
+    opacity: 0;
+  }
+  26.5% {
+    opacity: 1;
+  }
+  93% {
+    opacity: 1;
+  }
+  94% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes thumb-upq-r2up {
+  0% {
+    opacity: 1;
+  }
+  30% {
+    opacity: 1;
+  }
+  30.5% {
+    opacity: 0;
+  }
+  48% {
+    opacity: 0;
+  }
+  48.5% {
+    opacity: 1;
+  }
+  72% {
+    opacity: 1;
+  }
+  72.5% {
+    opacity: 0;
+  }
+  95.5% {
+    opacity: 0;
+  }
+  96% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+@keyframes thumb-upq-r2fail {
+  0% {
+    opacity: 0;
+  }
+  30% {
+    opacity: 0;
+  }
+  30.5% {
+    opacity: 1;
+  }
+  48% {
+    opacity: 1;
+  }
+  48.5% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes thumb-upq-r2done {
+  0% {
+    opacity: 0;
+  }
+  71.5% {
+    opacity: 0;
+  }
+  72.5% {
+    opacity: 1;
+  }
+  93% {
+    opacity: 1;
+  }
+  94% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes thumb-upq-s0 {
+  0% {
+    opacity: 1;
+  }
+  20% {
+    opacity: 1;
+  }
+  21% {
+    opacity: 0;
+  }
+  95% {
+    opacity: 0;
+  }
+  96% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+@keyframes thumb-upq-s1 {
+  0% {
+    opacity: 0;
+  }
+  19.5% {
+    opacity: 0;
+  }
+  20.5% {
+    opacity: 1;
+  }
+  26% {
+    opacity: 1;
+  }
+  27% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes thumb-upq-s2 {
+  0% {
+    opacity: 0;
+  }
+  26% {
+    opacity: 0;
+  }
+  26.5% {
+    opacity: 1;
+  }
+  30% {
+    opacity: 1;
+  }
+  30.5% {
+    opacity: 0;
+  }
+  48% {
+    opacity: 0;
+  }
+  48.5% {
+    opacity: 1;
+  }
+  72% {
+    opacity: 1;
+  }
+  72.5% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes thumb-upq-s2f {
+  0% {
+    opacity: 0;
+  }
+  30% {
+    opacity: 0;
+  }
+  30.5% {
+    opacity: 1;
+  }
+  48% {
+    opacity: 1;
+  }
+  48.5% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes thumb-upq-s3 {
+  0% {
+    opacity: 0;
+  }
+  71.5% {
+    opacity: 0;
+  }
+  72.5% {
+    opacity: 1;
+  }
+  93% {
+    opacity: 1;
+  }
+  94% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+/* Interactive transcript: play, highlight follows, press the 0:18 sentence to jump. */
+.thumb-trs {
+  --thumb-loop: 7s;
+}
+.thumb-trs-cursor {
+  animation-name: thumb-trs-cursor;
+}
+.thumb-trs-play {
+  animation-name: thumb-trs-play;
+}
+.thumb-trs-pause {
+  animation-name: thumb-trs-pause;
+}
+.thumb-trs-bar {
+  animation-name: thumb-trs-bar;
+}
+.thumb-trs-t0 {
+  animation-name: thumb-trs-t0;
+}
+.thumb-trs-t1 {
+  animation-name: thumb-trs-t1;
+}
+.thumb-trs-t2 {
+  animation-name: thumb-trs-t2;
+}
+.thumb-trs-t3 {
+  animation-name: thumb-trs-t3;
+}
+.thumb-trs-t4 {
+  animation-name: thumb-trs-t4;
+}
+.thumb-trs-hl0 {
+  animation-name: thumb-trs-hl0;
+}
+.thumb-trs-hl1 {
+  animation-name: thumb-trs-hl1;
+}
+.thumb-trs-hl3 {
+  animation-name: thumb-trs-hl3;
+}
+@keyframes thumb-trs-cursor {
+  0% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+  5% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  10% {
+    transform: translate(14.5px, 20.5px);
+  }
+  12% {
+    transform: translate(14.5px, 20.5px) scale(0.75);
+  }
+  14% {
+    transform: translate(14.5px, 20.5px);
+  }
+  28% {
+    transform: translate(60px, 60px);
+  }
+  42% {
+    transform: translate(80px, 81.5px);
+  }
+  44% {
+    transform: translate(80px, 81.5px) scale(0.75);
+  }
+  46% {
+    transform: translate(80px, 81.5px);
+  }
+  66% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  74% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+}
+@keyframes thumb-trs-play {
+  0% {
+    opacity: 1;
+  }
+  14% {
+    opacity: 1;
+  }
+  14.5% {
+    opacity: 0;
+  }
+  95.5% {
+    opacity: 0;
+  }
+  96% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+@keyframes thumb-trs-pause {
+  0% {
+    opacity: 0;
+  }
+  14% {
+    opacity: 0;
+  }
+  14.5% {
+    opacity: 1;
+  }
+  93% {
+    opacity: 1;
+  }
+  93.5% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes thumb-trs-bar {
+  0% {
+    transform: scaleX(0);
+  }
+  14% {
+    transform: scaleX(0);
+  }
+  46% {
+    transform: scaleX(0.15);
+  }
+  46.5% {
+    transform: scaleX(0.375);
+  }
+  93% {
+    transform: scaleX(0.44);
+  }
+  96% {
+    transform: scaleX(0);
+  }
+  100% {
+    transform: scaleX(0);
+  }
+}
+@keyframes thumb-trs-t0 {
+  0% {
+    opacity: 1;
+  }
+  22% {
+    opacity: 1;
+  }
+  22.5% {
+    opacity: 0;
+  }
+  95.5% {
+    opacity: 0;
+  }
+  96% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+@keyframes thumb-trs-t1 {
+  0% {
+    opacity: 0;
+  }
+  22% {
+    opacity: 0;
+  }
+  22.5% {
+    opacity: 1;
+  }
+  34% {
+    opacity: 1;
+  }
+  34.5% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes thumb-trs-t2 {
+  0% {
+    opacity: 0;
+  }
+  34% {
+    opacity: 0;
+  }
+  34.5% {
+    opacity: 1;
+  }
+  46% {
+    opacity: 1;
+  }
+  46.5% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes thumb-trs-t3 {
+  0% {
+    opacity: 0;
+  }
+  46% {
+    opacity: 0;
+  }
+  46.5% {
+    opacity: 1;
+  }
+  70% {
+    opacity: 1;
+  }
+  70.5% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes thumb-trs-t4 {
+  0% {
+    opacity: 0;
+  }
+  70% {
+    opacity: 0;
+  }
+  70.5% {
+    opacity: 1;
+  }
+  93% {
+    opacity: 1;
+  }
+  93.5% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes thumb-trs-hl0 {
+  0% {
+    opacity: 0;
+  }
+  13.7% {
+    opacity: 0;
+  }
+  14.5% {
+    opacity: 1;
+  }
+  30% {
+    opacity: 1;
+  }
+  30.8% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes thumb-trs-hl1 {
+  0% {
+    opacity: 0;
+  }
+  30.2% {
+    opacity: 0;
+  }
+  31% {
+    opacity: 1;
+  }
+  46% {
+    opacity: 1;
+  }
+  46.8% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes thumb-trs-hl3 {
+  0% {
+    opacity: 0;
+  }
+  45.7% {
+    opacity: 0;
+  }
+  46.5% {
+    opacity: 1;
+  }
+  93% {
+    opacity: 1;
+  }
+  93.8% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+/* Fare calendar: compare Friday 12.8만 with Saturday 8.4만, then pick Saturday. */
+.thumb-fare {
+  --thumb-loop: 6s;
+}
+.thumb-fare-cursor {
+  animation-name: thumb-fare-cursor;
+}
+.thumb-fare-hfri {
+  animation-name: thumb-fare-hfri;
+}
+.thumb-fare-hsat {
+  animation-name: thumb-fare-hsat;
+}
+.thumb-fare-sel {
+  animation-name: thumb-fare-sel;
+}
+.thumb-fare-s0 {
+  animation-name: thumb-fare-s0;
+}
+.thumb-fare-s1 {
+  animation-name: thumb-fare-s1;
+}
+@keyframes thumb-fare-cursor {
+  0% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+  5% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  16% {
+    transform: translate(109px, 43px);
+  }
+  28% {
+    transform: translate(109px, 43px);
+  }
+  32% {
+    transform: translate(131px, 43px);
+  }
+  38% {
+    transform: translate(131px, 43px);
+  }
+  40% {
+    transform: translate(131px, 43px) scale(0.75);
+  }
+  42% {
+    transform: translate(131px, 43px);
+  }
+  66% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  74% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+}
+@keyframes thumb-fare-hfri {
+  0% {
+    opacity: 0;
+  }
+  16% {
+    opacity: 0;
+  }
+  17% {
+    opacity: 1;
+  }
+  29% {
+    opacity: 1;
+  }
+  30% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes thumb-fare-hsat {
+  0% {
+    opacity: 0;
+  }
+  31.5% {
+    opacity: 0;
+  }
+  32.5% {
+    opacity: 1;
+  }
+  42% {
+    opacity: 1;
+  }
+  43% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes thumb-fare-sel {
+  0% {
+    opacity: 0;
+  }
+  41.5% {
+    opacity: 0;
+  }
+  42.5% {
+    opacity: 1;
+  }
+  93% {
+    opacity: 1;
+  }
+  94% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes thumb-fare-s0 {
+  0% {
+    opacity: 1;
+  }
+  42% {
+    opacity: 1;
+  }
+  43% {
+    opacity: 0;
+  }
+  95% {
+    opacity: 0;
+  }
+  96% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+@keyframes thumb-fare-s1 {
+  0% {
+    opacity: 0;
+  }
+  41.5% {
+    opacity: 0;
+  }
+  42.5% {
+    opacity: 1;
+  }
+  93% {
+    opacity: 1;
+  }
+  94% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+/* Stay availability: check in Friday; only Saturday stays open because Saturday night is sold out. */
+.thumb-stay {
+  --thumb-loop: 6s;
+}
+.thumb-stay-cursor {
+  animation-name: thumb-stay-cursor;
+}
+.thumb-stay-dim {
+  animation-name: thumb-stay-dim;
+}
+.thumb-stay-ci {
+  animation-name: thumb-stay-ci;
+}
+.thumb-stay-co {
+  animation-name: thumb-stay-co;
+}
+.thumb-stay-s0 {
+  animation-name: thumb-stay-s0;
+}
+.thumb-stay-s1 {
+  animation-name: thumb-stay-s1;
+}
+.thumb-stay-s2 {
+  animation-name: thumb-stay-s2;
+}
+@keyframes thumb-stay-cursor {
+  0% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+  5% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  16% {
+    transform: translate(109px, 34px);
+  }
+  18% {
+    transform: translate(109px, 34px) scale(0.75);
+  }
+  20% {
+    transform: translate(109px, 34px);
+  }
+  28% {
+    transform: translate(120px, 50px);
+  }
+  36% {
+    transform: translate(131px, 34px);
+  }
+  38% {
+    transform: translate(131px, 34px) scale(0.75);
+  }
+  40% {
+    transform: translate(131px, 34px);
+  }
+  62% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  70% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+}
+@keyframes thumb-stay-dim {
+  0% {
+    opacity: 0;
+  }
+  19.5% {
+    opacity: 0;
+  }
+  20.5% {
+    opacity: 1;
+  }
+  40% {
+    opacity: 1;
+  }
+  41% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes thumb-stay-ci {
+  0% {
+    opacity: 0;
+  }
+  19.5% {
+    opacity: 0;
+  }
+  20.5% {
+    opacity: 1;
+  }
+  93% {
+    opacity: 1;
+  }
+  94% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes thumb-stay-co {
+  0% {
+    opacity: 0;
+  }
+  39.5% {
+    opacity: 0;
+  }
+  40.5% {
+    opacity: 1;
+  }
+  93% {
+    opacity: 1;
+  }
+  94% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes thumb-stay-s0 {
+  0% {
+    opacity: 1;
+  }
+  20% {
+    opacity: 1;
+  }
+  21% {
+    opacity: 0;
+  }
+  95% {
+    opacity: 0;
+  }
+  96% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+@keyframes thumb-stay-s1 {
+  0% {
+    opacity: 0;
+  }
+  19.5% {
+    opacity: 0;
+  }
+  20.5% {
+    opacity: 1;
+  }
+  40% {
+    opacity: 1;
+  }
+  41% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes thumb-stay-s2 {
+  0% {
+    opacity: 0;
+  }
+  39.5% {
+    opacity: 0;
+  }
+  40.5% {
+    opacity: 1;
+  }
+  93% {
+    opacity: 1;
+  }
+  94% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+/* Waypoint reorder: drag 카페 below 미술관; pins, route and leg times follow. */
+.thumb-way {
+  --thumb-loop: 7s;
+}
+.thumb-way-cursor {
+  animation-name: thumb-way-cursor;
+}
+.thumb-way-down {
+  animation-name: thumb-way-down;
+}
+.thumb-way-up {
+  animation-name: thumb-way-up;
+}
+.thumb-way-before {
+  animation-name: thumb-way-before;
+}
+.thumb-way-after {
+  animation-name: thumb-way-after;
+}
+@keyframes thumb-way-cursor {
+  0% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+  5% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  16% {
+    transform: translate(160px, 40.5px);
+  }
+  18% {
+    transform: translate(160px, 40.5px) scale(0.75);
+  }
+  34% {
+    transform: translate(160px, 60.5px) scale(0.75);
+  }
+  36% {
+    transform: translate(160px, 60.5px);
+  }
+  60% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  68% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+}
+@keyframes thumb-way-down {
+  0% {
+    transform: translateY(0px);
+  }
+  18% {
+    transform: translateY(0px);
+  }
+  34% {
+    transform: translateY(20px);
+  }
+  93% {
+    transform: translateY(20px);
+  }
+  97% {
+    transform: translateY(0px);
+  }
+  100% {
+    transform: translateY(0px);
+  }
+}
+@keyframes thumb-way-up {
+  0% {
+    transform: translateY(0px);
+  }
+  18% {
+    transform: translateY(0px);
+  }
+  34% {
+    transform: translateY(-20px);
+  }
+  93% {
+    transform: translateY(-20px);
+  }
+  97% {
+    transform: translateY(0px);
+  }
+  100% {
+    transform: translateY(0px);
+  }
+}
+@keyframes thumb-way-before {
+  0% {
+    opacity: 1;
+  }
+  26% {
+    opacity: 1;
+  }
+  27% {
+    opacity: 0;
+  }
+  95% {
+    opacity: 0;
+  }
+  96% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+@keyframes thumb-way-after {
+  0% {
+    opacity: 0;
+  }
+  26% {
+    opacity: 0;
+  }
+  27% {
+    opacity: 1;
+  }
+  94% {
+    opacity: 1;
+  }
+  95% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+/* Product variant selector: 흰색 260, then 검정 releases the sold-out 260. */
+.thumb-vari {
+  --thumb-loop: 6s;
+}
+.thumb-vari-cursor {
+  animation-name: thumb-vari-cursor;
+}
+.thumb-vari-white {
+  animation-name: thumb-vari-white;
+}
+.thumb-vari-black {
+  animation-name: thumb-vari-black;
+}
+.thumb-vari-picked {
+  animation-name: thumb-vari-picked;
+}
+.thumb-vari-buy {
+  animation-name: thumb-vari-buy;
+}
+.thumb-vari-idle {
+  animation-name: thumb-vari-idle;
+}
+@keyframes thumb-vari-cursor {
+  0% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+  5% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  12% {
+    transform: translate(67.5px, 65px);
+  }
+  14% {
+    transform: translate(67.5px, 65px) scale(0.75);
+  }
+  16% {
+    transform: translate(67.5px, 65px);
+  }
+  34% {
+    transform: translate(32px, 39px);
+  }
+  36% {
+    transform: translate(32px, 39px) scale(0.75);
+  }
+  38% {
+    transform: translate(32px, 39px);
+  }
+  60% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  68% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+}
+@keyframes thumb-vari-white {
+  0% {
+    opacity: 1;
+  }
+  38% {
+    opacity: 1;
+  }
+  39% {
+    opacity: 0;
+  }
+  95% {
+    opacity: 0;
+  }
+  96% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+@keyframes thumb-vari-black {
+  0% {
+    opacity: 0;
+  }
+  37.5% {
+    opacity: 0;
+  }
+  38.5% {
+    opacity: 1;
+  }
+  93% {
+    opacity: 1;
+  }
+  94% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes thumb-vari-picked {
+  0% {
+    opacity: 0;
+  }
+  15.5% {
+    opacity: 0;
+  }
+  16.5% {
+    opacity: 1;
+  }
+  38% {
+    opacity: 1;
+  }
+  39% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes thumb-vari-buy {
+  0% {
+    opacity: 0;
+  }
+  15.5% {
+    opacity: 0;
+  }
+  16.5% {
+    opacity: 1;
+  }
+  38% {
+    opacity: 1;
+  }
+  39% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes thumb-vari-idle {
+  0% {
+    opacity: 1;
+  }
+  16% {
+    opacity: 1;
+  }
+  17% {
+    opacity: 0;
+  }
+  37.5% {
+    opacity: 0;
+  }
+  38.5% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+/* Split bill: 민지 changes to 20,000, the balance shows 3,333원 초과, then the rest is re-split. */
+.thumb-split {
+  --thumb-loop: 7s;
+}
+.thumb-split-cursor {
+  animation-name: thumb-split-cursor;
+}
+.thumb-split-focus {
+  animation-name: thumb-split-focus;
+}
+.thumb-split-old1 {
+  animation-name: thumb-split-old1;
+}
+.thumb-split-new1 {
+  animation-name: thumb-split-new1;
+}
+.thumb-split-old {
+  animation-name: thumb-split-old;
+}
+.thumb-split-new {
+  animation-name: thumb-split-new;
+}
+.thumb-split-ok {
+  animation-name: thumb-split-ok;
+}
+.thumb-split-over {
+  animation-name: thumb-split-over;
+}
+@keyframes thumb-split-cursor {
+  0% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+  5% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  12% {
+    transform: translate(100px, 40.5px);
+  }
+  14% {
+    transform: translate(100px, 40.5px) scale(0.75);
+  }
+  16% {
+    transform: translate(100px, 40.5px);
+  }
+  30% {
+    transform: translate(120px, 58px);
+  }
+  38% {
+    transform: translate(141px, 74.5px);
+  }
+  40% {
+    transform: translate(141px, 74.5px) scale(0.75);
+  }
+  42% {
+    transform: translate(141px, 74.5px);
+  }
+  62% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  70% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+}
+@keyframes thumb-split-focus {
+  0% {
+    opacity: 0;
+  }
+  15.5% {
+    opacity: 0;
+  }
+  16.5% {
+    opacity: 1;
+  }
+  40% {
+    opacity: 1;
+  }
+  41% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes thumb-split-old1 {
+  0% {
+    opacity: 1;
+  }
+  23% {
+    opacity: 1;
+  }
+  23.5% {
+    opacity: 0;
+  }
+  95.5% {
+    opacity: 0;
+  }
+  96% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+@keyframes thumb-split-new1 {
+  0% {
+    opacity: 0;
+  }
+  23% {
+    opacity: 0;
+  }
+  23.5% {
+    opacity: 1;
+  }
+  93% {
+    opacity: 1;
+  }
+  93.5% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes thumb-split-old {
+  0% {
+    opacity: 1;
+  }
+  42% {
+    opacity: 1;
+  }
+  42.5% {
+    opacity: 0;
+  }
+  95.5% {
+    opacity: 0;
+  }
+  96% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+@keyframes thumb-split-new {
+  0% {
+    opacity: 0;
+  }
+  42% {
+    opacity: 0;
+  }
+  42.5% {
+    opacity: 1;
+  }
+  93% {
+    opacity: 1;
+  }
+  93.5% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes thumb-split-ok {
+  0% {
+    opacity: 1;
+  }
+  23% {
+    opacity: 1;
+  }
+  23.5% {
+    opacity: 0;
+  }
+  42% {
+    opacity: 0;
+  }
+  42.5% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+@keyframes thumb-split-over {
+  0% {
+    opacity: 0;
+  }
+  23% {
+    opacity: 0;
+  }
+  23.5% {
+    opacity: 1;
+  }
+  42% {
+    opacity: 1;
+  }
+  42.5% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+/* Service booking: switch 커트 to 염색; 지수 stays, 14:00 is released, 16:00 is suggested. */
+.thumb-book {
+  --thumb-loop: 6s;
+}
+.thumb-book-cursor {
+  animation-name: thumb-book-cursor;
+}
+.thumb-book-before {
+  animation-name: thumb-book-before;
+}
+.thumb-book-after {
+  animation-name: thumb-book-after;
+}
+@keyframes thumb-book-cursor {
+  0% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+  5% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  22% {
+    transform: translate(59px, 22px);
+  }
+  30% {
+    transform: translate(59px, 22px);
+  }
+  32% {
+    transform: translate(59px, 22px) scale(0.75);
+  }
+  34% {
+    transform: translate(59px, 22px);
+  }
+  58% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  66% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+}
+@keyframes thumb-book-before {
+  0% {
+    opacity: 1;
+  }
+  34% {
+    opacity: 1;
+  }
+  35% {
+    opacity: 0;
+  }
+  95% {
+    opacity: 0;
+  }
+  96% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+@keyframes thumb-book-after {
+  0% {
+    opacity: 0;
+  }
+  33.5% {
+    opacity: 0;
+  }
+  34.5% {
+    opacity: 1;
+  }
+  93% {
+    opacity: 1;
+  }
+  94% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+/* Pickup store finder: raise 머그컵 to 2; 성수점 shows the shortage on pin and card but stays chosen. */
+.thumb-pick {
+  --thumb-loop: 5.2s;
+}
+.thumb-pick-cursor {
+  animation-name: thumb-pick-cursor;
+}
+.thumb-pick-before {
+  animation-name: thumb-pick-before;
+}
+.thumb-pick-after {
+  animation-name: thumb-pick-after;
+}
+@keyframes thumb-pick-cursor {
+  0% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+  6% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  20% {
+    transform: translate(164px, 28px);
+  }
+  23% {
+    transform: translate(164px, 28px) scale(0.75);
+  }
+  26% {
+    transform: translate(164px, 28px);
+  }
+  56% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  64% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+}
+@keyframes thumb-pick-before {
+  0% {
+    opacity: 1;
+  }
+  26% {
+    opacity: 1;
+  }
+  27% {
+    opacity: 0;
+  }
+  95% {
+    opacity: 0;
+  }
+  96% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+@keyframes thumb-pick-after {
+  0% {
+    opacity: 0;
+  }
+  25.5% {
+    opacity: 0;
+  }
+  26.5% {
+    opacity: 1;
+  }
+  93% {
+    opacity: 1;
+  }
+  94% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+/* Search this area: drag the map, results stay until 이 지역 검색 swaps pins, count and list. */
+.thumb-area {
+  --thumb-loop: 7s;
+}
+.thumb-area-cursor {
+  animation-name: thumb-area-cursor;
+}
+.thumb-area-world {
+  animation-name: thumb-area-world;
+}
+.thumb-area-button {
+  animation-name: thumb-area-button;
+}
+.thumb-area-before {
+  animation-name: thumb-area-before;
+}
+.thumb-area-after {
+  animation-name: thumb-area-after;
+}
+@keyframes thumb-area-cursor {
+  0% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+  5% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  14% {
+    transform: translate(150px, 50px);
+  }
+  16% {
+    transform: translate(150px, 50px) scale(0.75);
+  }
+  36% {
+    transform: translate(10px, 50px) scale(0.75);
+  }
+  38% {
+    transform: translate(10px, 50px);
+  }
+  46% {
+    transform: translate(88px, 23px);
+  }
+  48% {
+    transform: translate(88px, 23px) scale(0.75);
+  }
+  50% {
+    transform: translate(88px, 23px);
+  }
+  70% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  78% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+}
+@keyframes thumb-area-world {
+  0% {
+    transform: translateX(0px);
+  }
+  16% {
+    transform: translateX(0px);
+  }
+  36% {
+    transform: translateX(-140px);
+  }
+  93% {
+    transform: translateX(-140px);
+  }
+  97% {
+    transform: translateX(0px);
+  }
+  100% {
+    transform: translateX(0px);
+  }
+}
+@keyframes thumb-area-button {
+  0% {
+    opacity: 0;
+  }
+  21% {
+    opacity: 0;
+  }
+  22% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 1;
+  }
+  51% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes thumb-area-before {
+  0% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 1;
+  }
+  51% {
+    opacity: 0;
+  }
+  95% {
+    opacity: 0;
+  }
+  96% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+@keyframes thumb-area-after {
+  0% {
+    opacity: 0;
+  }
+  49.5% {
+    opacity: 0;
+  }
+  50.5% {
+    opacity: 1;
+  }
+  93% {
+    opacity: 1;
+  }
+  94% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
 /* User-triggered pause toggle (WCAG 2.2.2): stop every looping thumbnail on its base frame. */
 :root[data-thumb-motion="paused"] .thumb-anim {
   animation: none !important;

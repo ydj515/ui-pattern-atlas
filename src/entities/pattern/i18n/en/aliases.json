@@ -650,5 +650,28 @@
     "overflow shadow",
     "scroll affordance",
     "edge shadow on a scroll box"
-  ]
+  ],
+  "seat-map": ["seat picker", "seat selection", "seating chart", "pick seats at the cinema"],
+  "marquee-selection": ["rubber band selection", "drag to select", "box select", "lasso selection"],
+  "fill-handle": ["autofill", "fill series", "fill right", "drag to fill cells"],
+  "minimap": ["overview map", "navigator", "canvas overview", "where am i on the canvas"],
+  "upload-queue": ["upload list", "multiple file upload progress", "retry failed upload"],
+  "interactive-transcript": [
+    "synced transcript",
+    "clickable transcript",
+    "jump to a sentence in a video"
+  ],
+  "fare-calendar": ["price calendar", "lowest fare by date", "cheapest day calendar"],
+  "stay-availability": ["check-in check-out picker", "hotel date availability", "sold out night"],
+  "waypoint-reorder": ["itinerary reorder", "route stops", "reorder stops on a map"],
+  "product-variant-selector": [
+    "product options",
+    "size and colour picker",
+    "sold out variant",
+    "sku selector"
+  ],
+  "split-bill": ["split the bill", "expense split", "share costs", "settle up"],
+  "service-booking": ["appointment booking", "salon booking", "staff and time picker"],
+  "pickup-store-finder": ["click and collect", "store pickup", "in-store stock for the whole cart"],
+  "search-this-area": ["redo search here", "search as the map moves", "map area search"]
 }

@@ -44,6 +44,21 @@ describe("CheckoutSummary", () => {
 });
 
 describe("AddressForm", () => {
+  it("continues to manual entry when the search finds nothing", async () => {
+    const user = userEvent.setup();
+    render(<AddressFormDemo />);
+    await user.type(screen.getByLabelText("주소 검색"), "성수이로");
+    await user.click(screen.getByRole("button", { name: "검색" }));
+    await user.click(screen.getByRole("button", { name: "직접 입력하기" }));
+    await new Promise((resolve) => setTimeout(resolve, 0));
+    expect(screen.getByLabelText("주소")).toHaveFocus();
+    await user.type(screen.getByLabelText("주소"), "서울 성동구 성수이로 113");
+    await user.type(screen.getByLabelText("우편번호"), "04782");
+    await user.type(screen.getByLabelText("상세 주소"), "3층");
+    await user.click(screen.getByRole("button", { name: "배송지 저장" }));
+    expect(screen.getByText(/배송지를 저장했어요/)).toHaveTextContent("성수이로 113 3층");
+  });
+
   it("searches, picks and moves to the detail field", async () => {
     const user = userEvent.setup();
     render(<AddressFormDemo />);
