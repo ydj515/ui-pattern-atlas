@@ -58,7 +58,12 @@
     "Rating / Review": "Getting a quick score versus getting a written account of the experience.",
     "Recently Viewed / Wishlist": "A record of what you opened versus items you chose to collect.",
     "Like / Reaction": "One positive response versus one of several feelings.",
-    "Save / Download": "Keeping something in the app's list versus downloading a copy of the file to the device."
+    "Save / Download": "Keeping something in the app's list versus downloading a copy of the file to the device.",
+    "History Back / Hierarchy Back": "Returning along your chronological visit history versus stepping one level up the hierarchy regardless of how you arrived.",
+    "Fixed Header / Sticky Header": "Staying pinned to the top edge from the start versus flowing in place until it reaches the top.",
+    "Breadcrumb / Hierarchy Back": "Showing the full ancestor trail to jump to any level versus a single button stepping up one parent level.",
+    "Popover / Dropdown Menu": "Opening a rich panel with controls or details versus a list of actions that run and close on click.",
+    "Optimistic UI / Skeleton": "Showing the expected success state immediately before the server replies versus displaying layout placeholders while data loads."
   },
   "scenarios": {
     "switch-checkbox": "Turn on event news and check whether it needs saving.",
@@ -111,6 +116,11 @@
     "rating-review": "Compare a star rating that leaves only a score with a review that describes the experience.",
     "recently-viewed-wishlist": "Open products and save some yourself, and see how the two lists build up.",
     "like-reaction": "Compare a single like with a reaction chosen from several feelings.",
-    "save-download": "Save the same receipt in the app, or download it to your device."
+    "save-download": "Save the same receipt in the app, or download it to your device.",
+    "history-back-hierarchy-back": "Press both back buttons on the same Wireless Earbuds screen opened from a notification.",
+    "fixed-header-sticky-header": "Scroll down both views and compare when the top bar pins to the top.",
+    "breadcrumb-hierarchy-back": "On the same Wireless Earbuds screen, jump straight to Home or step up one level at a time.",
+    "popover-dropdown-menu": "Open a panel that combines options and a menu that runs an action immediately on click.",
+    "optimistic-ui-skeleton": "Compare instant optimistic updates on a like button with skeleton placeholders while fetching a list."
   }
 }

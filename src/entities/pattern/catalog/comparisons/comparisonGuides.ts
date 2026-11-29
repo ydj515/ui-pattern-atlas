@@ -64,6 +64,16 @@ const SCENARIOS: Readonly<Record<string, string>> = {
   "recently-viewed-wishlist": "상품을 열어 보거나 직접 찜해 두 목록이 어떻게 쌓이는지 보세요.",
   "like-reaction": "좋아요 하나와 여러 감정 중 고르는 리액션을 비교해 보세요.",
   "save-download": "같은 영수증을 앱에 저장하거나 기기에 내려받아 보세요.",
+  "history-back-hierarchy-back":
+    "알림으로 바로 열린 무선 이어폰 화면에서 두 뒤로 버튼을 각각 눌러 보세요.",
+  "fixed-header-sticky-header":
+    "두 화면에서 아래로 스크롤해 상단 바가 언제 고정되는지 비교해 보세요.",
+  "breadcrumb-hierarchy-back":
+    "같은 무선 이어폰 화면에서 홈으로 바로 가거나 한 단계씩 올라가 보세요.",
+  "popover-dropdown-menu":
+    "같은 버튼에서 옵션을 조합하는 패널과 바로 실행되는 메뉴를 각각 열어 보세요.",
+  "optimistic-ui-skeleton":
+    "좋아요 누르기와 목록 불러오기에서 기다리는 체감이 어떻게 다른지 비교해 보세요.",
 };
 
 export interface ComparisonGuide {

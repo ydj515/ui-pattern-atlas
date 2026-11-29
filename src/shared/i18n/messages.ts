@@ -40,6 +40,7 @@ const ko = {
     other: "기타 주제",
   },
   theme: { toLight: "라이트 모드로 전환", toDark: "다크 모드로 전환" },
+  motion: { pause: "카드 애니메이션 일시정지", play: "카드 애니메이션 재생" },
   error: {
     unknown: "알 수 없는 오류",
     title: "화면을 그리는 중 문제가 생겼어요",
@@ -199,6 +200,7 @@ const en: Messages = {
     other: "Other topics",
   },
   theme: { toLight: "Switch to light mode", toDark: "Switch to dark mode" },
+  motion: { pause: "Pause card animations", play: "Play card animations" },
   error: {
     unknown: "Unknown error",
     title: "Something went wrong while showing this page",

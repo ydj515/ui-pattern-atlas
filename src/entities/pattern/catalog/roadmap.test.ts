@@ -27,7 +27,7 @@ describe("roadmap catalog", () => {
   it("assigns one route per comparison and connects every completed demo", () => {
     const pairs = COMPARISON_TOPIC?.entries ?? [];
     const urls = pairs.map(comparisonSlug);
-    expect(urls).toHaveLength(51);
+    expect(urls).toHaveLength(56);
     expect(new Set(urls).size).toBe(urls.length);
     expect(
       pairs
@@ -40,7 +40,7 @@ describe("roadmap catalog", () => {
   it("keeps every topic and item available in the catalog data", () => {
     expect(ROADMAP_TOPICS).toHaveLength(39);
     expect(new Set(ROADMAP_TOPICS.map(({ id }) => id)).size).toBe(ROADMAP_TOPICS.length);
-    expect(ROADMAP_TOPICS.flatMap(({ entries }) => entries)).toHaveLength(494);
+    expect(ROADMAP_TOPICS.flatMap(({ entries }) => entries)).toHaveLength(499);
   });
 
   it("keeps the old combined dark pattern link working after the split", () => {

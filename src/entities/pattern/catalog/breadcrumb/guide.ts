@@ -15,8 +15,13 @@ export const guide: PatternGuide = {
     "방문 기록(뒤로 가기)을 대신하려 할 때",
   ],
   alternatives: [
+    {
+      name: "계층 뒤로 가기",
+      slug: "hierarchy-back",
+      reason: "전체 경로 대신 한 단계 상위 화면으로만 단순하게 올라갈 때",
+    },
     { name: "탭", slug: "tabs", reason: "같은 수준의 화면 사이를 오갈 때" },
-    { name: "Stepper", reason: "순서가 있는 진행 단계 표시" },
+    { name: "스테퍼", slug: "stepper", reason: "순서가 있는 진행 단계 표시" },
   ],
   accessibility: [
     "<nav aria-label>로 랜드마크를 만들고 순서가 있는 <ol>로 경로를 표현합니다.",

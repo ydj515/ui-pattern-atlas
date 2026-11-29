@@ -1076,6 +1076,125 @@ function SaveDownload() {
   );
 }
 
+function HistoryHierarchyBackThumb() {
+  return (
+    <Stage cursor="hist-hier">
+      <Side left={L} title="히스토리 뒤로 가기">
+        <Swap
+          motion="thumb-cmq-pair-l"
+          from={
+            <div className="mt-[4px]">
+              <Sec>← 알림함</Sec>
+              <p className="mt-[4px] font-semibold">무선 이어폰</p>
+            </div>
+          }
+          to={<p className="mt-[8px] font-semibold text-blue-700">알림함</p>}
+        />
+      </Side>
+      <Side left={R} title="계층 뒤로 가기">
+        <Swap
+          motion="thumb-cmq-pair-r"
+          from={
+            <div className="mt-[4px]">
+              <Sec>← 이어폰 목록</Sec>
+              <p className="mt-[4px] font-semibold">무선 이어폰</p>
+            </div>
+          }
+          to={<p className="mt-[8px] font-semibold text-blue-700">이어폰 목록</p>}
+        />
+      </Side>
+    </Stage>
+  );
+}
+
+function FixedStickyHeaderThumb() {
+  return (
+    <Stage cursor="fixed-sticky">
+      <Side left={L} title="고정 헤더">
+        <p className="mt-[5px] border-b border-slate-200 bg-white py-[2px] font-semibold">
+          주문 내역
+        </p>
+        <p className="mt-[4px] text-slate-500">항상 상단</p>
+      </Side>
+      <Side left={R} title="스티키 헤더">
+        <Swap
+          motion="thumb-cmq-pair-r"
+          from={
+            <div className="mt-[4px]">
+              <p className="rounded bg-slate-100 px-[3px] py-[2px] text-slate-500">
+                상단 요약 배너
+              </p>
+              <p className="mt-[3px] font-semibold">주문 내역</p>
+            </div>
+          }
+          to={
+            <div className="mt-[4px]">
+              <p className="border-b border-blue-200 py-[2px] font-semibold text-blue-700">
+                주문 내역
+              </p>
+              <p className="mt-[4px] text-slate-500">상단 도달 후 고정</p>
+            </div>
+          }
+        />
+      </Side>
+    </Stage>
+  );
+}
+
+function BreadcrumbHierarchyThumb() {
+  return (
+    <Stage cursor="crumb-hier">
+      <Side left={L} title="브레드크럼">
+        <p className="mt-[5px] text-slate-500">홈 › 이어폰 › 무선 이어폰</p>
+        <p className="mt-[5px] text-blue-700">원하는 단계로 한 번에 이동</p>
+      </Side>
+      <Side left={R} title="계층 뒤로 가기">
+        <Sec>← 이어폰</Sec>
+        <p className="mt-[6px] text-slate-600">한 단계씩 위로 이동</p>
+      </Side>
+    </Stage>
+  );
+}
+
+function PopoverDropdownThumb() {
+  return (
+    <Stage cursor="pop-drop">
+      <Side left={L} title="팝오버">
+        <Sec>보기 설정</Sec>
+        <div className="mt-[4px] rounded border border-slate-200 bg-slate-50 p-[4px]">
+          <p>무료배송만 보기</p>
+          <Btn>적용</Btn>
+        </div>
+      </Side>
+      <Side left={R} title="드롭다운 메뉴">
+        <Sec>정렬 기준</Sec>
+        <div className="mt-[4px] rounded border border-slate-200 bg-white p-[4px]">
+          <p className="font-medium text-blue-700">인기순</p>
+          <p className="mt-[2px] text-slate-500">낮은 가격순</p>
+        </div>
+      </Side>
+    </Stage>
+  );
+}
+
+function OptimisticSkeletonThumb() {
+  return (
+    <Stage cursor="opt-skel">
+      <Side left={L} title="낙관적 UI">
+        <Swap motion="thumb-cmq-pair-l" from={<Sec>♡ 좋아요 12</Sec>} to={<Btn>♥ 좋아요 13</Btn>} />
+        <p className="mt-[5px] text-slate-500">먼저 반영했어요</p>
+      </Side>
+      <Side left={R} title="스켈레톤">
+        <div className="mt-[6px] space-y-[4px] rounded border border-slate-200 p-[4px]">
+          <span className="block h-[5px] w-3/4 rounded bg-slate-200" />
+          <span className="block h-[5px] w-1/2 rounded bg-slate-200" />
+        </div>
+        <p className="mt-[5px] text-slate-500">목록 불러오기</p>
+      </Side>
+    </Stage>
+  );
+}
+
 export const REST_COMPARISON_THUMBNAILS: Readonly<Record<string, ComponentType>> = {
   "kebab-meatballs": KebabMeatballs,
   "share-export": ShareExport,
@@ -1106,4 +1225,9 @@ export const REST_COMPARISON_THUMBNAILS: Readonly<Record<string, ComponentType>>
   "recently-viewed-wishlist": RecentWishlist,
   "like-reaction": LikeReaction,
   "save-download": SaveDownload,
+  "history-back-hierarchy-back": HistoryHierarchyBackThumb,
+  "fixed-header-sticky-header": FixedStickyHeaderThumb,
+  "breadcrumb-hierarchy-back": BreadcrumbHierarchyThumb,
+  "popover-dropdown-menu": PopoverDropdownThumb,
+  "optimistic-ui-skeleton": OptimisticSkeletonThumb,
 };

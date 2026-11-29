@@ -3773,6 +3773,46 @@ export const ROADMAP_DATA: readonly RoadmapTopic[] = [
         priority: "완료",
         group: "반응·저장·공유",
       },
+      {
+        nameKo: "히스토리 뒤로 가기 / 계층 뒤로 가기",
+        name: "History Back / Hierarchy Back",
+        description:
+          "방문한 순서대로 직전 화면으로 돌아갈 때와 진입 경로와 무관하게 상위 계층으로 올라갈 때",
+        priority: "완료",
+        group: "탐색과 배치",
+      },
+      {
+        nameKo: "고정 헤더 / 스티키 헤더",
+        name: "Fixed Header / Sticky Header",
+        description:
+          "처음부터 화면 맨 위에 붙어 있을 때와 원래 자리에 있다가 상단에 닿으면 붙을 때",
+        priority: "완료",
+        group: "탐색과 배치",
+      },
+      {
+        nameKo: "브레드크럼 / 계층 뒤로 가기",
+        name: "Breadcrumb / Hierarchy Back",
+        description:
+          "전체 상위 경로를 펼쳐 원하는 단계로 바로 갈 때와 한 단계 위로만 단순하게 올라갈 때",
+        priority: "완료",
+        group: "탐색과 배치",
+      },
+      {
+        nameKo: "팝오버 / 드롭다운 메뉴",
+        name: "Popover / Dropdown Menu",
+        description:
+          "설명·입력·설정이 섞인 작은 패널을 띄울 때와 고르면 바로 실행되는 명령 목록을 열 때",
+        priority: "완료",
+        group: "알림과 오버레이",
+      },
+      {
+        nameKo: "낙관적 UI / 스켈레톤",
+        name: "Optimistic UI / Skeleton",
+        description:
+          "응답을 기다리지 않고 성공 결과를 먼저 반영할 때와 불러오는 동안 화면 뼈대를 먼저 보여 줄 때",
+        priority: "완료",
+        group: "선택과 컴포넌트",
+      },
     ],
   },
 ];

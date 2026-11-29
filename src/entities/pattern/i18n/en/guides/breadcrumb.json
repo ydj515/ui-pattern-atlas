@@ -12,12 +12,18 @@
   ],
   "alternatives": [
     {
+      "name": "Hierarchy Back",
+      "slug": "hierarchy-back",
+      "reason": "Stepping up one parent level instead of showing the full ancestor path."
+    },
+    {
       "name": "Tabs",
       "slug": "tabs",
       "reason": "Moving between screens at the same level."
     },
     {
-      "name": "Stepper",
+      "name": "Stepper / Step Indicator",
+      "slug": "stepper",
       "reason": "Showing ordered progress steps."
     }
   ],

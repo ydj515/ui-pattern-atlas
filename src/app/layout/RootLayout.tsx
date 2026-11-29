@@ -4,6 +4,8 @@ import { Link, Outlet, ScrollRestoration, useLocation, useMatch } from "react-ro
 import { findPatternBySlug } from "@/entities/pattern/catalog";
 import { catalogCategoryHref } from "@/entities/pattern/catalog/roadmap";
 import { useTheme } from "@/features/switch-theme/model/useTheme";
+import { useThumbnailMotion } from "@/features/toggle-motion/model/useThumbnailMotion";
+import { ThumbnailMotionToggle } from "@/features/toggle-motion/ui/ThumbnailMotionToggle";
 import { PatternCommandPalette } from "@/features/search-patterns/ui/PatternCommandPalette";
 import { LanguageSwitcher } from "@/features/switch-language/ui/LanguageSwitcher";
 import { ThemeToggle } from "@/features/switch-theme/ui/ThemeToggle";
@@ -72,6 +74,7 @@ function useMobileHeaderHidden() {
 export function RootLayout() {
   const headerHidden = useMobileHeaderHidden();
   const theme = useTheme();
+  const motion = useThumbnailMotion();
   const messages = useMessages();
   // The catalog has its own search field, so it only needs the palette shortcut.
   const { pathname, state } = useLocation();
@@ -150,8 +153,9 @@ export function RootLayout() {
                 />
               </svg>
             </a>
-            {/* Small screens switch the theme from the menu. */}
-            <div className="max-sm:hidden">
+            {/* Small screens switch motion and theme from the menu. */}
+            <div className="flex items-center gap-1 max-sm:hidden">
+              <ThumbnailMotionToggle paused={motion.paused} onToggle={motion.toggle} />
               <ThemeToggle theme={theme.resolved} onToggle={theme.toggle} />
             </div>
             <span aria-hidden="true" className="h-5 w-px bg-rule max-sm:hidden" />
@@ -166,6 +170,8 @@ export function RootLayout() {
               repositoryUrl={REPOSITORY_URL}
               theme={theme.resolved}
               onToggleTheme={theme.toggle}
+              motionPaused={motion.paused}
+              onToggleMotion={motion.toggle}
             />
           </div>
         </div>

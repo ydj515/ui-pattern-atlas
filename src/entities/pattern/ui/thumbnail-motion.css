@@ -46337,6 +46337,88 @@
   }
 }
 
+/* New UI comparison pair swaps and cursors. */
+.thumb-cmq-pair-l-from,
+.thumb-cmq-pair-r-from {
+  animation-name: thumb-cmq-pair-from;
+}
+.thumb-cmq-pair-l-to,
+.thumb-cmq-pair-r-to {
+  animation-name: thumb-cmq-pair-to;
+}
+.thumb-cmq-hist-hier-cursor,
+.thumb-cmq-fixed-sticky-cursor,
+.thumb-cmq-crumb-hier-cursor,
+.thumb-cmq-pop-drop-cursor,
+.thumb-cmq-opt-skel-cursor {
+  animation-name: thumb-cmq-pair-cursor;
+}
+@keyframes thumb-cmq-pair-cursor {
+  0% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+  6% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  20% {
+    transform: translate(34px, 32px) scale(1);
+  }
+  23% {
+    transform: translate(34px, 32px) scale(0.75);
+  }
+  26% {
+    transform: translate(34px, 32px) scale(1);
+  }
+  44% {
+    transform: translate(120px, 32px) scale(1);
+  }
+  47% {
+    transform: translate(120px, 32px) scale(0.75);
+  }
+  50% {
+    transform: translate(120px, 32px) scale(1);
+  }
+  66% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  72%,
+  100% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+}
+@keyframes thumb-cmq-pair-from {
+  0%,
+  26% {
+    opacity: 1;
+  }
+  28%,
+  92% {
+    opacity: 0;
+  }
+  94%,
+  100% {
+    opacity: 1;
+  }
+}
+@keyframes thumb-cmq-pair-to {
+  0%,
+  26% {
+    opacity: 0;
+  }
+  28%,
+  92% {
+    opacity: 1;
+  }
+  94%,
+  100% {
+    opacity: 0;
+  }
+}
+
 /* Each sheet contains 48 interaction frames in eight columns and six rows.
  * A single loop drives the two axes and the handoff to the still image. */
 .thumb-replay-sheet {
@@ -46388,3 +46470,7 @@
   }
 }
 
+/* User-triggered pause toggle (WCAG 2.2.2): stop every looping thumbnail on its base frame. */
+:root[data-thumb-motion="paused"] .thumb-anim {
+  animation: none !important;
+}

@@ -1349,6 +1349,259 @@ function SaveDownload() {
   );
 }
 
+function HistoryVsHierarchyBack() {
+  const [historyScreen, setHistoryScreen] = useState<"earbuds" | "alert">("earbuds");
+  const [hierarchyScreen, setHierarchyScreen] = useState<"earbuds" | "category" | "home">(
+    "earbuds",
+  );
+
+  return (
+    <Panels>
+      <Panel name="히스토리 뒤로 가기">
+        <div className="space-y-2 rounded-lg border border-slate-200 p-2.5 text-xs">
+          {historyScreen === "earbuds" ? (
+            <>
+              <button type="button" className={secondary} onClick={() => setHistoryScreen("alert")}>
+                ← 알림함
+              </button>
+              <p className="font-semibold text-slate-900">무선 이어폰</p>
+              <Note>방금 거쳐 온 알림함으로 그대로 돌아가요.</Note>
+            </>
+          ) : (
+            <>
+              <p className="font-semibold text-slate-900">알림함</p>
+              <button type="button" className={action} onClick={() => setHistoryScreen("earbuds")}>
+                무선 이어폰 다시 열기
+              </button>
+            </>
+          )}
+        </div>
+      </Panel>
+      <Panel name="계층 뒤로 가기">
+        <div className="space-y-2 rounded-lg border border-slate-200 p-2.5 text-xs">
+          {hierarchyScreen === "earbuds" ? (
+            <>
+              <button
+                type="button"
+                className={secondary}
+                onClick={() => setHierarchyScreen("category")}
+              >
+                ← 이어폰 목록
+              </button>
+              <p className="font-semibold text-slate-900">무선 이어폰</p>
+              <Note>진입 경로와 무관하게 상위 이어폰 목록으로 올라가요.</Note>
+            </>
+          ) : hierarchyScreen === "category" ? (
+            <>
+              <button
+                type="button"
+                className={secondary}
+                onClick={() => setHierarchyScreen("home")}
+              >
+                ← 홈
+              </button>
+              <p className="font-semibold text-slate-900">이어폰 목록</p>
+            </>
+          ) : (
+            <>
+              <p className="font-semibold text-slate-900">홈</p>
+              <button
+                type="button"
+                className={action}
+                onClick={() => setHierarchyScreen("earbuds")}
+              >
+                무선 이어폰 다시 열기
+              </button>
+            </>
+          )}
+        </div>
+      </Panel>
+    </Panels>
+  );
+}
+
+function FixedVsStickyHeader() {
+  const [scrolled, setScrolled] = useState(false);
+
+  return (
+    <Panels>
+      <Panel name="고정 헤더">
+        <div className="space-y-2">
+          <div className="h-28 overflow-hidden rounded-lg border border-slate-200 text-xs">
+            <p className="border-b border-slate-200 bg-white px-2.5 py-1.5 font-semibold text-slate-900 shadow-xs">
+              주문 내역 (항상 상단)
+            </p>
+            <div className="space-y-1 p-2.5 text-slate-600">
+              <p>{scrolled ? "주문 2023번 · 배송 중" : "주문 2026번 · 배송 중"}</p>
+              <p>{scrolled ? "주문 2022번 · 배송 완료" : "주문 2025번 · 배송 완료"}</p>
+            </div>
+          </div>
+          <button
+            type="button"
+            className={secondary}
+            onClick={() => setScrolled((value) => !value)}
+          >
+            {scrolled ? "맨 위로" : "아래로 스크롤"}
+          </button>
+        </div>
+      </Panel>
+      <Panel name="스티키 헤더">
+        <div className="space-y-2">
+          <div className="h-28 overflow-hidden rounded-lg border border-slate-200 text-xs">
+            {scrolled ? null : (
+              <p className="bg-slate-100 px-2.5 py-1.5 text-[11px] text-slate-500">
+                상단 요약 배너
+              </p>
+            )}
+            <p className="border-y border-slate-200 bg-white px-2.5 py-1.5 font-semibold text-slate-900">
+              주문 내역 {scrolled ? "(상단 도달 후 고정)" : "(원래 자리)"}
+            </p>
+            <div className="p-2.5 text-slate-600">
+              <p>{scrolled ? "주문 2023번 · 배송 중" : "주문 2026번 · 배송 중"}</p>
+            </div>
+          </div>
+          <Status>
+            {scrolled ? "배너가 지나간 뒤 상단에 붙었어요." : "배너 아래 원래 자리에 있어요."}
+          </Status>
+        </div>
+      </Panel>
+    </Panels>
+  );
+}
+
+function BreadcrumbVsHierarchyBack() {
+  const [crumbTarget, setCrumbTarget] = useState("무선 이어폰");
+  const [upTarget, setUpTarget] = useState<"무선 이어폰" | "이어폰" | "홈">("무선 이어폰");
+
+  return (
+    <Panels>
+      <Panel name="브레드크럼">
+        <div className="space-y-2 text-xs">
+          <nav aria-label="경로" className="flex flex-wrap items-center gap-1 text-slate-500">
+            <button type="button" className="underline" onClick={() => setCrumbTarget("홈")}>
+              홈
+            </button>
+            <span>›</span>
+            <button type="button" className="underline" onClick={() => setCrumbTarget("이어폰")}>
+              이어폰
+            </button>
+            <span>›</span>
+            <span className="font-semibold text-slate-900">무선 이어폰</span>
+          </nav>
+          <Status>현재 화면: {crumbTarget} (원하는 단계로 한 번에 이동)</Status>
+        </div>
+      </Panel>
+      <Panel name="계층 뒤로 가기">
+        <div className="space-y-2 text-xs">
+          {upTarget === "무선 이어폰" ? (
+            <button type="button" className={secondary} onClick={() => setUpTarget("이어폰")}>
+              ← 이어폰
+            </button>
+          ) : upTarget === "이어폰" ? (
+            <button type="button" className={secondary} onClick={() => setUpTarget("홈")}>
+              ← 홈
+            </button>
+          ) : (
+            <button type="button" className={action} onClick={() => setUpTarget("무선 이어폰")}>
+              무선 이어폰으로
+            </button>
+          )}
+          <Status>현재 화면: {upTarget} (한 단계씩 위로 이동)</Status>
+        </div>
+      </Panel>
+    </Panels>
+  );
+}
+
+function PopoverVsDropdownMenu() {
+  const [popOpen, setPopOpen] = useState(false);
+  const [freeShip, setFreeShip] = useState(true);
+  const [sortResult, setSortResult] = useState("인기순");
+
+  return (
+    <Panels>
+      <Panel name="팝오버">
+        <div className="space-y-2 text-xs">
+          <button type="button" className={secondary} onClick={() => setPopOpen((v) => !v)}>
+            보기 설정
+          </button>
+          {popOpen ? (
+            <div className="space-y-1.5 rounded-lg border border-slate-200 bg-slate-50 p-2">
+              <label className="flex items-center gap-1.5 text-slate-700">
+                <input
+                  type="checkbox"
+                  checked={freeShip}
+                  onChange={(event) => setFreeShip(event.target.checked)}
+                />
+                무료배송만 보기
+              </label>
+              <button type="button" className={action} onClick={() => setPopOpen(false)}>
+                적용
+              </button>
+            </div>
+          ) : null}
+          <Status>{freeShip ? "무료배송 포함 설정" : "전체 상품 설정"}</Status>
+        </div>
+      </Panel>
+      <Panel name="드롭다운 메뉴">
+        <div className="space-y-2 text-xs">
+          <DropdownMenu
+            label="정렬 기준 메뉴"
+            trigger="정렬 기준"
+            items={[
+              { id: "인기순", label: "인기순" },
+              { id: "낮은 가격순", label: "낮은 가격순" },
+            ]}
+            onSelect={(id) => setSortResult(id)}
+          />
+          <Status>즉시 적용됨: {sortResult}</Status>
+        </div>
+      </Panel>
+    </Panels>
+  );
+}
+
+function OptimisticVsSkeleton() {
+  const [liked, setLiked] = useState(false);
+  const [loading, setLoading] = useState(false);
+
+  return (
+    <Panels>
+      <Panel name="낙관적 UI">
+        <div className="space-y-2 text-xs">
+          <button
+            type="button"
+            aria-pressed={liked}
+            className={liked ? action : secondary}
+            onClick={() => setLiked((value) => !value)}
+          >
+            {liked ? "♥ 좋아요 13" : "♡ 좋아요 12"}
+          </button>
+          <Status>{liked ? "응답 전에 먼저 반영했어요." : "누르는 즉시 숫자가 올라가요."}</Status>
+        </div>
+      </Panel>
+      <Panel name="스켈레톤">
+        <div className="space-y-2 text-xs">
+          <button type="button" className={secondary} onClick={() => setLoading((v) => !v)}>
+            {loading ? "불러오기 완료" : "목록 불러오기"}
+          </button>
+          {loading ? (
+            <div className="space-y-1.5 rounded-lg border border-slate-200 p-2">
+              <div className="h-2.5 w-3/4 rounded bg-slate-200" />
+              <div className="h-2.5 w-1/2 rounded bg-slate-200" />
+            </div>
+          ) : (
+            <p className="rounded-lg border border-slate-200 p-2 text-slate-700">
+              최근 주문 3건을 불러왔어요.
+            </p>
+          )}
+          <Status>{loading ? "뼈대를 먼저 보여 주며 대기해요." : "데이터가 도착했어요."}</Status>
+        </div>
+      </Panel>
+    </Panels>
+  );
+}
+
 export const REST_COMPARISON_PREVIEWS: Readonly<Record<string, ComponentType>> = {
   "kebab-meatballs": KebabMeatballs,
   "share-export": ShareExport,
@@ -1379,4 +1632,9 @@ export const REST_COMPARISON_PREVIEWS: Readonly<Record<string, ComponentType>> =
   "recently-viewed-wishlist": RecentWishlist,
   "like-reaction": LikeReaction,
   "save-download": SaveDownload,
+  "history-back-hierarchy-back": HistoryVsHierarchyBack,
+  "fixed-header-sticky-header": FixedVsStickyHeader,
+  "breadcrumb-hierarchy-back": BreadcrumbVsHierarchyBack,
+  "popover-dropdown-menu": PopoverVsDropdownMenu,
+  "optimistic-ui-skeleton": OptimisticVsSkeleton,
 };

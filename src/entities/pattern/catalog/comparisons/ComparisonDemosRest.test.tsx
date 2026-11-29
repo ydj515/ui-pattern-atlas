@@ -87,4 +87,25 @@ describe("rest of the comparison demos", () => {
     await userEvent.click(side("피커").getByRole("button", { name: "25" }));
     expect(side("피커").getByRole("status")).toHaveTextContent("11월 25일에 받아요");
   });
+
+  it("history back returns to the previous entry while hierarchy back climbs the IA", async () => {
+    const side = renderDemo("history-back-hierarchy-back");
+    await userEvent.click(side("히스토리 뒤로 가기").getByRole("button", { name: "← 알림함" }));
+    expect(side("히스토리 뒤로 가기").getByText("알림함")).toBeInTheDocument();
+    await userEvent.click(side("계층 뒤로 가기").getByRole("button", { name: "← 이어폰 목록" }));
+    expect(side("계층 뒤로 가기").getByText("이어폰 목록")).toBeInTheDocument();
+  });
+
+  it("optimistic UI updates immediately while skeleton shows placeholders", async () => {
+    const side = renderDemo("optimistic-ui-skeleton");
+    await userEvent.click(side("낙관적 UI").getByRole("button", { name: /좋아요 12/ }));
+    expect(side("낙관적 UI").getByRole("button", { name: /좋아요 13/ })).toHaveAttribute(
+      "aria-pressed",
+      "true",
+    );
+    await userEvent.click(side("스켈레톤").getByRole("button", { name: "목록 불러오기" }));
+    expect(side("스켈레톤").getByRole("status")).toHaveTextContent(
+      "뼈대를 먼저 보여 주며 대기해요.",
+    );
+  });
 });
