@@ -5,7 +5,19 @@ export const buttonPattern: Pattern = {
 
   name: "Button",
   nameKo: "버튼",
-  aliases: ["주요 버튼", "보조 버튼", "텍스트 버튼", "primary button", "CTA"],
+  aliases: [
+    "주요 버튼",
+    "보조 버튼",
+    "텍스트 버튼",
+    "버튼 위계",
+    "버튼 강조",
+    "나란히 놓인 버튼",
+    "버튼 우선순위",
+    "이중 강조 방지",
+    "똑같이 강조하지 않기",
+    "primary button",
+    "CTA",
+  ],
   category: "button",
   summary: "주요, 보조, 텍스트 버튼의 위계와 상태",
   description:

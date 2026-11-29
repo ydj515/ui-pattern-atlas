@@ -5,7 +5,16 @@ export const disclosurePattern: Pattern = {
 
   name: "Disclosure",
   nameKo: "디스클로저",
-  aliases: ["펼치기 접기", "토글 섹션", "details summary", "show hide"],
+  aliases: [
+    "펼치기 접기",
+    "토글 섹션",
+    "고급 옵션 펼치기",
+    "고급 설정 접기",
+    "필요할 때만 펼치기",
+    "상세 보기",
+    "details summary",
+    "show hide",
+  ],
   category: "disclosure",
   summary: "한 덩어리만 펼치고 접기",
   description:

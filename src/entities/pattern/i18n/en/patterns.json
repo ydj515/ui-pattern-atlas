@@ -205,7 +205,14 @@
   "disclosure": {
     "summary": "Opening and closing a single block.",
     "description": "A disclosure is the simplest way to open and close content: press one title to show or hide what's under it. Folding away information people rarely need keeps the screen light.",
-    "aliases": ["show hide", "details summary", "toggle section", "expand collapse"]
+    "aliases": [
+      "show hide",
+      "details summary",
+      "toggle section",
+      "expand collapse",
+      "advanced options",
+      "show on demand"
+    ]
   },
   "tree-view": {
     "summary": "A nested list, like folders.",
@@ -400,7 +407,15 @@
   "button": {
     "summary": "The hierarchy and states of primary, secondary, and text buttons.",
     "description": "Buttons with three levels of emphasis put the actions on a screen in order. Only the most important action gets the primary button, and each button looks different on hover, on press, and on keyboard focus.",
-    "aliases": ["primary button", "secondary button", "text button", "CTA"]
+    "aliases": [
+      "primary button",
+      "secondary button",
+      "text button",
+      "button hierarchy",
+      "button emphasis",
+      "primary vs secondary",
+      "CTA"
+    ]
   },
   "icon-button": {
     "summary": "A button with an icon and no text.",
@@ -415,7 +430,13 @@
   "disabled-button": {
     "summary": "A button that says why it can't be pressed.",
     "description": "A disabled button doesn't just look faded: it says right below why it can't be pressed yet. Pressing it anyway highlights the reason so people know what to do.",
-    "aliases": ["aria-disabled", "disabled state", "inactive button"]
+    "aliases": [
+      "aria-disabled",
+      "disabled state",
+      "inactive button",
+      "disabled vs hidden",
+      "unavailable action"
+    ]
   },
   "toggle-button": {
     "summary": "Keeps its on or off state after it's pressed.",
@@ -1847,7 +1868,14 @@
   "von-restorff-effect": {
     "summary": "The one that stands out is remembered.",
     "description": "The Von Restorff effect says that among similar things, the one that looks different stands out and is remembered. Set apart only the one thing people must notice with color, size, or a border, and keep the rest the same.",
-    "aliases": ["isolation effect", "von Restorff", "Spotify"],
+    "aliases": [
+      "isolation effect",
+      "von Restorff",
+      "standout button",
+      "visual emphasis",
+      "highlight CTA",
+      "Spotify"
+    ],
     "example": {
       "service": "Spotify",
       "title": "One standout green play button"
@@ -2105,6 +2133,22 @@
     "example": {
       "service": "Canva",
       "title": "Clean spacing and hierarchy on template cards"
+    }
+  },
+  "progressive-disclosure": {
+    "summary": "Show only what is needed now, and reveal the rest on demand.",
+    "description": "Progressive disclosure surfaces essential choices first while keeping advanced or not-yet-relevant options hidden until needed, reducing cognitive load without removing expert controls.",
+    "aliases": [
+      "Apple",
+      "staged disclosure",
+      "advanced options",
+      "hide unused options",
+      "conditional options",
+      "reveal on demand"
+    ],
+    "example": {
+      "service": "Apple",
+      "title": "Show basic print settings and tuck advanced options away"
     }
   },
   "goal-gradient-effect": {

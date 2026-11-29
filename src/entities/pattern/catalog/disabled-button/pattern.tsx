@@ -5,7 +5,16 @@ export const disabledButtonPattern: Pattern = {
 
   name: "Disabled Button",
   nameKo: "비활성 버튼",
-  aliases: ["사용 불가 버튼", "aria-disabled", "disabled state", "inactive button"],
+  aliases: [
+    "사용 불가 버튼",
+    "비활성화",
+    "조건 미충족 버튼",
+    "비활성 숨김",
+    "안 쓰는 옵션 숨기기",
+    "aria-disabled",
+    "disabled state",
+    "inactive button",
+  ],
   category: "button",
   summary: "못 누르는 이유를 알려 주는 버튼",
   description:

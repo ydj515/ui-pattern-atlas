@@ -79,5 +79,19 @@ describe("searchPatterns", () => {
     expect(slugsFor("듀오링고")[0]).toBe("peak-end-rule");
     expect(slugsFor("링크드인")[0]).toBe("zeigarnik-effect");
     expect(slugsFor("넷플릭스")[0]).toBe("choice-overload");
+    expect(slugsFor("애플")[0]).toBe("progressive-disclosure");
+  });
+
+  it("finds patterns by natural-language UI decision queries", () => {
+    expect(slugsFor("버튼 눈에 띄게")).toContain("von-restorff-effect");
+    expect(slugsFor("고급 옵션 펼치기")).toEqual(
+      expect.arrayContaining(["progressive-disclosure", "disclosure"]),
+    );
+    expect(slugsFor("나란히 놓인 버튼")).toContain("button");
+    expect(slugsFor("똑같이 강조하지 않기")).toContain("button");
+    expect(slugsFor("아직 쓸 일 없는 옵션 숨기기")).toContain("progressive-disclosure");
+    expect(slugsFor("안 쓰는 옵션 숨기기")).toEqual(
+      expect.arrayContaining(["progressive-disclosure", "disabled-button"]),
+    );
   });
 });

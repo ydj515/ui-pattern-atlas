@@ -44473,6 +44473,87 @@
   }
 }
 
+.thumb-ux-progressive-cursor {
+  animation-name: thumb-ux-progressive-cursor;
+}
+.thumb-ux-progressive-btn-closed {
+  animation-name: thumb-ux-progressive-btn-closed;
+}
+.thumb-ux-progressive-btn-open {
+  animation-name: thumb-ux-progressive-btn-open;
+}
+.thumb-ux-progressive-panel {
+  animation-name: thumb-ux-progressive-panel;
+}
+@keyframes thumb-ux-progressive-cursor {
+  0% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+  6% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  14%,
+  20% {
+    transform: translate(88px, 69px);
+  }
+  34% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  40%,
+  100% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+}
+@keyframes thumb-ux-progressive-btn-closed {
+  0%,
+  19% {
+    opacity: 1;
+  }
+  21%,
+  96% {
+    opacity: 0;
+  }
+  98%,
+  100% {
+    opacity: 1;
+  }
+}
+@keyframes thumb-ux-progressive-btn-open {
+  0%,
+  19% {
+    opacity: 0;
+  }
+  21%,
+  96% {
+    opacity: 1;
+  }
+  98%,
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes thumb-ux-progressive-panel {
+  0%,
+  19% {
+    opacity: 0;
+    transform: translateY(-2px);
+  }
+  23%,
+  96% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  98%,
+  100% {
+    opacity: 0;
+    transform: translateY(-2px);
+  }
+}
+
 .thumb-hm-goal-cursor {
   animation-name: thumb-hm-goal-cursor;
 }

@@ -28,6 +28,7 @@ import { MillersLawDemo } from "@/entities/pattern/catalog/millers-law/MillersLa
 import { NaggingDemo } from "@/entities/pattern/catalog/nagging/NaggingDemo";
 import { PeakEndDemo } from "@/entities/pattern/catalog/peak-end-rule/PeakEndDemo";
 import { PreCheckedOptInDemo } from "@/entities/pattern/catalog/pre-checked-opt-in/PreCheckedOptInDemo";
+import { ProgressiveDisclosureDemo } from "@/entities/pattern/catalog/progressive-disclosure/ProgressiveDisclosureDemo";
 import { RoachMotelDemo } from "@/entities/pattern/catalog/roach-motel/RoachMotelDemo";
 import { ScarcityDemo } from "@/entities/pattern/catalog/scarcity/ScarcityDemo";
 import { SneakIntoBasketDemo } from "@/entities/pattern/catalog/sneak-into-basket/SneakIntoBasketDemo";
@@ -226,6 +227,15 @@ const EXAMPLE_COMPARE_DEMOS: readonly (readonly [
     "여백·위계 정돈",
     "기능은 같아도 시각적 정돈이 없으면 복잡하게 느껴져요",
     "간격과 글자 위계를 맞추면 같은 기능도 신뢰감 있고 쉬워 보여요",
+  ],
+  [
+    "ProgressiveDisclosure",
+    ProgressiveDisclosureDemo,
+    "애플 예시",
+    "처음부터 전부 노출",
+    "필요할 때만 노출",
+    "아직 쓸 일이 없는 옵션까지 한꺼번에 보이면 화면이 복잡해져요",
+    "핵심 설정만 먼저 두고, 고급·조건부 옵션은 필요할 때만 드러내요",
   ],
   [
     "GoalGradient",
@@ -549,5 +559,24 @@ describe("dark pattern and UX psychology demos", () => {
     expect(screen.getByRole("status")).toHaveTextContent(
       "고를 수를 줄이고 처음 고를 것을 추천하면 결정하기 쉬워요",
     );
+  });
+
+  it("ProgressiveDisclosure toggles advanced print options in the Apple example", async () => {
+    const user = userEvent.setup();
+    render(<ProgressiveDisclosureDemo />);
+    expect(screen.getByRole("radio", { name: "애플 예시" })).toBeChecked();
+
+    const toggle = screen.getByRole("button", { name: /고급 옵션/ });
+    expect(toggle).toHaveAttribute("aria-expanded", "false");
+    expect(screen.getByText("양면 인쇄")).not.toBeVisible();
+
+    await user.click(toggle);
+    expect(toggle).toHaveAttribute("aria-expanded", "true");
+    expect(screen.getByText("양면 인쇄")).toBeVisible();
+    expect(screen.getByRole("status")).toHaveTextContent("고급 옵션을 펼쳐");
+
+    await user.click(toggle);
+    expect(toggle).toHaveAttribute("aria-expanded", "false");
+    expect(screen.getByText("양면 인쇄")).not.toBeVisible();
   });
 });

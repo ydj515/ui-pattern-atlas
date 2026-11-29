@@ -2507,6 +2507,13 @@ export const ROADMAP_DATA: readonly RoadmapTopic[] = [
         priority: "완료",
         group: "",
       },
+      {
+        nameKo: "점진적 공개",
+        name: "Progressive Disclosure",
+        description: "지금 필요한 것만 보여 주고 나머지는 필요할 때 연다",
+        priority: "완료",
+        group: "",
+      },
     ],
   },
   {

@@ -299,6 +299,7 @@ import { millersLawPattern } from "@/entities/pattern/catalog/millers-law/patter
 import { dohertyThresholdPattern } from "@/entities/pattern/catalog/doherty-threshold/pattern";
 import { teslersLawPattern } from "@/entities/pattern/catalog/teslers-law/pattern";
 import { aestheticUsabilityEffectPattern } from "@/entities/pattern/catalog/aesthetic-usability-effect/pattern";
+import { progressiveDisclosurePattern } from "@/entities/pattern/catalog/progressive-disclosure/pattern";
 import { goalGradientEffectPattern } from "@/entities/pattern/catalog/goal-gradient-effect/pattern";
 import { variableRewardPattern } from "@/entities/pattern/catalog/variable-reward/pattern";
 import { ikeaEffectPattern } from "@/entities/pattern/catalog/ikea-effect/pattern";
@@ -709,6 +710,7 @@ const UNORDERED_PATTERNS: readonly Pattern[] = [
   dohertyThresholdPattern,
   teslersLawPattern,
   aestheticUsabilityEffectPattern,
+  progressiveDisclosurePattern,
   goalGradientEffectPattern,
   variableRewardPattern,
   ikeaEffectPattern,

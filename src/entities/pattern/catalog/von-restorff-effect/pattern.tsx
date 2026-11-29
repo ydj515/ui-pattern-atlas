@@ -9,6 +9,11 @@ export const vonRestorffEffectPattern: Pattern = {
   aliases: [
     "고립 효과",
     "레스토프 효과",
+    "버튼 강조",
+    "버튼 눈에 띄게",
+    "하나만 강조",
+    "시각적 강조",
+    "CTA 강조",
     "스포티파이",
     "Spotify",
     "isolation effect",
