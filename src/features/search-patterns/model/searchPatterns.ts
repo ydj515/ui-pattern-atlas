@@ -41,25 +41,53 @@ export function normalizeSearchText(value: string): string {
 const englishAliasesBySlug: Readonly<Record<string, readonly string[] | undefined>> =
   englishAliases;
 
-function scoreToken(pattern: Pattern, aliases: readonly string[], token: string): number {
-  const names = [pattern.name, pattern.nameKo].map(normalizeSearchText);
-  if (names.includes(token)) return SCORE.exactName;
-  if (names.some((name) => name.startsWith(token))) return SCORE.namePrefix;
+interface NormalizedPatternFields {
+  readonly names: readonly string[];
+  readonly aliases: readonly string[];
+  readonly exampleService: string;
+  readonly exampleTitle: string;
+  readonly summary: string;
+  readonly description: string;
+  readonly meta: readonly string[];
+}
 
-  if (aliases.includes(token)) return SCORE.exactAlias;
-  if (names.some((name) => name.includes(token))) return SCORE.nameContains;
-  if (aliases.some((alias) => alias.includes(token))) return SCORE.aliasContains;
-  if (pattern.example && normalizeSearchText(pattern.example.service).includes(token))
-    return SCORE.aliasContains;
+const normalizedFieldsCache = new WeakMap<Pattern, NormalizedPatternFields>();
 
-  if (normalizeSearchText(pattern.summary).includes(token)) return SCORE.summary;
-  if (pattern.example && normalizeSearchText(pattern.example.title).includes(token))
-    return SCORE.summary;
-  if (normalizeSearchText(pattern.description).includes(token)) return SCORE.description;
+function getNormalizedFields(pattern: Pattern): NormalizedPatternFields {
+  const cached = normalizedFieldsCache.get(pattern);
+  if (cached) return cached;
 
+  const english = englishAliasesBySlug[pattern.slug];
+  const rawAliases =
+    english && english !== pattern.aliases ? [...pattern.aliases, ...english] : pattern.aliases;
   const category = getCategory(pattern.category);
-  const meta = [category.label, category.labelKo, ...pattern.tags].map(normalizeSearchText);
-  if (meta.some((value) => value.includes(token))) return SCORE.meta;
+  const fields: NormalizedPatternFields = {
+    names: [pattern.name, pattern.nameKo].map(normalizeSearchText),
+    aliases: rawAliases.map(normalizeSearchText),
+    exampleService: pattern.example ? normalizeSearchText(pattern.example.service) : "",
+    exampleTitle: pattern.example ? normalizeSearchText(pattern.example.title) : "",
+    summary: normalizeSearchText(pattern.summary),
+    description: normalizeSearchText(pattern.description),
+    meta: [category.label, category.labelKo, ...pattern.tags].map(normalizeSearchText),
+  };
+  normalizedFieldsCache.set(pattern, fields);
+  return fields;
+}
+
+function scoreToken(fields: NormalizedPatternFields, token: string): number {
+  if (fields.names.includes(token)) return SCORE.exactName;
+  if (fields.names.some((name) => name.startsWith(token))) return SCORE.namePrefix;
+
+  if (fields.aliases.includes(token)) return SCORE.exactAlias;
+  if (fields.names.some((name) => name.includes(token))) return SCORE.nameContains;
+  if (fields.aliases.some((alias) => alias.includes(token))) return SCORE.aliasContains;
+  if (fields.exampleService && fields.exampleService.includes(token)) return SCORE.aliasContains;
+
+  if (fields.summary.includes(token)) return SCORE.summary;
+  if (fields.exampleTitle && fields.exampleTitle.includes(token)) return SCORE.summary;
+  if (fields.description.includes(token)) return SCORE.description;
+
+  if (fields.meta.some((value) => value.includes(token))) return SCORE.meta;
 
   return 0;
 }
@@ -81,13 +109,10 @@ export function searchPatterns(patterns: readonly Pattern[], query: PatternQuery
 
   return inCategory
     .map((pattern) => {
-      const english = englishAliasesBySlug[pattern.slug];
-      const aliases = (
-        english && english !== pattern.aliases ? [...pattern.aliases, ...english] : pattern.aliases
-      ).map(normalizeSearchText);
-      const tokenScores = tokens.map((token) => scoreToken(pattern, aliases, token));
+      const fields = getNormalizedFields(pattern);
+      const tokenScores = tokens.map((token) => scoreToken(fields, token));
       const matchesAll = tokenScores.every((score) => score > 0);
-      const phraseScore = tokens.length > 1 ? scoreToken(pattern, aliases, phrase) : 0;
+      const phraseScore = tokens.length > 1 ? scoreToken(fields, phrase) : 0;
       const score = matchesAll ? tokenScores.reduce((sum, value) => sum + value, 0) : phraseScore;
       return { pattern, score: Math.max(score, phraseScore) };
     })

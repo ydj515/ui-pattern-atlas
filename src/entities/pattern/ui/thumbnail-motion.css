@@ -44563,6 +44563,9 @@
 .thumb-hm-goal-b {
   animation-name: thumb-hm-goal-b;
 }
+.thumb-hm-goal-c {
+  animation-name: thumb-hm-goal-c;
+}
 @keyframes thumb-hm-goal-cursor {
   0% {
     opacity: 0;
@@ -44574,13 +44577,21 @@
   }
   14%,
   20% {
-    transform: translate(88px, 90px);
+    transform: translate(68px, 91px);
   }
+  28%,
   34% {
+    transform: translate(68px, 86px);
+  }
+  40%,
+  46% {
+    transform: translate(68px, 91px);
+  }
+  58% {
     opacity: 1;
     transform: translate(150px, 104px);
   }
-  40%,
+  64%,
   100% {
     opacity: 0;
     transform: translate(150px, 104px);
@@ -44606,6 +44617,20 @@
     opacity: 0;
   }
   21%,
+  44% {
+    opacity: 1;
+  }
+  46%,
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes thumb-hm-goal-c {
+  0%,
+  44% {
+    opacity: 0;
+  }
+  46%,
   96% {
     opacity: 1;
   }

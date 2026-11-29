@@ -11,20 +11,36 @@ function SlackExample() {
   const [state, setState] = useState<"idle" | "waiting" | "sent">("idle");
   const timerRef = useRef<number | null>(null);
 
+  function clearPendingTimer() {
+    if (timerRef.current !== null) {
+      window.clearTimeout(timerRef.current);
+      timerRef.current = null;
+    }
+  }
+
   useEffect(() => {
     return () => {
-      if (timerRef.current !== null) window.clearTimeout(timerRef.current);
+      clearPendingTimer();
     };
   }, []);
 
+  function selectMode(nextFast: boolean) {
+    clearPendingTimer();
+    setFast(nextFast);
+    setState("idle");
+  }
+
   function send() {
-    if (timerRef.current !== null) window.clearTimeout(timerRef.current);
+    clearPendingTimer();
     if (fast) {
       setState("sent");
       return;
     }
     setState("waiting");
-    timerRef.current = window.setTimeout(() => setState("sent"), 900);
+    timerRef.current = window.setTimeout(() => {
+      timerRef.current = null;
+      setState("sent");
+    }, 900);
   }
 
   return (
@@ -39,10 +55,7 @@ function SlackExample() {
             <button
               type="button"
               aria-pressed={!fast}
-              onClick={() => {
-                setFast(false);
-                setState("idle");
-              }}
+              onClick={() => selectMode(false)}
               className={`cursor-pointer rounded-md py-1 font-medium ${
                 !fast ? "bg-white font-semibold text-slate-900 shadow-xs" : "text-slate-600"
               }`}
@@ -52,10 +65,7 @@ function SlackExample() {
             <button
               type="button"
               aria-pressed={fast}
-              onClick={() => {
-                setFast(true);
-                setState("idle");
-              }}
+              onClick={() => selectMode(true)}
               className={`cursor-pointer rounded-md py-1 font-medium ${
                 fast ? "bg-white font-semibold text-slate-900 shadow-xs" : "text-slate-600"
               }`}

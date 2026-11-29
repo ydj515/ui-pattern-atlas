@@ -1,7 +1,7 @@
-import { render, screen, within } from "@testing-library/react";
+import { act, render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import type { ComponentType } from "react";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 
 import { AestheticUsabilityDemo } from "@/entities/pattern/catalog/aesthetic-usability-effect/AestheticUsabilityDemo";
 import { AnchoringDemo } from "@/entities/pattern/catalog/anchoring/AnchoringDemo";
@@ -363,9 +363,11 @@ describe("dark pattern and UX psychology demos", () => {
 
     const framing = render(<FramingEffectDemo />);
     await user.click(screen.getByRole("button", { name: "월 결제" }));
-    expect(screen.getByText("월 $12")).toBeInTheDocument();
-    await user.click(screen.getByRole("button", { name: "연 결제 · 20% 절약" }));
     expect(screen.getByText("월 $10")).toBeInTheDocument();
+    expect(screen.getByText("연 환산 $120")).toBeInTheDocument();
+    await user.click(screen.getByRole("button", { name: "연 결제 · 20% 절약" }));
+    expect(screen.getByText("월 $8")).toBeInTheDocument();
+    expect(screen.getByText("연 $96 일시 결제")).toBeInTheDocument();
     framing.unmount();
 
     const anchoring = render(<AnchoringDemo />);
@@ -578,5 +580,32 @@ describe("dark pattern and UX psychology demos", () => {
     await user.click(toggle);
     expect(toggle).toHaveAttribute("aria-expanded", "false");
     expect(screen.getByText("양면 인쇄")).not.toBeVisible();
+  });
+
+  it("DohertyThreshold cancels a pending slow send when switching response modes", () => {
+    vi.useFakeTimers();
+    try {
+      render(<DohertyThresholdDemo />);
+      act(() => {
+        screen.getByRole("button", { name: "응답 대기 (0.9초)" }).click();
+      });
+      act(() => {
+        screen.getByRole("button", { name: "메시지 보내기" }).click();
+      });
+      expect(screen.getByText("서버 응답 기다리는 중…")).toBeInTheDocument();
+
+      act(() => {
+        screen.getByRole("button", { name: "즉시 반영 (0.1초)" }).click();
+      });
+      expect(screen.getByText("전송 버튼을 눌러 반응 차이를 느껴 보세요")).toBeInTheDocument();
+
+      act(() => {
+        vi.advanceTimersByTime(1000);
+      });
+      expect(screen.queryByText("전송됨")).not.toBeInTheDocument();
+      expect(screen.getByText("전송 버튼을 눌러 반응 차이를 느껴 보세요")).toBeInTheDocument();
+    } finally {
+      vi.useRealTimers();
+    }
   });
 });

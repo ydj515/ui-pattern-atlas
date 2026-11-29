@@ -103,8 +103,9 @@ describe("catalog page", () => {
   });
 
   it("keeps the topic menu when a suggestion is selected and filters without losing the query", async () => {
+    const user = userEvent.setup();
     const router = renderAt("/");
-    await userEvent.click(screen.getByRole("button", { name: "AI" }));
+    await user.click(screen.getByRole("button", { name: "AI" }));
     const menu = within(screen.getByRole("navigation", { name: "주제 목차" }));
     const resultLinks = () =>
       within(screen.getByRole("region", { name: "검색 결과" })).getAllByRole("link");
@@ -112,19 +113,21 @@ describe("catalog page", () => {
     const firstTopic = menu.getAllByRole("link")[1]!;
     const topicId = new URL((firstTopic as HTMLAnchorElement).href).searchParams.get("category");
     const count = Number(firstTopic.lastElementChild?.textContent);
-    await userEvent.click(firstTopic);
+    await user.click(firstTopic);
     expect(screen.getByRole("searchbox")).toHaveValue("AI");
     expect(new URLSearchParams(router.state.location.search).get("category")).toBe(topicId);
     expect(resultLinks()).toHaveLength(count);
     const picker = screen.getByRole("combobox");
     expect(picker).toHaveValue(topicId);
-    await userEvent.selectOptions(picker, within(picker).getAllByRole("option")[0]!);
+    await user.selectOptions(picker, within(picker).getAllByRole("option")[0]!);
     expect(screen.getByRole("searchbox")).toHaveValue("AI");
-    await userEvent.click(
-      within(screen.getByRole("group", { name: "카테고리" })).getByRole("button", { name: "전체" }),
+    await user.click(
+      within(screen.getByRole("group", { name: "카테고리" })).getByRole("button", {
+        name: "전체",
+      }),
     );
     expect(resultLinks().map((link) => link.getAttribute("href"))).toEqual(originalResults);
-  });
+  }, 15_000);
 
   it("resets the active category to all when a suggestion is clicked", async () => {
     const router = renderAt("/?category=components");

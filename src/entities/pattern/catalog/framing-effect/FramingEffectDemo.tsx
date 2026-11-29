@@ -46,7 +46,7 @@ function NotionExample() {
           <div>
             <div className="flex items-baseline gap-1.5">
               <p className="text-lg font-bold text-slate-900 tabular-nums">
-                {billing === "annual" ? "월 $10" : "월 $12"}
+                {billing === "annual" ? "월 $8" : "월 $10"}
               </p>
               {billing === "annual" ? (
                 <span className="rounded-full bg-emerald-100 px-2 py-0.5 text-[10px] font-bold text-emerald-800">
@@ -55,14 +55,14 @@ function NotionExample() {
               ) : null}
             </div>
             <p className="text-[11px] text-slate-500 tabular-nums">
-              {billing === "annual" ? "연 $120 일시 결제" : "연 환산 $144"}
+              {billing === "annual" ? "연 $96 일시 결제" : "연 환산 $120"}
             </p>
           </div>
         </div>
       </div>
       <p role="status" className="text-xs text-slate-600">
         {billing === "annual"
-          ? "연 $120 대신 ‘월 $10 · 20% 절약’으로 표현하면 부담이 작게 느껴져요"
+          ? "연 $96 대신 ‘월 $8 · 20% 절약’으로 표현하면 부담이 작게 느껴져요"
           : "월 단위로 보면 결제 총액보다 매달 나가는 금액에 시선이 가요"}
       </p>
     </div>
