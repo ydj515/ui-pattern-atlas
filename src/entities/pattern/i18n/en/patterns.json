@@ -1603,6 +1603,30 @@
       "title": "Showing real remaining rooms"
     }
   },
+  "halo-effect": {
+    "summary": "One standout positive trait colors judgment of the whole product.",
+    "description": "The halo effect describes how a strong single impression—such as a high rating or polished look—leads people to assume other attributes are equally strong. Show practical constraints alongside headline scores for balanced decisions.",
+    "example": {
+      "service": "Coupang",
+      "title": "Showing delivery time and return terms beside star ratings"
+    }
+  },
+  "status-quo-bias": {
+    "summary": "People prefer keeping their current state even when a better option exists.",
+    "description": "Status quo bias makes switching feel riskier and heavier than staying put. Clearly showing what changes and guaranteeing an easy way back lowers the barrier to adopting better options.",
+    "example": {
+      "service": "GitHub",
+      "title": "Reversible new UI preview with an anytime switch-back toggle"
+    }
+  },
+  "bandwagon-effect": {
+    "summary": "Choosing an option simply because many other people chose it.",
+    "description": "The bandwagon effect pulls users toward whichever choice looks most popular. Pair popularity badges with clear fit criteria so people pick what actually matches their needs.",
+    "example": {
+      "service": "Musinsa",
+      "title": "Filtering real-time rankings by age and body-fit criteria"
+    }
+  },
   "framing-effect": {
     "summary": "The same information is judged differently depending on how it's put.",
     "description": "The framing effect says the same fact is received differently in a positive frame (80% fat-free) and a negative one (20% fat). For important decisions, show both frames or state the numbers plainly.",
@@ -1761,6 +1785,54 @@
     "example": {
       "service": "Canva",
       "title": "Clean spacing and hierarchy on template cards"
+    }
+  },
+  "law-of-proximity": {
+    "summary": "Elements placed close together are perceived as a single related group.",
+    "description": "A core Gestalt principle: tight spacing inside a group and generous spacing between groups communicates structure immediately without extra borders or dividers.",
+    "example": {
+      "service": "Toss",
+      "title": "Grouping account balances and transfer actions with whitespace"
+    }
+  },
+  "law-of-common-region": {
+    "summary": "Elements sharing a bounded area or surface are perceived as grouped.",
+    "description": "Wrapping related content in a subtle border or card background cleanly separates dense information blocks like shipping details and payment totals.",
+    "example": {
+      "service": "Naver Map",
+      "title": "Separating place hours and walking directions into distinct cards"
+    }
+  },
+  "law-of-similarity": {
+    "summary": "Elements that look alike are assumed to share the same role or behavior.",
+    "description": "Consistent shape, color, and styling unify controls that perform similar roles while visually separating primary actions from secondary ones.",
+    "example": {
+      "service": "Figma",
+      "title": "Unifying secondary toolbar actions while highlighting Share"
+    }
+  },
+  "serial-position-effect": {
+    "summary": "People remember the first and last items in a sequence best.",
+    "description": "Because primacy and recency anchor memory, placing core destinations at the start and end of navigation bars makes them easier to recall and reach.",
+    "example": {
+      "service": "Instagram",
+      "title": "Anchoring Home and Profile at opposite ends of the bottom tab bar"
+    }
+  },
+  "postels-law": {
+    "summary": "Be liberal in the input you accept and strict in the output you produce.",
+    "description": "Accept varied user input such as hyphens, spaces, and mixed case gracefully, normalize it automatically, and keep displayed and stored data clean and consistent.",
+    "example": {
+      "service": "KakaoBank",
+      "title": "Cleaning hyphens and labels automatically on pasted account numbers"
+    }
+  },
+  "parkinsons-law": {
+    "summary": "A task expands to fill the time and scope left open for it.",
+    "description": "Open-ended forms invite procrastination and drop-off. Realistic time estimates, clear step counts, and smart defaults help users finish much faster.",
+    "example": {
+      "service": "Karrot",
+      "title": "Pre-filling location defaults for a 1-minute listing flow"
     }
   },
   "progressive-disclosure": {

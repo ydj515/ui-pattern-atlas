@@ -46145,6 +46145,198 @@
   }
 }
 
+/* Service example toggles for the 9 UX law & cognitive bias entries. */
+.thumb-prox-cursor,
+.thumb-creg-cursor,
+.thumb-siml-cursor,
+.thumb-park-cursor,
+.thumb-halo-cursor,
+.thumb-bandw-cursor {
+  animation-name: thumb-ux-toggle-cursor;
+}
+.thumb-prox-a,
+.thumb-creg-a,
+.thumb-siml-a,
+.thumb-park-a,
+.thumb-halo-a,
+.thumb-bandw-a {
+  animation-name: thumb-ux-toggle-a;
+}
+.thumb-prox-b,
+.thumb-creg-b,
+.thumb-siml-b,
+.thumb-park-b,
+.thumb-halo-b,
+.thumb-bandw-b {
+  animation-name: thumb-ux-toggle-b;
+}
+.thumb-serp-cursor {
+  animation-name: thumb-serp-cursor;
+}
+.thumb-post-cursor,
+.thumb-statq-cursor {
+  animation-name: thumb-ux-btn-cursor;
+}
+.thumb-serp-a,
+.thumb-post-a,
+.thumb-statq-a {
+  animation-name: thumb-ux-step-a;
+}
+.thumb-serp-b,
+.thumb-post-b,
+.thumb-statq-b {
+  animation-name: thumb-ux-step-b;
+}
+@keyframes thumb-ux-toggle-cursor {
+  0% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+  6% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  18% {
+    transform: translate(52px, 34px) scale(1);
+  }
+  21% {
+    transform: translate(52px, 34px) scale(0.75);
+  }
+  24% {
+    transform: translate(52px, 34px) scale(1);
+  }
+  52% {
+    transform: translate(122px, 34px) scale(1);
+  }
+  55% {
+    transform: translate(122px, 34px) scale(0.75);
+  }
+  58% {
+    transform: translate(122px, 34px) scale(1);
+  }
+  72% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  78%,
+  100% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+}
+@keyframes thumb-ux-toggle-a {
+  0%,
+  21% {
+    opacity: 0;
+  }
+  23%,
+  55% {
+    opacity: 1;
+  }
+  57%,
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes thumb-ux-toggle-b {
+  0%,
+  21% {
+    opacity: 1;
+  }
+  23%,
+  55% {
+    opacity: 0;
+  }
+  57%,
+  100% {
+    opacity: 1;
+  }
+}
+@keyframes thumb-serp-cursor {
+  0% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+  6% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  20% {
+    transform: translate(144px, 90px) scale(1);
+  }
+  23% {
+    transform: translate(144px, 90px) scale(0.75);
+  }
+  26% {
+    transform: translate(144px, 90px) scale(1);
+  }
+  42% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  48%,
+  100% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+}
+@keyframes thumb-ux-btn-cursor {
+  0% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+  6% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  20% {
+    transform: translate(88px, 90px) scale(1);
+  }
+  23% {
+    transform: translate(88px, 90px) scale(0.75);
+  }
+  26% {
+    transform: translate(88px, 90px) scale(1);
+  }
+  42% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  48%,
+  100% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+}
+@keyframes thumb-ux-step-a {
+  0%,
+  23% {
+    opacity: 1;
+  }
+  25%,
+  92% {
+    opacity: 0;
+  }
+  94%,
+  100% {
+    opacity: 1;
+  }
+}
+@keyframes thumb-ux-step-b {
+  0%,
+  23% {
+    opacity: 0;
+  }
+  25%,
+  92% {
+    opacity: 1;
+  }
+  94%,
+  100% {
+    opacity: 0;
+  }
+}
+
 /* Each sheet contains 48 interaction frames in eight columns and six rows.
  * A single loop drives the two axes and the handoff to the still image. */
 .thumb-replay-sheet {

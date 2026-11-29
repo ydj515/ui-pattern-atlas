@@ -1,0 +1,33 @@
+{
+  "origin": "Coined in 1955 by British historian C. Northcote Parkinson in The Economist, observing that work expands to fill the time available for its completion.",
+  "example": {
+    "commentary": "Pre-filling neighborhood and meetup location while framing the listing as a 1-minute task stops sellers from stalling over blank form fields.",
+    "sourceLabel": "Karrot",
+    "sourceUrl": "https://www.daangn.com"
+  },
+  "whenToUse": [
+    "Multi-step onboarding, surveys, or checkout flows where users easily procrastinate or drop off.",
+    "Pairing realistic time estimates (\"About 1 min\") with smart defaults and autofill to speed completion.",
+    "Scoping each screen to a tight, clear sub-task."
+  ],
+  "whenNotToUse": [
+    "Adding fake countdown pressure to high-stakes reviews such as contracts or financial terms.",
+    "Promising an unrealistically short completion time that erodes trust."
+  ],
+  "alternatives": [
+    {
+      "name": "Progressive Disclosure",
+      "slug": "progressive-disclosure",
+      "reason": "Trimming initial complexity by showing only essential controls first."
+    },
+    {
+      "name": "Hick's Law",
+      "slug": "hicks-law",
+      "reason": "Speeding up decisions by reducing the number of choices."
+    }
+  ],
+  "accessibility": [
+    "If any real timeout applies, let users extend or disable it per WCAG 2.2.1.",
+    "Place step counts and time estimates in readable document order so assistive tech announces them naturally."
+  ]
+}

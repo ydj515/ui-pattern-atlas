@@ -315,12 +315,21 @@ import { defaultEffectPattern } from "@/entities/pattern/catalog/default-effect/
 import { socialProofPattern } from "@/entities/pattern/catalog/social-proof/pattern";
 import { scarcityPattern } from "@/entities/pattern/catalog/scarcity/pattern";
 import { framingEffectPattern } from "@/entities/pattern/catalog/framing-effect/pattern";
+import { haloEffectPattern } from "@/entities/pattern/catalog/halo-effect/pattern";
+import { statusQuoBiasPattern } from "@/entities/pattern/catalog/status-quo-bias/pattern";
+import { bandwagonEffectPattern } from "@/entities/pattern/catalog/bandwagon-effect/pattern";
 import { choiceOverloadPattern } from "@/entities/pattern/catalog/choice-overload/pattern";
 import { millersLawPattern } from "@/entities/pattern/catalog/millers-law/pattern";
 import { dohertyThresholdPattern } from "@/entities/pattern/catalog/doherty-threshold/pattern";
 import { teslersLawPattern } from "@/entities/pattern/catalog/teslers-law/pattern";
 import { aestheticUsabilityEffectPattern } from "@/entities/pattern/catalog/aesthetic-usability-effect/pattern";
 import { progressiveDisclosurePattern } from "@/entities/pattern/catalog/progressive-disclosure/pattern";
+import { lawOfProximityPattern } from "@/entities/pattern/catalog/law-of-proximity/pattern";
+import { lawOfCommonRegionPattern } from "@/entities/pattern/catalog/law-of-common-region/pattern";
+import { lawOfSimilarityPattern } from "@/entities/pattern/catalog/law-of-similarity/pattern";
+import { serialPositionEffectPattern } from "@/entities/pattern/catalog/serial-position-effect/pattern";
+import { postelsLawPattern } from "@/entities/pattern/catalog/postels-law/pattern";
+import { parkinsonsLawPattern } from "@/entities/pattern/catalog/parkinsons-law/pattern";
 import { goalGradientEffectPattern } from "@/entities/pattern/catalog/goal-gradient-effect/pattern";
 import { variableRewardPattern } from "@/entities/pattern/catalog/variable-reward/pattern";
 import { ikeaEffectPattern } from "@/entities/pattern/catalog/ikea-effect/pattern";
@@ -751,12 +760,21 @@ const UNORDERED_PATTERNS: readonly Pattern[] = [
   socialProofPattern,
   scarcityPattern,
   framingEffectPattern,
+  haloEffectPattern,
+  statusQuoBiasPattern,
+  bandwagonEffectPattern,
   choiceOverloadPattern,
   millersLawPattern,
   dohertyThresholdPattern,
   teslersLawPattern,
   aestheticUsabilityEffectPattern,
   progressiveDisclosurePattern,
+  lawOfProximityPattern,
+  lawOfCommonRegionPattern,
+  lawOfSimilarityPattern,
+  serialPositionEffectPattern,
+  postelsLawPattern,
+  parkinsonsLawPattern,
   goalGradientEffectPattern,
   variableRewardPattern,
   ikeaEffectPattern,

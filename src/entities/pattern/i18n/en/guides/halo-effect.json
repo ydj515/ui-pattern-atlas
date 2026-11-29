@@ -1,0 +1,32 @@
+{
+  "origin": "Named by psychologist Edward Thorndike in 1920 after observing that one glowing trait creates a halo that inflates ratings of unrelated attributes.",
+  "example": {
+    "commentary": "Displaying delivery duration and return fees directly alongside a 4.9 star score keeps a standout rating from masking practical drawbacks.",
+    "sourceLabel": "Coupang",
+    "sourceUrl": "https://www.coupang.com"
+  },
+  "whenToUse": [
+    "Surfacing practical constraints like shipping time and return fees next to standout ratings so comparisons stay objective.",
+    "Recognizing how strong first impressions and visual polish influence overall trust.",
+    "Breaking overall scores into balanced sub-ratings in review summaries."
+  ],
+  "whenNotToUse": [
+    "Using flashy visuals or a single award badge to mask hidden fees or long delivery times."
+  ],
+  "alternatives": [
+    {
+      "name": "Aesthetic-Usability Effect",
+      "slug": "aesthetic-usability-effect",
+      "reason": "Focusing specifically on how visual polish shapes perceived usability."
+    },
+    {
+      "name": "Social Proof",
+      "slug": "social-proof",
+      "reason": "Examining how peer reviews and ratings guide decisions."
+    }
+  ],
+  "accessibility": [
+    "Keep constraints such as delivery time and fees in the same reading order as headline ratings.",
+    "Pair star icons with explicit numeric text so screen readers announce the exact score."
+  ]
+}

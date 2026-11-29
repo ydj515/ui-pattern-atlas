@@ -553,6 +553,9 @@
   "social-proof": ["Airbnb", "bandwagon effect", "herd behavior"],
   "scarcity": ["Booking.com", "scarcity principle", "limited availability"],
   "framing-effect": ["Notion", "framing", "positive vs negative framing"],
+  "halo-effect": ["Coupang", "halo bias", "first impression bias", "rating halo"],
+  "status-quo-bias": ["GitHub", "inertia bias", "resistance to change", "keeping current state"],
+  "bandwagon-effect": ["Musinsa", "herd mentality", "popularity bias", "follow the crowd"],
   "compromise-effect": ["Starbucks", "middle option", "middle plan", "extremeness aversion"],
   "decoy-effect": ["The Economist", "attraction effect", "asymmetric dominance"],
   "left-digit-effect": ["IKEA", "charm pricing", "left-digit bias", "price ending"],
@@ -583,6 +586,17 @@
   "doherty-threshold": ["Slack", "400ms", "response time", "perceived speed"],
   "teslers-law": ["Uber", "conservation of complexity", "teslers law"],
   "aesthetic-usability-effect": ["Canva", "visual polish", "aesthetic usability"],
+  "law-of-proximity": ["Toss", "gestalt proximity", "spacing grouping", "visual grouping"],
+  "law-of-common-region": [
+    "Naver Map",
+    "gestalt common region",
+    "enclosure principle",
+    "card grouping"
+  ],
+  "law-of-similarity": ["Figma", "gestalt similarity", "visual consistency", "matching styles"],
+  "serial-position-effect": ["Instagram", "primacy effect", "recency effect", "first and last"],
+  "postels-law": ["KakaoBank", "robustness principle", "forgiving input", "input normalization"],
+  "parkinsons-law": ["Karrot", "parkinsons law", "time boxing UX", "task scope"],
   "progressive-disclosure": [
     "Apple",
     "staged disclosure",

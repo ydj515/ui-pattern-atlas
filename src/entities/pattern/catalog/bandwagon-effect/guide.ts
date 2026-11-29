@@ -1,0 +1,38 @@
+import type { PatternGuide } from "@/entities/pattern/model/pattern";
+
+/** Detail-page guidance, loaded only when the entry's page opens. */
+export const guide: PatternGuide = {
+  origin:
+    "19세기 미국 정치 유세에서 악단 마차(bandwagon)에 올라타면 지지자가 몰려들던 모습에서 유래해, 다수가 고른 선택에 따라붙는 심리를 가리키게 됐어요.",
+  example: {
+    commentary:
+      "단순 ‘전체 1위’ 인기 순위만 앞세우기보다 연령대·체형 필터를 함께 제공해 나와 비슷한 조건의 사람들이 실제로 많이 고른 상품을 가려내도록 도와줘요.",
+    sourceLabel: "무신사 공식 사이트",
+    sourceUrl: "https://www.musinsa.com",
+  },
+  whenToUse: [
+    "인기 상품·베스트셀러·추천 요금제를 보여 줄 때 실제 어떤 사용자층에 적합한지 맥락을 함께 밝힐 때",
+    "선택지가 많아 막막한 신규 사용자에게 검증된 출발점을 안내할 때",
+    "과장된 인기 배지로 인한 오선택·환불을 줄이려 할 때",
+  ],
+  whenNotToUse: [
+    '근거 없는 "가장 인기" 배지를 비싼 상품에 붙여 무리한 업셀을 유도할 때',
+    "개인의 조건(예산, 인원, 용도)이 훨씬 중요한 선택에서 인기 순위만 앞세울 때",
+  ],
+  alternatives: [
+    {
+      name: "사회적 증거",
+      slug: "social-proof",
+      reason: "후기·평점·사용자 수 전반으로 신뢰를 형성하는 원리",
+    },
+    {
+      name: "프레이밍 효과",
+      slug: "framing-effect",
+      reason: "같은 조건을 표현하는 문구 차이가 판단을 바꾸는 현상",
+    },
+  ],
+  accessibility: [
+    "인기 배지 텍스트에 대상 조건을 함께 적어 스크린 리더 사용자도 맥락 없는 과장 문구에 오도되지 않게 합니다.",
+    "배지 색 대비를 충분히 확보해 작은 라벨 텍스트가 흐려지지 않게 합니다.",
+  ],
+};
