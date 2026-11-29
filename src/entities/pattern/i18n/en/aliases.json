@@ -114,6 +114,8 @@
     "return to parent category from a deep link"
   ],
   "horizontal-scroll": ["horizontal list", "card row", "carousel row", "slider row"],
+  "navigation-rail": ["icon rail", "vertical nav rail", "slim sidebar", "tablet navigation"],
+  "skip-link": ["skip to content", "skip navigation", "bypass blocks"],
   "tabs": ["tab menu", "tab bar", "tablist"],
   "accordion": [
     "collapse",
@@ -151,6 +153,8 @@
   "tag-input": ["tags", "chips input", "token field", "keyword input"],
   "multi-step-form": ["wizard", "stepper form", "step form", "checkout steps"],
   "floating-label": ["float label", "material input", "animated label"],
+  "inline-edit": ["click to edit", "edit in place", "inline title edit"],
+  "formatting-toolbar": ["bubble menu", "rich text toolbar", "selection toolbar"],
   "switch": ["toggle", "toggle switch", "on off"],
   "segmented-control": ["segmented button", "button group", "toggle group", "view switcher"],
   "checkbox": ["indeterminate", "select all", "check box", "tick box"],
@@ -219,6 +223,7 @@
   "sortable-list": ["reorder list", "drag to reorder", "drag and drop list"],
   "grouped-list": ["sectioned list", "sticky header list", "section headers"],
   "virtualized-list": ["virtual scroll", "windowing", "virtual list"],
+  "diff-viewer": ["text diff", "code diff", "change comparison", "line diff"],
   "card": ["content card", "article card", "tile"],
   "carousel": ["slider", "slideshow", "banner carousel", "rotating banner"],
   "image-gallery": ["product gallery", "thumbnail grid", "photo gallery"],
@@ -258,6 +263,7 @@
   "z-pattern": ["z layout", "scanning pattern", "eye path"],
   "f-pattern": ["f layout", "f-shaped reading", "scanning pattern", "eye path"],
   "full-bleed": ["edge to edge", "breakout", "wide image"],
+  "resizable-split-pane": ["split pane", "resizable panels", "draggable divider", "splitter"],
   "skeleton": [
     "skeleton loading",
     "placeholder",
@@ -462,6 +468,8 @@
   "language-picker": ["language switcher", "locale picker", "language settings"],
   "privacy-settings": ["privacy controls", "visibility settings", "data download"],
   "connected-accounts": ["linked accounts", "sign-in methods", "social accounts"],
+  "keyboard-shortcuts-modal": ["shortcuts cheat sheet", "hotkey modal", "keyboard help"],
+  "cookie-consent-banner": ["cookie banner", "GDPR consent", "cookie preferences"],
   "type-to-confirm": ["type to delete", "confirm by typing", "delete confirmation"],
   "trash": ["recycle bin", "recently deleted", "soft delete"],
   "autosave-indicator": ["autosave status", "saving indicator", "saved status"],
@@ -587,5 +595,12 @@
   "variable-reward": ["TikTok", "variable ratio", "unpredictable reward"],
   "ikea-effect": ["Figma", "co-creation", "customization bias", "ikea effect"],
   "endowment-effect": ["Dropbox", "ownership bias", "endowment effect"],
-  "sunk-cost-effect": ["GitHub", "sunk cost fallacy", "contribution graph", "streak"]
+  "sunk-cost-effect": ["GitHub", "sunk cost fallacy", "contribution graph", "streak"],
+  "repeatable-fields": ["quote line items", "repeatable fields"],
+  "column-mapping": ["import field matching", "column mapping"],
+  "rule-builder": ["query builder", "rule builder"],
+  "overflow-tabs": ["responsive priority navigation", "overflow tabs"],
+  "chart-brushing": ["brush selection", "chart brushing"],
+  "image-hotspots": ["interactive image markers", "image hotspots"],
+  "scroll-shadows": ["overflow shadow", "scroll shadows"]
 }

@@ -1,0 +1,12 @@
+{
+  "whenToUse": ["Choose an interval from a distribution to inspect its records."],
+  "whenNotToUse": ["Entering exact dates is the primary task."],
+  "alternatives": [
+    {
+      "name": "Date Range Picker",
+      "slug": "date-range-picker",
+      "reason": "Choose an interval on a calendar."
+    }
+  ],
+  "accessibility": ["Offer start and end controls equivalent to dragging."]
+}

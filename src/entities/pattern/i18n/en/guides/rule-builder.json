@@ -1,0 +1,12 @@
+{
+  "whenToUse": ["People need either the intersection or the union of selected conditions."],
+  "whenNotToUse": ["People only choose one criterion."],
+  "alternatives": [
+    {
+      "name": "Search Filters",
+      "slug": "search-filters",
+      "reason": "Narrow results using fixed criteria."
+    }
+  ],
+  "accessibility": ["Use plain language for the operator and announce the match count."]
+}

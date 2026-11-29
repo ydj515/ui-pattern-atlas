@@ -45638,3 +45638,561 @@
   }
 }
 
+/* Inline edit: click title → edit input → saved new title. */
+.thumb-inedit-cursor {
+  animation-name: thumb-inedit-cursor;
+}
+.thumb-inedit-s1 {
+  animation-name: thumb-inedit-s1;
+}
+.thumb-inedit-s2 {
+  animation-name: thumb-inedit-s2;
+}
+.thumb-inedit-s3 {
+  animation-name: thumb-inedit-s3;
+}
+@keyframes thumb-inedit-cursor {
+  0% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+  6% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  18% {
+    transform: translate(76px, 44px) scale(1);
+  }
+  21% {
+    transform: translate(76px, 44px) scale(0.75);
+  }
+  24% {
+    transform: translate(76px, 44px) scale(1);
+  }
+  38% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  44%,
+  100% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+}
+@keyframes thumb-inedit-s1 {
+  0%,
+  22% {
+    opacity: 1;
+  }
+  24%,
+  93% {
+    opacity: 0;
+  }
+  95%,
+  100% {
+    opacity: 1;
+  }
+}
+@keyframes thumb-inedit-s2 {
+  0%,
+  22% {
+    opacity: 0;
+  }
+  24%,
+  52% {
+    opacity: 1;
+  }
+  54%,
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes thumb-inedit-s3 {
+  0%,
+  52% {
+    opacity: 0;
+  }
+  54%,
+  93% {
+    opacity: 1;
+  }
+  95%,
+  100% {
+    opacity: 0;
+  }
+}
+
+/* Formatting toolbar: click B → 핵심 일정 turns bold. */
+.thumb-fmttb-cursor {
+  animation-name: thumb-fmttb-cursor;
+}
+.thumb-fmttb-off {
+  animation-name: thumb-fmttb-off;
+}
+.thumb-fmttb-on {
+  animation-name: thumb-fmttb-on;
+}
+@keyframes thumb-fmttb-cursor {
+  0% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+  6% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  20% {
+    transform: translate(34px, 30px) scale(1);
+  }
+  23% {
+    transform: translate(34px, 30px) scale(0.75);
+  }
+  26% {
+    transform: translate(34px, 30px) scale(1);
+  }
+  42% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  48%,
+  100% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+}
+@keyframes thumb-fmttb-off {
+  0%,
+  24% {
+    opacity: 1;
+  }
+  26%,
+  92% {
+    opacity: 0;
+  }
+  94%,
+  100% {
+    opacity: 1;
+  }
+}
+@keyframes thumb-fmttb-on {
+  0%,
+  24% {
+    opacity: 0;
+  }
+  26%,
+  92% {
+    opacity: 1;
+  }
+  94%,
+  100% {
+    opacity: 0;
+  }
+}
+
+/* Resizable split pane: smooth continuous drag right and back in lockstep with cursor. */
+.thumb-rsplit-cursor {
+  animation-name: thumb-rsplit-cursor;
+  animation-timing-function: ease-in-out;
+}
+.thumb-rsplit-slide {
+  animation-name: thumb-rsplit-slide;
+  animation-timing-function: ease-in-out;
+}
+@keyframes thumb-rsplit-cursor {
+  0% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+  8% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  18%,
+  24% {
+    transform: translate(71px, 56px);
+  }
+  44%,
+  56% {
+    transform: translate(101px, 56px);
+  }
+  74%,
+  80% {
+    transform: translate(71px, 56px);
+  }
+  90% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  96%,
+  100% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+}
+@keyframes thumb-rsplit-slide {
+  0%,
+  24% {
+    transform: translateX(0px);
+  }
+  44%,
+  56% {
+    transform: translateX(30px);
+  }
+  74%,
+  100% {
+    transform: translateX(0px);
+  }
+}
+
+/* Diff viewer: click 바뀐 줄만 보기 → hides unchanged lines. */
+.thumb-diffv-cursor {
+  animation-name: thumb-diffv-cursor;
+}
+.thumb-diffv-full {
+  animation-name: thumb-diffv-full;
+}
+.thumb-diffv-only {
+  animation-name: thumb-diffv-only;
+}
+@keyframes thumb-diffv-cursor {
+  0% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+  6% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  20% {
+    transform: translate(140px, 12px) scale(1);
+  }
+  23% {
+    transform: translate(140px, 12px) scale(0.75);
+  }
+  26% {
+    transform: translate(140px, 12px) scale(1);
+  }
+  42% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  48%,
+  100% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+}
+@keyframes thumb-diffv-full {
+  0%,
+  24% {
+    opacity: 1;
+  }
+  26%,
+  92% {
+    opacity: 0;
+  }
+  94%,
+  100% {
+    opacity: 1;
+  }
+}
+@keyframes thumb-diffv-only {
+  0%,
+  24% {
+    opacity: 0;
+  }
+  26%,
+  92% {
+    opacity: 1;
+  }
+  94%,
+  100% {
+    opacity: 0;
+  }
+}
+
+/* Navigation rail: click 받은함 → switches view. */
+.thumb-navrail-cursor {
+  animation-name: thumb-navrail-cursor;
+}
+.thumb-navrail-home {
+  animation-name: thumb-navrail-home;
+}
+.thumb-navrail-inbox {
+  animation-name: thumb-navrail-inbox;
+}
+@keyframes thumb-navrail-cursor {
+  0% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+  6% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  20% {
+    transform: translate(32px, 38px) scale(1);
+  }
+  23% {
+    transform: translate(32px, 38px) scale(0.75);
+  }
+  26% {
+    transform: translate(32px, 38px) scale(1);
+  }
+  42% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  48%,
+  100% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+}
+@keyframes thumb-navrail-home {
+  0%,
+  24% {
+    opacity: 1;
+  }
+  26%,
+  92% {
+    opacity: 0;
+  }
+  94%,
+  100% {
+    opacity: 1;
+  }
+}
+@keyframes thumb-navrail-inbox {
+  0%,
+  24% {
+    opacity: 0;
+  }
+  26%,
+  92% {
+    opacity: 1;
+  }
+  94%,
+  100% {
+    opacity: 0;
+  }
+}
+
+/* Skip link: click 본문으로 건너뛰기 → focuses main content region. */
+.thumb-skiplk-cursor {
+  animation-name: thumb-skiplk-cursor;
+}
+.thumb-skiplk-focus {
+  animation-name: thumb-skiplk-focus;
+}
+@keyframes thumb-skiplk-cursor {
+  0% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+  6% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  20% {
+    transform: translate(48px, 20px) scale(1);
+  }
+  23% {
+    transform: translate(48px, 20px) scale(0.75);
+  }
+  26% {
+    transform: translate(48px, 20px) scale(1);
+  }
+  42% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  48%,
+  100% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+}
+@keyframes thumb-skiplk-focus {
+  0%,
+  24% {
+    opacity: 0;
+  }
+  26%,
+  92% {
+    opacity: 1;
+  }
+  94%,
+  100% {
+    opacity: 0;
+  }
+}
+
+/* Keyboard shortcuts modal: click ? 단축키 보기 → opens shortcut sheet. */
+.thumb-kbdm-cursor {
+  animation-name: thumb-kbdm-cursor;
+}
+.thumb-kbdm-sheet {
+  animation-name: thumb-kbdm-sheet;
+}
+@keyframes thumb-kbdm-cursor {
+  0% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+  6% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  20% {
+    transform: translate(134px, 50px) scale(1);
+  }
+  23% {
+    transform: translate(134px, 50px) scale(0.75);
+  }
+  26% {
+    transform: translate(134px, 50px) scale(1);
+  }
+  42% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  48%,
+  100% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+}
+@keyframes thumb-kbdm-sheet {
+  0%,
+  24% {
+    opacity: 0;
+  }
+  26%,
+  92% {
+    opacity: 1;
+  }
+  94%,
+  100% {
+    opacity: 0;
+  }
+}
+
+/* Cookie consent banner: click 필수만 허용 → saved confirmation. */
+.thumb-cookie-cursor {
+  animation-name: thumb-cookie-cursor;
+}
+.thumb-cookie-ask {
+  animation-name: thumb-cookie-ask;
+}
+.thumb-cookie-done {
+  animation-name: thumb-cookie-done;
+}
+@keyframes thumb-cookie-cursor {
+  0% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+  6% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  20% {
+    transform: translate(54px, 72px) scale(1);
+  }
+  23% {
+    transform: translate(54px, 72px) scale(0.75);
+  }
+  26% {
+    transform: translate(54px, 72px) scale(1);
+  }
+  42% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  48%,
+  100% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+}
+@keyframes thumb-cookie-ask {
+  0%,
+  24% {
+    opacity: 1;
+  }
+  26%,
+  92% {
+    opacity: 0;
+  }
+  94%,
+  100% {
+    opacity: 1;
+  }
+}
+@keyframes thumb-cookie-done {
+  0%,
+  24% {
+    opacity: 0;
+  }
+  26%,
+  92% {
+    opacity: 1;
+  }
+  94%,
+  100% {
+    opacity: 0;
+  }
+}
+
+/* Each sheet contains 48 interaction frames in eight columns and six rows.
+ * A single loop drives the two axes and the handoff to the still image. */
+.thumb-replay-sheet {
+  background-size: 800% 600%;
+  background-repeat: no-repeat;
+  animation-name: thumb-replay-column, thumb-replay-row, thumb-replay-visible;
+  animation-duration:
+    calc(var(--thumb-loop, 5.2s) / 6), var(--thumb-loop, 5.2s), var(--thumb-loop, 5.2s);
+  animation-timing-function: steps(8, end), steps(6, end), step-end;
+}
+@keyframes thumb-replay-column {
+  from {
+    background-position-x: 0%;
+  }
+  to {
+    background-position-x: calc(800% / 7);
+  }
+}
+@keyframes thumb-replay-row {
+  from {
+    background-position-y: 0%;
+  }
+  to {
+    background-position-y: 120%;
+  }
+}
+@keyframes thumb-replay-visible {
+  0%,
+  95.83%,
+  100% {
+    opacity: 0;
+  }
+  4.16% {
+    opacity: 1;
+  }
+}
+.thumb-replay-result {
+  animation-name: thumb-replay-result;
+}
+@keyframes thumb-replay-result {
+  0%,
+  95.7%,
+  100% {
+    opacity: 0;
+  }
+  95.83%,
+  99% {
+    opacity: 1;
+  }
+}
+

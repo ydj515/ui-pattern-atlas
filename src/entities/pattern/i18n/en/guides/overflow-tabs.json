@@ -1,0 +1,12 @@
+{
+  "whenToUse": ["Leading destinations must remain visible as a panel narrows."],
+  "whenNotToUse": ["People need direct access to every tab in one strip."],
+  "alternatives": [
+    {
+      "name": "Scrollable Tabs",
+      "slug": "scrollable-tabs",
+      "reason": "Explore the full strip by scrolling."
+    }
+  ],
+  "accessibility": ["Make hidden destinations keyboard accessible and expose the active name."]
+}

@@ -1,0 +1,12 @@
+{
+  "whenToUse": ["A compact panel needs to indicate where additional content remains."],
+  "whenNotToUse": ["All content fits in the viewport."],
+  "alternatives": [
+    {
+      "name": "Horizontal Scroll",
+      "slug": "horizontal-scroll",
+      "reason": "Explore a row of cards horizontally."
+    }
+  ],
+  "accessibility": ["Name the scroll region, make it focusable and preserve native scrolling."]
+}

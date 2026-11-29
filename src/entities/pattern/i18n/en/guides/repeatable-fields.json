@@ -1,0 +1,12 @@
+{
+  "whenToUse": ["The number of identically structured line items is unknown."],
+  "whenNotToUse": ["Each item only needs a single value."],
+  "alternatives": [
+    {
+      "name": "Tag Input",
+      "slug": "tag-input",
+      "reason": "Collect a list of single values."
+    }
+  ],
+  "accessibility": ["Label each field group and keep focus in the form after removal."]
+}

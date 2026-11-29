@@ -84,6 +84,13 @@ export const ROADMAP_DATA: readonly RoadmapTopic[] = [
         priority: "완료",
         group: "",
       },
+      {
+        nameKo: "단축키 안내 모달",
+        name: "Keyboard Shortcuts Modal",
+        description: "? 키나 버튼으로 앱의 키보드 단축키 목록을 한눈에 보여 주는 안내 모달",
+        priority: "완료",
+        group: "",
+      },
     ],
   },
   {
@@ -92,6 +99,13 @@ export const ROADMAP_DATA: readonly RoadmapTopic[] = [
     kind: "컴포넌트",
     description: "이미지와 요약을 카드로 보여 주는 화면",
     entries: [
+      {
+        nameKo: "이미지 핫스팟",
+        name: "Image Hotspots",
+        description: "이미지의 특정 위치를 선택해 그 부분에 대한 설명을 읽습니다.",
+        priority: "완료",
+        group: "",
+      },
       {
         nameKo: "카드",
         name: "Card",
@@ -261,6 +275,13 @@ export const ROADMAP_DATA: readonly RoadmapTopic[] = [
         priority: "완료",
         group: "",
       },
+      {
+        nameKo: "크기 조절 패널",
+        name: "Resizable Split Pane",
+        description: "구분선을 끌거나 방향키로 두 패널의 너비 비율을 직접 조절하는 분할 레이아웃",
+        priority: "완료",
+        group: "",
+      },
     ],
   },
   {
@@ -269,6 +290,13 @@ export const ROADMAP_DATA: readonly RoadmapTopic[] = [
     kind: "컴포넌트",
     description: "숫자의 차이, 변화, 구성비를 보여 주는 UI",
     entries: [
+      {
+        nameKo: "차트 구간 선택",
+        name: "Chart Brushing",
+        description: "차트에서 연속 구간을 드래그해 강조하고 같은 기간의 거래 목록을 표시합니다.",
+        priority: "완료",
+        group: "",
+      },
       {
         nameKo: "막대 그래프",
         name: "Bar Chart",
@@ -736,6 +764,13 @@ export const ROADMAP_DATA: readonly RoadmapTopic[] = [
     description: "지금 위치를 보여 주고 다른 페이지로 이어 주는 길",
     entries: [
       {
+        nameKo: "스크롤 그림자",
+        name: "Scroll Shadows",
+        description: "스크롤할 내용이 남은 가장자리에만 그림자를 표시합니다.",
+        priority: "완료",
+        group: "",
+      },
+      {
         nameKo: "브레드크럼",
         name: "Breadcrumb",
         description: "상위 경로를 한 줄로 보여 주기",
@@ -847,6 +882,20 @@ export const ROADMAP_DATA: readonly RoadmapTopic[] = [
         priority: "완료",
         group: "",
       },
+      {
+        nameKo: "네비게이션 레일",
+        name: "Navigation Rail",
+        description: "태블릿·중간 화면 왼쪽에 얇게 고정해 주요 목적지를 전환하는 세로 아이콘 레일",
+        priority: "완료",
+        group: "",
+      },
+      {
+        nameKo: "건너뛰기 링크",
+        name: "Skip Link",
+        description: "키보드 사용자가 반복되는 상단 메뉴를 건너뛰고 본문으로 바로 이동하는 링크",
+        priority: "완료",
+        group: "",
+      },
     ],
   },
   {
@@ -855,6 +904,13 @@ export const ROADMAP_DATA: readonly RoadmapTopic[] = [
     kind: "컴포넌트",
     description: "긴 내용을 나눠 두고 필요한 만큼만 펼쳐 보기",
     entries: [
+      {
+        nameKo: "넘치는 탭 접기",
+        name: "Overflow Tabs",
+        description: "공간이 부족하면 뒤쪽 탭을 더 보기로 옮기고 선택한 화면을 유지합니다.",
+        priority: "완료",
+        group: "",
+      },
       {
         nameKo: "탭",
         name: "Tabs",
@@ -1147,6 +1203,13 @@ export const ROADMAP_DATA: readonly RoadmapTopic[] = [
     description: "여러 항목을 나열하고 비교하는 화면",
     entries: [
       {
+        nameKo: "CSV 열 매핑",
+        name: "Column Mapping",
+        description: "원본 열을 대상 필드에 연결하고 실제 예시 값으로 연결 결과를 확인합니다.",
+        priority: "완료",
+        group: "",
+      },
+      {
         nameKo: "리스트",
         name: "List",
         description: "아이콘·제목·부가 정보가 있는 행",
@@ -1206,6 +1269,13 @@ export const ROADMAP_DATA: readonly RoadmapTopic[] = [
         nameKo: "가상 스크롤",
         name: "Virtualized List",
         description: "수천 개 항목을 가볍게 그리기",
+        priority: "완료",
+        group: "",
+      },
+      {
+        nameKo: "변경 비교 뷰",
+        name: "Diff Viewer",
+        description: "이전 내용과 바뀐 내용을 삭제(-)·추가(+) 줄 단위로 대조해 보여 주는 뷰",
         priority: "완료",
         group: "",
       },
@@ -1409,6 +1479,13 @@ export const ROADMAP_DATA: readonly RoadmapTopic[] = [
     description: "글자와 숫자를 직접 입력받는 필드",
     entries: [
       {
+        nameKo: "반복 입력 그룹",
+        name: "Repeatable Fields",
+        description: "품명과 수량처럼 함께 입력하는 필드를 한 행씩 추가하거나 삭제합니다.",
+        priority: "완료",
+        group: "",
+      },
+      {
         nameKo: "텍스트 필드",
         name: "Text Field",
         description: "라벨·플레이스홀더·안내·오류·필수 여부를 갖춘 기본 입력 (TextField 분리)",
@@ -1475,6 +1552,20 @@ export const ROADMAP_DATA: readonly RoadmapTopic[] = [
         nameKo: "플로팅 라벨",
         name: "Floating Label",
         description: "입력하면 위로 올라가는 라벨",
+        priority: "완료",
+        group: "",
+      },
+      {
+        nameKo: "인라인 편집",
+        name: "Inline Edit",
+        description: "텍스트를 눌러 별도 화면 없이 그 자리에서 바로 수정하고 저장하는 입력",
+        priority: "완료",
+        group: "",
+      },
+      {
+        nameKo: "서식 툴바",
+        name: "Floating Formatting Toolbar",
+        description: "텍스트를 선택할 때 바로 위에 나타나 굵게·기울임·코드 서식을 적용하는 툴바",
         priority: "완료",
         group: "",
       },
@@ -2039,6 +2130,13 @@ export const ROADMAP_DATA: readonly RoadmapTopic[] = [
     description: "검색을 시작하고 원하는 결과를 좁히는 동선",
     entries: [
       {
+        nameKo: "조건 빌더",
+        name: "Rule Builder",
+        description: "조건을 선택하고 모두 또는 하나 이상을 만족하는 결과를 계산합니다.",
+        priority: "완료",
+        group: "",
+      },
+      {
         nameKo: "검색어 추천",
         name: "Search Suggestions",
         description: "입력 중인 문구를 완성하거나 관련 검색어를 제안",
@@ -2311,6 +2409,13 @@ export const ROADMAP_DATA: readonly RoadmapTopic[] = [
         nameKo: "연결된 계정",
         name: "Connected Accounts",
         description: "마지막 로그인 수단은 해제하지 못하게 막는 계정 연결",
+        priority: "완료",
+        group: "",
+      },
+      {
+        nameKo: "쿠키 동의 배너",
+        name: "Cookie Consent Banner",
+        description: "필수만 허용·모두 허용·항목별 설정을 공정하게 제공하는 쿠키 동의 배너",
         priority: "완료",
         group: "",
       },

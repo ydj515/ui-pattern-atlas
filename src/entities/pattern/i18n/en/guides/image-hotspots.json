@@ -1,0 +1,12 @@
+{
+  "whenToUse": ["Readers need to associate a description with a physical part."],
+  "whenNotToUse": ["Descriptions are independent of image coordinates."],
+  "alternatives": [
+    {
+      "name": "Image Gallery",
+      "slug": "image-gallery",
+      "reason": "Browse several images."
+    }
+  ],
+  "accessibility": ["Name each marker after its part and allow keyboard activation."]
+}

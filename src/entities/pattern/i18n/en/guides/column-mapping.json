@@ -1,0 +1,12 @@
+{
+  "whenToUse": ["Source files use different names or column orders."],
+  "whenNotToUse": ["Every file follows a fixed schema."],
+  "alternatives": [
+    {
+      "name": "Data Table",
+      "slug": "data-table",
+      "reason": "Read data whose columns are already defined."
+    }
+  ],
+  "accessibility": ["Label the selector with the destination field and announce preview changes."]
+}

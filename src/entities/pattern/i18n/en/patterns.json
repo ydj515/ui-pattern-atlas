@@ -43,6 +43,10 @@
     "summary": "A dialog that asks once more before continuing.",
     "description": "A confirmation dialog asks whether to continue or cancel right before something hard to undo. Wrapped in a Promise, it reads as one line, await confirm(), so each screen doesn't have to manage its own modal state."
   },
+  "keyboard-shortcuts-modal": {
+    "summary": "A quick reference dialog listing keyboard shortcuts opened with ?.",
+    "description": "Keyboard shortcuts modal groups key chords with semantic <kbd> tags in one scannable sheet so power users can check shortcuts and press Escape to return straight to their work."
+  },
   "toast": {
     "summary": "A short result message that appears and then disappears.",
     "description": "A toast briefly shows the result of an action at the top or bottom of the screen and disappears on its own. It confirms the result without interrupting the task, and can carry a short action such as undo (a snackbar)."
@@ -147,6 +151,14 @@
     "summary": "Browsing wide content sideways.",
     "description": "Horizontal scroll lays several cards in a row that people browse sideways: swiped by hand, or moved one screen at a time with previous and next buttons on wide screens."
   },
+  "navigation-rail": {
+    "summary": "A slim vertical icon rail for medium viewports and tablets.",
+    "description": "Navigation rail sits along the left edge between mobile bottom tabs and full desktop sidebars, switching 3 to 7 top-level destinations while leaving generous room for content."
+  },
+  "skip-link": {
+    "summary": "A focus-revealed link that lets keyboard users skip past header navigation.",
+    "description": "Skip link is the first focusable element on a page, staying visually hidden until tabbed to so keyboard and screen-reader users can jump straight to the main content."
+  },
   "tabs": {
     "summary": "A menu that switches between related content on the same screen.",
     "description": "Tabs split related content into panels and show one panel at a time, so people can switch quickly between information at the same level without leaving the page."
@@ -214,6 +226,14 @@
   "floating-label": {
     "summary": "A label that moves up once you type.",
     "description": "A floating label sits inside the field and moves up, smaller, when the field gets focus or a value. It saves vertical space, and the label stays visible after input."
+  },
+  "inline-edit": {
+    "summary": "Clicking text to edit and save it right in place.",
+    "description": "Inline edit displays a clean text label until activated, then swaps into an input where users press Enter to save or Escape to revert without opening a separate form."
+  },
+  "formatting-toolbar": {
+    "summary": "A floating toolbar that appears beside selected text for quick styling.",
+    "description": "Floating formatting toolbar (bubble menu) reveals compact toggles like bold, italic, and code only when text is selected, keeping the writing surface uncluttered."
   },
   "switch": {
     "summary": "A setting that turns on or off as soon as it's pressed.",
@@ -387,6 +407,10 @@
     "summary": "Drawing thousands of items lightly.",
     "description": "A virtualized list draws only the few rows visible on screen out of thousands, so even very long lists stay fast. The full height is kept, so the scrollbar shows the real position."
   },
+  "diff-viewer": {
+    "summary": "Comparing removed and added text or code line by line.",
+    "description": "Diff viewer displays deletions (-) and additions (+) side by side with clear symbols, tinted rows, and an option to hide unchanged context lines."
+  },
   "card": {
     "summary": "One tile with an image, a title, and a summary.",
     "description": "A card bundles an image, a title, and a short summary into one box so many pieces of content can sit side by side. Pressing anywhere opens it, but the only link is the title, which keeps screen readers concise."
@@ -522,6 +546,10 @@
   "full-bleed": {
     "summary": "Extending an image or background to the edges of the screen.",
     "description": "Full bleed keeps text at a comfortable reading width while letting photos and backgrounds stretch to the edges of the screen. Named grid lines do it without negative margins."
+  },
+  "resizable-split-pane": {
+    "summary": "Dragging or using arrow keys on a divider to resize two panes.",
+    "description": "Resizable split pane places an accessible separator between adjacent panels so users can rebalance widths within safe minimum and maximum bounds."
   },
   "skeleton": {
     "summary": "A loading state with gray shapes where the content will be.",
@@ -1247,6 +1275,10 @@
     "summary": "Account links that won't let you remove the last sign-in method.",
     "description": "Connected accounts list outside accounts used for sign-in, such as Kakao and Google, to connect and disconnect. When an account has no password and only one connection, the disconnect button is locked with the reason, so people can't lose every way into their account by mistake."
   },
+  "cookie-consent-banner": {
+    "summary": "A fair consent banner offering Essential only, Accept all, and category toggles.",
+    "description": "Cookie consent banner asks permission before setting non-essential analytics or marketing cookies, placing reject and accept actions on equal footing alongside granular settings."
+  },
   "type-to-confirm": {
     "summary": "A delete button that turns on only after typing the name.",
     "description": "Type to confirm shows what goes away before an irreversible delete and turns the button on only after the exact name of the target is typed. It makes people read and think once more than a confirm button pressed out of habit."
@@ -1778,5 +1810,33 @@
       "service": "GitHub",
       "title": "Continuing a daily contribution graph streak"
     }
+  },
+  "repeatable-fields": {
+    "summary": "Add or remove a group of related fields as a single row.",
+    "description": "Add or remove a group of related fields as a single row. The number of identically structured line items is unknown."
+  },
+  "column-mapping": {
+    "summary": "Match source columns to destination fields and preview the resulting values.",
+    "description": "Match source columns to destination fields and preview the resulting values. Source files use different names or column orders."
+  },
+  "rule-builder": {
+    "summary": "Combine criteria with all or any matching and see the audience size change.",
+    "description": "Combine criteria with all or any matching and see the audience size change. People need either the intersection or the union of selected conditions."
+  },
+  "overflow-tabs": {
+    "summary": "Move excess tabs into a picker while preserving the selected view.",
+    "description": "Move excess tabs into a picker while preserving the selected view. Leading destinations must remain visible as a panel narrows."
+  },
+  "chart-brushing": {
+    "summary": "Drag across a chart to highlight an interval and filter its linked transaction list.",
+    "description": "Drag across a chart to highlight an interval and filter its linked transaction list. Choose an interval from a distribution to inspect its records."
+  },
+  "image-hotspots": {
+    "summary": "Select a marked location on an image to read about that part.",
+    "description": "Select a marked location on an image to read about that part. Readers need to associate a description with a physical part."
+  },
+  "scroll-shadows": {
+    "summary": "Show an edge shadow wherever more content is available by scrolling.",
+    "description": "Show an edge shadow wherever more content is available by scrolling. A compact panel needs to indicate where additional content remains."
   }
 }

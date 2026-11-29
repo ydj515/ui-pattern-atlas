@@ -1,3 +1,10 @@
+import { scrollShadowsPattern } from "@/entities/pattern/catalog/scroll-shadows/pattern";
+import { imageHotspotsPattern } from "@/entities/pattern/catalog/image-hotspots/pattern";
+import { chartBrushingPattern } from "@/entities/pattern/catalog/chart-brushing/pattern";
+import { overflowTabsPattern } from "@/entities/pattern/catalog/overflow-tabs/pattern";
+import { ruleBuilderPattern } from "@/entities/pattern/catalog/rule-builder/pattern";
+import { columnMappingPattern } from "@/entities/pattern/catalog/column-mapping/pattern";
+import { repeatableFieldsPattern } from "@/entities/pattern/catalog/repeatable-fields/pattern";
 import { PATTERN_CATEGORIES } from "@/entities/pattern/model/category";
 import type { Pattern } from "@/entities/pattern/model/pattern";
 import { accordionPattern } from "@/entities/pattern/catalog/accordion/accordion";
@@ -26,6 +33,7 @@ import { contextMenuPattern } from "@/entities/pattern/catalog/context-menu/patt
 import { commandPalettePattern } from "@/entities/pattern/catalog/command-palette/pattern";
 import { hoverCardPattern } from "@/entities/pattern/catalog/hover-card/pattern";
 import { confirmationDialogPattern } from "@/entities/pattern/catalog/confirmation-dialog/pattern";
+import { keyboardShortcutsModalPattern } from "@/entities/pattern/catalog/keyboard-shortcuts-modal/pattern";
 import { pullToRefreshPattern } from "@/entities/pattern/catalog/pull-to-refresh/pattern";
 import { pricingPlanComparisonPattern } from "@/entities/pattern/catalog/pricing-plan-comparison/pattern";
 import { strikethroughPricePattern } from "@/entities/pattern/catalog/strikethrough-price/pattern";
@@ -63,6 +71,8 @@ import { inputMaskPattern } from "@/entities/pattern/catalog/input-mask/pattern"
 import { tagInputPattern } from "@/entities/pattern/catalog/tag-input/pattern";
 import { multiStepFormPattern } from "@/entities/pattern/catalog/multi-step-form/pattern";
 import { floatingLabelPattern } from "@/entities/pattern/catalog/floating-label/pattern";
+import { inlineEditPattern } from "@/entities/pattern/catalog/inline-edit/pattern";
+import { formattingToolbarPattern } from "@/entities/pattern/catalog/formatting-toolbar/pattern";
 import { radioGroupPattern } from "@/entities/pattern/catalog/radio-group/pattern";
 import { selectPattern } from "@/entities/pattern/catalog/select/pattern";
 import { comboboxPattern } from "@/entities/pattern/catalog/combobox/pattern";
@@ -108,6 +118,8 @@ import { backNavigationPattern } from "@/entities/pattern/catalog/back-navigatio
 import { historyBackPattern } from "@/entities/pattern/catalog/history-back/pattern";
 import { hierarchyBackPattern } from "@/entities/pattern/catalog/hierarchy-back/pattern";
 import { horizontalScrollPattern } from "@/entities/pattern/catalog/horizontal-scroll/pattern";
+import { navigationRailPattern } from "@/entities/pattern/catalog/navigation-rail/pattern";
+import { skipLinkPattern } from "@/entities/pattern/catalog/skip-link/pattern";
 import { readMorePattern } from "@/entities/pattern/catalog/read-more/pattern";
 import { disclosurePattern } from "@/entities/pattern/catalog/disclosure/pattern";
 import { treeViewPattern } from "@/entities/pattern/catalog/tree-view/pattern";
@@ -122,6 +134,7 @@ import { kanbanBoardPattern } from "@/entities/pattern/catalog/kanban-board/patt
 import { sortableListPattern } from "@/entities/pattern/catalog/sortable-list/pattern";
 import { groupedListPattern } from "@/entities/pattern/catalog/grouped-list/pattern";
 import { virtualizedListPattern } from "@/entities/pattern/catalog/virtualized-list/pattern";
+import { diffViewerPattern } from "@/entities/pattern/catalog/diff-viewer/pattern";
 import { cardPattern } from "@/entities/pattern/catalog/card/pattern";
 import { carouselPattern } from "@/entities/pattern/catalog/carousel/pattern";
 import { imageGalleryPattern } from "@/entities/pattern/catalog/image-gallery/pattern";
@@ -157,6 +170,7 @@ import { magazineLayoutPattern } from "@/entities/pattern/catalog/magazine-layou
 import { zPatternPattern } from "@/entities/pattern/catalog/z-pattern/pattern";
 import { fPatternPattern } from "@/entities/pattern/catalog/f-pattern/pattern";
 import { fullBleedPattern } from "@/entities/pattern/catalog/full-bleed/pattern";
+import { resizableSplitPanePattern } from "@/entities/pattern/catalog/resizable-split-pane/pattern";
 import { swipeToDeletePattern } from "@/entities/pattern/catalog/swipe-to-delete/pattern";
 import { dragAndDropPattern } from "@/entities/pattern/catalog/drag-and-drop/pattern";
 import { longPressPattern } from "@/entities/pattern/catalog/long-press/pattern";
@@ -408,6 +422,7 @@ import { themeSwitcherPattern } from "@/entities/pattern/catalog/theme-switcher/
 import { languagePickerPattern } from "@/entities/pattern/catalog/language-picker/pattern";
 import { privacySettingsPattern } from "@/entities/pattern/catalog/privacy-settings/pattern";
 import { connectedAccountsPattern } from "@/entities/pattern/catalog/connected-accounts/pattern";
+import { cookieConsentBannerPattern } from "@/entities/pattern/catalog/cookie-consent-banner/pattern";
 import { typeToConfirmPattern } from "@/entities/pattern/catalog/type-to-confirm/pattern";
 import { trashPattern } from "@/entities/pattern/catalog/trash/pattern";
 import { autosaveIndicatorPattern } from "@/entities/pattern/catalog/autosave-indicator/pattern";
@@ -447,6 +462,7 @@ const UNORDERED_PATTERNS: readonly Pattern[] = [
   commandPalettePattern,
   hoverCardPattern,
   confirmationDialogPattern,
+  keyboardShortcutsModalPattern,
   pullToRefreshPattern,
   pricingPlanComparisonPattern,
   strikethroughPricePattern,
@@ -482,8 +498,17 @@ const UNORDERED_PATTERNS: readonly Pattern[] = [
   numberStepperPattern,
   inputMaskPattern,
   tagInputPattern,
+  scrollShadowsPattern,
+  imageHotspotsPattern,
+  chartBrushingPattern,
+  overflowTabsPattern,
+  ruleBuilderPattern,
+  columnMappingPattern,
+  repeatableFieldsPattern,
   multiStepFormPattern,
   floatingLabelPattern,
+  inlineEditPattern,
+  formattingToolbarPattern,
   radioGroupPattern,
   selectPattern,
   comboboxPattern,
@@ -529,6 +554,8 @@ const UNORDERED_PATTERNS: readonly Pattern[] = [
   historyBackPattern,
   hierarchyBackPattern,
   horizontalScrollPattern,
+  navigationRailPattern,
+  skipLinkPattern,
   readMorePattern,
   disclosurePattern,
   treeViewPattern,
@@ -543,6 +570,7 @@ const UNORDERED_PATTERNS: readonly Pattern[] = [
   sortableListPattern,
   groupedListPattern,
   virtualizedListPattern,
+  diffViewerPattern,
   cardPattern,
   carouselPattern,
   imageGalleryPattern,
@@ -578,6 +606,7 @@ const UNORDERED_PATTERNS: readonly Pattern[] = [
   zPatternPattern,
   fPatternPattern,
   fullBleedPattern,
+  resizableSplitPanePattern,
   swipeToDeletePattern,
   dragAndDropPattern,
   longPressPattern,
@@ -829,6 +858,7 @@ const UNORDERED_PATTERNS: readonly Pattern[] = [
   languagePickerPattern,
   privacySettingsPattern,
   connectedAccountsPattern,
+  cookieConsentBannerPattern,
   typeToConfirmPattern,
   trashPattern,
   autosaveIndicatorPattern,
