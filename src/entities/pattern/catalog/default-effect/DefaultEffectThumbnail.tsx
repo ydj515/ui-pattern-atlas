@@ -1,56 +1,45 @@
 import { ThumbCursor, ThumbStage } from "@/entities/pattern/ui/ThumbStage";
 
-/** Same comparison as DefaultEffectDemo: 기본값 없음 → 기본값 있음. */
+/** Replays the Apple iOS Optimized Battery Charging default switch in DefaultEffectDemo. */
 export function DefaultEffectThumbnail() {
   return (
     <ThumbStage>
-      <div className="absolute top-[4px] left-[12px] grid h-[13px] w-[152px] grid-cols-2 gap-[2px] rounded bg-slate-100 p-[1px] text-[6px]">
-        <span className="relative grid place-items-center">
-          <span
-            className="thumb-anim thumb-dk-default-effect-sa absolute inset-0 rounded bg-white ring-1 ring-slate-300"
-            style={{ opacity: 0 }}
-          />
-          <span className="relative text-slate-800">기본값 없음</span>
-        </span>
-        <span className="relative grid place-items-center">
-          <span className="thumb-anim thumb-dk-default-effect-sb absolute inset-0 rounded bg-blue-50 ring-1 ring-blue-300" />
-          <span className="relative text-blue-800">기본값 있음</span>
-        </span>
+      <div className="absolute top-[6px] right-[12px] left-[12px] flex items-center justify-between text-[5.5px] text-slate-500">
+        <span className="font-semibold text-slate-700">애플 iOS</span>
+        <span>최적화된 배터리 충전</span>
       </div>
-      <div className="absolute top-[22px] left-[12px] h-[86px] w-[152px] overflow-hidden rounded-[10px] border border-slate-200 text-[6.5px]">
+      <div className="absolute top-[20px] left-[12px] h-[86px] w-[152px] overflow-hidden rounded-[10px] border border-slate-200 bg-slate-50 p-[7px] text-[6px]">
         <div
-          className="thumb-anim thumb-dk-default-effect-a absolute inset-0 bg-white p-[6px]"
+          className="thumb-anim thumb-dk-default-effect-a absolute inset-[7px] flex flex-col justify-between"
           style={{ opacity: 0 }}
         >
-          <b>기부 금액</b>
-          <span className="mt-[3px] grid grid-cols-3 gap-[2px] rounded bg-slate-100/80 p-[2px] ring-1 ring-slate-300">
-            {["5,000원", "10,000원", "30,000원"].map((amount) => (
-              <span
-                key={amount}
-                className="rounded border border-slate-200 bg-white py-[3px] text-center"
-              >
-                {amount}
-              </span>
-            ))}
+          <div className="flex items-center justify-between rounded-md bg-white px-[6px] py-[6px] shadow-xs">
+            <div>
+              <b className="block text-[6.5px] text-slate-900">최적화된 배터리 충전</b>
+              <span className="block text-[5px] text-slate-500">직접 끔 · 항상 100%까지 충전</span>
+            </div>
+            <span className="relative block h-[10px] w-[18px] shrink-0 rounded-full bg-slate-300">
+              <span className="absolute top-[1px] left-[1px] size-[8px] rounded-full bg-white" />
+            </span>
+          </div>
+          <span className="block text-[5px] text-slate-600">
+            배터리 노화를 줄이도록 충전 패턴을 학습해 80% 이후 충전을 천천히 마쳐요.
           </span>
         </div>
-        <div className="thumb-anim thumb-dk-default-effect-b absolute inset-0 bg-white p-[6px]">
-          <b>기부 금액</b>
-          <span className="mt-[3px] block rounded bg-blue-50 p-[2px] ring-1 ring-blue-300">
-            <span className="grid grid-cols-3 gap-[2px]">
-              <span className="rounded border border-slate-200 bg-white py-[3px] text-center">
-                5,000원
+        <div className="thumb-anim thumb-dk-default-effect-b absolute inset-[7px] flex flex-col justify-between">
+          <div className="flex items-center justify-between rounded-md bg-white px-[6px] py-[6px] shadow-xs">
+            <div>
+              <b className="block text-[6.5px] text-slate-900">최적화된 배터리 충전</b>
+              <span className="block text-[5px] text-emerald-700">
+                기본 켜짐 · 80% 이후 속도 조절
               </span>
-              <span className="rounded border border-blue-600 bg-blue-100 py-[3px] text-center font-semibold text-blue-900">
-                10,000원
-              </span>
-              <span className="rounded border border-slate-200 bg-white py-[3px] text-center">
-                30,000원
-              </span>
+            </div>
+            <span className="relative block h-[10px] w-[18px] shrink-0 rounded-full bg-emerald-500">
+              <span className="absolute top-[1px] right-[1px] size-[8px] rounded-full bg-white" />
             </span>
-            <span className="mt-[2px] block text-[5px] text-blue-800">
-              가장 많이 고른 금액이에요
-            </span>
+          </div>
+          <span className="block text-[5px] text-slate-600">
+            배터리 노화를 줄이도록 충전 패턴을 학습해 80% 이후 충전을 천천히 마쳐요.
           </span>
         </div>
       </div>

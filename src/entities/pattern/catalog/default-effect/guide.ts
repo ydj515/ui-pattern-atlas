@@ -2,6 +2,12 @@ import type { PatternGuide } from "@/entities/pattern/model/pattern";
 
 /** Detail-page guidance, loaded only when the entry's page opens. */
 export const guide: PatternGuide = {
+  example: {
+    commentary:
+      "아이폰은 배터리 노화를 줄이는 ‘최적화된 배터리 충전’을 처음부터 켜 둔 상태로 제공해요. 대다수 사용자가 기본값을 그대로 쓰기 때문에, 사용자에게 이로운 옵션을 기본으로 두고 원하면 쉽게 끌 수 있게 설계했어요.",
+    sourceLabel: "Apple 공식 지원",
+    sourceUrl: "https://support.apple.com/ko-kr/108055",
+  },
   whenToUse: [
     "설정, 금액, 요금제의 기본 선택을 정할 때",
     "개인정보 기본 설정을 검토할 때",

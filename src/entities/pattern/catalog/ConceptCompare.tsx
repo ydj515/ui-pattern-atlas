@@ -210,3 +210,52 @@ export function DiffMissing({
     </p>
   );
 }
+
+/** Two-tab switcher pairing a real-world service example with the side-by-side comparison. */
+export function ExampleCompareTabs({
+  name,
+  serviceLabel,
+  compareLabel = "원리 비교",
+  serviceDemo,
+  compareDemo,
+}: {
+  readonly name: string;
+  readonly serviceLabel: string;
+  readonly compareLabel?: string;
+  readonly serviceDemo: ReactNode;
+  readonly compareDemo: ReactNode;
+}) {
+  const [tab, setTab] = useState<"example" | "compare">("example");
+  const tabs = [
+    ["example", serviceLabel],
+    ["compare", compareLabel],
+  ] as const;
+
+  return (
+    <div
+      className={`grid w-full justify-items-center gap-2.5 text-slate-900 ${
+        tab === "compare" ? "max-w-2xl" : "max-w-xs"
+      }`}
+    >
+      <fieldset className="flex w-full max-w-xs gap-1 rounded-lg bg-slate-100 p-1 text-xs">
+        <legend className="sr-only">보기 방식</legend>
+        {tabs.map(([value, label]) => (
+          <label
+            key={value}
+            className="flex-1 cursor-pointer rounded-md py-1.5 text-center has-checked:bg-white has-checked:font-semibold has-checked:shadow-sm has-focus-visible:ring-2 has-focus-visible:ring-blue-600"
+          >
+            <input
+              type="radio"
+              name={`${name}-tab`}
+              className="sr-only"
+              checked={tab === value}
+              onChange={() => setTab(value)}
+            />
+            {label}
+          </label>
+        ))}
+      </fieldset>
+      {tab === "example" ? serviceDemo : compareDemo}
+    </div>
+  );
+}

@@ -1,73 +1,51 @@
 import { ThumbCursor, ThumbStage } from "@/entities/pattern/ui/ThumbStage";
 
-const PLAN_OPTIONS = [
-  { id: "basic", name: "베이직", price: "5,900원", cadence: "매월", benefits: ["광고 없음"] },
-  {
-    id: "standard",
-    name: "스탠다드",
-    price: "9,900원",
-    cadence: "매월",
-    benefits: ["광고 없음", "고화질"],
-  },
-  {
-    id: "premium",
-    name: "프리미엄",
-    price: "19,900원",
-    cadence: "매월",
-    benefits: ["광고 없음", "고화질", "동시 접속 4명"],
-  },
+const CUPS = [
+  { id: "tall", name: "Tall", volume: "355ml", price: "4,500원" },
+  { id: "grande", name: "Grande", volume: "473ml", price: "5,000원" },
+  { id: "venti", name: "Venti", volume: "591ml", price: "5,500원" },
 ] as const;
 
+/** Replays the Starbucks Tall · Grande · Venti cup size lineup in CompromiseEffectDemo. */
 export function CompromiseEffectThumbnail() {
   return (
     <ThumbStage>
-      <div className="absolute inset-x-2 top-[7px] flex gap-4 text-slate-700">
-        <span className="relative">
-          <span>□</span>
-          <span className="thumb-anim thumb-compromise-third absolute left-0 bg-white text-blue-700">
+      <div className="absolute top-[6px] right-[12px] left-[12px] flex items-center justify-between text-[5.5px] text-slate-500">
+        <span className="font-semibold text-slate-700">스타벅스</span>
+        <span className="relative pl-[9px] text-slate-700">
+          <span className="absolute left-0">□</span>
+          <span className="thumb-anim thumb-compromise-third absolute left-0 bg-white text-emerald-700">
             ✓
-          </span>{" "}
-          상위 옵션 추가
-        </span>
-        <span className="relative">
-          <span>□</span>
-          <span className="thumb-anim thumb-compromise-label absolute left-0 bg-white text-blue-700">
-            ✓
-          </span>{" "}
-          추천 표시
+          </span>
+          Venti(큰 크기) 포함
         </span>
       </div>
-      <div className="absolute inset-x-[7px] top-[28px] grid grid-cols-3 items-stretch gap-1">
-        {PLAN_OPTIONS.map((plan) => (
-          <div
-            key={plan.id}
-            className={
-              plan.id === "premium"
-                ? "thumb-anim thumb-compromise-third rounded border border-slate-200 p-[3px] text-[7px]"
-                : "relative rounded border border-slate-200 p-[3px] text-[7px]"
-            }
-          >
-            <p className="font-semibold">{plan.name}</p>
-            <p>
-              {plan.price} <span className="text-[6px]">{plan.cadence}</span>
-            </p>
-            {plan.benefits.map((benefit) => (
-              <p key={benefit} className="text-[6px]">
-                {benefit}
-              </p>
-            ))}
-            {plan.id === "standard" && (
-              <p className="thumb-anim thumb-compromise-label text-blue-700">추천</p>
-            )}
-          </div>
-        ))}
+      <div className="absolute top-[22px] left-[12px] h-[82px] w-[152px] rounded-[10px] border border-slate-200 bg-slate-50 p-[6px]">
+        <div className="grid grid-cols-3 gap-[4px] text-[6px]">
+          {CUPS.map((cup) => (
+            <div
+              key={cup.id}
+              className={
+                cup.id === "venti"
+                  ? "thumb-anim thumb-compromise-third rounded-md border border-slate-200 bg-white p-[4px]"
+                  : cup.id === "grande"
+                    ? "rounded-md border border-emerald-700 bg-emerald-50 p-[4px] text-emerald-950"
+                    : "rounded-md border border-slate-200 bg-white p-[4px]"
+              }
+            >
+              <b className="block text-[6.5px]">{cup.name}</b>
+              <span className="block text-[5px] text-slate-500">{cup.volume}</span>
+              <span className="mt-[4px] block font-semibold">{cup.price}</span>
+            </div>
+          ))}
+        </div>
+        <p className="thumb-anim thumb-compromise-before mt-[6px] text-[5.5px] text-slate-600">
+          두 크기만 있으면 Grande가 가장 큰 옵션으로 느껴져요
+        </p>
+        <p className="thumb-anim thumb-compromise-third -mt-[8px] text-[5.5px] font-medium text-emerald-800">
+          Venti가 더해지면 Grande가 양 끝 사이의 무난한 중간 크기로 느껴져요
+        </p>
       </div>
-      <p className="thumb-anim thumb-compromise-before absolute inset-x-2 bottom-2">
-        스탠다드가 가장 높은 옵션이에요
-      </p>
-      <p className="thumb-anim thumb-compromise-third absolute inset-x-2 bottom-2 text-blue-700">
-        스탠다드가 중간 옵션이 됐어요
-      </p>
       <ThumbCursor motion="thumb-compromise-cursor" />
     </ThumbStage>
   );

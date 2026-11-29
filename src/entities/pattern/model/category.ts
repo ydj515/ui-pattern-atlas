@@ -180,22 +180,28 @@ export const PATTERN_CATEGORIES = [
     description: "사람이 화면을 보고 고르고 기억하는 방식에 관한 원리",
   },
   {
-    id: "dark-patterns",
-    label: "Dark patterns",
-    labelKo: "다크 패턴",
-    description: "사람을 속여 원하지 않는 선택을 하게 만드는 화면",
-  },
-  {
     id: "cognitive-bias",
     label: "Cognitive biases",
     labelKo: "인지 편향",
     description: "같은 정보도 보여 주는 방식에 따라 판단이 달라지는 현상",
   },
   {
+    id: "habit-motivation",
+    label: "Habit and motivation",
+    labelKo: "습관과 동기",
+    description: "목표 달성, 발견, 애착으로 행동을 이어 가게 돕는 심리 원리",
+  },
+  {
     id: "pricing-psychology",
     label: "Pricing psychology",
     labelKo: "가격의 심리",
     description: "가격과 선택지를 보여 주는 방식이 선택에 주는 영향",
+  },
+  {
+    id: "dark-patterns",
+    label: "Dark patterns",
+    labelKo: "다크 패턴",
+    description: "사람을 속여 원하지 않는 선택을 하게 만드는 화면",
   },
   {
     id: "design-style",

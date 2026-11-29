@@ -1,36 +1,51 @@
 import { ThumbCursor, ThumbStage } from "@/entities/pattern/ui/ThumbStage";
 
-/** Same comparison as AnchoringDemo: 가격만 → 기준 가격 먼저. */
+/** Replays the Steam strikethrough list price and -50% badge in AnchoringDemo. */
 export function AnchoringThumbnail() {
   return (
     <ThumbStage>
-      <div className="absolute top-[4px] left-[12px] grid h-[13px] w-[152px] grid-cols-2 gap-[2px] rounded bg-slate-100 p-[1px] text-[6px]">
-        <span className="relative grid place-items-center">
-          <span
-            className="thumb-anim thumb-dk-anchoring-sa absolute inset-0 rounded bg-white ring-1 ring-slate-300"
-            style={{ opacity: 0 }}
-          />
-          <span className="relative text-slate-800">가격만</span>
-        </span>
-        <span className="relative grid place-items-center">
-          <span className="thumb-anim thumb-dk-anchoring-sb absolute inset-0 rounded bg-blue-50 ring-1 ring-blue-300" />
-          <span className="relative text-blue-800">기준 가격 먼저</span>
-        </span>
+      <div className="absolute top-[6px] right-[12px] left-[12px] flex items-center justify-between text-[5.5px] text-slate-500">
+        <span className="font-semibold text-slate-700">스팀</span>
+        <span>정가·할인율 표시</span>
       </div>
-      <div className="absolute top-[22px] left-[12px] h-[86px] w-[152px] overflow-hidden rounded-[10px] border border-slate-200 text-[6.5px]">
+      <div className="absolute top-[20px] left-[12px] h-[86px] w-[152px] overflow-hidden rounded-[10px] bg-slate-900 text-[6px] text-white">
         <div
-          className="thumb-anim thumb-dk-anchoring-a absolute inset-0 bg-white p-[6px]"
+          className="thumb-anim thumb-dk-anchoring-a absolute inset-0 flex flex-col justify-between p-[7px]"
           style={{ opacity: 0 }}
         >
-          <span className="block font-bold">린넨 셔츠</span>
-          <b className="mt-[4px] block text-[12px]">49,000원</b>
+          <b className="block text-[7px]">인디 어드벤처 에디션</b>
+          <div className="flex items-center justify-between rounded bg-slate-800 px-[6px] py-[4px]">
+            <span className="text-[5.5px] text-slate-400">할인가</span>
+            <b className="text-[9px] text-lime-300">₩32,000</b>
+          </div>
+          <div className="grid grid-cols-2 gap-[3px] text-[5px]">
+            <span className="rounded bg-white py-[2px] text-center font-semibold text-slate-950">
+              할인가만
+            </span>
+            <span className="rounded bg-white/10 py-[2px] text-center text-slate-300">
+              정가·할인율 표시
+            </span>
+          </div>
         </div>
-        <div className="thumb-anim thumb-dk-anchoring-b absolute inset-0 bg-white p-[6px]">
-          <span className="block font-bold">린넨 셔츠</span>
-          <span className="mt-[2px] inline-block rounded bg-blue-50 px-[3px] py-[1px] text-blue-800 line-through ring-1 ring-blue-300">
-            정가 89,000원
-          </span>
-          <b className="mt-[2px] block text-[12px]">49,000원</b>
+        <div className="thumb-anim thumb-dk-anchoring-b absolute inset-0 flex flex-col justify-between p-[7px]">
+          <b className="block text-[7px]">인디 어드벤처 에디션</b>
+          <div className="flex items-center justify-between rounded bg-slate-800 px-[6px] py-[4px]">
+            <span className="rounded bg-lime-400 px-[4px] py-[1px] text-[6.5px] font-black text-slate-950">
+              -50%
+            </span>
+            <span className="text-right">
+              <span className="block text-[5px] text-slate-400 line-through">₩64,000</span>
+              <b className="block text-[9px] text-lime-300">₩32,000</b>
+            </span>
+          </div>
+          <div className="grid grid-cols-2 gap-[3px] text-[5px]">
+            <span className="rounded bg-white/10 py-[2px] text-center text-slate-300">
+              할인가만
+            </span>
+            <span className="rounded bg-lime-400 py-[2px] text-center font-semibold text-slate-950">
+              정가·할인율 표시
+            </span>
+          </div>
         </div>
       </div>
       <ThumbCursor motion="thumb-dk-anchoring-cursor" />

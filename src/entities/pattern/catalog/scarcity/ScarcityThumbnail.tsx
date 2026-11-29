@@ -1,35 +1,39 @@
 import { ThumbCursor, ThumbStage } from "@/entities/pattern/ui/ThumbStage";
 
-/** Same comparison as ScarcityDemo: 제약 없음 → 실제 제약 알리기. */
+/** Replays the Booking.com real remaining rooms update in ScarcityDemo. */
 export function ScarcityThumbnail() {
   return (
     <ThumbStage>
-      <div className="absolute top-[4px] left-[12px] grid h-[13px] w-[152px] grid-cols-2 gap-[2px] rounded bg-slate-100 p-[1px] text-[6px]">
-        <span className="relative grid place-items-center">
-          <span
-            className="thumb-anim thumb-dk-scarcity-sa absolute inset-0 rounded bg-white ring-1 ring-slate-300"
-            style={{ opacity: 0 }}
-          />
-          <span className="relative text-slate-800">제약 없음</span>
-        </span>
-        <span className="relative grid place-items-center">
-          <span className="thumb-anim thumb-dk-scarcity-sb absolute inset-0 rounded bg-blue-50 ring-1 ring-blue-300" />
-          <span className="relative text-blue-800">실제 제약 알리기</span>
-        </span>
+      <div className="absolute top-[6px] right-[12px] left-[12px] flex items-center justify-between text-[5.5px] text-slate-500">
+        <span className="font-semibold text-slate-700">부킹닷컴</span>
+        <span>객실 예약</span>
       </div>
-      <div className="absolute top-[22px] left-[12px] h-[86px] w-[152px] overflow-hidden rounded-[10px] border border-slate-200 text-[6.5px]">
+      <div className="absolute top-[20px] left-[12px] h-[86px] w-[152px] overflow-hidden rounded-[10px] border border-slate-200 bg-slate-50 text-[6px]">
         <div
-          className="thumb-anim thumb-dk-scarcity-a absolute inset-0 bg-white p-[6px]"
+          className="thumb-anim thumb-dk-scarcity-a absolute inset-0 flex flex-col justify-between p-[7px]"
           style={{ opacity: 0 }}
         >
-          <b className="block text-[7.5px]">토요일 저녁 공연</b>
-          <span className="block">11월 29일 19:00</span>
+          <div>
+            <b className="block text-[7.5px] text-slate-900">오션뷰 더블룸</b>
+            <span className="block text-[5.5px] text-slate-600">11월 29일 · 1박 180,000원</span>
+            <span className="mt-[4px] inline-block rounded bg-amber-100 px-[4px] py-[1px] text-[5.5px] font-semibold text-amber-900">
+              남은 객실 2개
+            </span>
+          </div>
+          <span className="block rounded bg-blue-700 py-[3px] text-center font-semibold text-white">
+            객실 예약
+          </span>
         </div>
-        <div className="thumb-anim thumb-dk-scarcity-b absolute inset-0 bg-white p-[6px]">
-          <b className="block text-[7.5px]">토요일 저녁 공연</b>
-          <span className="block">11월 29일 19:00</span>
-          <span className="mt-[4px] block rounded bg-blue-50 px-[3px] py-[2px] font-medium text-blue-900 ring-1 ring-blue-300">
-            남은 좌석 12석
+        <div className="thumb-anim thumb-dk-scarcity-b absolute inset-0 flex flex-col justify-between p-[7px]">
+          <div>
+            <b className="block text-[7.5px] text-slate-900">오션뷰 더블룸</b>
+            <span className="block text-[5.5px] text-slate-600">11월 29일 · 1박 180,000원</span>
+            <span className="mt-[4px] inline-block rounded bg-amber-100 px-[4px] py-[1px] text-[5.5px] font-semibold text-amber-900">
+              남은 객실 1개
+            </span>
+          </div>
+          <span className="block rounded bg-blue-700 py-[3px] text-center font-semibold text-white">
+            객실 예약
           </span>
         </div>
       </div>

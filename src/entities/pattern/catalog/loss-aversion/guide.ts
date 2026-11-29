@@ -4,6 +4,12 @@ import type { PatternGuide } from "@/entities/pattern/model/pattern";
 export const guide: PatternGuide = {
   origin:
     "1979년 대니얼 카너먼과 아모스 트버스키가 발표한 전망 이론(prospect theory)에서 나온 개념이에요.",
+  example: {
+    commentary:
+      "멤버십 해지 단계에서 바로 종료하는 대신, 해지 시 사라지는 무료 배송·영상 시청 혜택을 먼저 요약해 보여 줘요. 새 혜택을 제안할 때보다 지금 가진 혜택을 잃는다는 인식이 더 크게 작용해요.",
+    sourceLabel: "Amazon Prime 공식 고객센터",
+    sourceUrl: "https://www.amazon.com/gp/help/customer/display.html?nodeId=GTJQ7QZY7QL2HK4Y",
+  },
   whenToUse: [
     "혜택 문구의 말투를 정할 때",
     "저장하지 않은 작업이 사라진다는 경고처럼 실제 손실을 알릴 때",

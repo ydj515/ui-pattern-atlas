@@ -1,5 +1,10 @@
 {
   "origin": "The idea that the frame a fact is put in changes the choice, known from Amos Tversky and Daniel Kahneman's 1981 research.",
+  "example": {
+    "commentary": "Presenting an annual plan as a monthly equivalent with a 20% savings label instead of only the lump-sum yearly charge makes the same price feel lighter and the benefit clearer.",
+    "sourceLabel": "Notion Pricing",
+    "sourceUrl": "https://www.notion.com/pricing"
+  },
   "whenToUse": [
     "You report figures, probabilities, or ingredients.",
     "You decide how to phrase the same information.",

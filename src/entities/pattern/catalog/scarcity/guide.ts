@@ -2,6 +2,12 @@ import type { PatternGuide } from "@/entities/pattern/model/pattern";
 
 /** Detail-page guidance, loaded only when the entry's page opens. */
 export const guide: PatternGuide = {
+  example: {
+    commentary:
+      "특정 날짜에 실제 잔여 객실이 얼마 남지 않았을 때 객실 카드에 남은 객실 수를 함께 알려 줘요. 실제 재고와 연동된 정확한 숫자는 사용자가 예약 시점을 놓치지 않도록 판단을 도와요.",
+    sourceLabel: "Booking.com 공식 안내",
+    sourceUrl: "https://www.booking.com/content/about.html",
+  },
   whenToUse: [
     "좌석, 재고처럼 실제로 한정된 것을 알릴 때",
     "마감이 있는 신청",

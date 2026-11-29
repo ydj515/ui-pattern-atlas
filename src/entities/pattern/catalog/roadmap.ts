@@ -65,7 +65,13 @@ export const CATALOG_SECTIONS = [
     id: "ux-psychology",
     label: "UX 심리",
     includes: (topic) =>
-      ["ux-laws", "dark-patterns", "cognitive-bias", "pricing-psychology"].includes(topic.id),
+      [
+        "ux-laws",
+        "cognitive-bias",
+        "habit-motivation",
+        "pricing-psychology",
+        "dark-patterns",
+      ].includes(topic.id),
   },
   {
     id: "styles",

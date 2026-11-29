@@ -135,6 +135,10 @@
     "name": "Cognitive biases",
     "description": "How the same information leads to different judgments depending on how it is shown."
   },
+  "habit-motivation": {
+    "name": "Habit and motivation",
+    "description": "Psychological principles that encourage follow-through through progress, discovery, and ownership."
+  },
   "pricing-psychology": {
     "name": "Pricing psychology",
     "description": "How presenting the same prices and plans changes what people choose."

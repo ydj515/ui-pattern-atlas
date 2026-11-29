@@ -339,7 +339,7 @@ export function CatalogPage() {
               <button
                 key={suggestion}
                 type="button"
-                onClick={() => updateParams({ text: suggestion })}
+                onClick={() => updateParams({ text: suggestion, category: "all" })}
                 className="inline-flex min-h-8 items-center rounded-full border border-rule bg-field px-3 text-ink hover:border-rule-strong hover:bg-field-hover"
               >
                 {suggestion}

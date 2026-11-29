@@ -4,6 +4,12 @@ import type { PatternGuide } from "@/entities/pattern/model/pattern";
 export const guide: PatternGuide = {
   origin:
     "배가 닻(anchor)을 내리면 그 근처에 머물듯, 처음 본 숫자 근처에서 판단한다는 뜻이에요. 1974년 아모스 트버스키(Amos Tversky)와 대니얼 카너먼이 소개했어요.",
+  example: {
+    commentary:
+      "할인 상품에 실제 판매된 정가 취소선과 할인율 배지(-50%)를 할인가 옆에 나란히 둬요. 정가가 기준점(앵커)이 되어 할인 폭을 한눈에 체감할 수 있고, 실제로 판매된 적 있는 가격만 기준으로 허용해요.",
+    sourceLabel: "Steamworks 공식 할인 규정",
+    sourceUrl: "https://partner.steamgames.com/doc/marketing/discounts",
+  },
   whenToUse: [
     "할인 전 가격, 비교 가격을 보여 줄 때",
     "요금제 순서를 정할 때",

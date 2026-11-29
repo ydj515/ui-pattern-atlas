@@ -3,6 +3,12 @@ import type { PatternGuide } from "@/entities/pattern/model/pattern";
 /** Detail-page guidance, loaded only when the entry's page opens. */
 export const guide: PatternGuide = {
   origin: "1984년 로버트 치알디니(Robert Cialdini)가 책 「설득의 심리학」에서 소개한 용어예요.",
+  example: {
+    commentary:
+      "실제 투숙객 평점과 후기, 신뢰도를 바탕으로 상위 숙소에 ‘게스트 선호’ 배지를 붙여 줘요. 처음 가는 지역의 숙소도 다른 여행자들의 검증된 경험을 보고 안심하고 고를 수 있어요.",
+    sourceLabel: "Airbnb 공식 고객센터",
+    sourceUrl: "https://www.airbnb.co.kr/help/article/3435",
+  },
   whenToUse: [
     "상품, 요금제 선택을 도울 때",
     "리뷰와 평점을 보여 줄 때",

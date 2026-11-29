@@ -4,6 +4,12 @@ import type { PatternGuide } from "@/entities/pattern/model/pattern";
 export const guide: PatternGuide = {
   origin:
     "1989년 이타마르 시몬슨(Itamar Simonson)의 연구로 알려진 개념이에요. 양 끝 사이의 중간 안이 무난한 타협(compromise)처럼 느껴진다는 뜻이에요.",
+  example: {
+    commentary:
+      "Tall과 Grande만 있을 때는 Grande가 가장 큰 옵션이지만, Venti가 더해지면 Grande가 가장 작은 것과 가장 큰 것 사이의 무난한 중간 선택지로 느껴져요.",
+    sourceLabel: "Starbucks 공식 메뉴",
+    sourceUrl: "https://www.starbucks.com/menu",
+  },
   whenToUse: ["같은 요금제가 비교 대상의 구성에 따라 어떻게 보이는지 확인할 때"],
   whenNotToUse: ["추천 표시 하나만 보고 요금제의 실제 선택 비율을 단정할 때"],
   alternatives: [

@@ -47,7 +47,7 @@ describe("English pages", () => {
       "Design styles",
       "UI comparisons",
     ]);
-    expect(screen.getByRole("button", { name: "confirmation" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Laws of UX" })).toBeInTheDocument();
     expect(screen.getByText("Thumbnails and demos show Korean UI copy.")).toBeInTheDocument();
     expect(screen.getByRole("link", { name: "All topics" })).toHaveAttribute("href", "/en/roadmap");
 

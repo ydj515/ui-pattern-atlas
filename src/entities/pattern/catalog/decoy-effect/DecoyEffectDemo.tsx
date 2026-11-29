@@ -21,6 +21,10 @@ export function DecoyEffectDemo() {
   const [selectedId, setSelectedId] = useState<string>();
   return (
     <div className="w-full max-w-md">
+      <div className="mb-2 flex items-center justify-between gap-2 text-[11px] text-slate-500">
+        <span className="font-semibold text-slate-800">이코노미스트</span>
+        <span>공식 동작을 바탕으로 재구성한 예시</span>
+      </div>
       <label className="mb-3 flex items-center gap-2 text-sm text-slate-800">
         <input
           type="checkbox"

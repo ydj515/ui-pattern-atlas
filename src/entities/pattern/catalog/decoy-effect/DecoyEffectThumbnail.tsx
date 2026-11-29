@@ -15,14 +15,17 @@ const SUBSCRIPTIONS = [
 export function DecoyEffectThumbnail() {
   return (
     <ThumbStage>
-      <p className="absolute top-[8px] left-[9px] text-slate-700">
-        <span>□</span>
-        <span className="thumb-anim thumb-price-picked absolute left-0 bg-white text-blue-700">
-          ✓
-        </span>{" "}
-        종이 전용 옵션 추가
-      </p>
-      <div className="absolute inset-x-[7px] top-[28px] grid grid-cols-3 items-stretch gap-1">
+      <div className="absolute top-[5px] right-[9px] left-[9px] flex items-center justify-between text-[5.5px] text-slate-500">
+        <span className="font-semibold text-slate-700">이코노미스트</span>
+        <span className="relative pl-[9px] text-slate-700">
+          <span className="absolute left-0">□</span>
+          <span className="thumb-anim thumb-price-picked absolute left-0 bg-white text-blue-700">
+            ✓
+          </span>
+          종이 전용 옵션 추가
+        </span>
+      </div>
+      <div className="absolute inset-x-[7px] top-[24px] grid grid-cols-3 items-stretch gap-1">
         {SUBSCRIPTIONS.map((plan) => (
           <div
             key={plan.id}

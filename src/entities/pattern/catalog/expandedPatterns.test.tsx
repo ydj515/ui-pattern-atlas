@@ -155,6 +155,14 @@ describe("new pattern demos", () => {
         <LeftDigitEffectDemo />
       </>,
     );
+    expect(screen.getByRole("radio", { name: "스타벅스 예시" })).toBeChecked();
+    expect(screen.getByText("이코노미스트")).toBeInTheDocument();
+    expect(screen.getByRole("radio", { name: "이케아 예시" })).toBeChecked();
+
+    const compareTabs = screen.getAllByRole("radio", { name: "원리 비교" });
+    await userEvent.click(compareTabs[0]!);
+    await userEvent.click(compareTabs[1]!);
+
     const addPremium = screen.getByRole("checkbox", { name: "상위 옵션 추가" });
     await userEvent.click(addPremium);
     const premium = screen.getByRole("radio", { name: /프리미엄/ });

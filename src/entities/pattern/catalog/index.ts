@@ -295,6 +295,15 @@ import { socialProofPattern } from "@/entities/pattern/catalog/social-proof/patt
 import { scarcityPattern } from "@/entities/pattern/catalog/scarcity/pattern";
 import { framingEffectPattern } from "@/entities/pattern/catalog/framing-effect/pattern";
 import { choiceOverloadPattern } from "@/entities/pattern/catalog/choice-overload/pattern";
+import { millersLawPattern } from "@/entities/pattern/catalog/millers-law/pattern";
+import { dohertyThresholdPattern } from "@/entities/pattern/catalog/doherty-threshold/pattern";
+import { teslersLawPattern } from "@/entities/pattern/catalog/teslers-law/pattern";
+import { aestheticUsabilityEffectPattern } from "@/entities/pattern/catalog/aesthetic-usability-effect/pattern";
+import { goalGradientEffectPattern } from "@/entities/pattern/catalog/goal-gradient-effect/pattern";
+import { variableRewardPattern } from "@/entities/pattern/catalog/variable-reward/pattern";
+import { ikeaEffectPattern } from "@/entities/pattern/catalog/ikea-effect/pattern";
+import { endowmentEffectPattern } from "@/entities/pattern/catalog/endowment-effect/pattern";
+import { sunkCostEffectPattern } from "@/entities/pattern/catalog/sunk-cost-effect/pattern";
 import { acidGraphicPattern } from "@/entities/pattern/catalog/acid-graphic/pattern";
 import { glitchPattern } from "@/entities/pattern/catalog/glitch/pattern";
 import { bauhausPattern } from "@/entities/pattern/catalog/bauhaus/pattern";
@@ -696,6 +705,15 @@ const UNORDERED_PATTERNS: readonly Pattern[] = [
   scarcityPattern,
   framingEffectPattern,
   choiceOverloadPattern,
+  millersLawPattern,
+  dohertyThresholdPattern,
+  teslersLawPattern,
+  aestheticUsabilityEffectPattern,
+  goalGradientEffectPattern,
+  variableRewardPattern,
+  ikeaEffectPattern,
+  endowmentEffectPattern,
+  sunkCostEffectPattern,
   acidGraphicPattern,
   glitchPattern,
   bauhausPattern,

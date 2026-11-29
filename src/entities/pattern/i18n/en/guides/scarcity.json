@@ -1,4 +1,9 @@
 {
+  "example": {
+    "commentary": "When only a few rooms remain for selected dates, showing the live remaining room count helps travelers plan without missing availability.",
+    "sourceLabel": "Booking.com About",
+    "sourceUrl": "https://www.booking.com/content/about.html"
+  },
   "whenToUse": [
     "You announce things that are really limited, such as seats or stock.",
     "Applications with a deadline.",

@@ -4,6 +4,12 @@ import type { PatternGuide } from "@/entities/pattern/model/pattern";
 export const guide: PatternGuide = {
   origin:
     "같은 내용을 어떤 틀(frame)에 담느냐에 따라 선택이 달라진다는 뜻으로, 1981년 아모스 트버스키와 대니얼 카너먼의 연구로 알려졌어요.",
+  example: {
+    commentary:
+      "연간 일시불 금액만 적는 대신 월 환산 금액과 ‘20% 절약’ 프레임을 함께 보여 줘요. 같은 요금제도 월 단위 절감액으로 표현하면 부담이 덜하고 혜택이 또렷하게 느껴져요.",
+    sourceLabel: "Notion 공식 요금제",
+    sourceUrl: "https://www.notion.com/pricing",
+  },
   whenToUse: [
     "수치, 확률, 성분을 알릴 때",
     "같은 정보를 어떻게 말할지 정할 때",

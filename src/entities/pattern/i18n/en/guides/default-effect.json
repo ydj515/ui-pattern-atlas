@@ -1,4 +1,9 @@
 {
+  "example": {
+    "commentary": "iOS turns on Optimized Battery Charging by default to slow battery aging. Because most people keep preset options, setting a user-beneficial option on by default while keeping the switch easy to toggle helps them automatically.",
+    "sourceLabel": "Apple Support",
+    "sourceUrl": "https://support.apple.com/en-us/108055"
+  },
   "whenToUse": [
     "You set the default selection for settings, amounts, or plans.",
     "You review privacy defaults.",

@@ -1,5 +1,10 @@
 {
   "origin": "A term introduced by Robert Cialdini in his 1984 book Influence: The Psychology of Persuasion.",
+  "example": {
+    "commentary": "Guest Favorites highlights top-rated listings based on real ratings, reviews, and reliability data so travelers can book unfamiliar places with confidence.",
+    "sourceLabel": "Airbnb Help Center",
+    "sourceUrl": "https://www.airbnb.com/help/article/3435"
+  },
   "whenToUse": [
     "Helping people choose products or plans.",
     "Showing reviews and ratings.",

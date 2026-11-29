@@ -64,7 +64,14 @@ const ko = {
   },
   catalog: {
     suggestionsLabel: "예:",
-    suggestions: ["확인 창", "알림", "로딩", "토글", "바텀시트"] as readonly string[],
+    suggestions: [
+      "UX 법칙",
+      "다크 패턴",
+      "AI",
+      "넷플릭스",
+      "고정 헤더",
+      "바텀시트",
+    ] as readonly string[],
     status: (total: number, demos: number) => `${total}개 항목 · 데모 ${demos}개`,
     emptyCategory: "이 카테고리에는 아직 패턴이 없어요",
     tryOtherWords: "다른 이름이나 생김새로 찾아보세요.",
@@ -216,7 +223,7 @@ const en: Messages = {
   },
   catalog: {
     suggestionsLabel: "Try",
-    suggestions: ["confirmation", "notification", "loading", "toggle", "bottom sheet"],
+    suggestions: ["Laws of UX", "dark pattern", "AI", "Netflix", "sticky header", "bottom sheet"],
     status: (total: number, demos: number) =>
       `${count(total, "item", "items")} · ${count(demos, "demo", "demos")}`,
     emptyCategory: "No patterns in this category yet",

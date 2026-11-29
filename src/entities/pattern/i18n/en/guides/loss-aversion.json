@@ -1,5 +1,10 @@
 {
   "origin": "A concept from prospect theory, published by Daniel Kahneman and Amos Tversky in 1979.",
+  "example": {
+    "commentary": "Before ending a membership, the flow summarizes the free delivery and streaming benefits the member would lose. Framing what is about to disappear weighs more heavily than introducing a new perk.",
+    "sourceLabel": "Amazon Prime Help",
+    "sourceUrl": "https://www.amazon.com/gp/help/customer/display.html?nodeId=GTJQ7QZY7QL2HK4Y"
+  },
   "whenToUse": [
     "You set the tone of benefit wording.",
     "You report real losses, such as a warning that unsaved work will be lost.",

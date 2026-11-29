@@ -1883,47 +1883,83 @@
   "loss-aversion": {
     "summary": "Losses weigh more than gains of the same size.",
     "description": "Loss aversion is the tendency to feel a loss more strongly than a gain of the same size. Talk of losing works strongly, so use it to inform, not to stir up anxiety and push a decision.",
-    "aliases": ["prospect theory", "loss avoidance"]
+    "aliases": ["Amazon Prime", "prospect theory", "loss avoidance"],
+    "example": {
+      "service": "Amazon Prime",
+      "title": "Summarizing lost perks before cancel"
+    }
   },
   "default-effect": {
     "summary": "The tendency to keep the preset option.",
     "description": "People tend to keep preset values instead of changing them. A default is a decision made on their behalf, so make it the value that benefits them and is easy to undo.",
-    "aliases": ["status quo bias", "default bias", "defaults"]
+    "aliases": ["Apple", "iOS", "status quo bias", "default bias", "defaults"],
+    "example": {
+      "service": "Apple iOS",
+      "title": "Optimized Battery Charging on by default"
+    }
   },
   "social-proof": {
     "summary": "Using what others do or think as a basis for judgment.",
     "description": "Social proof is the tendency to decide by looking at what others chose when unsure. Real data such as purchase or review counts helps people decide; made-up numbers turn it into a dark pattern.",
-    "aliases": ["bandwagon effect", "herd behavior"]
+    "aliases": ["Airbnb", "bandwagon effect", "herd behavior"],
+    "example": {
+      "service": "Airbnb",
+      "title": "Guest Favorite badge with rating and reviews"
+    }
   },
   "scarcity": {
     "summary": "Limits on quantity or time affect choices.",
     "description": "Scarcity is the tendency to value things more and decide faster when quantity or time is limited. Calmly stating a real limit helps people not miss out; a made-up limit becomes fake scarcity.",
-    "aliases": ["scarcity principle", "limited availability"]
+    "aliases": ["Booking.com", "scarcity principle", "limited availability"],
+    "example": {
+      "service": "Booking.com",
+      "title": "Showing real remaining rooms"
+    }
   },
   "framing-effect": {
     "summary": "The same information is judged differently depending on how it's put.",
     "description": "The framing effect says the same fact is received differently in a positive frame (80% fat-free) and a negative one (20% fat). For important decisions, show both frames or state the numbers plainly.",
-    "aliases": ["framing", "positive vs negative framing"]
+    "aliases": ["Notion", "framing", "positive vs negative framing"],
+    "example": {
+      "service": "Notion",
+      "title": "Annual billing 20% savings toggle"
+    }
   },
   "compromise-effect": {
     "summary": "The middle option feels reasonable depending on the lineup.",
     "description": "When the top and bottom of price and benefits change, the same plan can look like the middle option. Adding a higher plan or turning on the recommended mark lets you see separately what the lineup implies and what the label stresses.",
-    "aliases": ["middle option", "middle plan", "extremeness aversion"]
+    "aliases": ["Starbucks", "middle option", "middle plan", "extremeness aversion"],
+    "example": {
+      "service": "Starbucks",
+      "title": "Tall, Grande, and Venti three-size menu"
+    }
   },
   "decoy-effect": {
     "summary": "Adding an inferior alternative can change relative preference.",
     "description": "An option can look better when it beats an alternative with the same price and fewer benefits. In a subscription, add the comparison option and check the effect of the lineup yourself.",
-    "aliases": ["attraction effect", "asymmetric dominance"]
+    "aliases": ["The Economist", "attraction effect", "asymmetric dominance"],
+    "example": {
+      "service": "The Economist",
+      "title": "Digital, print, and print+digital lineup"
+    }
   },
   "left-digit-effect": {
     "summary": "The same difference feels larger when the leading digit changes.",
     "description": "Going from 5,800 to 5,900 won and from 5,900 to 6,000 won are both a 100 won difference. Compare price pairs where only the first digit changes.",
-    "aliases": ["charm pricing", "left-digit bias", "price ending"]
+    "aliases": ["IKEA", "charm pricing", "left-digit bias", "price ending"],
+    "example": {
+      "service": "IKEA",
+      "title": "9,900 won price tags instead of 10,000 won"
+    }
   },
   "anchoring": {
     "summary": "The first number seen becomes the reference for later judgments.",
     "description": "Anchoring says the first number presented acts like an anchor and shapes later judgments. Showing the list price first makes the sale price feel cheaper, so use only a price that something actually sold at as the reference.",
-    "aliases": ["anchoring bias", "reference price", "anchor"]
+    "aliases": ["Steam", "anchoring bias", "reference price", "anchor"],
+    "example": {
+      "service": "Steam",
+      "title": "Base price strikethrough with discount badge"
+    }
   },
   "hamburger": {
     "summary": "Three horizontal lines that open a menu.",
@@ -2034,5 +2070,86 @@
     "summary": "Checking progress through each step and where people drop off.",
     "description": "Funnel analysis counts how many people remain at each defined step, such as from viewing a product to completing payment. Comparing the rates of moving to the next step shows where most people leave, and splitting by device or source can move that point.",
     "aliases": ["conversion funnel", "drop-off analysis", "funnel"]
+  },
+  "millers-law": {
+    "summary": "Working memory holds roughly 7±2 chunks at once.",
+    "description": "Long strings of digits or options overload short-term memory. Grouping items into small meaningful chunks—such as four-digit card blocks—makes them far easier to read and verify.",
+    "aliases": ["Stripe", "chunking", "7 plus minus 2", "millers law"],
+    "example": {
+      "service": "Stripe",
+      "title": "Grouping card numbers into 4-digit chunks"
+    }
+  },
+  "doherty-threshold": {
+    "summary": "Responses under 400ms keep focus unbroken.",
+    "description": "Productivity rises sharply when an interface responds within 400ms. Optimistic updates and immediate feedback prevent users from losing flow while background requests finish.",
+    "aliases": ["Slack", "400ms", "response time", "perceived speed"],
+    "example": {
+      "service": "Slack",
+      "title": "Showing sent messages immediately in channel"
+    }
+  },
+  "teslers-law": {
+    "summary": "Irreducible complexity should be absorbed by the system.",
+    "description": "Every product carries an inherent amount of complexity. Handling details such as current location or formatting automatically shifts that burden off the user.",
+    "aliases": ["Uber", "conservation of complexity", "teslers law"],
+    "example": {
+      "service": "Uber",
+      "title": "Auto-detecting pickup so riders enter destination only"
+    }
+  },
+  "aesthetic-usability-effect": {
+    "summary": "Well-crafted interfaces feel easier to use.",
+    "description": "Users perceive visually tidy layouts with clear spacing and hierarchy as more usable and trustworthy, though visual polish never replaces fixing real usability flaws.",
+    "aliases": ["Canva", "visual polish", "aesthetic usability"],
+    "example": {
+      "service": "Canva",
+      "title": "Clean spacing and hierarchy on template cards"
+    }
+  },
+  "goal-gradient-effect": {
+    "summary": "Effort accelerates as a goal draws closer.",
+    "description": "People move faster toward a target when the remaining distance is small and visible. Showing progress completed alongside what remains motivates follow-through.",
+    "aliases": ["Nike Run Club", "goal gradient", "stamp card", "progress motivation"],
+    "example": {
+      "service": "Nike Run Club",
+      "title": "Showing remaining distance to weekly goal"
+    }
+  },
+  "variable-reward": {
+    "summary": "Unpredictable rewards encourage repeated discovery.",
+    "description": "Not knowing what fresh item comes next heightens anticipation and exploration. Pair discovery feeds with natural stopping points so browsing stays healthy.",
+    "aliases": ["TikTok", "variable ratio", "unpredictable reward"],
+    "example": {
+      "service": "TikTok",
+      "title": "Discovery feed with varied recommendations"
+    }
+  },
+  "ikea-effect": {
+    "summary": "People value what they help shape.",
+    "description": "Even a couple of lightweight customization choices create ownership and attachment compared with an identical fixed screen.",
+    "aliases": ["Figma", "co-creation", "customization bias", "ikea effect"],
+    "example": {
+      "service": "Figma",
+      "title": "Customizing color and radius on a starter component"
+    }
+  },
+  "endowment-effect": {
+    "summary": "People value things more once they feel like theirs.",
+    "description": "Once personal files, notes, or preferences live inside a workspace, users value it more strongly than an empty trial—provided data export remains open.",
+    "aliases": ["Dropbox", "ownership bias", "endowment effect"],
+    "example": {
+      "service": "Dropbox",
+      "title": "Growing attachment as personal files fill free storage"
+    }
+  },
+  "sunk-cost-effect": {
+    "summary": "Visible past effort encourages continuing a habit.",
+    "description": "Seeing accumulated days or activity squares makes people want to keep their streak going. Combine streaks with forgiving break options to avoid anxiety.",
+    "aliases": ["GitHub", "sunk cost fallacy", "contribution graph", "streak"],
+    "example": {
+      "service": "GitHub",
+      "title": "Continuing a daily contribution graph streak"
+    }
   }
 }

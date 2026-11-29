@@ -1,5 +1,10 @@
 {
   "origin": "Like a ship that stays near where it drops anchor, people judge near the first number they see. Amos Tversky and Daniel Kahneman introduced it in 1974.",
+  "example": {
+    "commentary": "Showing the real base price struck through beside the discount badge (-50%) sets an immediate reference point so buyers can gauge the markdown, backed by rules requiring real prior selling prices.",
+    "sourceLabel": "Steamworks Discounting Docs",
+    "sourceUrl": "https://partner.steamgames.com/doc/marketing/discounts"
+  },
   "whenToUse": [
     "You show the price before discount or a comparison price.",
     "You set the order of plans.",

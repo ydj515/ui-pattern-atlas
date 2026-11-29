@@ -2,6 +2,12 @@ import type { PatternGuide } from "@/entities/pattern/model/pattern";
 
 /** Detail-page guidance, loaded only when the entry's page opens. */
 export const guide: PatternGuide = {
+  example: {
+    commentary:
+      "매장과 온라인 가격표에서 10,000원·20,000원 대신 9,900원·19,900원처럼 앞자리 숫자를 한 단계 낮춰 표기해요. 실제 차이는 100원뿐이지만 맨 앞 숫자가 달라 체감 가격대가 한 단계 낮게 읽혀요.",
+    sourceLabel: "IKEA 공식 온라인 스토어",
+    sourceUrl: "https://www.ikea.com/kr/ko/",
+  },
   whenToUse: ["표시 숫자가 가격 지각에 주는 영향을 설명할 때"],
   whenNotToUse: ["표시 방식 때문에 실제 가격이나 차액을 확인하기 어렵게 만들 때"],
   alternatives: [

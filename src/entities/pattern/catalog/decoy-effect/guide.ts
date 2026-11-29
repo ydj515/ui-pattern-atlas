@@ -4,6 +4,12 @@ import type { PatternGuide } from "@/entities/pattern/model/pattern";
 export const guide: PatternGuide = {
   origin:
     "미끼(decoy) 선택지를 하나 더 두면 다른 선택지가 돋보인다는 뜻이에요. 1982년 조엘 후버(Joel Huber) 등의 연구로 알려졌고, 비대칭 지배 효과라고도 해요.",
+  example: {
+    commentary:
+      "이코노미스트 구독 가격표에서 ‘종이+디지털’과 같은 가격의 ‘종이 전용’ 옵션을 추가하면, 같은 돈에 온라인 기사까지 받는 묶음 구독이 훨씬 유리해 보여요. 댄 애리얼리의 실험으로 널리 알려진 대표 사례예요.",
+    sourceLabel: "The Economist 구독 안내",
+    sourceUrl: "https://myaccount.economist.com/s/subscribe",
+  },
   whenToUse: ["선택지를 더했을 때 기존 옵션의 상대적 매력이 어떻게 달라 보이는지 설명할 때"],
   whenNotToUse: ["구매자가 이용할 수 없는 허위 옵션을 노출하거나 특정 요금제를 고르도록 오도할 때"],
   alternatives: [
