@@ -1884,31 +1884,31 @@
     }
   },
   "repeatable-fields": {
-    "summary": "Add or remove a group of related fields as a single row.",
-    "description": "Add or remove a group of related fields as a single row. The number of identically structured line items is unknown."
+    "summary": "Adding and removing a group of fields entered together, one row at a time.",
+    "description": "Repeatable fields group the inputs that belong together, such as an item and its quantity, into one row that people add or remove as often as needed. Adding a row moves focus to its first field; removing one moves focus to the row that takes its place."
   },
   "column-mapping": {
-    "summary": "Match source columns to destination fields and preview the resulting values.",
-    "description": "Match source columns to destination fields and preview the resulting values. Source files use different names or column orders."
+    "summary": "Connecting an uploaded file's columns to your fields, checked against the first row.",
+    "description": "Column mapping lets people connect each column of an imported CSV or spreadsheet to the field the service expects. Column names can differ; a person picks the pairs and checks them against the first row's real values before importing."
   },
   "rule-builder": {
-    "summary": "Combine criteria with all or any matching and see the audience size change.",
-    "description": "Combine criteria with all or any matching and see the audience size change. People need either the intersection or the union of selected conditions."
+    "summary": "Adding conditions and switching between all and any to define an audience.",
+    "description": "A rule builder combines several conditions into one set and lets people choose how they combine: match all (intersection) or match any (union). The audience size is recalculated on every change, so the difference shows right away."
   },
   "overflow-tabs": {
-    "summary": "Move excess tabs into a picker while preserving the selected view.",
-    "description": "Move excess tabs into a picker while preserving the selected view. Leading destinations must remain visible as a panel narrows."
+    "summary": "Moving trailing tabs into a More button when space runs out.",
+    "description": "Overflow tabs keep as many leading tabs as fit in the row and move the rest into a More button. When people pick a tab from it, the button takes that tab's name and selected underline, so they never lose track of where they are."
   },
   "chart-brushing": {
-    "summary": "Drag across a chart to highlight an interval and filter its linked transaction list.",
-    "description": "Drag across a chart to highlight an interval and filter its linked transaction list. Choose an interval from a distribution to inspect its records."
+    "summary": "Dragging across a chart to narrow a linked list to that interval.",
+    "description": "Chart brushing lets people drag across a chart to select a continuous interval. The interval is highlighted, and the list and totals that show the same data narrow to that period, so people pick a range by the shape of the graph."
   },
   "image-hotspots": {
-    "summary": "Select a marked location on an image to read about that part.",
-    "description": "Select a marked location on an image to read about that part. Readers need to associate a description with a physical part."
+    "summary": "Pressing a marker on an image to open a note about that part.",
+    "description": "Image hotspots place markers on the parts of a photo or drawing worth explaining. Pressing a marker opens a short note beside it; pressing another swaps the note, so people learn where each part is along with what it does."
   },
   "scroll-shadows": {
-    "summary": "Show an edge shadow wherever more content is available by scrolling.",
-    "description": "Show an edge shadow wherever more content is available by scrolling. A compact panel needs to indicate where additional content remains."
+    "summary": "Shading only the edges where more content is waiting.",
+    "description": "Scroll shadows shade the top or bottom edge of a fixed-height scroll area wherever content is hidden. At the start only the bottom is shaded, halfway both edges are, and at the end only the top remains, pointing to where there is more to read."
   }
 }

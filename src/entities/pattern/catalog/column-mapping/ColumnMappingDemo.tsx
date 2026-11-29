@@ -1,17 +1,31 @@
 import { ColumnMapping } from "@/shared/ui/patterns/column-mapping/ColumnMapping";
+
+const COLUMNS = [
+  { name: "이름", sample: "김서연" },
+  { name: "연락처", sample: "010-2481-3579" },
+  { name: "가입일", sample: "2026-03-14" },
+] as const;
+
+const FIELDS = [
+  { id: "name", label: "고객 이름" },
+  { id: "phone", label: "휴대전화 번호" },
+] as const;
+
 export function ColumnMappingDemo() {
   return (
-    <section className="w-full max-w-sm space-y-3 rounded-2xl border border-slate-200 bg-white p-4 text-sm text-slate-900 shadow-sm">
-      <h3 className="border-b border-slate-100 pb-2 text-base font-bold tracking-tight">
-        고객.csv
-      </h3>
+    <section className="w-full max-w-sm space-y-3 rounded-xl border border-slate-200 bg-white p-4">
+      <header className="flex items-baseline justify-between">
+        <h3 className="text-base font-semibold text-slate-900">고객.csv</h3>
+        <p className="text-xs text-slate-500">열 3개 · 248행</p>
+      </header>
       <ColumnMapping
-        headers={["이름", "연락처"]}
-        sample={["김민지", "010-0000-0000"]}
-        extraSamples={[["박지우", "010-0000-0001"]]}
-        field="휴대전화 번호"
-        placeholder="원본 열 선택"
-        preview="미리보기"
+        columns={COLUMNS}
+        fields={FIELDS}
+        initialMapping={{ name: "이름" }}
+        placeholder="열 선택"
+        previewLabel="첫 행 미리보기"
+        unmappedLabel="연결 안 됨"
+        progressLabel={(mapped, total) => `${total}개 중 ${mapped}개 연결`}
       />
     </section>
   );

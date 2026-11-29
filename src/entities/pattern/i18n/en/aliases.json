@@ -610,11 +610,45 @@
   "ikea-effect": ["Figma", "co-creation", "customization bias", "ikea effect"],
   "endowment-effect": ["Dropbox", "ownership bias", "endowment effect"],
   "sunk-cost-effect": ["GitHub", "sunk cost fallacy", "contribution graph", "streak"],
-  "repeatable-fields": ["quote line items", "repeatable fields"],
-  "column-mapping": ["import field matching", "column mapping"],
-  "rule-builder": ["query builder", "rule builder"],
-  "overflow-tabs": ["responsive priority navigation", "overflow tabs"],
-  "chart-brushing": ["brush selection", "chart brushing"],
-  "image-hotspots": ["interactive image markers", "image hotspots"],
-  "scroll-shadows": ["overflow shadow", "scroll shadows"]
+  "repeatable-fields": [
+    "repeater",
+    "dynamic form fields",
+    "line items",
+    "field array",
+    "add another row"
+  ],
+  "column-mapping": [
+    "field mapping",
+    "import mapping",
+    "CSV import",
+    "spreadsheet import",
+    "match columns to fields"
+  ],
+  "rule-builder": [
+    "query builder",
+    "segment builder",
+    "condition builder",
+    "audience builder",
+    "AND OR conditions"
+  ],
+  "overflow-tabs": [
+    "priority plus navigation",
+    "priority+ tabs",
+    "responsive tabs",
+    "more tab",
+    "collapse tabs into a menu"
+  ],
+  "chart-brushing": [
+    "brushing",
+    "brush selection",
+    "linked brushing",
+    "drag to select a date range on a chart"
+  ],
+  "image-hotspots": ["hotspots", "image markers", "annotated image", "interactive product photo"],
+  "scroll-shadows": [
+    "scroll shadow",
+    "overflow shadow",
+    "scroll affordance",
+    "edge shadow on a scroll box"
+  ]
 }

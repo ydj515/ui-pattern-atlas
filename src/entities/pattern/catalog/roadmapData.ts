@@ -102,7 +102,7 @@ export const ROADMAP_DATA: readonly RoadmapTopic[] = [
       {
         nameKo: "이미지 핫스팟",
         name: "Image Hotspots",
-        description: "이미지의 특정 위치를 선택해 그 부분에 대한 설명을 읽습니다.",
+        description: "이미지 위 표시를 눌러 그 부분의 설명 열기",
         priority: "완료",
         group: "",
       },
@@ -293,7 +293,7 @@ export const ROADMAP_DATA: readonly RoadmapTopic[] = [
       {
         nameKo: "차트 구간 선택",
         name: "Chart Brushing",
-        description: "차트에서 연속 구간을 드래그해 강조하고 같은 기간의 거래 목록을 표시합니다.",
+        description: "차트를 드래그해 고른 구간으로 연결된 목록 좁히기",
         priority: "완료",
         group: "",
       },
@@ -766,7 +766,7 @@ export const ROADMAP_DATA: readonly RoadmapTopic[] = [
       {
         nameKo: "스크롤 그림자",
         name: "Scroll Shadows",
-        description: "스크롤할 내용이 남은 가장자리에만 그림자를 표시합니다.",
+        description: "더 읽을 내용이 남은 쪽 가장자리에만 그림자 표시",
         priority: "완료",
         group: "",
       },
@@ -907,7 +907,7 @@ export const ROADMAP_DATA: readonly RoadmapTopic[] = [
       {
         nameKo: "넘치는 탭 접기",
         name: "Overflow Tabs",
-        description: "공간이 부족하면 뒤쪽 탭을 더 보기로 옮기고 선택한 화면을 유지합니다.",
+        description: "자리가 모자라면 뒤쪽 탭을 더 보기로 옮기기",
         priority: "완료",
         group: "",
       },
@@ -1205,7 +1205,7 @@ export const ROADMAP_DATA: readonly RoadmapTopic[] = [
       {
         nameKo: "CSV 열 매핑",
         name: "Column Mapping",
-        description: "원본 열을 대상 필드에 연결하고 실제 예시 값으로 연결 결과를 확인합니다.",
+        description: "업로드한 파일의 열을 서비스 필드에 연결하고 첫 행으로 확인",
         priority: "완료",
         group: "",
       },
@@ -1481,7 +1481,7 @@ export const ROADMAP_DATA: readonly RoadmapTopic[] = [
       {
         nameKo: "반복 입력 그룹",
         name: "Repeatable Fields",
-        description: "품명과 수량처럼 함께 입력하는 필드를 한 행씩 추가하거나 삭제합니다.",
+        description: "함께 입력하는 필드 묶음을 한 행씩 추가하고 지우기",
         priority: "완료",
         group: "",
       },
@@ -2132,7 +2132,7 @@ export const ROADMAP_DATA: readonly RoadmapTopic[] = [
       {
         nameKo: "조건 빌더",
         name: "Rule Builder",
-        description: "조건을 선택하고 모두 또는 하나 이상을 만족하는 결과를 계산합니다.",
+        description: "조건을 더하고 모두 충족·하나 이상 충족을 바꿔 대상을 정의",
         priority: "완료",
         group: "",
       },

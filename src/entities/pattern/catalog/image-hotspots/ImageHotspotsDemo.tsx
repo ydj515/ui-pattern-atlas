@@ -1,37 +1,47 @@
 import { ImageHotspots } from "@/shared/ui/patterns/image-hotspots/ImageHotspots";
+
+const HOTSPOTS = [
+  {
+    id: "dial",
+    label: "다이얼",
+    description: "돌려서 자동, 인물, 야경 같은 촬영 모드를 바꿔요.",
+    x: 27.5,
+    y: 22,
+  },
+  {
+    id: "lens",
+    label: "렌즈",
+    description: "35mm 단렌즈, 조리개 f/2. 어두운 실내에서도 밝게 찍혀요.",
+    x: 70,
+    y: 57,
+  },
+] as const;
+
+function CameraPicture() {
+  return (
+    <svg viewBox="0 30 320 190" role="img" aria-label="정면에서 본 카메라" className="block w-full">
+      <rect x="120" y="58" width="80" height="30" rx="6" className="fill-slate-700" />
+      <rect x="70" y="62" width="36" height="20" rx="4" className="fill-slate-500" />
+      {[76, 82, 88, 94, 100].map((ridge) => (
+        <line key={ridge} x1={ridge} x2={ridge} y1="64" y2="80" className="stroke-slate-400" />
+      ))}
+      <rect x="220" y="66" width="24" height="16" rx="3" className="fill-slate-600" />
+      <circle cx="232" cy="66" r="8" className="fill-slate-400" />
+      <rect x="50" y="80" width="220" height="120" rx="16" className="fill-slate-800" />
+      <rect x="50" y="80" width="34" height="120" rx="14" className="fill-slate-700" />
+      <circle cx="160" cy="140" r="52" className="fill-slate-600" />
+      <circle cx="160" cy="140" r="42" className="fill-slate-900" />
+      <circle cx="160" cy="140" r="27" className="fill-sky-950" />
+      <circle cx="150" cy="128" r="7" className="fill-white/30" />
+    </svg>
+  );
+}
+
 export function ImageHotspotsDemo() {
   return (
-    <section className="w-full max-w-xs space-y-3 rounded-2xl border border-slate-200 bg-white p-4 text-sm text-slate-900 shadow-sm">
-      <h3 className="border-b border-slate-100 pb-2 text-base font-bold tracking-tight">
-        카메라 살펴보기
-      </h3>
-      <ImageHotspots
-        image={
-          <svg
-            aria-label="카메라 정면"
-            role="img"
-            className="w-full bg-stone-100"
-            viewBox="0 0 240 110"
-          >
-            <ellipse cx="121" cy="100" rx="83" ry="4" fill="#d6d3d1" />
-            <rect x="28" y="28" width="184" height="72" rx="9" fill="#334155" />
-            <rect x="42" y="19" width="36" height="12" rx="3" fill="#475569" />
-            <path d="M96 30l9-16h32l9 16" fill="#334155" />
-            <path d="M29 43h181v6H29z" fill="#64748b" />
-            <rect x="169" y="34" width="27" height="12" rx="3" fill="#94a3b8" />
-            <circle cx="121" cy="64" r="33" fill="#0f172a" />
-            <circle cx="121" cy="64" r="29" fill="#94a3b8" />
-            <circle cx="121" cy="64" r="22" fill="#0f172a" />
-            <circle cx="121" cy="64" r="15" fill="#164e63" />
-            <circle cx="121" cy="64" r="9" fill="#0f172a" />
-            <circle cx="115" cy="59" r="4" fill="#a5f3fc" />
-          </svg>
-        }
-        points={[
-          { x: 57, y: 64, label: "렌즈", detail: "렌즈 · 초점 거리 35mm" },
-          { x: 25, y: 23, label: "다이얼", detail: "다이얼 · 촬영 모드 선택" },
-        ]}
-      />
+    <section className="w-full max-w-sm space-y-3 rounded-xl border border-slate-200 bg-white p-4">
+      <h3 className="text-base font-semibold text-slate-900">카메라 살펴보기</h3>
+      <ImageHotspots image={<CameraPicture />} hotspots={HOTSPOTS} closeLabel="설명 닫기" />
     </section>
   );
 }

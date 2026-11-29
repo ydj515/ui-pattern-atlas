@@ -1,26 +1,29 @@
 import { ScrollShadows } from "@/shared/ui/patterns/scroll-shadows/ScrollShadows";
+
+const NOTICES = [
+  { date: "11월 24일", title: "연말 휴무 일정 안내" },
+  { date: "11월 25일", title: "사내 카페 메뉴 변경" },
+  { date: "11월 26일", title: "보안 교육 신청 마감" },
+  { date: "11월 27일", title: "주차장 도색 공사" },
+  { date: "11월 27일", title: "복지 포인트 지급" },
+  { date: "11월 28일", title: "엘리베이터 점검" },
+  { date: "11월 28일", title: "송년회 장소 투표" },
+  { date: "11월 29일", title: "새 회의실 예약 방법" },
+] as const;
+
 export function ScrollShadowsDemo() {
   return (
-    <section className="w-full max-w-xs space-y-3 rounded-2xl border border-slate-200 bg-white p-4 text-sm text-slate-900 shadow-sm">
-      <h3 className="border-b border-slate-100 pb-2 text-base font-bold tracking-tight">
-        회의 안건
-      </h3>
-      <ScrollShadows label="회의 안건">
-        <ol>
-          {["진행 상황", "일정 확인", "예산 검토", "채용 계획", "고객 의견", "다음 회의"].map(
-            (item, index) => (
-              <li
-                className="flex items-center gap-3 border-b border-slate-100 px-3 py-3 last:border-0"
-                key={item}
-              >
-                <time className="font-mono text-xs tabular-nums text-slate-500">
-                  {["09:00", "09:10", "09:20", "09:35", "09:45", "09:55"][index]}
-                </time>
-                {item}
-              </li>
-            ),
-          )}
-        </ol>
+    <section className="w-full max-w-xs space-y-2">
+      <h3 className="text-base font-semibold text-slate-900">이번 주 공지</h3>
+      <ScrollShadows label="이번 주 공지" heightClass="h-44">
+        <ul className="divide-y divide-slate-100">
+          {NOTICES.map((notice) => (
+            <li key={notice.title} className="flex justify-between gap-3 px-4 py-3 text-sm">
+              <span className="text-slate-800">{notice.title}</span>
+              <span className="shrink-0 text-slate-400">{notice.date}</span>
+            </li>
+          ))}
+        </ul>
       </ScrollShadows>
     </section>
   );

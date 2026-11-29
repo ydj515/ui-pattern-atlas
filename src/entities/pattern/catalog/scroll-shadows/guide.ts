@@ -1,9 +1,38 @@
 import type { PatternGuide } from "@/entities/pattern/model/pattern";
+
+/** Detail-page guidance, loaded only when the entry's page opens. */
 export const guide: PatternGuide = {
-  whenToUse: ["작은 패널 안에서 어느 방향으로 더 읽을 수 있는지 알릴 때"],
-  whenNotToUse: ["전체 내용이 화면에 들어올 때"],
-  alternatives: [
-    { name: "가로 스크롤", slug: "horizontal-scroll", reason: "카드 목록을 좌우로 탐색할 때" },
+  whenToUse: [
+    "모달, 사이드 패널, 카드처럼 높이가 고정된 상자 안에서 목록이 스크롤될 때",
+    "스크롤 막대가 숨겨지는 환경(macOS, 모바일)에서 내용이 더 있다는 걸 알려야 할 때",
+    "위아래 어느 쪽에 내용이 남았는지 방향까지 알려 주고 싶을 때",
   ],
-  accessibility: ["스크롤 영역에 이름과 키보드 포커스를 제공하고 기본 스크롤을 유지합니다."],
+  whenNotToUse: [
+    "페이지 전체가 스크롤되는 경우일 때(브라우저 스크롤과 스크롤 진행 바로 충분)",
+    "목록이 짧아 대부분 한 화면에 들어갈 때(그림자 대신 높이를 내용에 맞춤)",
+    "몇 개만 미리 보여 주고 나머지를 펼치는 편이 나을 때(더 보기 사용)",
+  ],
+  alternatives: [
+    {
+      name: "스크롤 진행 바",
+      slug: "scroll-progress",
+      reason: "긴 글에서 얼마나 읽었는지 비율로 보여 줄 때",
+    },
+    {
+      name: "가로 스크롤",
+      slug: "horizontal-scroll",
+      reason: "카드를 옆으로 넘기며 탐색하게 할 때",
+    },
+    {
+      name: "더 보기 접기",
+      slug: "read-more",
+      reason: "스크롤 상자 대신 일부만 보여 주고 펼치게 할 때",
+    },
+  ],
+  accessibility: [
+    '스크롤 상자에 role="region"과 접근 가능한 이름, tabIndex=0을 주어 키보드로 포커스해 화살표 키로 스크롤할 수 있게 합니다.',
+    "그림자는 장식이므로 aria-hidden으로 숨기고 pointer-events를 꺼서 아래 내용을 누르는 데 방해하지 않게 합니다.",
+    "그림자만으로 정보를 전달하지 말고, 잘린 행이 보이도록 높이를 정해 내용이 이어진다는 단서를 함께 둡니다.",
+    "prefers-reduced-motion 환경에서는 그림자 전환 애니메이션을 끄거나 짧게 합니다.",
+  ],
 };
