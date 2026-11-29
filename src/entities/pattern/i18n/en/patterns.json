@@ -1075,6 +1075,26 @@
     "summary": "Work in progress and finished steps, in order.",
     "description": "Agent steps show what an agent is doing as ordered steps. Finished steps have a check and a one-line result, the current step a spinner, and the rest are dimmed, so people can see how far it has come."
   },
+  "tool-approval": {
+    "summary": "Reviewing and approving an agent's external action before it runs.",
+    "description": "Tool approval pauses an AI agent before side-effecting calls such as sending mail or modifying files, summarizing the action and target so the user can explicitly approve or reject it."
+  },
+  "canvas-split-view": {
+    "summary": "Editing an AI-generated document side by side with the chat.",
+    "description": "Canvas split view pairs the conversation on one side with an editable document or code canvas on the other, letting users request revisions and edit directly without losing chat context."
+  },
+  "inline-ai": {
+    "summary": "Invoking AI commands right inside an editor without leaving the text.",
+    "description": "Inline AI lets users trigger commands like polish or summarize directly inside a writing surface, previewing the suggestion in place before applying or canceling it."
+  },
+  "voice-mode": {
+    "summary": "Hands-free AI voice conversation with live state and captions.",
+    "description": "Voice mode focuses the interface on spoken interaction, clearly separating listening, thinking, and speaking states with waveform visuals, live captions, and a prominent stop control."
+  },
+  "context-pills": {
+    "summary": "Inspecting and pruning the files and memories an AI references.",
+    "description": "Context pills surface the documents, rules, and saved memories currently attached to an AI prompt as removable chips so users can control what shapes the response."
+  },
   "pricing-plan-comparison": {
     "summary": "Plans side by side with total price, billing cycle, and benefits.",
     "description": "A pricing plan comparison uses the same rows and price units for every plan so cost and benefits can be compared quickly. It keeps the recommended mark separate from the actual selected state."
@@ -1166,6 +1186,18 @@
   "account-deletion": {
     "summary": "Deletion that shows what's lost and confirms by typing.",
     "description": "Account deletion shows what goes away with the account, asks optionally why people are leaving, and enables the button only after a set word is typed. Once requested, it says until when it can be undone."
+  },
+  "passkey-login": {
+    "summary": "Signing in without a password using a passkey and device biometrics.",
+    "description": "Passkey login authenticates users via WebAuthn and device biometrics like Face ID or Touch ID, while keeping a clear fallback path to password sign-in when needed."
+  },
+  "magic-link": {
+    "summary": "Signing in with a one-time email link instead of a password.",
+    "description": "Magic link lets users enter their email to receive a time-limited sign-in link, followed by a confirmation screen that shows the address and lets them fix typos."
+  },
+  "active-sessions": {
+    "summary": "Reviewing signed-in devices and revoking unfamiliar sessions remotely.",
+    "description": "Active sessions lists every device currently logged into an account with its location and last activity, marking the current device so users can safely sign out other sessions."
   },
   "cart": {
     "summary": "A cart that totals only the products you selected.",

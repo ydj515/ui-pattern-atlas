@@ -250,6 +250,11 @@ import { regenerateResponsePattern } from "@/entities/pattern/catalog/regenerate
 import { editPromptPattern } from "@/entities/pattern/catalog/edit-prompt/pattern";
 import { fileAttachmentPattern } from "@/entities/pattern/catalog/file-attachment/pattern";
 import { agentStepsPattern } from "@/entities/pattern/catalog/agent-steps/pattern";
+import { toolApprovalPattern } from "@/entities/pattern/catalog/tool-approval/pattern";
+import { canvasSplitViewPattern } from "@/entities/pattern/catalog/canvas-split-view/pattern";
+import { inlineAiPattern } from "@/entities/pattern/catalog/inline-ai/pattern";
+import { voiceModePattern } from "@/entities/pattern/catalog/voice-mode/pattern";
+import { contextPillsPattern } from "@/entities/pattern/catalog/context-pills/pattern";
 import { hamburgerPattern } from "@/entities/pattern/catalog/hamburger/pattern";
 import { kebabPattern } from "@/entities/pattern/catalog/kebab/pattern";
 import { meatballsPattern } from "@/entities/pattern/catalog/meatballs/pattern";
@@ -388,6 +393,9 @@ import { emailVerificationPattern } from "@/entities/pattern/catalog/email-verif
 import { passwordResetPattern } from "@/entities/pattern/catalog/password-reset/pattern";
 import { twoFactorAuthPattern } from "@/entities/pattern/catalog/two-factor-auth/pattern";
 import { accountDeletionPattern } from "@/entities/pattern/catalog/account-deletion/pattern";
+import { passkeyLoginPattern } from "@/entities/pattern/catalog/passkey-login/pattern";
+import { magicLinkPattern } from "@/entities/pattern/catalog/magic-link/pattern";
+import { activeSessionsPattern } from "@/entities/pattern/catalog/active-sessions/pattern";
 import { cartPattern } from "@/entities/pattern/catalog/cart/pattern";
 import { checkoutSummaryPattern } from "@/entities/pattern/catalog/checkout-summary/pattern";
 import { addressFormPattern } from "@/entities/pattern/catalog/address-form/pattern";
@@ -663,6 +671,11 @@ const UNORDERED_PATTERNS: readonly Pattern[] = [
   editPromptPattern,
   fileAttachmentPattern,
   agentStepsPattern,
+  toolApprovalPattern,
+  canvasSplitViewPattern,
+  inlineAiPattern,
+  voiceModePattern,
+  contextPillsPattern,
   hamburgerPattern,
   kebabPattern,
   meatballsPattern,
@@ -801,6 +814,9 @@ const UNORDERED_PATTERNS: readonly Pattern[] = [
   passwordResetPattern,
   twoFactorAuthPattern,
   accountDeletionPattern,
+  passkeyLoginPattern,
+  magicLinkPattern,
+  activeSessionsPattern,
   cartPattern,
   checkoutSummaryPattern,
   addressFormPattern,

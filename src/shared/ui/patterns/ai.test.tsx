@@ -3,10 +3,13 @@ import userEvent from "@testing-library/user-event";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
 import { AgentStepsDemo } from "@/entities/pattern/catalog/agent-steps/AgentStepsDemo";
+import { CanvasSplitViewDemo } from "@/entities/pattern/catalog/canvas-split-view/CanvasSplitViewDemo";
 import { ChatInterfaceDemo } from "@/entities/pattern/catalog/chat-interface/ChatInterfaceDemo";
 import { CitationDemo } from "@/entities/pattern/catalog/citation/CitationDemo";
+import { ContextPillsDemo } from "@/entities/pattern/catalog/context-pills/ContextPillsDemo";
 import { EditPromptDemo } from "@/entities/pattern/catalog/edit-prompt/EditPromptDemo";
 import { AttachmentTrayDemo } from "@/entities/pattern/catalog/file-attachment/AttachmentTrayDemo";
+import { InlineAiDemo } from "@/entities/pattern/catalog/inline-ai/InlineAiDemo";
 import { ModelPickerDemo } from "@/entities/pattern/catalog/model-picker/ModelPickerDemo";
 import { PromptInputDemo } from "@/entities/pattern/catalog/prompt-input/PromptInputDemo";
 import { RegenerateResponseDemo } from "@/entities/pattern/catalog/regenerate-response/RegenerateResponseDemo";
@@ -14,6 +17,8 @@ import { ResponseFeedbackDemo } from "@/entities/pattern/catalog/response-feedba
 import { StreamingTextDemo } from "@/entities/pattern/catalog/streaming-text/StreamingTextDemo";
 import { SuggestedPromptsDemo } from "@/entities/pattern/catalog/suggested-prompts/SuggestedPromptsDemo";
 import { ThinkingIndicatorDemo } from "@/entities/pattern/catalog/thinking-indicator/ThinkingIndicatorDemo";
+import { ToolApprovalDemo } from "@/entities/pattern/catalog/tool-approval/ToolApprovalDemo";
+import { VoiceModeDemo } from "@/entities/pattern/catalog/voice-mode/VoiceModeDemo";
 
 afterEach(() => {
   vi.useRealTimers();
@@ -190,5 +195,68 @@ describe("AgentSteps", () => {
     for (let step = 0; step < 3; step++) act(() => vi.advanceTimersByTime(1200));
     expect(screen.getByRole("list", { name: "작업 단계" })).toHaveTextContent("요약 쓰기, 완료");
     expect(screen.getByRole("status")).toHaveTextContent("작업을 마쳤어요");
+  });
+});
+
+describe("ToolApproval", () => {
+  it("approves, resets, and rejects an agent tool call", async () => {
+    const user = userEvent.setup();
+    render(<ToolApprovalDemo />);
+    await user.click(screen.getByRole("button", { name: "승인" }));
+    expect(screen.getByRole("status")).toHaveTextContent("승인해 실행을 마쳤어요");
+    await user.click(screen.getByRole("button", { name: "다시 요청" }));
+    await user.click(screen.getByRole("button", { name: "거절" }));
+    expect(screen.getByRole("status")).toHaveTextContent("실행을 거절했어요");
+  });
+});
+
+describe("CanvasSplitView", () => {
+  it("applies AI revision and lets the user edit the draft directly", async () => {
+    const user = userEvent.setup();
+    render(<CanvasSplitViewDemo />);
+    await user.click(screen.getByRole("button", { name: "초안에 반영" }));
+    const editor = screen.getByRole("textbox", { name: "공지 초안" });
+    expect(editor).toHaveValue("금요일 15시 정기 점검 안내");
+    await user.type(editor, "!");
+    expect(screen.getByText("편집됨")).toBeInTheDocument();
+  });
+});
+
+describe("InlineAi", () => {
+  it("opens inline actions, previews a rewrite, and applies it", async () => {
+    const user = userEvent.setup();
+    render(<InlineAiDemo />);
+    await user.click(screen.getByRole("button", { name: /AI 요청/ }));
+    await user.click(screen.getByRole("menuitem", { name: "문장 다듬기" }));
+    await user.click(screen.getByRole("button", { name: "적용" }));
+    expect(screen.getByText("내일 회의 자료를 미리 공유해 주세요.")).toBeInTheDocument();
+  });
+});
+
+describe("VoiceMode", () => {
+  it("transitions listening → thinking → speaking and stops cleanly", () => {
+    vi.useFakeTimers();
+    render(<VoiceModeDemo />);
+    act(() => screen.getByRole("button", { name: "말하기 시작" }).click());
+    expect(screen.getByRole("status")).toHaveTextContent("듣는 중");
+    act(() => vi.advanceTimersByTime(1000));
+    expect(screen.getByRole("status")).toHaveTextContent("생각하는 중");
+    act(() => vi.advanceTimersByTime(900));
+    expect(screen.getByRole("status")).toHaveTextContent("말하는 중");
+    expect(screen.getByText("내일은 맑고 최고 18도예요.")).toBeInTheDocument();
+    act(() => screen.getByRole("button", { name: "대화 멈추기" }).click());
+    expect(screen.getByRole("status")).toHaveTextContent("대기 중");
+  });
+});
+
+describe("ContextPills", () => {
+  it("removes and restores referenced context items", async () => {
+    const user = userEvent.setup();
+    render(<ContextPillsDemo />);
+    await user.click(screen.getByRole("button", { name: "이전 대화 기억 제외" }));
+    expect(screen.getByText("참조 중 2개")).toBeInTheDocument();
+    expect(screen.getByRole("status")).toHaveTextContent("이전 대화 기억 항목을 제외했어요.");
+    await user.click(screen.getByRole("button", { name: "되살리기" }));
+    expect(screen.getByText("참조 중 3개")).toBeInTheDocument();
   });
 });

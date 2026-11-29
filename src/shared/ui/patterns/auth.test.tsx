@@ -3,8 +3,11 @@ import userEvent from "@testing-library/user-event";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
 import { AccountDeletionDemo } from "@/entities/pattern/catalog/account-deletion/AccountDeletionDemo";
+import { ActiveSessionsDemo } from "@/entities/pattern/catalog/active-sessions/ActiveSessionsDemo";
 import { EmailVerificationDemo } from "@/entities/pattern/catalog/email-verification/EmailVerificationDemo";
 import { LoginFormDemo } from "@/entities/pattern/catalog/login-form/LoginFormDemo";
+import { MagicLinkDemo } from "@/entities/pattern/catalog/magic-link/MagicLinkDemo";
+import { PasskeyLoginDemo } from "@/entities/pattern/catalog/passkey-login/PasskeyLoginDemo";
 import { PasswordResetDemo } from "@/entities/pattern/catalog/password-reset/PasswordResetDemo";
 import { SignupFormDemo } from "@/entities/pattern/catalog/signup-form/SignupFormDemo";
 import { TwoFactorAuthDemo } from "@/entities/pattern/catalog/two-factor-auth/TwoFactorAuthDemo";
@@ -109,5 +112,48 @@ describe("AccountDeletion", () => {
     expect(button).toBeEnabled();
     await user.click(button);
     expect(screen.getByRole("status")).toHaveTextContent("30일 안에 다시 로그인하면 취소돼요");
+  });
+});
+
+describe("PasskeyLogin", () => {
+  it("authenticates via passkey and supports password fallback", () => {
+    vi.useFakeTimers();
+    render(<PasskeyLoginDemo />);
+    act(() => screen.getByRole("button", { name: "패스키로 로그인" }).click());
+    expect(screen.getByRole("button", { name: "기기 생체 인증 확인 중" })).toBeDisabled();
+    act(() => vi.advanceTimersByTime(700));
+    expect(screen.getByRole("status")).toHaveTextContent("패스키로 로그인됐어요");
+    act(() => screen.getByRole("button", { name: "다시 시도" }).click());
+    act(() => screen.getByRole("button", { name: "비밀번호로 대신 로그인" }).click());
+    expect(screen.getByRole("status")).toHaveTextContent("비밀번호 입력 화면으로 전환했어요.");
+  });
+});
+
+describe("MagicLink", () => {
+  it("validates email, sends the magic link, and lets the user edit the address", async () => {
+    const user = userEvent.setup();
+    render(<MagicLinkDemo />);
+    const input = screen.getByLabelText("이메일");
+    await user.clear(input);
+    await user.click(screen.getByRole("button", { name: "로그인 링크 받기" }));
+    expect(screen.getByRole("alert")).toHaveTextContent("올바른 이메일 주소를 입력해 주세요.");
+    await user.type(input, "sky@example.com");
+    await user.click(screen.getByRole("button", { name: "로그인 링크 받기" }));
+    expect(screen.getByRole("heading", { name: "메일함을 확인해 주세요" })).toBeInTheDocument();
+    await user.click(screen.getByRole("button", { name: "이메일 바꾸기" }));
+    expect(screen.getByLabelText("이메일")).toHaveValue("sky@example.com");
+  });
+});
+
+describe("ActiveSessions", () => {
+  it("revokes an individual device and signs out all other devices", async () => {
+    const user = userEvent.setup();
+    render(<ActiveSessionsDemo />);
+    await user.click(screen.getByRole("button", { name: "Windows PC 로그아웃" }));
+    expect(screen.getByRole("status")).toHaveTextContent("Windows PC 기기를 로그아웃했어요.");
+    expect(screen.queryByText("Windows PC")).not.toBeInTheDocument();
+    await user.click(screen.getByRole("button", { name: "다른 기기 모두 해제" }));
+    expect(screen.getByText("MacBook Pro")).toBeInTheDocument();
+    expect(screen.queryByText("iPhone 16")).not.toBeInTheDocument();
   });
 });
