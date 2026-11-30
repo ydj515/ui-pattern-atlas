@@ -50,13 +50,18 @@ export function schedule(tasks: readonly GanttTask[]): ScheduledTask[] {
   });
 }
 
+/** Index of the last day any task occupies. */
+export function lastDayOf(rows: readonly GanttTask[]) {
+  return Math.max(...rows.map((row) => row.start + row.days - 1));
+}
+
 const ROW = 28;
 const NAME = 56;
 
 /**
  * Timeline of tasks as bars. Dragging a bar's end, or pressing ←/→ on its handle, changes
  * its length; tasks linked after it move with it, and the status line says which moved and
- * when the plan now ends. A table lists every start and end for screen readers.
+ * when the plan now ends. A bar stops growing once a linked task would run past the timeline. A table lists every start and end for screen readers.
  */
 export function GanttChart({ tasks, span, labels }: GanttChartProps) {
   const [lengths, setLengths] = useState(() => new Map(tasks.map((task) => [task.id, task.days])));
@@ -65,11 +70,25 @@ export function GanttChart({ tasks, span, labels }: GanttChartProps) {
   const rows = schedule(
     tasks.map((task) => ({ ...task, days: lengths.get(task.id) ?? task.days })),
   );
-  const lastDay = Math.max(...rows.map((row) => row.start + row.days - 1));
+  const lastDay = lastDayOf(rows);
   const pushed = rows.filter((row) => row.shift > 0);
 
   function setLength(id: string, days: number) {
-    setLengths((current) => new Map(current).set(id, Math.min(span, Math.max(1, days))));
+    setLengths((current) => {
+      const fits = (length: number) =>
+        lastDayOf(
+          schedule(
+            tasks.map((task) => ({
+              ...task,
+              days: task.id === id ? length : (current.get(task.id) ?? task.days),
+            })),
+          ),
+        ) < span;
+      // Grow only as far as every linked task still ends inside the timeline.
+      let length = Math.max(1, days);
+      while (length > 1 && !fits(length)) length -= 1;
+      return new Map(current).set(id, length);
+    });
   }
 
   function dayWidth() {

@@ -57,6 +57,8 @@ export function SlashCommandMenu({ commands, labels, onCommand, onText }: SlashC
   }
 
   function handleKeyDown(event: KeyboardEvent<HTMLInputElement>) {
+    // Enter while an IME is composing (typing 표) confirms the syllable, not the command.
+    if (event.nativeEvent.isComposing) return;
     if (open && (event.key === "ArrowDown" || event.key === "ArrowUp") && matches.length) {
       event.preventDefault();
       const delta = event.key === "ArrowDown" ? 1 : -1;

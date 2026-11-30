@@ -8,7 +8,8 @@ export interface InlineEditProps {
 
 /**
  * Click-to-edit text control that switches seamlessly from static text to an input in place.
- * Saves on Enter or blur, cancels on Escape, and restores focus to the trigger button.
+ * Saves on Enter or blur, cancels on Escape, and restores focus to the trigger button. Keys
+ * pressed while an IME is still composing a character are left to the IME.
  */
 export function InlineEdit({ label, value, onSave }: InlineEditProps) {
   const [editing, setEditing] = useState(false);
@@ -44,6 +45,8 @@ export function InlineEdit({ label, value, onSave }: InlineEditProps) {
         onChange={(event) => setDraft(event.target.value)}
         onBlur={commit}
         onKeyDown={(event) => {
+          // Enter and Escape during IME composition (e.g. Korean) only finish the syllable.
+          if (event.nativeEvent.isComposing) return;
           if (event.key === "Enter") {
             event.preventDefault();
             commit();

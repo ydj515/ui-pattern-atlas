@@ -1,3 +1,5 @@
+import { useEffect, useRef, type KeyboardEvent } from "react";
+
 export interface ShortcutEntry {
   readonly keys: readonly string[];
   readonly description: string;
@@ -9,21 +11,55 @@ export interface KeyboardShortcutsModalProps {
   readonly onClose: () => void;
 }
 
+const FOCUSABLE = 'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])';
+
 /**
  * Keyboard shortcut reference sheet opened with `?` or a help button, grouping key chords
  * in semantic `<kbd>` tags so power users can learn shortcuts without leaving their task.
+ * Opening moves focus into the sheet, Tab stays inside it, Escape closes it, and focus
+ * returns to whatever opened it.
  */
 export function KeyboardShortcutsModal({ open, shortcuts, onClose }: KeyboardShortcutsModalProps) {
+  const dialogRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (!open) return;
+    const opener = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    dialogRef.current?.querySelector<HTMLElement>(FOCUSABLE)?.focus();
+    return () => {
+      if (opener?.isConnected) opener.focus();
+    };
+  }, [open]);
+
+  function handleKeyDown(event: KeyboardEvent<HTMLDivElement>) {
+    if (event.key === "Escape") {
+      event.preventDefault();
+      onClose();
+      return;
+    }
+    if (event.key !== "Tab") return;
+    const items = [...(dialogRef.current?.querySelectorAll<HTMLElement>(FOCUSABLE) ?? [])];
+    const first = items[0];
+    const last = items.at(-1);
+    if (!first || !last) return;
+    if (event.shiftKey && document.activeElement === first) {
+      event.preventDefault();
+      last.focus();
+    } else if (!event.shiftKey && document.activeElement === last) {
+      event.preventDefault();
+      first.focus();
+    }
+  }
+
   if (!open) return null;
 
   return (
     <div
+      ref={dialogRef}
       role="dialog"
       aria-modal="true"
       aria-label="단축키 안내"
-      onKeyDown={(event) => {
-        if (event.key === "Escape") onClose();
-      }}
+      onKeyDown={handleKeyDown}
       className="w-full max-w-xs rounded-2xl border border-slate-200 bg-white p-4 shadow-lg"
     >
       <header className="mb-3 flex items-center justify-between">

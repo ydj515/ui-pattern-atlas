@@ -256,6 +256,16 @@ describe("GanttChart", () => {
     expect(status).toHaveTextContent("12월 16일 끝");
   });
 
+  it("stops growing a bar once a linked task would leave the timeline", async () => {
+    const user = userEvent.setup();
+    render(<GanttChartDemo />);
+    screen.getByRole("button", { name: "디자인 기간, 4일" }).focus();
+    await user.keyboard("{ArrowRight}".repeat(8));
+    // QA ends on the last day (12/20) at most: 디자인 can grow by four days, not eight.
+    expect(screen.getByRole("button", { name: "디자인 기간, 8일" })).toHaveFocus();
+    expect(screen.getByRole("status")).toHaveTextContent("12월 20일 끝");
+  });
+
   it("never starts a task before its planned day", () => {
     const rows = schedule([
       { id: "a", name: "A", start: 0, days: 1 },
@@ -310,6 +320,16 @@ describe("SlashCommandMenu", () => {
     await user.keyboard("{Enter}");
     expect(screen.getByRole("table", { name: "새 표" })).toBeInTheDocument();
     expect(input).toHaveValue("");
+  });
+
+  it("lets Enter finish an IME syllable instead of running a command", async () => {
+    const user = userEvent.setup();
+    render(<SlashCommandMenuDemo />);
+    const input = screen.getByRole("combobox", { name: "본문" });
+    await user.type(input, "/표");
+    fireEvent.keyDown(input, { key: "Enter", isComposing: true });
+    expect(input).toHaveValue("/표");
+    expect(screen.queryByRole("table", { name: "새 표" })).not.toBeInTheDocument();
   });
 
   it("keeps the typed text when the menu is closed with Escape", async () => {

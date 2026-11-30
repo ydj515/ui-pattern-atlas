@@ -27,6 +27,17 @@ describe("InlineEdit", () => {
     await user.type(retry, " 취소{Escape}");
     expect(screen.getByRole("button", { name: /하반기 출시 계획/ })).toBeInTheDocument();
   });
+
+  it("leaves Enter and Escape to the IME while a Korean syllable is being composed", async () => {
+    const user = userEvent.setup();
+    render(<InlineEditDemo />);
+    await user.click(screen.getByRole("button", { name: /상반기 출시 계획/ }));
+    const input = screen.getByRole("textbox", { name: "문서 제목" });
+    fireEvent.keyDown(input, { key: "Enter", isComposing: true });
+    fireEvent.keyDown(input, { key: "Escape", isComposing: true });
+    expect(screen.getByRole("textbox", { name: "문서 제목" })).toBeInTheDocument();
+    expect(screen.queryByRole("status")).not.toHaveTextContent("제목을 바로 저장했어요.");
+  });
 });
 
 describe("FormattingToolbar", () => {
@@ -98,6 +109,22 @@ describe("KeyboardShortcutsModal", () => {
     expect(dialog).toBeInTheDocument();
     fireEvent.keyDown(dialog, { key: "Escape" });
     expect(screen.queryByRole("dialog", { name: "단축키 안내" })).not.toBeInTheDocument();
+  });
+
+  it("moves focus into the sheet, keeps Tab inside, and returns focus on Escape", async () => {
+    const user = userEvent.setup();
+    render(<KeyboardShortcutsModalDemo />);
+    const trigger = screen.getByRole("button", { name: /단축키 보기/ });
+    await user.click(trigger);
+    const close = screen.getByRole("button", { name: "닫기" });
+    expect(close).toHaveFocus();
+    await user.tab();
+    expect(close).toHaveFocus();
+    await user.tab({ shift: true });
+    expect(close).toHaveFocus();
+    await user.keyboard("{Escape}");
+    expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
+    expect(trigger).toHaveFocus();
   });
 });
 
