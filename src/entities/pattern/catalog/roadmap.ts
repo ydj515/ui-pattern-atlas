@@ -40,6 +40,7 @@ const SITUATION_TOPICS: readonly string[] = [
   "completion",
   "pricing-display",
   "checkout",
+  "booking",
   "reaction-share",
   "search-discovery",
   "onboarding",

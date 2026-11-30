@@ -19,6 +19,16 @@ import { splitBillPattern } from "@/entities/pattern/catalog/split-bill/pattern"
 import { serviceBookingPattern } from "@/entities/pattern/catalog/service-booking/pattern";
 import { pickupStoreFinderPattern } from "@/entities/pattern/catalog/pickup-store-finder/pattern";
 import { searchThisAreaPattern } from "@/entities/pattern/catalog/search-this-area/pattern";
+import { ganttChartPattern } from "@/entities/pattern/catalog/gantt-chart/pattern";
+import { candlestickChartPattern } from "@/entities/pattern/catalog/candlestick-chart/pattern";
+import { choroplethMapPattern } from "@/entities/pattern/catalog/choropleth-map/pattern";
+import { slashCommandMenuPattern } from "@/entities/pattern/catalog/slash-command-menu/pattern";
+import { timeZoneConverterPattern } from "@/entities/pattern/catalog/time-zone-converter/pattern";
+import { editConflictPattern } from "@/entities/pattern/catalog/edit-conflict/pattern";
+import { subscribeAndSavePattern } from "@/entities/pattern/catalog/subscribe-and-save/pattern";
+import { returnExchangePattern } from "@/entities/pattern/catalog/return-exchange/pattern";
+import { reschedulePattern } from "@/entities/pattern/catalog/reschedule/pattern";
+import { waitlistPattern } from "@/entities/pattern/catalog/waitlist/pattern";
 import { PATTERN_CATEGORIES } from "@/entities/pattern/model/category";
 import type { Pattern } from "@/entities/pattern/model/pattern";
 import { accordionPattern } from "@/entities/pattern/catalog/accordion/accordion";
@@ -459,6 +469,14 @@ import { dormantAccountPattern } from "@/entities/pattern/catalog/dormant-accoun
 import { updatePromptPattern } from "@/entities/pattern/catalog/update-prompt/pattern";
 
 const UNORDERED_PATTERNS: readonly Pattern[] = [
+  ganttChartPattern,
+  candlestickChartPattern,
+  choroplethMapPattern,
+  slashCommandMenuPattern,
+  timeZoneConverterPattern,
+  editConflictPattern,
+  subscribeAndSavePattern,
+  returnExchangePattern,
   seatMapPattern,
   marqueeSelectionPattern,
   fillHandlePattern,
@@ -471,6 +489,8 @@ const UNORDERED_PATTERNS: readonly Pattern[] = [
   productVariantSelectorPattern,
   splitBillPattern,
   serviceBookingPattern,
+  reschedulePattern,
+  waitlistPattern,
   pickupStoreFinderPattern,
   searchThisAreaPattern,
   modalDialogPattern,

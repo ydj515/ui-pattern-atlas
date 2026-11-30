@@ -2,15 +2,21 @@ import { act, fireEvent, render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
+import { CandlestickChartDemo } from "@/entities/pattern/catalog/candlestick-chart/CandlestickChartDemo";
+import { ChoroplethMapDemo } from "@/entities/pattern/catalog/choropleth-map/ChoroplethMapDemo";
 import { FareCalendarDemo } from "@/entities/pattern/catalog/fare-calendar/FareCalendarDemo";
 import { FillHandleDemo } from "@/entities/pattern/catalog/fill-handle/FillHandleDemo";
+import { GanttChartDemo } from "@/entities/pattern/catalog/gantt-chart/GanttChartDemo";
 import { InteractiveTranscriptDemo } from "@/entities/pattern/catalog/interactive-transcript/InteractiveTranscriptDemo";
 import { MarqueeSelectionDemo } from "@/entities/pattern/catalog/marquee-selection/MarqueeSelectionDemo";
 import { MinimapDemo } from "@/entities/pattern/catalog/minimap/MinimapDemo";
 import { SeatMapDemo } from "@/entities/pattern/catalog/seat-map/SeatMapDemo";
+import { SlashCommandMenuDemo } from "@/entities/pattern/catalog/slash-command-menu/SlashCommandMenuDemo";
 import { StayAvailabilityDemo } from "@/entities/pattern/catalog/stay-availability/StayAvailabilityDemo";
+import { TimeZoneConverterDemo } from "@/entities/pattern/catalog/time-zone-converter/TimeZoneConverterDemo";
 import { UploadQueueDemo } from "@/entities/pattern/catalog/upload-queue/UploadQueueDemo";
 import { WaypointReorderDemo } from "@/entities/pattern/catalog/waypoint-reorder/WaypointReorderDemo";
+import { schedule } from "@/shared/ui/patterns/gantt-chart/GanttChart";
 
 afterEach(() => {
   vi.useRealTimers();
@@ -233,5 +239,107 @@ describe("WaypointReorder", () => {
     ).toEqual(["숙소", "미술관", "카페", "식당"]);
     expect(screen.getByRole("status")).toHaveTextContent("총 도보 49분");
     expect(screen.getByRole("button", { name: "카페", pressed: true })).toBeInTheDocument();
+  });
+});
+
+describe("GanttChart", () => {
+  it("pushes linked tasks when a bar grows and lets them return when it shrinks", async () => {
+    const user = userEvent.setup();
+    render(<GanttChartDemo />);
+    const status = screen.getByRole("status");
+    expect(status).toHaveTextContent("12월 16일 끝");
+    screen.getByRole("button", { name: "디자인 기간, 4일" }).focus();
+    await user.keyboard("{ArrowRight}{ArrowRight}");
+    expect(status).toHaveTextContent("개발 2일, QA 2일 밀림 · 12월 18일 끝");
+    expect(screen.getByRole("button", { name: "디자인 기간, 6일" })).toHaveFocus();
+    await user.keyboard("{ArrowLeft}{ArrowLeft}{ArrowLeft}");
+    expect(status).toHaveTextContent("12월 16일 끝");
+  });
+
+  it("never starts a task before its planned day", () => {
+    const rows = schedule([
+      { id: "a", name: "A", start: 0, days: 1 },
+      { id: "b", name: "B", start: 5, days: 2, after: "a" },
+    ]);
+    expect(rows[1]).toMatchObject({ start: 5, shift: 0 });
+  });
+});
+
+describe("CandlestickChart", () => {
+  it("reads all four prices and the change from the previous close", async () => {
+    const user = userEvent.setup();
+    render(<CandlestickChartDemo />);
+    screen.getByRole("group", { name: /한강전자 일봉/ }).focus();
+    await user.keyboard("{ArrowRight}");
+    expect(screen.getByText(/^12\/1 · 상승 \+1\.8%/)).toBeInTheDocument();
+    await user.keyboard("{ArrowRight}{ArrowRight}{ArrowRight}{ArrowRight}");
+    expect(
+      screen.getByText("12/7 · 상승 +2.8% · 시가 52,700 고가 54,500 저가 52,600 종가 54,200"),
+    ).toBeInTheDocument();
+    await user.keyboard("{ArrowRight}");
+    expect(screen.getByText(/^12\/8 · 하락 -1\.7%/)).toBeInTheDocument();
+  });
+});
+
+describe("ChoroplethMap", () => {
+  it("moves between tiles by position and filters by legend step", async () => {
+    const user = userEvent.setup();
+    render(<ChoroplethMapDemo />);
+    expect(screen.getByRole("button", { name: "금천구 · 자료 없음" })).toBeInTheDocument();
+    screen.getByRole("button", { name: "강남구 · 58천 건 · 50천 이상 구간" }).focus();
+    await user.keyboard("{ArrowLeft}");
+    expect(screen.getByRole("button", { name: /^서초구/ })).toHaveFocus();
+    await user.keyboard("{ArrowUp}");
+    expect(screen.getByRole("button", { name: /^용산구/ })).toHaveFocus();
+
+    const step = screen.getByRole("button", { name: "50천 이상" });
+    await user.click(step);
+    expect(step).toHaveAttribute("aria-pressed", "true");
+  });
+});
+
+describe("SlashCommandMenu", () => {
+  it("narrows the list and turns /표 into a table", async () => {
+    const user = userEvent.setup();
+    render(<SlashCommandMenuDemo />);
+    const input = screen.getByRole("combobox", { name: "본문" });
+    await user.type(input, "/");
+    expect(within(screen.getByRole("listbox")).getAllByRole("option")).toHaveLength(5);
+    await user.type(input, "표");
+    expect(within(screen.getByRole("listbox")).getAllByRole("option")).toHaveLength(1);
+    await user.keyboard("{Enter}");
+    expect(screen.getByRole("table", { name: "새 표" })).toBeInTheDocument();
+    expect(input).toHaveValue("");
+  });
+
+  it("keeps the typed text when the menu is closed with Escape", async () => {
+    const user = userEvent.setup();
+    render(<SlashCommandMenuDemo />);
+    const input = screen.getByRole("combobox", { name: "본문" });
+    await user.type(input, "/인");
+    await user.keyboard("{Escape}");
+    expect(input).toHaveAttribute("aria-expanded", "false");
+    expect(input).toHaveValue("/인");
+  });
+});
+
+describe("TimeZoneConverter", () => {
+  it("shows the previous day and working hours, and follows daylight saving", () => {
+    render(<TimeZoneConverterDemo />);
+    const newYork = screen.getByText("뉴욕").closest("li")!;
+    expect(newYork).toHaveTextContent("20:00");
+    expect(newYork).toHaveTextContent("12월 14일 (월) · 전날 · 업무 시간 밖");
+    expect(newYork).toHaveTextContent("14시간 늦음");
+
+    fireEvent.change(screen.getByRole("slider", { name: "서울 시간" }), {
+      target: { value: String(23 * 60) },
+    });
+    expect(newYork).toHaveTextContent("09:00");
+    expect(newYork).not.toHaveTextContent("업무 시간 밖");
+    expect(screen.getByText("런던").closest("li")).toHaveTextContent("14:00");
+
+    fireEvent.change(screen.getByLabelText("날짜 (서울)"), { target: { value: "2027-03-16" } });
+    expect(newYork).toHaveTextContent("13시간 늦음");
+    expect(newYork).toHaveTextContent("10:00");
   });
 });

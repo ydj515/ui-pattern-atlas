@@ -3,7 +3,7 @@ import type { Meta, StoryObj } from "@storybook/react-vite";
 import { ServiceBooking } from "@/shared/ui/patterns/service-booking/ServiceBooking";
 
 const meta = {
-  title: "Patterns/Checkout/Service Booking",
+  title: "Patterns/Booking/Service Booking",
   component: ServiceBooking,
   args: {
     services: [

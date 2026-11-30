@@ -50991,6 +50991,1901 @@
   }
 }
 
+/* Gantt chart: drag 디자인's end two days later; 개발 and QA move with it. */
+.thumb-gantt {
+  --thumb-loop: 6s;
+}
+.thumb-gantt-cursor {
+  animation-name: thumb-gantt-cursor;
+}
+.thumb-gantt-grow {
+  animation-name: thumb-gantt-grow;
+}
+.thumb-gantt-push {
+  animation-name: thumb-gantt-push;
+}
+.thumb-gantt-late {
+  animation-name: thumb-gantt-late;
+}
+.thumb-gantt-before {
+  animation-name: thumb-gantt-before;
+}
+.thumb-gantt-after {
+  animation-name: thumb-gantt-after;
+}
+@keyframes thumb-gantt-cursor {
+  0% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+  5% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  14% {
+    transform: translate(83px, 37px);
+  }
+  17% {
+    transform: translate(83px, 37px) scale(0.75);
+  }
+  34% {
+    transform: translate(96.4px, 37px) scale(0.75);
+  }
+  37% {
+    transform: translate(96.4px, 37px);
+  }
+  62% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  70% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+}
+@keyframes thumb-gantt-grow {
+  0% {
+    transform: scaleX(1);
+  }
+  17% {
+    transform: scaleX(1);
+  }
+  34% {
+    transform: scaleX(1.5);
+  }
+  93% {
+    transform: scaleX(1.5);
+  }
+  97% {
+    transform: scaleX(1);
+  }
+  100% {
+    transform: scaleX(1);
+  }
+}
+@keyframes thumb-gantt-push {
+  0% {
+    transform: translateX(0px);
+  }
+  17% {
+    transform: translateX(0px);
+  }
+  34% {
+    transform: translateX(13.4px);
+  }
+  93% {
+    transform: translateX(13.4px);
+  }
+  97% {
+    transform: translateX(0px);
+  }
+  100% {
+    transform: translateX(0px);
+  }
+}
+@keyframes thumb-gantt-late {
+  0% {
+    opacity: 0;
+  }
+  33.5% {
+    opacity: 0;
+  }
+  34.5% {
+    opacity: 1;
+  }
+  93% {
+    opacity: 1;
+  }
+  94% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes thumb-gantt-before {
+  0% {
+    opacity: 1;
+  }
+  34% {
+    opacity: 1;
+  }
+  35% {
+    opacity: 0;
+  }
+  95% {
+    opacity: 0;
+  }
+  96% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+@keyframes thumb-gantt-after {
+  0% {
+    opacity: 0;
+  }
+  33.5% {
+    opacity: 0;
+  }
+  34.5% {
+    opacity: 1;
+  }
+  93% {
+    opacity: 1;
+  }
+  94% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+/* Candlestick chart: read 12/7 and 12/8, then switch to global colours. */
+.thumb-candle {
+  --thumb-loop: 7s;
+}
+.thumb-candle-cursor {
+  animation-name: thumb-candle-cursor;
+}
+.thumb-candle-col4 {
+  animation-name: thumb-candle-col4;
+}
+.thumb-candle-col5 {
+  animation-name: thumb-candle-col5;
+}
+.thumb-candle-read4 {
+  animation-name: thumb-candle-read4;
+}
+.thumb-candle-read5 {
+  animation-name: thumb-candle-read5;
+}
+.thumb-candle-kr {
+  animation-name: thumb-candle-kr;
+}
+.thumb-candle-global {
+  animation-name: thumb-candle-global;
+}
+@keyframes thumb-candle-cursor {
+  0% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+  5% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  14% {
+    transform: translate(90.8px, 44px);
+  }
+  34% {
+    transform: translate(90.8px, 44px);
+  }
+  38% {
+    transform: translate(105.2px, 46px);
+  }
+  52% {
+    transform: translate(105.2px, 46px);
+  }
+  58% {
+    transform: translate(10.5px, 101.5px);
+  }
+  60% {
+    transform: translate(10.5px, 101.5px) scale(0.75);
+  }
+  62% {
+    transform: translate(10.5px, 101.5px);
+  }
+  80% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  88% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+}
+@keyframes thumb-candle-col4 {
+  0% {
+    opacity: 0;
+  }
+  13.5% {
+    opacity: 0;
+  }
+  14.5% {
+    opacity: 1;
+  }
+  36% {
+    opacity: 1;
+  }
+  37% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes thumb-candle-col5 {
+  0% {
+    opacity: 0;
+  }
+  37.5% {
+    opacity: 0;
+  }
+  38.5% {
+    opacity: 1;
+  }
+  53% {
+    opacity: 1;
+  }
+  54% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes thumb-candle-read4 {
+  0% {
+    opacity: 0;
+  }
+  13.5% {
+    opacity: 0;
+  }
+  14.5% {
+    opacity: 1;
+  }
+  36% {
+    opacity: 1;
+  }
+  37% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes thumb-candle-read5 {
+  0% {
+    opacity: 0;
+  }
+  37.5% {
+    opacity: 0;
+  }
+  38.5% {
+    opacity: 1;
+  }
+  53% {
+    opacity: 1;
+  }
+  54% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes thumb-candle-kr {
+  0% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+@keyframes thumb-candle-global {
+  0% {
+    opacity: 0;
+  }
+  59.5% {
+    opacity: 0;
+  }
+  60.5% {
+    opacity: 1;
+  }
+  93% {
+    opacity: 1;
+  }
+  94% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+/* Choropleth map: read 강남, then keep only the 50천 이상 step in colour. */
+.thumb-choro {
+  --thumb-loop: 7s;
+}
+.thumb-choro-cursor {
+  animation-name: thumb-choro-cursor;
+}
+.thumb-choro-hover {
+  animation-name: thumb-choro-hover;
+}
+.thumb-choro-dim {
+  animation-name: thumb-choro-dim;
+}
+.thumb-choro-pressed {
+  animation-name: thumb-choro-pressed;
+}
+@keyframes thumb-choro-cursor {
+  0% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+  5% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  14% {
+    transform: translate(102.5px, 77.5px);
+  }
+  40% {
+    transform: translate(102.5px, 77.5px);
+  }
+  50% {
+    transform: translate(127px, 100.5px);
+  }
+  52% {
+    transform: translate(127px, 100.5px) scale(0.75);
+  }
+  54% {
+    transform: translate(127px, 100.5px);
+  }
+  78% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  86% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+}
+@keyframes thumb-choro-hover {
+  0% {
+    opacity: 0;
+  }
+  13.5% {
+    opacity: 0;
+  }
+  14.5% {
+    opacity: 1;
+  }
+  42% {
+    opacity: 1;
+  }
+  43% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes thumb-choro-dim {
+  0% {
+    opacity: 0;
+  }
+  51.5% {
+    opacity: 0;
+  }
+  52.5% {
+    opacity: 1;
+  }
+  93% {
+    opacity: 1;
+  }
+  94% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes thumb-choro-pressed {
+  0% {
+    opacity: 0;
+  }
+  51.5% {
+    opacity: 0;
+  }
+  52.5% {
+    opacity: 1;
+  }
+  93% {
+    opacity: 1;
+  }
+  94% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+/* Slash command menu: type /, narrow to 표, press Enter to insert a table. */
+.thumb-slash {
+  --thumb-loop: 6s;
+}
+.thumb-slash-cursor {
+  animation-name: thumb-slash-cursor;
+}
+.thumb-slash-focus {
+  animation-name: thumb-slash-focus;
+}
+.thumb-slash-empty {
+  animation-name: thumb-slash-empty;
+}
+.thumb-slash-one {
+  animation-name: thumb-slash-one;
+}
+.thumb-slash-two {
+  animation-name: thumb-slash-two;
+}
+.thumb-slash-after {
+  animation-name: thumb-slash-after;
+}
+@keyframes thumb-slash-cursor {
+  0% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+  5% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  10% {
+    transform: translate(40px, 31px);
+  }
+  12% {
+    transform: translate(40px, 31px) scale(0.75);
+  }
+  14% {
+    transform: translate(40px, 31px);
+  }
+  20% {
+    opacity: 1;
+    transform: translate(40px, 31px);
+  }
+  26% {
+    opacity: 0;
+    transform: translate(52px, 60px);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(52px, 60px);
+  }
+}
+@keyframes thumb-slash-focus {
+  0% {
+    opacity: 0;
+  }
+  11% {
+    opacity: 0;
+  }
+  12% {
+    opacity: 1;
+  }
+  46% {
+    opacity: 1;
+  }
+  47% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes thumb-slash-empty {
+  0% {
+    opacity: 1;
+  }
+  18% {
+    opacity: 1;
+  }
+  19% {
+    opacity: 0;
+  }
+  95% {
+    opacity: 0;
+  }
+  96% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+@keyframes thumb-slash-one {
+  0% {
+    opacity: 0;
+  }
+  18% {
+    opacity: 0;
+  }
+  18.5% {
+    opacity: 1;
+  }
+  32% {
+    opacity: 1;
+  }
+  32.5% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes thumb-slash-two {
+  0% {
+    opacity: 0;
+  }
+  32% {
+    opacity: 0;
+  }
+  32.5% {
+    opacity: 1;
+  }
+  46% {
+    opacity: 1;
+  }
+  46.5% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes thumb-slash-after {
+  0% {
+    opacity: 0;
+  }
+  45.5% {
+    opacity: 0;
+  }
+  46.5% {
+    opacity: 1;
+  }
+  93% {
+    opacity: 1;
+  }
+  94% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+/* Time zone converter: drag 서울 10:00 → 23:00; 뉴욕 and 런던 follow. */
+.thumb-tz {
+  --thumb-loop: 6s;
+}
+.thumb-tz-cursor {
+  animation-name: thumb-tz-cursor;
+}
+.thumb-tz-thumb {
+  animation-name: thumb-tz-thumb;
+}
+.thumb-tz-s0 {
+  animation-name: thumb-tz-s0;
+}
+.thumb-tz-s1 {
+  animation-name: thumb-tz-s1;
+}
+.thumb-tz-s2 {
+  animation-name: thumb-tz-s2;
+}
+@keyframes thumb-tz-cursor {
+  0% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+  5% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  14% {
+    transform: translate(77px, 35px);
+  }
+  17% {
+    transform: translate(77px, 35px) scale(0.75);
+  }
+  40% {
+    transform: translate(163.3px, 35px) scale(0.75);
+  }
+  43% {
+    transform: translate(163.3px, 35px);
+  }
+  66% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  74% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+}
+@keyframes thumb-tz-thumb {
+  0% {
+    transform: translateX(0px);
+  }
+  17% {
+    transform: translateX(0px);
+  }
+  40% {
+    transform: translateX(86.3px);
+  }
+  93% {
+    transform: translateX(86.3px);
+  }
+  97% {
+    transform: translateX(0px);
+  }
+  100% {
+    transform: translateX(0px);
+  }
+}
+@keyframes thumb-tz-s0 {
+  0% {
+    opacity: 1;
+  }
+  23% {
+    opacity: 1;
+  }
+  23.5% {
+    opacity: 0;
+  }
+  95.5% {
+    opacity: 0;
+  }
+  96% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+@keyframes thumb-tz-s1 {
+  0% {
+    opacity: 0;
+  }
+  23% {
+    opacity: 0;
+  }
+  23.5% {
+    opacity: 1;
+  }
+  32% {
+    opacity: 1;
+  }
+  32.5% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes thumb-tz-s2 {
+  0% {
+    opacity: 0;
+  }
+  32% {
+    opacity: 0;
+  }
+  32.5% {
+    opacity: 1;
+  }
+  93% {
+    opacity: 1;
+  }
+  93.5% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+/* Edit conflict: save the edited title, pick 내 수정 for the clashing field, save again. */
+.thumb-conflict {
+  --thumb-loop: 7s;
+}
+.thumb-conflict-cursor {
+  animation-name: thumb-conflict-cursor;
+}
+.thumb-conflict-edit {
+  animation-name: thumb-conflict-edit;
+}
+.thumb-conflict-ask {
+  animation-name: thumb-conflict-ask;
+}
+.thumb-conflict-d10 {
+  animation-name: thumb-conflict-d10;
+}
+.thumb-conflict-d20 {
+  animation-name: thumb-conflict-d20;
+}
+.thumb-conflict-saved {
+  animation-name: thumb-conflict-saved;
+}
+.thumb-conflict-mine {
+  animation-name: thumb-conflict-mine;
+}
+.thumb-conflict-ready {
+  animation-name: thumb-conflict-ready;
+}
+@keyframes thumb-conflict-cursor {
+  0% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+  5% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  14% {
+    transform: translate(157px, 64.5px);
+  }
+  16% {
+    transform: translate(157px, 64.5px) scale(0.75);
+  }
+  18% {
+    transform: translate(157px, 64.5px);
+  }
+  34% {
+    transform: translate(50px, 39px);
+  }
+  36% {
+    transform: translate(50px, 39px) scale(0.75);
+  }
+  38% {
+    transform: translate(50px, 39px);
+  }
+  48% {
+    transform: translate(142px, 77.5px);
+  }
+  50% {
+    transform: translate(142px, 77.5px) scale(0.75);
+  }
+  52% {
+    transform: translate(142px, 77.5px);
+  }
+  68% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  76% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+}
+@keyframes thumb-conflict-edit {
+  0% {
+    opacity: 1;
+  }
+  19% {
+    opacity: 1;
+  }
+  20% {
+    opacity: 0;
+  }
+  52.5% {
+    opacity: 0;
+  }
+  53.5% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+@keyframes thumb-conflict-ask {
+  0% {
+    opacity: 0;
+  }
+  18.5% {
+    opacity: 0;
+  }
+  19.5% {
+    opacity: 1;
+  }
+  53% {
+    opacity: 1;
+  }
+  54% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes thumb-conflict-d10 {
+  0% {
+    opacity: 1;
+  }
+  53% {
+    opacity: 1;
+  }
+  53.5% {
+    opacity: 0;
+  }
+  95.5% {
+    opacity: 0;
+  }
+  96% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+@keyframes thumb-conflict-d20 {
+  0% {
+    opacity: 0;
+  }
+  53% {
+    opacity: 0;
+  }
+  53.5% {
+    opacity: 1;
+  }
+  93% {
+    opacity: 1;
+  }
+  93.5% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes thumb-conflict-saved {
+  0% {
+    opacity: 0;
+  }
+  52.5% {
+    opacity: 0;
+  }
+  53.5% {
+    opacity: 1;
+  }
+  93% {
+    opacity: 1;
+  }
+  94% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes thumb-conflict-mine {
+  0% {
+    opacity: 0;
+  }
+  36% {
+    opacity: 0;
+  }
+  37% {
+    opacity: 1;
+  }
+  53% {
+    opacity: 1;
+  }
+  54% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes thumb-conflict-ready {
+  0% {
+    opacity: 0;
+  }
+  36% {
+    opacity: 0;
+  }
+  37% {
+    opacity: 1;
+  }
+  53% {
+    opacity: 1;
+  }
+  54% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+/* Subscribe and save: choose 정기 배송, then switch 2주 to 4주. */
+.thumb-sub {
+  --thumb-loop: 7s;
+}
+.thumb-sub-cursor {
+  animation-name: thumb-sub-cursor;
+}
+.thumb-sub-once {
+  animation-name: thumb-sub-once;
+}
+.thumb-sub-subscribed {
+  animation-name: thumb-sub-subscribed;
+}
+.thumb-sub-w2 {
+  animation-name: thumb-sub-w2;
+}
+.thumb-sub-w4 {
+  animation-name: thumb-sub-w4;
+}
+@keyframes thumb-sub-cursor {
+  0% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+  5% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  12% {
+    transform: translate(100px, 34px);
+  }
+  14% {
+    transform: translate(100px, 34px) scale(0.75);
+  }
+  16% {
+    transform: translate(100px, 34px);
+  }
+  40% {
+    transform: translate(65.5px, 49.5px);
+  }
+  42% {
+    transform: translate(65.5px, 49.5px) scale(0.75);
+  }
+  44% {
+    transform: translate(65.5px, 49.5px);
+  }
+  66% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  74% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+}
+@keyframes thumb-sub-once {
+  0% {
+    opacity: 1;
+  }
+  15% {
+    opacity: 1;
+  }
+  16% {
+    opacity: 0;
+  }
+  95% {
+    opacity: 0;
+  }
+  96% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+@keyframes thumb-sub-subscribed {
+  0% {
+    opacity: 0;
+  }
+  14.5% {
+    opacity: 0;
+  }
+  15.5% {
+    opacity: 1;
+  }
+  93% {
+    opacity: 1;
+  }
+  94% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes thumb-sub-w2 {
+  0% {
+    opacity: 0;
+  }
+  15% {
+    opacity: 0;
+  }
+  15.5% {
+    opacity: 1;
+  }
+  43% {
+    opacity: 1;
+  }
+  43.5% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes thumb-sub-w4 {
+  0% {
+    opacity: 0;
+  }
+  43% {
+    opacity: 0;
+  }
+  43.5% {
+    opacity: 1;
+  }
+  93% {
+    opacity: 1;
+  }
+  93.5% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+/* Return and exchange: tick 러닝화, pick 280, then switch the reason from size to defect. */
+.thumb-return {
+  --thumb-loop: 8s;
+}
+.thumb-return-cursor {
+  animation-name: thumb-return-cursor;
+}
+.thumb-return-check {
+  animation-name: thumb-return-check;
+}
+.thumb-return-price {
+  animation-name: thumb-return-price;
+}
+.thumb-return-size {
+  animation-name: thumb-return-size;
+}
+.thumb-return-size280 {
+  animation-name: thumb-return-size280;
+}
+.thumb-return-r0 {
+  animation-name: thumb-return-r0;
+}
+.thumb-return-r1 {
+  animation-name: thumb-return-r1;
+}
+.thumb-return-r2 {
+  animation-name: thumb-return-r2;
+}
+.thumb-return-s0 {
+  animation-name: thumb-return-s0;
+}
+.thumb-return-s1 {
+  animation-name: thumb-return-s1;
+}
+.thumb-return-s2 {
+  animation-name: thumb-return-s2;
+}
+.thumb-return-s3 {
+  animation-name: thumb-return-s3;
+}
+.thumb-return-b0 {
+  animation-name: thumb-return-b0;
+}
+.thumb-return-b1 {
+  animation-name: thumb-return-b1;
+}
+.thumb-return-b2 {
+  animation-name: thumb-return-b2;
+}
+@keyframes thumb-return-cursor {
+  0% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+  5% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  8% {
+    transform: translate(14.5px, 19.5px);
+  }
+  10% {
+    transform: translate(14.5px, 19.5px) scale(0.75);
+  }
+  12% {
+    transform: translate(14.5px, 19.5px);
+  }
+  20% {
+    transform: translate(152px, 19.5px);
+  }
+  22% {
+    transform: translate(152px, 19.5px) scale(0.75);
+  }
+  24% {
+    transform: translate(152px, 19.5px);
+  }
+  34% {
+    transform: translate(110px, 61.5px);
+  }
+  36% {
+    transform: translate(110px, 61.5px) scale(0.75);
+  }
+  38% {
+    transform: translate(110px, 61.5px);
+  }
+  56% {
+    transform: translate(110px, 61.5px);
+  }
+  58% {
+    transform: translate(110px, 61.5px) scale(0.75);
+  }
+  60% {
+    transform: translate(110px, 61.5px);
+  }
+  76% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  84% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+}
+@keyframes thumb-return-check {
+  0% {
+    opacity: 0;
+  }
+  10% {
+    opacity: 0;
+  }
+  10.5% {
+    opacity: 1;
+  }
+  93% {
+    opacity: 1;
+  }
+  93.5% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes thumb-return-price {
+  0% {
+    opacity: 1;
+  }
+  10% {
+    opacity: 1;
+  }
+  10.5% {
+    opacity: 0;
+  }
+  95.5% {
+    opacity: 0;
+  }
+  96% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+@keyframes thumb-return-size {
+  0% {
+    opacity: 0;
+  }
+  10% {
+    opacity: 0;
+  }
+  10.5% {
+    opacity: 1;
+  }
+  22% {
+    opacity: 1;
+  }
+  22.5% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes thumb-return-size280 {
+  0% {
+    opacity: 0;
+  }
+  22% {
+    opacity: 0;
+  }
+  22.5% {
+    opacity: 1;
+  }
+  93% {
+    opacity: 1;
+  }
+  93.5% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes thumb-return-r0 {
+  0% {
+    opacity: 1;
+  }
+  36% {
+    opacity: 1;
+  }
+  36.5% {
+    opacity: 0;
+  }
+  95.5% {
+    opacity: 0;
+  }
+  96% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+@keyframes thumb-return-r1 {
+  0% {
+    opacity: 0;
+  }
+  36% {
+    opacity: 0;
+  }
+  36.5% {
+    opacity: 1;
+  }
+  58% {
+    opacity: 1;
+  }
+  58.5% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes thumb-return-r2 {
+  0% {
+    opacity: 0;
+  }
+  58% {
+    opacity: 0;
+  }
+  58.5% {
+    opacity: 1;
+  }
+  93% {
+    opacity: 1;
+  }
+  93.5% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes thumb-return-s0 {
+  0% {
+    opacity: 1;
+  }
+  10% {
+    opacity: 1;
+  }
+  10.5% {
+    opacity: 0;
+  }
+  95.5% {
+    opacity: 0;
+  }
+  96% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+@keyframes thumb-return-s1 {
+  0% {
+    opacity: 0;
+  }
+  10% {
+    opacity: 0;
+  }
+  10.5% {
+    opacity: 1;
+  }
+  36% {
+    opacity: 1;
+  }
+  36.5% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes thumb-return-s2 {
+  0% {
+    opacity: 0;
+  }
+  36% {
+    opacity: 0;
+  }
+  36.5% {
+    opacity: 1;
+  }
+  58% {
+    opacity: 1;
+  }
+  58.5% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes thumb-return-s3 {
+  0% {
+    opacity: 0;
+  }
+  58% {
+    opacity: 0;
+  }
+  58.5% {
+    opacity: 1;
+  }
+  93% {
+    opacity: 1;
+  }
+  93.5% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes thumb-return-b0 {
+  0% {
+    opacity: 1;
+  }
+  10% {
+    opacity: 1;
+  }
+  10.5% {
+    opacity: 0;
+  }
+  95.5% {
+    opacity: 0;
+  }
+  96% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+@keyframes thumb-return-b1 {
+  0% {
+    opacity: 0;
+  }
+  10% {
+    opacity: 0;
+  }
+  10.5% {
+    opacity: 1;
+  }
+  36% {
+    opacity: 1;
+  }
+  36.5% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes thumb-return-b2 {
+  0% {
+    opacity: 0;
+  }
+  36% {
+    opacity: 0;
+  }
+  36.5% {
+    opacity: 1;
+  }
+  93% {
+    opacity: 1;
+  }
+  93.5% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+/* Reschedule: pick 12 토 and 11:00, see the change line, then confirm. */
+.thumb-resched {
+  --thumb-loop: 8s;
+}
+.thumb-resched-cursor {
+  animation-name: thumb-resched-cursor;
+}
+.thumb-resched-fri {
+  animation-name: thumb-resched-fri;
+}
+.thumb-resched-sat {
+  animation-name: thumb-resched-sat;
+}
+.thumb-resched-pick {
+  animation-name: thumb-resched-pick;
+}
+.thumb-resched-moved {
+  animation-name: thumb-resched-moved;
+}
+.thumb-resched-idle {
+  animation-name: thumb-resched-idle;
+}
+.thumb-resched-off {
+  animation-name: thumb-resched-off;
+}
+.thumb-resched-was {
+  animation-name: thumb-resched-was;
+}
+.thumb-resched-now {
+  animation-name: thumb-resched-now;
+}
+@keyframes thumb-resched-cursor {
+  0% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+  5% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  12% {
+    transform: translate(67px, 30.5px);
+  }
+  14% {
+    transform: translate(67px, 30.5px) scale(0.75);
+  }
+  16% {
+    transform: translate(67px, 30.5px);
+  }
+  30% {
+    transform: translate(88px, 48.5px);
+  }
+  32% {
+    transform: translate(88px, 48.5px) scale(0.75);
+  }
+  34% {
+    transform: translate(88px, 48.5px);
+  }
+  52% {
+    transform: translate(88px, 94px);
+  }
+  54% {
+    transform: translate(88px, 94px) scale(0.75);
+  }
+  56% {
+    transform: translate(88px, 94px);
+  }
+  74% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  82% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+}
+@keyframes thumb-resched-fri {
+  0% {
+    opacity: 1;
+  }
+  15% {
+    opacity: 1;
+  }
+  15.5% {
+    opacity: 0;
+  }
+  95.5% {
+    opacity: 0;
+  }
+  96% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+@keyframes thumb-resched-sat {
+  0% {
+    opacity: 0;
+  }
+  15% {
+    opacity: 0;
+  }
+  15.5% {
+    opacity: 1;
+  }
+  93% {
+    opacity: 1;
+  }
+  93.5% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes thumb-resched-pick {
+  0% {
+    opacity: 0;
+  }
+  33% {
+    opacity: 0;
+  }
+  33.5% {
+    opacity: 1;
+  }
+  57% {
+    opacity: 1;
+  }
+  57.5% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes thumb-resched-moved {
+  0% {
+    opacity: 0;
+  }
+  57% {
+    opacity: 0;
+  }
+  57.5% {
+    opacity: 1;
+  }
+  93% {
+    opacity: 1;
+  }
+  93.5% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes thumb-resched-idle {
+  0% {
+    opacity: 1;
+  }
+  33% {
+    opacity: 1;
+  }
+  33.5% {
+    opacity: 0;
+  }
+  95.5% {
+    opacity: 0;
+  }
+  96% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+@keyframes thumb-resched-off {
+  0% {
+    opacity: 1;
+  }
+  33% {
+    opacity: 1;
+  }
+  33.5% {
+    opacity: 0;
+  }
+  57% {
+    opacity: 0;
+  }
+  57.5% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+@keyframes thumb-resched-was {
+  0% {
+    opacity: 1;
+  }
+  57% {
+    opacity: 1;
+  }
+  57.5% {
+    opacity: 0;
+  }
+  95.5% {
+    opacity: 0;
+  }
+  96% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+@keyframes thumb-resched-now {
+  0% {
+    opacity: 0;
+  }
+  57% {
+    opacity: 0;
+  }
+  57.5% {
+    opacity: 1;
+  }
+  93% {
+    opacity: 1;
+  }
+  93.5% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+/* Waitlist: 2 seats, join the 12월 19일 waitlist, then leave it. */
+.thumb-wait {
+  --thumb-loop: 8s;
+}
+.thumb-wait-cursor {
+  animation-name: thumb-wait-cursor;
+}
+.thumb-wait-form {
+  animation-name: thumb-wait-form;
+}
+.thumb-wait-joined {
+  animation-name: thumb-wait-joined;
+}
+.thumb-wait-one {
+  animation-name: thumb-wait-one;
+}
+.thumb-wait-two {
+  animation-name: thumb-wait-two;
+}
+.thumb-wait-left {
+  animation-name: thumb-wait-left;
+}
+@keyframes thumb-wait-cursor {
+  0% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+  5% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  10% {
+    transform: translate(160px, 63px);
+  }
+  12% {
+    transform: translate(160px, 63px) scale(0.75);
+  }
+  14% {
+    transform: translate(160px, 63px);
+  }
+  24% {
+    transform: translate(88px, 79px);
+  }
+  26% {
+    transform: translate(88px, 79px) scale(0.75);
+  }
+  28% {
+    transform: translate(88px, 79px);
+  }
+  54% {
+    transform: translate(24px, 62.5px);
+  }
+  56% {
+    transform: translate(24px, 62.5px) scale(0.75);
+  }
+  58% {
+    transform: translate(24px, 62.5px);
+  }
+  76% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  84% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+}
+@keyframes thumb-wait-form {
+  0% {
+    opacity: 1;
+  }
+  28% {
+    opacity: 1;
+  }
+  29% {
+    opacity: 0;
+  }
+  57.5% {
+    opacity: 0;
+  }
+  58.5% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+@keyframes thumb-wait-joined {
+  0% {
+    opacity: 0;
+  }
+  27.5% {
+    opacity: 0;
+  }
+  28.5% {
+    opacity: 1;
+  }
+  58% {
+    opacity: 1;
+  }
+  59% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes thumb-wait-one {
+  0% {
+    opacity: 1;
+  }
+  13% {
+    opacity: 1;
+  }
+  13.5% {
+    opacity: 0;
+  }
+  95.5% {
+    opacity: 0;
+  }
+  96% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+@keyframes thumb-wait-two {
+  0% {
+    opacity: 0;
+  }
+  13% {
+    opacity: 0;
+  }
+  13.5% {
+    opacity: 1;
+  }
+  93% {
+    opacity: 1;
+  }
+  93.5% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes thumb-wait-left {
+  0% {
+    opacity: 0;
+  }
+  57.5% {
+    opacity: 0;
+  }
+  58.5% {
+    opacity: 1;
+  }
+  93% {
+    opacity: 1;
+  }
+  94% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
 /* User-triggered pause toggle (WCAG 2.2.2): stop every looping thumbnail on its base frame. */
 :root[data-thumb-motion="paused"] .thumb-anim {
   animation: none !important;

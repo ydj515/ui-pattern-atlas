@@ -1966,5 +1966,45 @@
   "search-this-area": {
     "summary": "Keeping results while the map moves and replacing them on request.",
     "description": "Search this area keeps the current results while people move the map, then swaps pins, list and count for the new area together when they press a \"Search this area\" button. Results never shift while people are looking around."
+  },
+  "gantt-chart": {
+    "summary": "Drawing tasks as bars on a date axis, pushing linked tasks when one grows.",
+    "description": "A Gantt chart draws tasks as bars on a date axis so their start and end show at a glance. Tasks that wait for another are linked, so lengthening one bar pushes the ones after it and the new end date shows at once."
+  },
+  "candlestick-chart": {
+    "summary": "Drawing each day's open, high, low and close as one candle.",
+    "description": "A candlestick chart draws each period's open and close as a body and its high and low as a wick, showing how far the price moved. Korean markets use red for rising and blue for falling while many others use green for rising, so the direction also needs hollow and filled bodies and words."
+  },
+  "choropleth-map": {
+    "summary": "Colouring each region in a few steps by its value.",
+    "description": "A choropleth map colours regions in a few steps by value so high and low areas stand out. Equal tiles keep large regions from looking more important, and pressing a legend step keeps only its regions in colour for comparison."
+  },
+  "slash-command-menu": {
+    "summary": "Typing / in the text to pick a block, replacing what was typed with it.",
+    "description": "A slash command menu opens a list of blocks when / is typed in a document. Typing more narrows the list and Enter turns the typed text, such as /table, into that block; Escape closes the list and leaves the text as typed."
+  },
+  "time-zone-converter": {
+    "summary": "Picking a time in one city and showing the same moment elsewhere.",
+    "description": "A time zone converter shows the same moment in other cities as a date and time are picked in a base city. Cities on another date say previous or next day, times outside working hours are marked, and the gap follows daylight saving for the chosen date."
+  },
+  "edit-conflict": {
+    "summary": "Merging when someone else saved first, asking only about fields both changed.",
+    "description": "Edit conflict resolution merges changes when someone else saved the same item while this person was editing, without discarding their input. Fields only one side changed merge on their own; only fields both changed differently show the two values side by side to choose from."
+  },
+  "subscribe-and-save": {
+    "summary": "One-time and subscription prices side by side, with delivery dates that follow the interval.",
+    "description": "Subscribe and save shows the one-time and subscription prices side by side and asks for a delivery interval when subscribing. Changing the interval updates the next delivery dates and the four-week cost at once, and the skip and cancel terms sit above the button."
+  },
+  "return-exchange": {
+    "summary": "Returning or exchanging part of an order, with shipping costs shown by reason.",
+    "description": "Return and exchange lets people pick which items of an order to exchange or return. Who pays shipping depends on the reason, so the fee and refund are written out before the request is sent, and an exchange waits until the new size is chosen."
+  },
+  "reschedule": {
+    "summary": "Keeping the current booking until the new time is confirmed, with the price difference up front.",
+    "description": "Reschedule moves an existing booking to another date or time. The current booking stays on screen and stays booked until the new time is confirmed, and a line before the button shows from and to with any difference such as weekend pricing."
+  },
+  "waitlist": {
+    "summary": "Joining the waitlist for a sold-out session, with the place in line and payment deadline.",
+    "description": "A waitlist lets people ask for a seat alert on a sold-out session. A session that still has seats is offered first; joining shows the current place in line and how long there is to pay after an alert, and leaving takes one press."
   }
 }

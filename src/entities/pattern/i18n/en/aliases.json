@@ -673,5 +673,15 @@
   "split-bill": ["split the bill", "expense split", "share costs", "settle up"],
   "service-booking": ["appointment booking", "salon booking", "staff and time picker"],
   "pickup-store-finder": ["click and collect", "store pickup", "in-store stock for the whole cart"],
-  "search-this-area": ["redo search here", "search as the map moves", "map area search"]
+  "search-this-area": ["redo search here", "search as the map moves", "map area search"],
+  "gantt-chart": ["project schedule", "timeline bars", "dependency chart"],
+  "candlestick-chart": ["ohlc chart", "stock chart", "price candles"],
+  "choropleth-map": ["tile map", "filled map", "regional heat map"],
+  "slash-command-menu": ["slash menu", "block insert menu", "inline command menu"],
+  "time-zone-converter": ["world clock", "meeting time planner", "timezone picker"],
+  "edit-conflict": ["save conflict", "concurrent edit", "three-way merge form"],
+  "subscribe-and-save": ["subscription purchase", "auto delivery", "repeat delivery"],
+  "return-exchange": ["return request", "exchange request", "returns flow"],
+  "reschedule": ["change booking", "move appointment", "rebook"],
+  "waitlist": ["waiting list", "seat alert", "sold-out notify"]
 }

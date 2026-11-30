@@ -103,6 +103,10 @@
     "name": "Orders and payment",
     "description": "Screens for adding to a cart, paying, receiving, and returning."
   },
+  "booking": {
+    "name": "Booking",
+    "description": "Flows that hold a seat or a time, move it, or wait for an opening."
+  },
   "settings": {
     "name": "Settings and permissions",
     "description": "Screens for making an account your own: notifications, display, and privacy."

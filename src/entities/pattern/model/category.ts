@@ -126,6 +126,12 @@ export const PATTERN_CATEGORIES = [
     description: "담고, 결제하고, 받고, 되돌리는 화면",
   },
   {
+    id: "booking",
+    label: "Booking",
+    labelKo: "예약",
+    description: "자리와 시간을 잡고, 옮기고, 빈자리를 기다리는 화면",
+  },
+  {
     id: "reaction-share",
     label: "Reaction and share",
     labelKo: "반응과 공유",
