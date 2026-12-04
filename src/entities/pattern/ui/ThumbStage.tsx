@@ -3,14 +3,19 @@ import type { ReactNode } from "react";
 /**
  * "Mini screen" every catalog thumbnail draws into.
  *
- * Thumbnails lay out a 176×112 px stage, and the stage is displayed at 1.25× (220×140) so
- * the real copy stays legible. The looping keyframes in `thumbnail-motion.css` use the same
- * unscaled px coordinates, so keep element positions and cursor targets in sync.
+ * Thumbnails lay out a 176×112 px stage. The looping keyframes in `thumbnail-motion.css` use
+ * the same px coordinates, so keep element positions and cursor targets in sync.
+ *
+ * The stage is enlarged with `zoom`, not a transform: zoom lays the stage out at its real size,
+ * so the copy is drawn sharp at every size, including animated layers on iOS Safari. Inside a
+ * card (`ThumbnailFrame`, an inline-size container) it fills about 80% of the frame width,
+ * from 1.25× on the narrowest cards to 2.45× on a full-width phone card; anywhere else it is
+ * 1.25× (220×140).
  */
 export function ThumbStage({ children }: { readonly children: ReactNode }) {
   return (
-    <div className="h-[140px] w-[220px]">
-      <div className="relative h-[112px] w-[176px] origin-top-left scale-125 overflow-hidden rounded-lg border border-slate-200 bg-white text-[8px] leading-[1.4] text-slate-900">
+    <div className="[zoom:1.25] @min-[290px]:[zoom:1.35] @min-[330px]:[zoom:1.55] @min-[390px]:[zoom:1.8] @min-[460px]:[zoom:2.1] @min-[540px]:[zoom:2.45]">
+      <div className="relative h-[112px] w-[176px] overflow-hidden rounded-lg border border-slate-200 bg-white text-[8px] leading-[1.4] text-slate-900">
         {children}
       </div>
     </div>
