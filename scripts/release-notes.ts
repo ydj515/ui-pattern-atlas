@@ -11,23 +11,49 @@ import { fileURLToPath } from "node:url";
 
 /**
  * A section starts at its `## <version>` heading (a leading `v` and a ` - <date>` suffix are
- * allowed) and runs to the next `## ` heading.
+ * allowed) and runs to the next `## ` heading. Lines inside fenced code blocks are not headings.
  */
 export function changelogSection(changelog: string, version: string): string {
   const wanted = version.replace(/^v/, "");
   const lines = changelog.split(/\r?\n/);
-  const start = lines.findIndex((line) => headingVersion(line) === wanted);
-  if (start === -1) {
+  const headings = sectionHeadings(lines);
+  const at = headings.findIndex((index) => headingVersion(lines[index] ?? "") === wanted);
+  if (at === -1) {
     throw new Error(`CHANGELOG.md has no "## ${wanted}" section`);
   }
 
-  const rest = lines.slice(start + 1);
-  const end = rest.findIndex((line) => line.startsWith("## "));
-  const body = (end === -1 ? rest : rest.slice(0, end)).join("\n").trim();
+  const start = headings[at]! + 1;
+  const end = headings[at + 1] ?? lines.length;
+  const body = lines.slice(start, end).join("\n").trim();
   if (body === "") {
     throw new Error(`CHANGELOG.md section "## ${wanted}" is empty`);
   }
   return body;
+}
+
+/** Indexes of the `## ` lines outside fenced code blocks. */
+function sectionHeadings(lines: readonly string[]): number[] {
+  const headings: number[] = [];
+  let fence: string | undefined;
+  lines.forEach((line, index) => {
+    const marker = /^ {0,3}(`{3,}|~{3,})/.exec(line)?.[1];
+    if (fence) {
+      // A fence closes on a line of the same character, at least as long, with nothing after it.
+      if (
+        marker !== undefined &&
+        marker[0] === fence[0] &&
+        marker.length >= fence.length &&
+        line.trim() === marker
+      ) {
+        fence = undefined;
+      }
+    } else if (marker) {
+      fence = marker;
+    } else if (line.startsWith("## ")) {
+      headings.push(index);
+    }
+  });
+  return headings;
 }
 
 function headingVersion(line: string): string | undefined {

@@ -41,6 +41,35 @@ describe("changelogSection", () => {
     );
   });
 
+  it("ignores headings inside fenced code blocks", () => {
+    const changelog = [
+      "## 1.2.0",
+      "",
+      "- Example:",
+      "",
+      "  ```md",
+      "  ## 1.1.0",
+      "  ```",
+      "",
+      "~~~md",
+      "## Example",
+      "```",
+      "## Still inside the tilde fence",
+      "~~~",
+      "",
+      "- After the blocks.",
+      "",
+      "## 1.1.0",
+      "",
+      "Older.",
+    ].join("\n");
+
+    const section = changelogSection(changelog, "v1.2.0");
+    expect(section).toContain("## Still inside the tilde fence");
+    expect(section.endsWith("- After the blocks.")).toBe(true);
+    expect(changelogSection(changelog, "v1.1.0")).toBe("Older.");
+  });
+
   it("fails on an empty section", () => {
     expect(() => changelogSection("## 1.2.0\n\n## 1.1.0\n\nText.", "v1.2.0")).toThrow(
       'section "## 1.2.0" is empty',
