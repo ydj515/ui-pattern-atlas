@@ -1,0 +1,482 @@
+import type {
+  Bilingual,
+  CatalogLanguage,
+  CatalogPattern,
+  CatalogSources,
+  McpCatalog,
+} from "@/server/mcp/catalogSchema";
+
+export interface ToolContext {
+  readonly catalog: McpCatalog;
+  /** Source files of a component pattern, or null when it has none. */
+  readonly loadSources: (slug: string) => Promise<CatalogSources | null>;
+  /** Site origin for absolute links, e.g. `https://ui-pattern-atlas.pages.dev`. */
+  readonly origin: string;
+}
+
+export interface ToolResult {
+  readonly text: string;
+  readonly isError?: boolean;
+}
+
+/** Bad arguments are reported to the model as a tool error it can correct, not a protocol error. */
+class ToolInputError extends Error {}
+
+type ToolArguments = Readonly<Record<string, unknown>>;
+
+interface ToolDefinition {
+  readonly name: string;
+  readonly title: string;
+  readonly description: string;
+  readonly inputSchema: Readonly<Record<string, unknown>>;
+  readonly run: (args: ToolArguments, context: ToolContext) => Promise<ToolResult> | ToolResult;
+}
+
+const LANGUAGE_SCHEMA = {
+  type: "string",
+  enum: ["ko", "en"],
+  description: "Language of names, summaries and guidance. Defaults to ko.",
+} as const;
+
+const DEFAULT_SEARCH_LIMIT = 8;
+const MAX_SEARCH_LIMIT = 20;
+const MAX_QUERY_LENGTH = 500;
+
+function readString(args: ToolArguments, key: string): string | undefined {
+  const value = args[key];
+  if (value === undefined) return undefined;
+  if (typeof value !== "string") throw new ToolInputError(`"${key}" must be a string.`);
+  return value.trim();
+}
+
+function requireString(args: ToolArguments, key: string): string {
+  const value = readString(args, key);
+  if (!value) throw new ToolInputError(`"${key}" is required.`);
+  return value;
+}
+
+function readLanguage(args: ToolArguments): CatalogLanguage {
+  const value = readString(args, "language") ?? "ko";
+  if (value !== "ko" && value !== "en") throw new ToolInputError('"language" must be ko or en.');
+  return value;
+}
+
+function readLimit(args: ToolArguments): number {
+  const value = args["limit"];
+  if (value === undefined) return DEFAULT_SEARCH_LIMIT;
+  if (typeof value !== "number" || !Number.isInteger(value) || value < 1)
+    throw new ToolInputError('"limit" must be a positive integer.');
+  return Math.min(value, MAX_SEARCH_LIMIT);
+}
+
+function siteUrl(context: ToolContext, language: CatalogLanguage, path: string): string {
+  return `${context.origin}${language === "en" ? "/en" : ""}${path}`;
+}
+
+function json(value: unknown): ToolResult {
+  return { text: JSON.stringify(value, null, 2) };
+}
+
+/** Same folding as the site search: "바텀 시트", "바텀시트" and "Bottom-Sheet" compare equal. */
+function normalize(value: string): string {
+  return value
+    .normalize("NFC")
+    .toLowerCase()
+    .replace(/[\s\-_]+/g, "");
+}
+
+/**
+ * Words every page description has. Left in, "결제 페이지" would rank pagination next to the
+ * payment patterns.
+ */
+const STOP_WORDS = new Set(["화면", "페이지", "page", "screen", "a", "an", "and", "the", "with"]);
+
+/** Splits free text, including a whole page description, into search words. */
+function tokenize(query: string): string[] {
+  return [
+    ...new Set(
+      query
+        .split(/[\s,.;:!?/()[\]{}"'·・、。]+/)
+        .map(normalize)
+        .filter((word) => word && !STOP_WORDS.has(word)),
+    ),
+  ];
+}
+
+const SCORE = {
+  exactName: 100,
+  namePrefix: 80,
+  exactAlias: 70,
+  nameContains: 60,
+  aliasContains: 50,
+  /** A word with a Korean particle or ending, e.g. "예약을" for 예약. */
+  termInWord: 45,
+  summary: 25,
+  whenToUse: 20,
+  description: 15,
+  meta: 10,
+} as const;
+
+/** A name or alias this short would match inside too many unrelated words. */
+const MIN_TERM_IN_WORD_LENGTH = 2;
+
+interface SearchFields {
+  readonly names: readonly string[];
+  readonly aliases: readonly string[];
+  readonly summary: string;
+  readonly whenToUse: string;
+  readonly description: string;
+  readonly meta: readonly string[];
+}
+
+const fieldsCache = new WeakMap<CatalogPattern, SearchFields>();
+
+function searchFields(pattern: CatalogPattern, catalog: McpCatalog): SearchFields {
+  const cached = fieldsCache.get(pattern);
+  if (cached) return cached;
+  const topic = catalog.topics.find((candidate) => candidate.id === pattern.topic);
+  const both = (text: Bilingual) => normalize(`${text.ko} ${text.en}`);
+  const fields: SearchFields = {
+    names: [pattern.name.ko, pattern.name.en].map(normalize),
+    aliases: pattern.aliases.map(normalize),
+    summary: both(pattern.summary),
+    whenToUse: normalize([...pattern.guide.ko.whenToUse, ...pattern.guide.en.whenToUse].join(" ")),
+    description: both(pattern.description),
+    meta: [...pattern.tags, ...(topic ? [topic.name.ko, topic.name.en] : [])].map(normalize),
+  };
+  fieldsCache.set(pattern, fields);
+  return fields;
+}
+
+function scoreWord(fields: SearchFields, word: string): number {
+  if (fields.names.includes(word)) return SCORE.exactName;
+  if (fields.names.some((name) => name.startsWith(word))) return SCORE.namePrefix;
+  if (fields.aliases.includes(word)) return SCORE.exactAlias;
+  if (fields.names.some((name) => name.includes(word))) return SCORE.nameContains;
+  if (fields.aliases.some((alias) => alias.includes(word))) return SCORE.aliasContains;
+  if (
+    [...fields.names, ...fields.aliases].some(
+      (term) => term.length >= MIN_TERM_IN_WORD_LENGTH && word.includes(term),
+    )
+  )
+    return SCORE.termInWord;
+  if (fields.summary.includes(word)) return SCORE.summary;
+  if (fields.whenToUse.includes(word)) return SCORE.whenToUse;
+  if (fields.description.includes(word)) return SCORE.description;
+  if (fields.meta.some((value) => value.includes(word))) return SCORE.meta;
+  return 0;
+}
+
+type KindFilter = "component" | "concept" | "all";
+
+/**
+ * Ranks patterns by how many query words they match and how strongly. Unlike the site search,
+ * a pattern does not need to match every word, so a whole page description can be the query.
+ */
+export function rankPatterns(
+  catalog: McpCatalog,
+  query: string,
+  kind: KindFilter = "component",
+): CatalogPattern[] {
+  const words = tokenize(query);
+  if (words.length === 0) return [];
+  const phrase = words.join("");
+  return catalog.patterns
+    .filter((pattern) => kind === "all" || pattern.kind === kind)
+    .map((pattern) => {
+      const fields = searchFields(pattern, catalog);
+      const wordScore = words.reduce((sum, word) => sum + scoreWord(fields, word), 0);
+      const phraseScore = words.length > 1 ? scoreWord(fields, phrase) : 0;
+      return { pattern, score: wordScore + phraseScore };
+    })
+    .filter(({ score }) => score > 0)
+    .toSorted((left, right) => right.score - left.score)
+    .map(({ pattern }) => pattern);
+}
+
+function findPattern(catalog: McpCatalog, slug: string): CatalogPattern | undefined {
+  return catalog.patterns.find((pattern) => pattern.slug === slug);
+}
+
+function unknownSlug(context: ToolContext, slug: string): ToolResult {
+  const suggestions = rankPatterns(context.catalog, slug.replace(/-/g, " "), "all")
+    .slice(0, 3)
+    .map((pattern) => pattern.slug);
+  return {
+    isError: true,
+    text:
+      `No pattern has the slug "${slug}".` +
+      (suggestions.length ? ` Closest: ${suggestions.join(", ")}.` : " Try search_patterns."),
+  };
+}
+
+function topicName(context: ToolContext, id: string, language: CatalogLanguage): string {
+  return context.catalog.topics.find((topic) => topic.id === id)?.name[language] ?? id;
+}
+
+function patternCard(context: ToolContext, pattern: CatalogPattern, language: CatalogLanguage) {
+  return {
+    slug: pattern.slug,
+    name: pattern.name[language],
+    kind: pattern.kind,
+    topic: topicName(context, pattern.topic, language),
+    summary: pattern.summary[language],
+    url: siteUrl(context, language, pattern.path),
+  };
+}
+
+const searchPatterns: ToolDefinition = {
+  name: "search_patterns",
+  title: "Search UI patterns",
+  description:
+    "Finds UI patterns for a screen, a region of a screen or a user task. Accepts keywords or a " +
+    "whole page description in Korean or English, and returns candidates with one-line " +
+    "summaries. Call get_pattern on the likely ones before choosing.",
+  inputSchema: {
+    type: "object",
+    properties: {
+      query: {
+        type: "string",
+        description:
+          'What the screen or region does, e.g. "예약 시간 변경" or "upload many files".',
+      },
+      kind: {
+        type: "string",
+        enum: ["component", "concept", "all"],
+        description:
+          "component: UI patterns with copy-ready code (default). concept: UX laws, psychology, " +
+          "dark patterns and visual styles. all: both.",
+      },
+      limit: { type: "integer", minimum: 1, maximum: MAX_SEARCH_LIMIT },
+      language: LANGUAGE_SCHEMA,
+    },
+    required: ["query"],
+    additionalProperties: false,
+  },
+  run(args, context) {
+    const query = requireString(args, "query");
+    if (query.length > MAX_QUERY_LENGTH)
+      throw new ToolInputError(`"query" must be at most ${MAX_QUERY_LENGTH} characters.`);
+    const kind = readString(args, "kind") ?? "component";
+    if (kind !== "component" && kind !== "concept" && kind !== "all")
+      throw new ToolInputError('"kind" must be component, concept or all.');
+    const language = readLanguage(args);
+    const results = rankPatterns(context.catalog, query, kind).slice(0, readLimit(args));
+    if (results.length === 0)
+      return json({
+        query,
+        results: [],
+        hint: "Nothing matched. Try shorter words, the other language, or list_topics.",
+      });
+    return json({
+      query,
+      results: results.map((pattern) => patternCard(context, pattern, language)),
+    });
+  },
+};
+
+const getPattern: ToolDefinition = {
+  name: "get_pattern",
+  title: "Get a UI pattern's guidance",
+  description:
+    "Returns when to use and when not to use a pattern, its alternatives with the reason to " +
+    "pick each, accessibility requirements, look-alike comparisons and its source file names.",
+  inputSchema: {
+    type: "object",
+    properties: {
+      slug: { type: "string", description: 'Pattern slug from search results, e.g. "reschedule".' },
+      language: LANGUAGE_SCHEMA,
+    },
+    required: ["slug"],
+    additionalProperties: false,
+  },
+  run(args, context) {
+    const slug = requireString(args, "slug");
+    const language = readLanguage(args);
+    const pattern = findPattern(context.catalog, slug);
+    if (!pattern) return unknownSlug(context, slug);
+    const guide = pattern.guide[language];
+    return json({
+      ...patternCard(context, pattern, language),
+      description: pattern.description[language],
+      ...(guide.origin ? { origin: guide.origin } : {}),
+      whenToUse: guide.whenToUse,
+      whenNotToUse: guide.whenNotToUse,
+      alternatives: guide.alternatives.map((alternative) => {
+        const target = alternative.slug
+          ? findPattern(context.catalog, alternative.slug)
+          : undefined;
+        return {
+          name: alternative.name,
+          reason: alternative.reason,
+          ...(target
+            ? { slug: target.slug, url: siteUrl(context, language, target.path) }
+            : { inCatalog: false }),
+        };
+      }),
+      accessibility: guide.accessibility,
+      comparisons: context.catalog.comparisons
+        .filter((comparison) => comparison.patterns.includes(pattern.slug))
+        .map((comparison) => ({
+          title: comparison.title[language],
+          description: comparison.description[language],
+          url: siteUrl(context, language, comparison.path),
+        })),
+      sourceFiles: pattern.sourceFiles,
+    });
+  },
+};
+
+const SECTIONS = ["components", "situations", "ux-psychology", "styles"] as const;
+
+const listTopics: ToolDefinition = {
+  name: "list_topics",
+  title: "List pattern topics",
+  description:
+    "Lists catalog topics with their patterns. Situation topics (checkout, booking, onboarding, " +
+    "auth, settings, empty and error states…) group the patterns a whole screen of that kind " +
+    "tends to need, which helps lay out a page.",
+  inputSchema: {
+    type: "object",
+    properties: {
+      section: {
+        type: "string",
+        enum: SECTIONS,
+        description: "Only topics of this catalog section. Omit for all.",
+      },
+      language: LANGUAGE_SCHEMA,
+    },
+    additionalProperties: false,
+  },
+  run(args, context) {
+    const section = readString(args, "section");
+    if (section !== undefined && !SECTIONS.some((candidate) => candidate === section))
+      throw new ToolInputError(`"section" must be one of ${SECTIONS.join(", ")}.`);
+    const language = readLanguage(args);
+    return json(
+      context.catalog.topics
+        .filter((topic) => section === undefined || topic.section === section)
+        .map((topic) => ({
+          id: topic.id,
+          section: topic.section,
+          name: topic.name[language],
+          description: topic.description[language],
+          patterns: topic.patterns.flatMap((slug) => {
+            const pattern = findPattern(context.catalog, slug);
+            return pattern ? [{ slug, name: pattern.name[language] }] : [];
+          }),
+        })),
+    );
+  },
+};
+
+const listComparisons: ToolDefinition = {
+  name: "list_comparisons",
+  title: "List look-alike pattern comparisons",
+  description:
+    "Lists pairs of patterns that are easy to confuse (switch vs checkbox, modal vs bottom " +
+    "sheet, toast vs snackbar…) with what tells them apart. Use it when two candidates seem " +
+    "interchangeable.",
+  inputSchema: {
+    type: "object",
+    properties: {
+      query: { type: "string", description: "Only comparisons whose title, group or slugs match." },
+      language: LANGUAGE_SCHEMA,
+    },
+    additionalProperties: false,
+  },
+  run(args, context) {
+    const words = tokenize(readString(args, "query") ?? "");
+    const language = readLanguage(args);
+    return json(
+      context.catalog.comparisons
+        .filter((comparison) => {
+          if (words.length === 0) return true;
+          const haystack = normalize(
+            [
+              comparison.title.ko,
+              comparison.title.en,
+              comparison.group.ko,
+              comparison.group.en,
+              ...comparison.patterns,
+            ].join(" "),
+          );
+          return words.some((word) => haystack.includes(word));
+        })
+        .map((comparison) => ({
+          slug: comparison.slug,
+          group: comparison.group[language],
+          title: comparison.title[language],
+          description: comparison.description[language],
+          patterns: comparison.patterns,
+          url: siteUrl(context, language, comparison.path),
+        })),
+    );
+  },
+};
+
+const getPatternSource: ToolDefinition = {
+  name: "get_pattern_source",
+  title: "Get a pattern's source code",
+  description:
+    "Returns the React + TypeScript + Tailwind CSS source of a component pattern and its usage " +
+    "example. Components use only React and the default Tailwind palette, so they can be " +
+    "copied into a project as they are. Demo copy is in Korean.",
+  inputSchema: {
+    type: "object",
+    properties: { slug: { type: "string" } },
+    required: ["slug"],
+    additionalProperties: false,
+  },
+  async run(args, context) {
+    const slug = requireString(args, "slug");
+    const pattern = findPattern(context.catalog, slug);
+    if (!pattern) return unknownSlug(context, slug);
+    const sources = pattern.sourceFiles.length ? await context.loadSources(slug) : null;
+    if (!sources)
+      return {
+        isError: true,
+        text: `"${slug}" is a ${pattern.kind} entry without copy-ready source.`,
+      };
+    return {
+      text: sources.files
+        .map((file) => `// ${file.fileName} (${file.role})\n\`\`\`tsx\n${file.code}\n\`\`\``)
+        .join("\n\n"),
+    };
+  },
+};
+
+export const TOOLS: readonly ToolDefinition[] = [
+  searchPatterns,
+  getPattern,
+  listTopics,
+  listComparisons,
+  getPatternSource,
+];
+
+/** What `tools/list` returns for each tool. */
+export function describeTools() {
+  return TOOLS.map(({ name, title, description, inputSchema }) => ({
+    name,
+    title,
+    description,
+    inputSchema,
+    annotations: { readOnlyHint: true, openWorldHint: false },
+  }));
+}
+
+/** Runs a tool, or returns undefined when no tool has that name. */
+export async function callTool(
+  name: string,
+  args: ToolArguments,
+  context: ToolContext,
+): Promise<ToolResult | undefined> {
+  const tool = TOOLS.find((candidate) => candidate.name === name);
+  if (!tool) return undefined;
+  try {
+    return await tool.run(args, context);
+  } catch (error) {
+    if (error instanceof ToolInputError) return { isError: true, text: error.message };
+    throw error;
+  }
+}

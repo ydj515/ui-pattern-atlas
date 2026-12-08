@@ -20,5 +20,5 @@
       "@storybook-config/*": ["./.storybook/*"]
     }
   },
-  "include": ["src", ".storybook", "vite.config.ts", "eslint.config.js"]
+  "include": ["src", ".storybook", "functions", "scripts", "vite.config.ts", "eslint.config.js"]
 }

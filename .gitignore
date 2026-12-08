@@ -9,6 +9,9 @@ storybook-static/
 .vitest/
 *.tsbuildinfo
 
+# wrangler pages dev local state
+.wrangler/
+
 # Local design references and planning notes
 /references/
 /docs/pattern-roadmap.md

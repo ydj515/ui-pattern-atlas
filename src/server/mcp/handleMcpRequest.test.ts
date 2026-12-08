@@ -1,0 +1,451 @@
+import { beforeAll, describe, expect, it, vi } from "vitest";
+
+import { buildMcpCatalog } from "@/server/mcp/buildCatalog";
+import type { CatalogSources, McpCatalog } from "@/server/mcp/catalogSchema";
+import { handleMcpRequest, type McpBackend } from "@/server/mcp/handleMcpRequest";
+
+const ORIGIN = "https://atlas.example";
+const MODERN = "2026-07-28";
+const SERVER_INFO_KEY = "io.modelcontextprotocol/serverInfo";
+
+let catalog: McpCatalog;
+let backend: McpBackend;
+
+beforeAll(async () => {
+  catalog = await buildMcpCatalog();
+  backend = {
+    loadCatalog: async () => catalog,
+    loadSources: async (slug): Promise<CatalogSources> => ({
+      slug,
+      files: [{ fileName: "Reschedule.tsx", role: "Component", code: "export function X() {}" }],
+    }),
+  };
+});
+
+function post(body: unknown, headers: Record<string, string> = {}) {
+  return new Request(`${ORIGIN}/mcp`, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      Accept: "application/json, text/event-stream",
+      ...headers,
+    },
+    body: typeof body === "string" ? body : JSON.stringify(body),
+  });
+}
+
+const MODERN_META = {
+  "io.modelcontextprotocol/protocolVersion": MODERN,
+  "io.modelcontextprotocol/clientCapabilities": {},
+  "io.modelcontextprotocol/clientInfo": { name: "test", version: "1" },
+};
+
+/** A 2026-07-28 request with the headers and `_meta` a conforming client sends. */
+function modernRequest(
+  method: string,
+  params: Record<string, unknown> = {},
+  overrides: { headers?: Record<string, string>; meta?: Record<string, unknown> } = {},
+) {
+  const name: Record<string, string> =
+    typeof params["name"] === "string" ? { "Mcp-Name": params["name"] } : {};
+  return post(
+    {
+      jsonrpc: "2.0",
+      id: 1,
+      method,
+      params: { ...params, _meta: overrides.meta ?? MODERN_META },
+    },
+    { "MCP-Protocol-Version": MODERN, "Mcp-Method": method, ...name, ...overrides.headers },
+  );
+}
+
+async function send(request: Request) {
+  const response = await handleMcpRequest(request, backend);
+  const text = await response.text();
+  return {
+    status: response.status,
+    headers: response.headers,
+    body: text ? JSON.parse(text) : null,
+  };
+}
+
+async function callTool(name: string, args: Record<string, unknown>) {
+  const { body } = await send(modernRequest("tools/call", { name, arguments: args }));
+  const text: string = body.result.content[0].text;
+  return { isError: body.result.isError === true, text };
+}
+
+async function searchSlugs(query: string, language = "ko") {
+  const { text } = await callTool("search_patterns", { query, language, limit: 5 });
+  return (JSON.parse(text).results as { slug: string }[]).map((result) => result.slug);
+}
+
+describe("MCP 2026-07-28", () => {
+  it("describes the server through server/discover", async () => {
+    const { status, body } = await send(modernRequest("server/discover"));
+    expect(status).toBe(200);
+    expect(body.result).toMatchObject({
+      resultType: "complete",
+      supportedVersions: [MODERN, "2025-11-25", "2025-06-18", "2025-03-26", "2024-11-05"],
+      capabilities: { tools: {}, prompts: {} },
+      ttlMs: 3_600_000,
+      cacheScope: "public",
+    });
+    expect(body.result._meta[SERVER_INFO_KEY].name).toBe("ui-pattern-atlas");
+  });
+
+  it("marks every result complete and adds cache hints to lists only", async () => {
+    const tools = (await send(modernRequest("tools/list"))).body.result;
+    expect(tools).toMatchObject({ resultType: "complete", ttlMs: 3_600_000, cacheScope: "public" });
+    const call = (
+      await send(
+        modernRequest("tools/call", { name: "search_patterns", arguments: { query: "toast" } }),
+      )
+    ).body.result;
+    expect(call.resultType).toBe("complete");
+    expect(call).not.toHaveProperty("ttlMs");
+  });
+
+  it("accepts a base64-encoded Mcp-Name header", async () => {
+    const { status } = await send(
+      modernRequest(
+        "tools/call",
+        { name: "search_patterns", arguments: { query: "toast" } },
+        { headers: { "Mcp-Name": `=?base64?${btoa("search_patterns")}?=` } },
+      ),
+    );
+    expect(status).toBe(200);
+  });
+
+  it("rejects headers that do not match the body", async () => {
+    const wrongName = await send(
+      modernRequest(
+        "tools/call",
+        { name: "search_patterns", arguments: { query: "toast" } },
+        { headers: { "Mcp-Name": "get_pattern" } },
+      ),
+    );
+    expect(wrongName.status).toBe(400);
+    expect(wrongName.body.error.code).toBe(-32020);
+
+    const wrongMethod = await send(
+      modernRequest("tools/list", {}, { headers: { "Mcp-Method": "prompts/list" } }),
+    );
+    expect(wrongMethod.body.error.code).toBe(-32020);
+  });
+
+  it("rejects a request without the required _meta fields", async () => {
+    const { status, body } = await send(
+      modernRequest(
+        "tools/list",
+        {},
+        {
+          meta: { "io.modelcontextprotocol/protocolVersion": MODERN },
+        },
+      ),
+    );
+    expect(status).toBe(400);
+    expect(body.error.code).toBe(-32602);
+  });
+
+  it("names the supported versions when the requested one is unknown", async () => {
+    const { status, body } = await send(
+      modernRequest(
+        "tools/list",
+        {},
+        {
+          headers: { "MCP-Protocol-Version": "2099-01-01" },
+          meta: { ...MODERN_META, "io.modelcontextprotocol/protocolVersion": "2099-01-01" },
+        },
+      ),
+    );
+    expect(status).toBe(400);
+    expect(body.error).toMatchObject({
+      code: -32022,
+      data: { requested: "2099-01-01", supported: expect.arrayContaining([MODERN]) },
+    });
+  });
+
+  it("answers an unknown method with 404", async () => {
+    const { status, body } = await send(modernRequest("resources/list"));
+    expect(status).toBe(404);
+    expect(body.error.code).toBe(-32601);
+  });
+
+  it("accepts notifications without a body", async () => {
+    const response = await handleMcpRequest(
+      post(
+        { jsonrpc: "2.0", method: "notifications/cancelled", params: { _meta: MODERN_META } },
+        { "MCP-Protocol-Version": MODERN },
+      ),
+      backend,
+    );
+    expect(response.status).toBe(202);
+    expect(await response.text()).toBe("");
+  });
+});
+
+describe("Legacy initialize adapter", () => {
+  async function legacy(method: string, params?: unknown, version = "2025-06-18") {
+    return send(
+      post(
+        { jsonrpc: "2.0", id: 1, method, ...(params ? { params } : {}) },
+        { "MCP-Protocol-Version": version },
+      ),
+    );
+  }
+
+  it("negotiates a legacy version on initialize", async () => {
+    const { body } = await send(
+      post({
+        jsonrpc: "2.0",
+        id: 1,
+        method: "initialize",
+        params: {
+          protocolVersion: "2025-06-18",
+          capabilities: {},
+          clientInfo: { name: "t", version: "1" },
+        },
+      }),
+    );
+    expect(body.result.protocolVersion).toBe("2025-06-18");
+    expect(body.result.capabilities).toHaveProperty("tools");
+    expect(body.result.serverInfo.name).toBe("ui-pattern-atlas");
+    expect(body.result).not.toHaveProperty("resultType");
+  });
+
+  it("offers the newest legacy version for an unknown or modern one", async () => {
+    for (const requested of ["1999-01-01", MODERN]) {
+      const { body } = await send(
+        post({
+          jsonrpc: "2.0",
+          id: 1,
+          method: "initialize",
+          params: { protocolVersion: requested },
+        }),
+      );
+      expect(body.result.protocolVersion).toBe("2025-11-25");
+    }
+  });
+
+  it("serves tools after initialize without per-request metadata", async () => {
+    const { body } = await legacy("tools/call", {
+      name: "search_patterns",
+      arguments: { query: "toast" },
+    });
+    expect(JSON.parse(body.result.content[0].text).results.length).toBeGreaterThan(0);
+    expect((await legacy("ping")).body.result).toEqual({});
+  });
+
+  it("accepts the initialized notification", async () => {
+    const response = await handleMcpRequest(
+      post({ jsonrpc: "2.0", method: "notifications/initialized" }),
+      backend,
+    );
+    expect(response.status).toBe(202);
+  });
+
+  it("rejects an unknown version header and reports unknown methods", async () => {
+    expect((await legacy("ping", undefined, "1999-01-01")).status).toBe(400);
+    const unknown = await legacy("resources/list");
+    expect(unknown.status).toBe(200);
+    expect(unknown.body.error.code).toBe(-32601);
+  });
+});
+
+describe("MCP over HTTP", () => {
+  it("allows only POST, and the site or localhost as browser origins", async () => {
+    const get = await handleMcpRequest(new Request(`${ORIGIN}/mcp`), backend);
+    expect(get.status).toBe(405);
+    expect(get.headers.get("Allow")).toContain("POST");
+
+    const preflight = (origin: string) =>
+      handleMcpRequest(
+        new Request(`${ORIGIN}/mcp`, { method: "OPTIONS", headers: { Origin: origin } }),
+        backend,
+      );
+    const inspector = await preflight("http://localhost:6274");
+    expect(inspector.status).toBe(204);
+    expect(inspector.headers.get("Access-Control-Allow-Origin")).toBe("http://localhost:6274");
+    expect((await preflight(ORIGIN)).status).toBe(204);
+    expect((await preflight("https://evil.example")).status).toBe(403);
+
+    const foreign = await send(
+      new Request(modernRequest("tools/list"), { headers: { Origin: "https://evil.example" } }),
+    );
+    expect(foreign.status).toBe(403);
+  });
+
+  it("rejects bad JSON and batches", async () => {
+    const badJson = await send(post("{"));
+    expect(badJson.status).toBe(400);
+    expect(badJson.body.error.code).toBe(-32700);
+    // MCP types the error id as an optional string or number, so an unknown id is left out.
+    expect(badJson.body).not.toHaveProperty("id");
+    const batch = await send(post([{ jsonrpc: "2.0", id: 1, method: "ping" }]));
+    expect(batch.status).toBe(400);
+  });
+
+  it("rejects a body over 64 KiB, counted in bytes", async () => {
+    // 21,846 three-byte characters are 65,538 bytes but only 21,846 UTF-16 units.
+    const tooLarge = await send(post(`"${"가".repeat(21_846)}"`));
+    expect(tooLarge.status).toBe(413);
+    expect(tooLarge.body.error.code).toBe(-32600);
+    const declared = await send(post("{}", { "Content-Length": "70000" }));
+    expect(declared.status).toBe(413);
+  });
+
+  it("stops reading a chunked body once it passes the limit", async () => {
+    // A body without Content-Length that would never end: the handler has to cancel it.
+    const chunk = new Uint8Array(16 * 1024).fill(0x20);
+    let pulls = 0;
+    let cancelled = false;
+    const endless = new ReadableStream<Uint8Array>({
+      pull(controller) {
+        pulls += 1;
+        controller.enqueue(chunk);
+      },
+      cancel() {
+        cancelled = true;
+      },
+    });
+    const request = new Request(`${ORIGIN}/mcp`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: endless,
+      duplex: "half",
+    } as RequestInit);
+    const { status } = await send(request);
+    expect(status).toBe(413);
+    expect(cancelled).toBe(true);
+    expect(pulls).toBeLessThanOrEqual(6);
+  });
+
+  it("returns an internal error when the catalog cannot load", async () => {
+    vi.spyOn(console, "error").mockImplementation(() => {});
+    const response = await handleMcpRequest(
+      modernRequest("tools/call", { name: "search_patterns", arguments: { query: "toast" } }),
+      {
+        loadCatalog: () => Promise.reject(new Error("asset missing")),
+        loadSources: backend.loadSources,
+      },
+    );
+    expect((await response.json()).error).toEqual({ code: -32603, message: "Internal error." });
+  });
+});
+
+describe("MCP tools", () => {
+  it("lists every tool as read-only", async () => {
+    const { body } = await send(modernRequest("tools/list"));
+    const tools = body.result.tools as { name: string; annotations: { readOnlyHint: boolean } }[];
+    expect(tools.map((tool) => tool.name)).toEqual([
+      "search_patterns",
+      "get_pattern",
+      "list_topics",
+      "list_comparisons",
+      "get_pattern_source",
+    ]);
+    expect(tools.every((tool) => tool.annotations.readOnlyHint)).toBe(true);
+  });
+
+  it("finds patterns from Korean words with particles and from English", async () => {
+    expect(await searchSlugs("예약을 다른 시간으로 변경")).toContain("reschedule");
+    expect(await searchSlugs("파일 여러 개 업로드")).toContain("upload-queue");
+    expect(await searchSlugs("upload many files", "en")).toContain("upload-queue");
+  });
+
+  it("keeps concepts out of results unless asked", async () => {
+    const components = await searchSlugs("힉의 법칙");
+    const kinds = components.map((slug) => catalog.patterns.find((p) => p.slug === slug)?.kind);
+    expect(kinds.every((kind) => kind === "component")).toBe(true);
+    const { text } = await callTool("search_patterns", { query: "힉의 법칙", kind: "concept" });
+    const concepts = JSON.parse(text).results as { kind: string }[];
+    expect(concepts.length).toBeGreaterThan(0);
+    expect(concepts.every((result) => result.kind === "concept")).toBe(true);
+  });
+
+  it("returns guidance with absolute links in the chosen language", async () => {
+    const { text } = await callTool("get_pattern", { slug: "reschedule", language: "en" });
+    const pattern = JSON.parse(text);
+    expect(pattern.name).toBe("Reschedule");
+    expect(pattern.url).toBe(`${ORIGIN}/en/patterns/reschedule`);
+    expect(pattern.whenNotToUse.length).toBeGreaterThan(0);
+    expect(pattern.alternatives[0]).toMatchObject({
+      slug: "service-booking",
+      url: `${ORIGIN}/en/patterns/service-booking`,
+    });
+  });
+
+  it("links a pattern to its look-alike comparisons", async () => {
+    const { text } = await callTool("get_pattern", { slug: "modal-dialog" });
+    const titles = (JSON.parse(text).comparisons as { title: string }[]).map((c) => c.title);
+    expect(titles).toContain("모달 / 바텀시트");
+  });
+
+  it("suggests close slugs for an unknown slug and reports bad arguments as tool errors", async () => {
+    const unknown = await callTool("get_pattern", { slug: "reschedul" });
+    expect(unknown.isError).toBe(true);
+    expect(unknown.text).toContain("reschedule");
+
+    const badLanguage = await callTool("get_pattern", { slug: "reschedule", language: "jp" });
+    expect(badLanguage).toEqual({ isError: true, text: '"language" must be ko or en.' });
+
+    const missing = await callTool("search_patterns", {});
+    expect(missing).toEqual({ isError: true, text: '"query" is required.' });
+  });
+
+  it("reports an unknown tool as a protocol error", async () => {
+    const { body } = await send(modernRequest("tools/call", { name: "nope", arguments: {} }));
+    expect(body.error.code).toBe(-32602);
+  });
+
+  it("lists situation topics with their patterns", async () => {
+    const { text } = await callTool("list_topics", { section: "situations" });
+    const topics = JSON.parse(text) as { id: string; patterns: { slug: string }[] }[];
+    const booking = topics.find((topic) => topic.id === "booking");
+    expect(booking?.patterns.map((pattern) => pattern.slug)).toContain("reschedule");
+    expect(topics.every((topic) => topic.id !== "overlay")).toBe(true);
+  });
+
+  it("filters comparisons by a word", async () => {
+    const { text } = await callTool("list_comparisons", { query: "checkbox" });
+    const comparisons = JSON.parse(text) as { title: string }[];
+    expect(comparisons.length).toBeGreaterThan(0);
+    expect(comparisons.every((comparison) => /체크박스/.test(comparison.title))).toBe(true);
+  });
+
+  it("returns source for components and an error for concepts", async () => {
+    const source = await callTool("get_pattern_source", { slug: "reschedule" });
+    expect(source.text).toContain("// Reschedule.tsx (Component)");
+
+    const concept = catalog.patterns.find((pattern) => pattern.kind === "concept");
+    const conceptSource = await callTool("get_pattern_source", { slug: concept?.slug });
+    expect(conceptSource.isError).toBe(true);
+  });
+});
+
+describe("MCP prompts", () => {
+  it("offers plan_page without arguments and reads the page from the conversation", async () => {
+    const prompts = (await send(modernRequest("prompts/list"))).body.result.prompts;
+    expect(prompts[0]).toMatchObject({ name: "plan_page", arguments: [] });
+    const { body } = await send(modernRequest("prompts/get", { name: "plan_page" }));
+    const text: string = body.result.messages[0].content.text;
+    expect(text).toContain("the one the user describes in this conversation");
+    expect(text).toContain("search_patterns");
+  });
+
+  it("quotes a page description when a client sends one", async () => {
+    const { body } = await send(
+      modernRequest("prompts/get", {
+        name: "plan_page",
+        arguments: { page: "미용실 예약 변경 화면" },
+      }),
+    );
+    expect(body.result.messages[0].content.text).toContain("Page:\n미용실 예약 변경 화면");
+  });
+
+  it("rejects an unknown prompt", async () => {
+    const { body } = await send(modernRequest("prompts/get", { name: "nope" }));
+    expect(body.error.code).toBe(-32602);
+  });
+});

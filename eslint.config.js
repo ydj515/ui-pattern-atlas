@@ -10,6 +10,7 @@ export default defineConfig(
       "dist",
       "coverage",
       "storybook-static",
+      ".wrangler",
       "node_modules",
       ".dev-standards",
       "!.storybook",

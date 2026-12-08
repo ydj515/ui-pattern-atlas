@@ -1,0 +1,55 @@
+import { describe, expect, it } from "vitest";
+
+import { PATTERNS } from "@/entities/pattern/catalog";
+import { buildMcpCatalog, buildMcpSources } from "@/server/mcp/buildCatalog";
+import { parseCatalogSources, parseMcpCatalog } from "@/server/mcp/catalogSchema";
+
+const HANGUL = /[가-힣]/;
+
+describe("MCP catalog snapshot", () => {
+  it("covers every pattern once with guidance in both languages", async () => {
+    const catalog = parseMcpCatalog(JSON.parse(JSON.stringify(await buildMcpCatalog())));
+    expect(catalog.patterns.map((pattern) => pattern.slug)).toEqual(
+      PATTERNS.map((pattern) => pattern.slug),
+    );
+    for (const pattern of catalog.patterns) {
+      expect(pattern.guide.ko.whenToUse.length, pattern.slug).toBeGreaterThan(0);
+      expect(pattern.guide.en.whenToUse.length, pattern.slug).toBeGreaterThan(0);
+      expect(pattern.summary.en, pattern.slug).not.toMatch(HANGUL);
+      expect(pattern.guide.en.whenToUse.join(" "), pattern.slug).not.toMatch(HANGUL);
+    }
+  });
+
+  it("places every pattern in a listed topic", async () => {
+    const catalog = await buildMcpCatalog();
+    const listed = new Set(catalog.topics.flatMap((topic) => topic.patterns));
+    expect(catalog.patterns.filter((pattern) => !listed.has(pattern.slug))).toEqual([]);
+    expect(catalog.topics.find((topic) => topic.id === "booking")?.section).toBe("situations");
+  });
+
+  it("links each published comparison to the patterns it compares", async () => {
+    const catalog = await buildMcpCatalog();
+    expect(catalog.comparisons.length).toBeGreaterThan(0);
+    const slugs = new Set(catalog.patterns.map((pattern) => pattern.slug));
+    for (const comparison of catalog.comparisons) {
+      expect(comparison.path).toBe(`/compare/${comparison.slug}`);
+      expect(
+        comparison.patterns.every((slug) => slugs.has(slug)),
+        comparison.slug,
+      ).toBe(true);
+    }
+  });
+
+  it("publishes source for component patterns only", async () => {
+    const sources = await buildMcpSources();
+    const components = PATTERNS.filter((pattern) => pattern.kind !== "concept");
+    expect(sources.map((entry) => entry.slug)).toEqual(components.map((pattern) => pattern.slug));
+    const toast = parseCatalogSources(sources.find((entry) => entry.slug === "toast"));
+    expect(toast.files[0]?.code).toContain("export function");
+  });
+
+  it("rejects a snapshot that is not the catalog", () => {
+    expect(() => parseMcpCatalog("<!doctype html>")).toThrow("unexpected shape");
+    expect(() => parseCatalogSources({ slug: "toast" })).toThrow("unexpected shape");
+  });
+});

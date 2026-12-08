@@ -66,6 +66,14 @@ src/
    └─ ui/primitives/            # site chrome buttons and links
 ```
 
+The MCP endpoint sits outside the app layers. `src/server/mcp/` holds the catalog snapshot
+builder and a stateless MCP server: `modern.ts` speaks the 2026-07-28 revision, and
+`legacy.ts` adapts clients that still open with `initialize` (remove it once they are gone; the
+file says when). `scripts/export-mcp-catalog.ts` writes the snapshot into `dist/mcp/` after
+`vite build`, and `functions/mcp.ts` is the Cloudflare Pages Function that serves `/mcp`
+(`public/_routes.json` keeps every other path static). New patterns appear there without
+extra work.
+
 ## Adding a pattern
 
 Use an existing pattern such as `src/entities/pattern/catalog/toast/` as a template. The

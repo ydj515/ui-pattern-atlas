@@ -37,6 +37,21 @@ UI Pattern Atlas는 React, TypeScript, Tailwind CSS로 만든 오픈소스 UI·U
 
 옆의 `Usage` 탭에서 데모 사용 예시 코드를 확인할 수 있습니다.
 
+## AI 도구에서 쓰기 (MCP)
+
+사이트는 `https://ui-pattern-atlas.pages.dev/mcp`에서 읽기 전용
+[MCP](https://modelcontextprotocol.io/) 서버를 제공합니다(Streamable HTTP, MCP 2026-07-28과 이전 버전 클라이언트 지원, 로그인 없음).
+만들 페이지를 설명하면 AI 도구가 카탈로그 패턴으로 배치를 정하고 코드까지 가져옵니다.
+
+```sh
+claude mcp add --transport http ui-pattern-atlas https://ui-pattern-atlas.pages.dev/mcp
+```
+
+- 도구: `search_patterns`, `get_pattern`, `list_topics`, `list_comparisons`, `get_pattern_source`
+- 프롬프트: `plan_page`는 페이지 설명을 받아 영역마다 패턴을 고른 배치안을 만듭니다.
+  Claude Code에서는 명령 뒤에 설명을 이어서 적습니다:
+  `/mcp__ui-pattern-atlas__plan_page 미용실 예약 변경 화면, 주말은 요금이 다름`
+
 ## 로컬 실행
 
 ```sh
