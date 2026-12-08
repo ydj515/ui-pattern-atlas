@@ -36,27 +36,47 @@ export function changelogSection(changelog: string, version: string): string {
 
 /**
  * Joins the lines of each paragraph and list item into one line. `CHANGELOG.md` wraps prose at
- * 100 columns, but GitHub release notes show every line break as a break. Code blocks, headings,
- * tables and hard breaks (two trailing spaces or a backslash) stay as they are.
+ * 100 columns, but GitHub release notes show every line break as a break. Fenced and indented
+ * code blocks, headings, heading underlines and thematic breaks, tables, HTML, link reference
+ * definitions and hard breaks (two trailing spaces or a backslash) stay as they are. When in
+ * doubt a line is left alone: a kept break shows as a break, but a wrong join breaks the markup.
  */
 export function unwrapSoftBreaks(markdown: string): string {
   const out: string[] = [];
   let joinable = false;
-  eachLine(markdown.split(/\r?\n/), (line, _index, inCode) => {
+  let previousBlank = true;
+  let indentedCode = false;
+  eachLine(markdown.split(/\r?\n/), (line, _index, inFence) => {
     const text = line.trim();
-    if (!inCode && joinable && text !== "" && !startsBlock(text)) {
+    const blank = text === "";
+    if (!inFence && !blank) {
+      // Indented code cannot interrupt a paragraph, so it starts only after a blank line, and it
+      // runs while its lines stay indented (blank lines included).
+      const indented = /^( {4}|\t)/.test(line);
+      indentedCode = indented && (indentedCode || previousBlank);
+    }
+    previousBlank = blank;
+
+    const inCode = inFence || indentedCode;
+    if (!inCode && joinable && !blank && !startsBlock(text)) {
       out[out.length - 1] += ` ${text}`;
     } else {
       out.push(line);
     }
-    joinable = !inCode && text !== "" && !/^(#{1,6}\s|\|)/.test(text) && !/( {2}|\\)$/.test(line);
+    joinable = !inCode && !blank && !STANDS_ALONE.test(text) && !/( {2}|\\)$/.test(line);
   });
   return out.join("\n");
 }
 
+/**
+ * Lines that are a block by themselves: headings, Setext underlines and thematic breaks, table
+ * rows, HTML and link reference definitions. Nothing joins onto them and they join onto nothing.
+ */
+const STANDS_ALONE = /^(#{1,6}(\s|$)|(?:[-*_=]\s*){3,}$|\||<|\[[^\]]+\]:)/;
+
 /** Whether a line starts a block of its own instead of continuing the paragraph above it. */
 function startsBlock(text: string): boolean {
-  return /^(#{1,6}\s|[-*+]\s|\d+[.)]\s|>|\||<|(?:[-*_=]\s*){3,}$)/.test(text);
+  return STANDS_ALONE.test(text) || /^([-*+]\s|\d+[.)]\s|>)/.test(text);
 }
 
 const FENCE = /^ {0,3}(`{3,}|~{3,})(.*)$/;

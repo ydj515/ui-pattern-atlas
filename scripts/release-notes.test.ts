@@ -139,6 +139,46 @@ describe("unwrapSoftBreaks", () => {
 
     expect(unwrapSoftBreaks(markdown)).toBe(markdown);
   });
+
+  it("keeps indented code blocks as they are", () => {
+    const markdown = ["Run:", "", "    echo first", "    echo second", "", "    echo third"].join(
+      "\n",
+    );
+
+    expect(unwrapSoftBreaks(markdown)).toBe(markdown);
+  });
+
+  it("joins a wrapped line indented under a list item, which is not code", () => {
+    expect(unwrapSoftBreaks("- Item\n    continued.")).toBe("- Item continued.");
+  });
+
+  it("keeps Setext underlines and thematic breaks apart from the prose after them", () => {
+    const markdown = [
+      "Release highlights",
+      "------------------",
+      "First paragraph.",
+      "",
+      "Title",
+      "=====",
+      "Text.",
+      "",
+      "---",
+      "After.",
+    ].join("\n");
+
+    expect(unwrapSoftBreaks(markdown)).toBe(markdown);
+  });
+
+  it("keeps link reference definitions on their own lines", () => {
+    const markdown = [
+      "See [the issue][issue] and [the patch][patch].",
+      "",
+      "[issue]: https://example.com/issues/29",
+      "[patch]: https://example.com/pull/30",
+    ].join("\n");
+
+    expect(unwrapSoftBreaks(markdown)).toBe(markdown);
+  });
 });
 
 describe("CHANGELOG.md", () => {
