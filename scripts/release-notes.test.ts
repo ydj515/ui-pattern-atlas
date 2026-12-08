@@ -1,0 +1,60 @@
+import { readFileSync } from "node:fs";
+import { resolve } from "node:path";
+
+import { describe, expect, it } from "vitest";
+
+// The project alias covers src/ only, and this script runs under plain Node in the release
+// workflow, so it stays in scripts/ next to its test.
+// eslint-disable-next-line @typescript-eslint/no-restricted-imports
+import { changelogSection } from "./release-notes";
+
+const ROOT_DIR = resolve(import.meta.dirname, "..");
+
+const SAMPLE = `# Changelog
+
+Intro.
+
+## 1.1.0 - 2026-12-08
+
+### Added
+
+- New thing.
+
+## 1.0.0 - 2026-12-07
+
+First release.
+`;
+
+describe("changelogSection", () => {
+  it("returns a version's section up to the next version heading", () => {
+    expect(changelogSection(SAMPLE, "v1.1.0")).toBe("### Added\n\n- New thing.");
+  });
+
+  it("returns the last section up to the end of the file", () => {
+    expect(changelogSection(SAMPLE, "1.0.0")).toBe("First release.");
+  });
+
+  it("does not match a version that only starts the same way", () => {
+    expect(() => changelogSection(SAMPLE, "v1.1")).toThrow('no "## 1.1" section');
+    expect(() => changelogSection("## 1.1.0-beta.1\n\nBeta.", "1.1.0")).toThrow(
+      'no "## 1.1.0" section',
+    );
+  });
+
+  it("fails on an empty section", () => {
+    expect(() => changelogSection("## 1.2.0\n\n## 1.1.0\n\nText.", "v1.2.0")).toThrow(
+      'section "## 1.2.0" is empty',
+    );
+  });
+});
+
+describe("CHANGELOG.md", () => {
+  it("has a section for the version in package.json", () => {
+    const changelog = readFileSync(resolve(ROOT_DIR, "CHANGELOG.md"), "utf8");
+    const { version } = JSON.parse(readFileSync(resolve(ROOT_DIR, "package.json"), "utf8")) as {
+      version: string;
+    };
+
+    expect(changelogSection(changelog, version)).not.toBe("");
+  });
+});
