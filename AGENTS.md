@@ -130,6 +130,7 @@ component in `src/shared/ui/patterns/<slug>/`.
 - When drafting or revising a commit message, read `workflows/commit.md`.
 - When drafting or revising a PR title or description, read `workflows/pr.md`.
 - Write PR titles and descriptions in English and fill in `.github/PULL_REQUEST_TEMPLATE.md`;
-  this overrides the Korean rule and output format in `workflows/pr.md`. Commit messages stay
-  in Korean as `workflows/commit.md` says; outside contributors may commit in English, and the
-  maintainer may rewrite the title in Korean when squash-merging.
+  this overrides the Korean rule and output format in `workflows/pr.md`. Outside contributors
+  may write pull requests in English or Korean.
+- Commit messages stay in Korean as `workflows/commit.md` says. Outside contributors may commit
+  in English, and the maintainer may rewrite the title in Korean when squash-merging.
