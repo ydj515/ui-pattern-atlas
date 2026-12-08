@@ -16,7 +16,10 @@ import { fileURLToPath } from "node:url";
 export function changelogSection(changelog: string, version: string): string {
   const wanted = version.replace(/^v/, "");
   const lines = changelog.split(/\r?\n/);
-  const headings = sectionHeadings(lines);
+  const headings: number[] = [];
+  eachLine(lines, (line, index, inCode) => {
+    if (!inCode && line.startsWith("## ")) headings.push(index);
+  });
   const at = headings.findIndex((index) => headingVersion(lines[index] ?? "") === wanted);
   if (at === -1) {
     throw new Error(`CHANGELOG.md has no "## ${wanted}" section`);
@@ -31,12 +34,61 @@ export function changelogSection(changelog: string, version: string): string {
   return body;
 }
 
-/** Indexes of the `## ` lines outside fenced code blocks. */
-function sectionHeadings(lines: readonly string[]): number[] {
-  const headings: number[] = [];
+/**
+ * Joins the lines of each paragraph and list item into one line. `CHANGELOG.md` wraps prose at
+ * 100 columns, but GitHub release notes show every line break as a break. Fenced and indented
+ * code blocks, headings, heading underlines and thematic breaks, tables, HTML, link reference
+ * definitions and hard breaks (two trailing spaces or a backslash) stay as they are. When in
+ * doubt a line is left alone: a kept break shows as a break, but a wrong join breaks the markup.
+ */
+export function unwrapSoftBreaks(markdown: string): string {
+  const out: string[] = [];
+  let joinable = false;
+  let previousBlank = true;
+  let indentedCode = false;
+  eachLine(markdown.split(/\r?\n/), (line, _index, inFence) => {
+    const text = line.trim();
+    const blank = text === "";
+    if (!inFence && !blank) {
+      // Indented code cannot interrupt a paragraph, so it starts only after a blank line, and it
+      // runs while its lines stay indented (blank lines included).
+      const indented = /^( {4}|\t)/.test(line);
+      indentedCode = indented && (indentedCode || previousBlank);
+    }
+    previousBlank = blank;
+
+    const inCode = inFence || indentedCode;
+    if (!inCode && joinable && !blank && !startsBlock(text)) {
+      out[out.length - 1] += ` ${text}`;
+    } else {
+      out.push(line);
+    }
+    joinable = !inCode && !blank && !STANDS_ALONE.test(text) && !/( {2}|\\)$/.test(line);
+  });
+  return out.join("\n");
+}
+
+/**
+ * Lines that are a block by themselves: headings, Setext underlines and thematic breaks, table
+ * rows, HTML and link reference definitions. Nothing joins onto them and they join onto nothing.
+ */
+const STANDS_ALONE = /^(#{1,6}(\s|$)|(?:[-*_=]\s*){3,}$|\||<|\[[^\]]+\]:)/;
+
+/** Whether a line starts a block of its own instead of continuing the paragraph above it. */
+function startsBlock(text: string): boolean {
+  return STANDS_ALONE.test(text) || /^([-*+]\s|\d+[.)]\s|>)/.test(text);
+}
+
+const FENCE = /^ {0,3}(`{3,}|~{3,})(.*)$/;
+
+/** Calls `visit` for every line, saying whether it is part of a fenced code block. */
+function eachLine(
+  lines: readonly string[],
+  visit: (line: string, index: number, inCode: boolean) => void,
+): void {
   let fence: string | undefined;
   lines.forEach((line, index) => {
-    const [, marker, info = ""] = /^ {0,3}(`{3,}|~{3,})(.*)$/.exec(line) ?? [];
+    const [, marker, info = ""] = FENCE.exec(line) ?? [];
     if (fence) {
       // A fence closes on a line of the same character, at least as long, with nothing after it.
       if (
@@ -47,14 +99,15 @@ function sectionHeadings(lines: readonly string[]): number[] {
       ) {
         fence = undefined;
       }
+      visit(line, index, true);
     } else if (marker && !(marker[0] === "`" && info.includes("`"))) {
       // A backtick fence's info string cannot contain a backtick: "```a```" is inline code.
       fence = marker;
-    } else if (line.startsWith("## ")) {
-      headings.push(index);
+      visit(line, index, true);
+    } else {
+      visit(line, index, false);
     }
   });
-  return headings;
 }
 
 function headingVersion(line: string): string | undefined {
@@ -75,7 +128,7 @@ async function main(tag: string | undefined): Promise<void> {
   }
 
   const changelog = await readFile(new URL("CHANGELOG.md", root), "utf8");
-  process.stdout.write(`${changelogSection(changelog, tag)}\n`);
+  process.stdout.write(`${unwrapSoftBreaks(changelogSection(changelog, tag))}\n`);
 }
 
 // Run only as a command, not when a test imports changelogSection.
