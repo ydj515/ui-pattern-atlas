@@ -153,3 +153,22 @@ a pattern's Korean summary, description or guide, update its English text as wel
 Merged changes deploy automatically: [`deploy-cloudflare.yml`](.github/workflows/deploy-cloudflare.yml)
 publishes `main` to <https://ui-pattern-atlas.pages.dev/>, so a pull request needs no deploy
 step. To check a production build locally, run `mise run preview`.
+
+## Releases
+
+[`CHANGELOG.md`](CHANGELOG.md) lists the notable changes in each release. A pull request that
+changes what people see or use adds a line under `## Unreleased`; if it does not, the maintainer
+adds one before the release.
+
+To release, set `version` in `package.json`, rename `## Unreleased` to `## <version> - <date>`
+with a new empty `## Unreleased` above it, and merge both. Then tag the merged commit on `main`
+and push the tag:
+
+```sh
+git tag v1.1.0
+git push origin v1.1.0
+```
+
+[`release.yml`](.github/workflows/release.yml) creates the GitHub release from that section. It
+fails when the tag does not match `package.json` or the section is missing. To preview the notes,
+run `node scripts/release-notes.ts v1.1.0`.

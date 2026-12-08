@@ -134,3 +134,8 @@ component in `src/shared/ui/patterns/<slug>/`.
   may write pull requests in English or Korean.
 - Commit messages stay in Korean as `workflows/commit.md` says. Outside contributors may commit
   in English, and the maintainer may rewrite the title in Korean when squash-merging.
+- `CHANGELOG.md` is the source of each GitHub release: pushing a `v<version>` tag publishes that
+  version's section (`.github/workflows/release.yml`). Write it in English, and add a line under
+  `## Unreleased` for any change people see or use. When releasing, rename that section to
+  `## <version> - <date>` and bump `package.json#version` with it;
+  `scripts/release-notes.test.ts` fails when that version has no section.
