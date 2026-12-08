@@ -36,7 +36,7 @@ function sectionHeadings(lines: readonly string[]): number[] {
   const headings: number[] = [];
   let fence: string | undefined;
   lines.forEach((line, index) => {
-    const marker = /^ {0,3}(`{3,}|~{3,})/.exec(line)?.[1];
+    const [, marker, info = ""] = /^ {0,3}(`{3,}|~{3,})(.*)$/.exec(line) ?? [];
     if (fence) {
       // A fence closes on a line of the same character, at least as long, with nothing after it.
       if (
@@ -47,7 +47,8 @@ function sectionHeadings(lines: readonly string[]): number[] {
       ) {
         fence = undefined;
       }
-    } else if (marker) {
+    } else if (marker && !(marker[0] === "`" && info.includes("`"))) {
+      // A backtick fence's info string cannot contain a backtick: "```a```" is inline code.
       fence = marker;
     } else if (line.startsWith("## ")) {
       headings.push(index);

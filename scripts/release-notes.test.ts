@@ -70,6 +70,21 @@ describe("changelogSection", () => {
     expect(changelogSection(changelog, "v1.1.0")).toBe("Older.");
   });
 
+  it("does not treat inline code at the start of a line as a fence", () => {
+    const changelog = [
+      "## 1.2.0",
+      "",
+      "```flag``` is now supported.",
+      "",
+      "## 1.1.0",
+      "",
+      "Older.",
+    ].join("\n");
+
+    expect(changelogSection(changelog, "v1.2.0")).toBe("```flag``` is now supported.");
+    expect(changelogSection(changelog, "v1.1.0")).toBe("Older.");
+  });
+
   it("fails on an empty section", () => {
     expect(() => changelogSection("## 1.2.0\n\n## 1.1.0\n\nText.", "v1.2.0")).toThrow(
       'section "## 1.2.0" is empty',
