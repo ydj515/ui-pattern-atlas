@@ -43,6 +43,13 @@ Streamable HTTP를 쓰고 로그인은 필요 없습니다. MCP 2026-07-28을 �
 MCP 서버는 [이슈 #24](https://github.com/ydj515/ui-pattern-atlas/issues/24)에서도 제안해 주셨습니다.
 감사합니다.
 
+## 수정
+
+- 카탈로그를 스크롤할 때 썸네일 커서가 상단에 고정된 카테고리 탭 바 위에 그려지던 문제를 고쳤습니다
+  ([#29](https://github.com/ydj515/ui-pattern-atlas/issues/29)). 제보부터 수정까지 해 주신
+  [@sysilion](https://github.com/sysilion) 님께 감사드립니다
+  ([#30](https://github.com/ydj515/ui-pattern-atlas/pull/30)).
+
 ## 알려진 한계
 
 - MCP 검색은 아직 사이트 검색처럼 일상 표현이나 제품 분야로 찾지 못합니다.

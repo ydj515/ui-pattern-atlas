@@ -44,6 +44,13 @@ components. The catalog is rebuilt on every deploy, so new patterns show up with
 The MCP server was also proposed in
 [issue #24](https://github.com/ydj515/ui-pattern-atlas/issues/24). Thank you.
 
+## Fixes
+
+- Thumbnail cursors no longer draw over the sticky category bar when the catalog is scrolled
+  ([#29](https://github.com/ydj515/ui-pattern-atlas/issues/29)). Thanks to
+  [@sysilion](https://github.com/sysilion) for reporting it and sending the fix
+  ([#30](https://github.com/ydj515/ui-pattern-atlas/pull/30)).
+
 ## Known limitations
 
 - MCP search does not yet use the everyday words and product areas that site search understands.
