@@ -15,7 +15,7 @@ import type { ReactNode } from "react";
 export function ThumbStage({ children }: { readonly children: ReactNode }) {
   return (
     <div className="[zoom:1.25] @min-[290px]:[zoom:1.35] @min-[330px]:[zoom:1.55] @min-[390px]:[zoom:1.8] @min-[460px]:[zoom:2.1] @min-[540px]:[zoom:2.45]">
-      <div className="relative h-[112px] w-[176px] overflow-hidden rounded-lg border border-slate-200 bg-white text-[8px] leading-[1.4] text-slate-900">
+      <div className="relative isolate h-[112px] w-[176px] overflow-hidden rounded-lg border border-slate-200 bg-white text-[8px] leading-[1.4] text-slate-900">
         {children}
       </div>
     </div>
