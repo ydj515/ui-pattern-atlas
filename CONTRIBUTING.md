@@ -11,7 +11,8 @@ translation fixes are all welcome.
   demo scenario before you build it.
 - **Small fixes** (typos, wording, a broken style) can go straight to a pull request.
 
-Issues and pull requests can be written in English or Korean. Project rules for people and
+Issues, pull requests and commits can be written in English or Korean. The maintainer may
+squash-merge a pull request and rewrite its commit title in Korean. Project rules for people and
 coding agents are in [`AGENTS.md`](AGENTS.md); the visual rules are in [`DESIGN.md`](DESIGN.md).
 
 ## Setup
