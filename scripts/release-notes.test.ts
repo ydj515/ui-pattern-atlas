@@ -6,7 +6,7 @@ import { describe, expect, it } from "vitest";
 // The project alias covers src/ only, and this script runs under plain Node in the release
 // workflow, so it stays in scripts/ next to its test.
 // eslint-disable-next-line @typescript-eslint/no-restricted-imports
-import { changelogSection } from "./release-notes";
+import { changelogSection, unwrapSoftBreaks } from "./release-notes";
 
 const ROOT_DIR = resolve(import.meta.dirname, "..");
 
@@ -89,6 +89,55 @@ describe("changelogSection", () => {
     expect(() => changelogSection("## 1.2.0\n\n## 1.1.0\n\nText.", "v1.2.0")).toThrow(
       'section "## 1.2.0" is empty',
     );
+  });
+});
+
+describe("unwrapSoftBreaks", () => {
+  it("joins the wrapped lines of paragraphs and list items", () => {
+    const markdown = [
+      "Release notes:",
+      "[English](en.md) ·",
+      "[Korean](ko.md)",
+      "",
+      "### Fixed",
+      "",
+      "- Cursors no longer draw over the bar",
+      "  ([#29](url)). Thanks to",
+      "  @someone.",
+      "- Second item",
+      "  continues.",
+    ].join("\n");
+
+    expect(unwrapSoftBreaks(markdown)).toBe(
+      [
+        "Release notes: [English](en.md) · [Korean](ko.md)",
+        "",
+        "### Fixed",
+        "",
+        "- Cursors no longer draw over the bar ([#29](url)). Thanks to @someone.",
+        "- Second item continues.",
+      ].join("\n"),
+    );
+  });
+
+  it("keeps code blocks, tables, headings and hard breaks as they are", () => {
+    const markdown = [
+      "- Connect with:",
+      "",
+      "  ```sh",
+      "  claude mcp add",
+      "    --transport http",
+      "  ```",
+      "",
+      "| A | B |",
+      "| - | - |",
+      "### Heading",
+      "Line with a hard break  ",
+      "next line\\",
+      "last line",
+    ].join("\n");
+
+    expect(unwrapSoftBreaks(markdown)).toBe(markdown);
   });
 });
 
