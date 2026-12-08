@@ -6,7 +6,7 @@ import { describe, expect, it } from "vitest";
 // The project alias covers src/ only, and this script runs under plain Node in the release
 // workflow, so it stays in scripts/ next to its test.
 // eslint-disable-next-line @typescript-eslint/no-restricted-imports
-import { changelogSection, unwrapSoftBreaks } from "./release-notes";
+import { changelogSection, mentionUsers, unwrapSoftBreaks } from "./release-notes";
 
 const ROOT_DIR = resolve(import.meta.dirname, "..");
 
@@ -178,6 +178,47 @@ describe("unwrapSoftBreaks", () => {
     ].join("\n");
 
     expect(unwrapSoftBreaks(markdown)).toBe(markdown);
+  });
+});
+
+describe("mentionUsers", () => {
+  it("turns profile links into mentions", () => {
+    expect(
+      mentionUsers(
+        "Thanks to [@sysilion](https://github.com/sysilion) and [@Some-One](https://github.com/some-one/).",
+      ),
+    ).toBe("Thanks to @sysilion and @Some-One.");
+  });
+
+  it("keeps links whose text is not the linked user, and other links", () => {
+    const markdown = [
+      "[@alice](https://github.com/bob)",
+      "[@alice](https://github.com/alice/repo)",
+      "[alice](https://github.com/alice)",
+      "[#30](https://github.com/ydj515/ui-pattern-atlas/pull/30)",
+    ].join("\n");
+
+    expect(mentionUsers(markdown)).toBe(markdown);
+  });
+
+  it("leaves code blocks and inline code alone", () => {
+    const markdown = [
+      "`[@alice](https://github.com/alice)` by [@alice](https://github.com/alice)",
+      "",
+      "```md",
+      "[@alice](https://github.com/alice)",
+      "```",
+    ].join("\n");
+
+    expect(mentionUsers(markdown)).toBe(
+      [
+        "`[@alice](https://github.com/alice)` by @alice",
+        "",
+        "```md",
+        "[@alice](https://github.com/alice)",
+        "```",
+      ].join("\n"),
+    );
   });
 });
 

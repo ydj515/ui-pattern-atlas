@@ -1,5 +1,6 @@
 /**
- * Prints the release notes for a version tag: that version's section of `CHANGELOG.md`.
+ * Prints the release notes for a version tag: that version's section of `CHANGELOG.md`, with
+ * wrapped lines joined and profile links turned into mentions.
  * The release workflow (`.github/workflows/release.yml`) publishes the output as the GitHub
  * release notes. Fails when the tag does not match `package.json#version` or the section is
  * missing or empty.
@@ -69,6 +70,30 @@ export function unwrapSoftBreaks(markdown: string): string {
 }
 
 /**
+ * Turns links to a GitHub profile written as `[@user](https://github.com/user)` into plain
+ * `@user` mentions. `CHANGELOG.md` links people so the file shows a link, but GitHub only lists a
+ * release's Contributors for bare mentions. Code blocks and inline code are left alone, as is a
+ * link whose text is not the user it points to.
+ */
+export function mentionUsers(markdown: string): string {
+  const lines = markdown.split("\n");
+  eachLine(lines, (line, index, inCode) => {
+    if (inCode) return;
+    lines[index] = line
+      .split(/(`+[^`]*`+)/)
+      .map((part, at) => (at % 2 === 1 ? part : part.replace(PROFILE_LINK, mention)))
+      .join("");
+  });
+  return lines.join("\n");
+}
+
+const PROFILE_LINK = /\[@([A-Za-z0-9-]+)\]\(https:\/\/github\.com\/([A-Za-z0-9-]+)\/?\)/g;
+
+function mention(link: string, text: string, user: string): string {
+  return text.toLowerCase() === user.toLowerCase() ? `@${text}` : link;
+}
+
+/**
  * Lines that are a block by themselves: headings, Setext underlines and thematic breaks, table
  * rows, HTML and link reference definitions. Nothing joins onto them and they join onto nothing.
  */
@@ -128,7 +153,8 @@ async function main(tag: string | undefined): Promise<void> {
   }
 
   const changelog = await readFile(new URL("CHANGELOG.md", root), "utf8");
-  process.stdout.write(`${unwrapSoftBreaks(changelogSection(changelog, tag))}\n`);
+  const notes = mentionUsers(unwrapSoftBreaks(changelogSection(changelog, tag)));
+  process.stdout.write(`${notes}\n`);
 }
 
 // Run only as a command, not when a test imports changelogSection.
