@@ -40,7 +40,7 @@ version's section below ([`release.yml`](.github/workflows/release.yml)).
     matching count on the button, with slow results and a neighborhood with few listings. Each
     listing opens with its price breakdown, room details and an inquiry button, and can be saved. A map view groups listings that sit
     close together into one marker with their count, drags and zooms, and splits the groups as it
-    zooms in. Pressing a group zooms in on its rooms, which slide out to their own spots. The map counts the rooms in view and marks saved rooms with a heart, and the list and the map can both show only the saved rooms; the guide suggests the list or the map for what renters look at first.
+    zooms in. Pressing a group zooms in on its rooms, which slide out to their own spots. The map counts the rooms in view and marks saved rooms with a heart, the list and the map can both show only the saved rooms, and the list sorts by rent or by the walk to the station; the guide suggests the list or the map for what renters look at first.
   - Reordering a playlist: a drag handle, up and down buttons or a row menu, in a short or long
     list, with a keyboard.
   - Clearing out promo mail: deleting at once, undo or a dialog, with no trash or a starred mail

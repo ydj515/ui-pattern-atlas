@@ -23,6 +23,9 @@ import {
   type Filters,
   type Kind,
   type Listing,
+  SORTS,
+  sortListings,
+  type Sort,
 } from "@/pages/room-search-guide/model/listings";
 
 type Method = "instant" | "apply" | "preview";
@@ -181,6 +184,7 @@ export function RoomSearchGuidePage() {
   const [picked, setPicked] = useState<string | null>(null);
   // Whether the list and the map show only the saved rooms; switching views keeps it.
   const [savedOnly, setSavedOnly] = useState(false);
+  const [sort, setSort] = useState<Sort>("recommended");
 
   function toggleLike(id: number) {
     const next = new Set(liked);
@@ -193,7 +197,10 @@ export function RoomSearchGuidePage() {
 
   const area: Area = few ? "few" : "many";
   const results = filterListings(area, shown);
-  const visible = savedOnly ? results.filter((listing) => liked.has(listing.id)) : results;
+  const visible = sortListings(
+    savedOnly ? results.filter((listing) => liked.has(listing.id)) : results,
+    sort,
+  );
   const previewCount = filterListings(area, draft).length;
 
   /** Loads the list for these filters; a newer load replaces one still on its way. */
@@ -501,18 +508,34 @@ export function RoomSearchGuidePage() {
                     <p className="mt-1 text-caption text-canvas-muted">{t.savedHint}</p>
                   </div>
                 ) : (
-                  <ul aria-label={t.results} className="mt-3 grid gap-3">
-                    {visible.map((listing) => (
-                      <ListingRow
-                        key={listing.id}
-                        listing={listing}
-                        station={t.stations[area][listing.station]!}
-                        liked={liked.has(listing.id)}
-                        onOpen={() => setOpened(listing.id)}
-                        onLike={() => toggleLike(listing.id)}
-                      />
-                    ))}
-                  </ul>
+                  <>
+                    <label className="mt-2 flex items-center justify-end">
+                      <span className="sr-only">{t.sortLabel}</span>
+                      <select
+                        value={sort}
+                        onChange={(event) => setSort(event.target.value as Sort)}
+                        className="min-h-9 rounded-control bg-transparent px-1 text-caption text-canvas-ink hover:bg-canvas"
+                      >
+                        {SORTS.map((item) => (
+                          <option key={item} value={item}>
+                            {t.sorts[item]}
+                          </option>
+                        ))}
+                      </select>
+                    </label>
+                    <ul aria-label={t.results} className="mt-1 grid gap-3">
+                      {visible.map((listing) => (
+                        <ListingRow
+                          key={listing.id}
+                          listing={listing}
+                          station={t.stations[area][listing.station]!}
+                          liked={liked.has(listing.id)}
+                          onOpen={() => setOpened(listing.id)}
+                          onLike={() => toggleLike(listing.id)}
+                        />
+                      ))}
+                    </ul>
+                  </>
                 )}
               </section>
             </div>

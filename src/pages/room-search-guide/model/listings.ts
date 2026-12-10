@@ -31,6 +31,20 @@ export interface Filters {
 
 export const NO_FILTERS: Filters = { rent: null, walk: null, features: [] };
 
+export type Sort = "recommended" | "rent" | "walk";
+export const SORTS: readonly Sort[] = ["recommended", "rent", "walk"];
+
+/**
+ * The listings in the order picked: as they came, lowest rent first (then maintenance, then
+ * deposit), or closest to the station first (then lowest rent). Ties keep their order.
+ */
+export function sortListings(listings: readonly Listing[], sort: Sort): readonly Listing[] {
+  if (sort === "recommended") return listings;
+  const byRent = (a: Listing, b: Listing) =>
+    a.rent - b.rent || a.maintenance - b.maintenance || a.deposit - b.deposit;
+  return listings.toSorted(sort === "rent" ? byRent : (a, b) => a.walk - b.walk || byRent(a, b));
+}
+
 const KINDS: readonly Kind[] = ["open", "split", "loft"];
 const DEPOSITS = [500, 1_000, 2_000, 300];
 

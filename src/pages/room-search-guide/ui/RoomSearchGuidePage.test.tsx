@@ -181,6 +181,29 @@ describe("room search guide", () => {
     expect(within(results()).getByText("매물 42개")).toBeVisible();
   });
 
+  it("sorts the saved rooms by rent or by the walk to the station", async () => {
+    const user = await renderGuide();
+    const likes = () => within(results()).getAllByRole("button", { name: / 찜하기$/ });
+    for (const index of [0, 3, 6, 9]) await user.click(likes()[index]!);
+    await user.click(within(results()).getByRole("button", { name: "찜만 보기" }));
+    const list = () => within(results()).getByRole("list", { name: "매물 목록" });
+    const rents = () =>
+      within(list())
+        .getAllByRole("button", { name: /^월세 [\d,]+\/\d+$/ })
+        .map((row) => Number(/\/(\d+)$/.exec(row.textContent!)![1]));
+    const walks = () =>
+      within(list())
+        .getAllByText(/역 \d+분$/)
+        .map((line) => Number(/(\d+)분$/.exec(line.textContent!)![1]));
+
+    expect(rents()).toHaveLength(4);
+    await user.selectOptions(screen.getByRole("combobox", { name: "정렬" }), "월세 낮은순");
+    expect(rents()).toEqual(rents().toSorted((x, y) => x - y));
+    await user.selectOptions(screen.getByRole("combobox", { name: "정렬" }), "역에서 가까운순");
+    expect(walks()).toEqual(walks().toSorted((x, y) => x - y));
+    expect(rents()).toHaveLength(4);
+  });
+
   it("counts the rooms in view and marks saved rooms on the map", async () => {
     const user = await renderGuide();
     // Saves the first room in the list, then finds it on the map inside a group.
