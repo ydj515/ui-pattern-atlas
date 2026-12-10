@@ -157,7 +157,7 @@ export function DeleteConfirmationGuidePage() {
   const starredChosen = chosen.filter((mail) => mail.starred).length;
 
   return (
-    <SituationGuide entry={t.entry} title={t.title}>
+    <SituationGuide entry={t.entry} title={t.title} steps={t.steps}>
       <section aria-label={t.method} className="mt-8">
         <p className="text-body text-graphite">{t.intro}</p>
         <GuideConditions
@@ -374,6 +374,7 @@ export function DeleteConfirmationGuidePage() {
         choice={t[starred || rules.noTrash ? "dialog" : "undo"]}
         reason={t.reasons[starred ? "starred" : rules.noTrash ? "noTrash" : "undo"]}
         note={amount === "one" ? t.oneNote : undefined}
+        tradeoffs={METHODS.map((item) => ({ label: t[item], ...t.tradeoffs[item] }))}
         relatedSlugs={relatedSlugs}
       />
     </SituationGuide>

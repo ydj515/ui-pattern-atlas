@@ -11,18 +11,33 @@ function count(value: number, one: string, many: string): string {
  */
 const ko = {
   guides: {
-    series: "상황별 선택",
+    series: "사용 흐름",
     recommendation: "이 조건에서의 선택",
     related: "관련 패턴",
     summaryLabel: "조건 요약",
-    all: (count: number) => `${count}편 모두 보기`,
+    steps: "흐름",
+    tradeoffs: "방식별 장단점",
+    good: "좋은 점",
+    bad: "아쉬운 점",
     decrease: "줄이기",
     increase: "늘리기",
-    intro: "같은 일을 하는 UI가 여럿일 때, 조건을 바꿔 가며 어느 쪽이 맞는지 직접 해 봅니다.",
+    intro:
+      "서비스 화면 하나를 처음부터 끝까지 써 보면서, 조건이 바뀌면 어떤 UI가 맞는지와 방식마다 무엇을 얻고 잃는지 봅니다.",
   },
   shoeGuide: {
     title: "운동화 사이즈를 어떻게 고르게 할까?",
-    entry: "운동화 사이즈 선택",
+    entry: "운동화 상세에서 주문까지",
+    steps: ["사진 보기", "사이즈 고르기", "수량 정하기", "담기 또는 구매"],
+    tradeoffs: {
+      buttons: {
+        good: "모든 사이즈와 품절이 한눈에 보이고, 한 번 눌러 골라요.",
+        bad: "사이즈가 많으면 여러 줄을 차지하고, 도착일 같은 정보를 붙일 자리가 좁아요.",
+      },
+      list: {
+        good: "사이즈마다 도착일, 남은 수량, 재입고 알림을 한 줄에 함께 보여 줄 수 있어요.",
+        bad: "목록을 열어야 사이즈가 보여 한 단계가 늘어요.",
+      },
+    },
     intro:
       "245 mm를 고른 뒤 선택 방식을 바꿔 보세요. 사이즈마다 도착일이 다르면 어느 방식에서 내일 받을 사이즈를 찾기 쉬울까요?",
     conditions: "상품 조건",
@@ -101,20 +116,35 @@ const ko = {
   },
   numberGuide: {
     title: "장바구니 수량을 어떻게 바꾸게 할까?",
-    entry: "숫자 입력 방식 선택",
+    entry: "탕비실 간식 주문하기",
+    steps: ["장바구니 열기", "수량 정하기", "배송비 확인", "주문"],
+    tradeoffs: {
+      stepper: {
+        good: "한두 개 바꿀 때는 한 번 누르면 끝나고, 묶음 단위와 최대 수량을 넘지 않아요.",
+        bad: "수십 개를 담으려면 그만큼 눌러야 해요.",
+      },
+      list: {
+        good: "고를 수 있는 수량만 보여 줘 묶음이나 한정 수량에 맞지 않는 수를 고를 수 없어요.",
+        bad: "목록보다 큰 수는 결국 직접 쳐야 하고, 열고 고르는 두 번이 들어요.",
+      },
+      typed: {
+        good: "큰 수도 숫자 몇 개로 바로 넣어요.",
+        bad: "묶음 단위나 한정 수량에 맞지 않는 수를 친 뒤에야 알려 줘요.",
+      },
+    },
     intro:
-      "원하는 수량을 담아 본 뒤 방식을 바꿔 보세요. 많이 사거나 묶음으로 팔면 어느 방식이 쉬울까요?",
+      "캔커피를 원하는 만큼 담아 본 뒤 방식을 바꿔 보세요. 팀원 40명 몫을 사거나 묶음으로 팔면 어느 방식이 쉬울까요?",
     conditions: "주문 조건",
     size: "주문",
-    sizes: { few: "몇 개", many: "단체 주문" },
+    sizes: { few: "내 몫", many: "팀 간식" },
     packs: "10개 묶음 판매",
-    stock: "재고 30개",
+    stock: "특가 30개 한정",
     summary: {
-      wanted: (count: string) => `원하는 볼펜 수량 ${count}`,
-      price: "볼펜 개당 1,200원 · 3만 원 이상 무료 배송",
-      packs: "볼펜은 10개 묶음으로만 판매",
-      single: "볼펜 1개씩 판매",
-      stock: "볼펜 남은 재고 30개",
+      wanted: (count: string) => `원하는 캔커피 ${count}`,
+      price: "캔커피 개당 900원 · 3만 원 이상 무료 배송",
+      packs: "캔커피는 10개 묶음으로만 판매",
+      single: "캔커피 1개씩 판매",
+      stock: "특가 캔커피 30개 남음",
       plenty: "재고 넉넉함",
     },
     method: "수량 방식",
@@ -122,10 +152,10 @@ const ko = {
     list: "수량 목록",
     typed: "직접 입력",
     cart: "장바구니",
-    shop: "오피스 문구",
+    shop: "을지 로스터리",
     items: {
-      pen: { name: "젤 볼펜 0.5mm", option: "검정 · 0.5mm", picture: "검정 젤 볼펜" },
-      notebook: { name: "스프링 노트 A5", option: "줄 노트 · 80매", picture: "스프링 노트" },
+      coffee: { name: "캔커피 라테 240ml", option: "라테 · 240ml", picture: "캔커피" },
+      nuts: { name: "하루 견과 20g", option: "견과 6종 · 20g", picture: "견과 봉지" },
     },
     unitPrice: (price: string) => `개당 ${price}`,
     quantity: "수량",
@@ -134,11 +164,11 @@ const ko = {
     won: (value: number) => `${value.toLocaleString("ko-KR")}원`,
     problems: {
       empty: "수량을 입력해 주세요.",
-      stock: "재고가 30개라 30개까지 담을 수 있어요.",
+      stock: "특가는 30개까지 담을 수 있어요.",
       pack: "10개 단위로 담을 수 있어요.",
     },
     adjusted: {
-      stock: "재고가 30개라 30개로 줄였어요.",
+      stock: "특가가 30개 남아 30개로 줄였어요.",
       pack: (count: string) => `10개 묶음이라 ${count}로 바꿨어요.`,
     },
     orderSummary: "주문 금액",
@@ -153,18 +183,33 @@ const ko = {
     changed: (name: string, count: string) => `${name} 수량 ${count}`,
     reasons: {
       few: "+ 한 번이면 원하는 수량이 돼요. 수량 목록은 열고 고르는 두 번, 직접 입력은 지우고 다시 쳐야 해요.",
-      many: "숫자 두 개를 치면 50개예요. 스테퍼는 49번을 눌러야 하고, 수량 목록은 '10개 이상'을 고른 뒤 결국 숫자를 쳐야 해요.",
+      many: "숫자 두 개를 치면 40개예요. 스테퍼는 39번을 눌러야 하고, 수량 목록은 '10개 이상'을 고른 뒤 결국 숫자를 쳐야 해요.",
       packs:
-        "10개 단위면 수량 목록에 10~90개가 다 보여 50개를 한 번에 골라요. 스테퍼는 네 번 눌러야 하고, 직접 입력은 25처럼 팔지 않는 수를 칠 수 있어요.",
+        "10개 단위면 수량 목록에 10~90개가 다 보여 40개를 한 번에 골라요. 스테퍼는 세 번 눌러야 하고, 직접 입력은 25처럼 팔지 않는 수를 칠 수 있어요.",
     },
     packNote:
       "10개 묶음이면 스테퍼는 10씩 늘고 수량 목록은 10개 단위만 보여 줘요. 직접 입력은 맞지 않는 수를 친 뒤에야 알려 줘요.",
     stockNote:
-      "재고가 30개면 스테퍼의 +는 30에서 멈추고 수량 목록은 30까지만 보여 줘요. 직접 입력은 더 큰 수를 친 뒤에야 알려 줘요.",
+      "특가가 30개 남으면 팀원 40명 몫을 다 담을 수 없어요. 스테퍼의 +는 30에서 멈추고 수량 목록은 30까지만 보여 주지만, 직접 입력은 40을 친 뒤에야 알려 줘요.",
   },
   deleteGuide: {
     title: "메일을 지우기 전에 어떻게 확인할까?",
-    entry: "삭제 확인 방식 선택",
+    entry: "프로모션 메일 정리하기",
+    steps: ["프로모션 열기", "메일 고르기", "삭제", "확인 또는 되돌리기"],
+    tradeoffs: {
+      none: {
+        good: "누르면 바로 끝나 가장 빨라요.",
+        bad: "잘못 지웠을 때 휴지통을 찾아가야 하고, 휴지통이 없으면 되살릴 수 없어요.",
+      },
+      undo: {
+        good: "묻지 않고 지운 뒤 몇 초 동안 되돌릴 기회를 줘 정리하는 흐름이 끊기지 않아요.",
+        bad: "알림을 놓치면 끝이고, 무엇이 섞여 지워졌는지는 알려 주지 않아요.",
+      },
+      dialog: {
+        good: "지우기 전에 몇 통인지, 별표 메일이 섞였는지, 되살릴 수 있는지를 짚어 줘요.",
+        bad: "지울 때마다 한 번 더 눌러야 해, 자주 보면 읽지 않고 넘기게 돼요.",
+      },
+    },
     intro:
       "원하는 메일을 지워 본 뒤 방식을 바꿔 보세요. 되살릴 수 없거나 별표 메일이 섞이면 어느 확인이 맞을까요?",
     conditions: "삭제 조건",
@@ -224,16 +269,31 @@ const ko = {
   },
   listGuide: {
     title: "검색 결과의 다음 상품을 어떻게 보여 줄까?",
-    entry: "목록 이어 보기 방식 선택",
+    entry: "키보드 검색해서 고르기",
+    steps: ["검색", "결과 내려 보기", "상품 열어 보기", "돌아와 비교", "담기"],
+    tradeoffs: {
+      pages: {
+        good: "상품을 보고 돌아와도 보던 쪽이 그대로이고, 전체에서 어디쯤인지 알 수 있어요.",
+        bad: "12개마다 눌러야 하고, 쪽을 넘기면 앞 쪽 상품과 나란히 비교할 수 없어요.",
+      },
+      more: {
+        good: "상품이 한 목록으로 이어지고, 버튼 아래 바닥글에도 닿을 수 있어요.",
+        bad: "12개마다 눌러야 하고, 상품을 보고 돌아오면 처음 12개로 돌아가기 쉬워요.",
+      },
+      infinite: {
+        good: "내리기만 하면 다음 상품이 이어져 둘러보기 편해요.",
+        bad: "바닥글에 닿기 어렵고, 상품을 보고 돌아오면 보던 자리를 잃기 쉬워요.",
+      },
+    },
     intro:
-      "검색 결과를 내려 보고 상품을 열어 본 뒤 방식을 바꿔 보세요. 결과가 많거나 상세에 다녀오면 어느 방식이 편할까요?",
+      "키보드 검색 결과를 내려 보고 상품을 열어 본 뒤 방식을 바꿔 보세요. 결과가 많거나 상세에 다녀오면 어느 방식이 편할까요?",
     conditions: "목록 조건",
     results: "검색 결과",
     counts: { few: "24개", many: "300개" },
     footer: "바닥글 자주 씀",
     revisit: "상세 보고 돌아옴",
     summary: {
-      results: (count: number) => `‘데스크 용품’ 검색 결과 ${count}개 · 한 번에 12개`,
+      results: (count: number) => `‘키보드’ 검색 결과 ${count}개 · 한 번에 12개`,
       footer: "바닥글의 반품·교환 안내를 자주 찾음",
       noFooter: "바닥글은 거의 쓰지 않음",
       revisit: "상품을 열어 보고 목록으로 돌아옴",
@@ -243,26 +303,28 @@ const ko = {
     pages: "페이지 번호",
     more: "더 보기",
     infinite: "무한 스크롤",
-    shop: "데스크 용품",
+    shop: "데스크 마켓",
     search: "검색어",
-    query: "데스크 용품",
+    query: "키보드",
     resultCount: (count: number) => `검색 결과 ${count}개`,
     sort: "추천순",
     listLabel: "검색 결과",
     products: [
-      "노트북 거치대",
-      "기계식 키보드",
-      "무선 키보드",
-      "USB-C 허브",
-      "모니터 받침대",
-      "무선 마우스",
-      "27인치 모니터",
-      "헤드폰",
-      "웹캠",
-      "데스크 매트",
-      "멀티탭",
-      "케이블 정리함",
+      "저소음 무선 키보드",
+      "텐키리스 기계식 키보드",
+      "블루투스 미니 키보드",
+      "숫자 키패드",
+      "알루미늄 기계식 키보드",
+      "분리형 인체공학 키보드",
+      "사무용 유선 키보드",
+      "75% 배열 기계식 키보드",
+      "로우 프로파일 무선 키보드",
+      "접이식 휴대용 키보드",
+      "화이트 기계식 키보드",
+      "저소음 키보드 마우스 세트",
     ],
+    rating: (rating: string, reviews: number) =>
+      `별점 ${rating} · 리뷰 ${reviews.toLocaleString("ko-KR")}개`,
     won: (value: number) => `${value.toLocaleString("ko-KR")}원`,
     footerLinks: ["고객센터", "반품·교환 안내", "이용약관"],
     openedLink: (link: string) => `${link} 페이지를 열었어요.`,
@@ -292,7 +354,22 @@ const ko = {
   },
   dateGuide: {
     title: "숙박 날짜를 어떻게 고르게 할까?",
-    entry: "날짜 입력 방식 선택",
+    entry: "호텔 객실 예약하기",
+    steps: ["날짜 고르기", "인원 정하기", "요금 확인", "예약"],
+    tradeoffs: {
+      calendar: {
+        good: "요일과 날짜별 요금, 예약할 수 없는 날을 보면서 기간을 골라요.",
+        bad: "가까운 주말처럼 흔한 날짜도 달력을 열고 두 번 눌러야 해요.",
+      },
+      chips: {
+        good: "자주 고르는 날짜는 한 번 누르면 체크인과 체크아웃이 함께 정해져요.",
+        bad: "칩에 없는 날짜는 결국 달력을 열어야 해요.",
+      },
+      typed: {
+        good: "날짜를 이미 정한 사람은 키보드만으로 빠르게 넣어요.",
+        bad: "요일과 요금이 보이지 않고, 예약할 수 없는 날은 다 친 뒤에야 알 수 있어요.",
+      },
+    },
     intro:
       "원하는 날을 예약해 본 뒤 방식을 바꿔 보세요. 여행이 멀어지거나 날마다 요금이 다르면 어느 방식에서 고르기 쉬울까요?",
     conditions: "예약 조건",
@@ -399,7 +476,7 @@ const ko = {
     mobileMenu: "모바일 메뉴",
     categories: "카테고리",
     allTopics: "전체 주제 보기",
-    guides: "상황별 선택",
+    guides: "사용 흐름",
     browse: "둘러보기",
     breadcrumb: "현재 위치",
     backToResults: "탐색 결과로 돌아가기",
@@ -557,19 +634,33 @@ export type Messages = typeof ko;
 
 const en: Messages = {
   guides: {
-    series: "Choosing by situation",
+    series: "User flows",
     recommendation: "Which fits these conditions?",
     related: "Related patterns",
     summaryLabel: "Condition summary",
-    all: (count: number) => `All ${count} guides`,
+    steps: "Flow",
+    tradeoffs: "Trade-offs of each option",
+    good: "Gives",
+    bad: "Costs",
     decrease: "decrease",
     increase: "increase",
     intro:
-      "When several controls do the same job, change the conditions and try them to see which one fits.",
+      "Use one service screen from start to finish, and see which UI fits as the conditions change and what each option gives and costs.",
   },
   shoeGuide: {
     title: "How should shoppers pick a shoe size?",
-    entry: "Choosing a shoe size",
+    entry: "From a sneaker page to checkout",
+    steps: ["See the photos", "Pick sizes", "Set quantities", "Add to cart or buy"],
+    tradeoffs: {
+      buttons: {
+        good: "Every size and every sold-out size is in view, and one press picks a size.",
+        bad: "Many sizes take several rows, with little room for details like delivery dates.",
+      },
+      list: {
+        good: "Each row can show a size with its delivery date, stock and a restock alert.",
+        bad: "Sizes appear only after the list opens, which adds a step.",
+      },
+    },
     intro:
       "Pick 245 mm, then switch controls. When delivery dates vary by size, which control makes it easier to find a size that arrives tomorrow?",
     conditions: "Product conditions",
@@ -649,20 +740,35 @@ const en: Messages = {
   },
   numberGuide: {
     title: "How should shoppers change a quantity in the cart?",
-    entry: "Choosing a number input",
+    entry: "Ordering office snacks",
+    steps: ["Open the cart", "Set quantities", "Check delivery", "Check out"],
+    tradeoffs: {
+      stepper: {
+        good: "Changing one or two takes one press, and it never goes past the pack size or the limit.",
+        bad: "Dozens take as many presses.",
+      },
+      list: {
+        good: "It shows only quantities that can be bought, so nothing off the pack size or over the limit can be picked.",
+        bad: "Numbers past the list end in typing anyway, and it takes two steps, opening and picking.",
+      },
+      typed: {
+        good: "Even a large number goes in with a few digits.",
+        bad: "It says a number is off the pack size or over the limit only after it is typed.",
+      },
+    },
     intro:
-      "Put the quantity you want in the cart, then switch controls. When people buy many or items come in packs, which control is easier?",
+      "Put as many canned lattes as you want in the cart, then switch controls. When you buy for a team of 40 or they come in packs, which control is easier?",
     conditions: "Order conditions",
     size: "Order",
-    sizes: { few: "A few", many: "Group order" },
+    sizes: { few: "Just me", many: "Team snacks" },
     packs: "Sold in packs of 10",
-    stock: "30 left in stock",
+    stock: "Sale: 30 left",
     summary: {
-      wanted: (count: string) => `Pens wanted: ${count}`,
-      price: "Pens ₩1,200 each · Free delivery from ₩30,000",
-      packs: "Pens sold only in packs of 10",
-      single: "Pens sold one at a time",
-      stock: "30 pens left in stock",
+      wanted: (count: string) => `Canned lattes wanted: ${count}`,
+      price: "Canned latte ₩900 each · Free delivery from ₩30,000",
+      packs: "Canned lattes sold only in packs of 10",
+      single: "Canned lattes sold one at a time",
+      stock: "30 canned lattes left on sale",
       plenty: "Plenty in stock",
     },
     method: "Control",
@@ -670,14 +776,10 @@ const en: Messages = {
     list: "Quantity list",
     typed: "Typed",
     cart: "Cart",
-    shop: "Office Supply Co.",
+    shop: "Euljiro Roastery",
     items: {
-      pen: { name: "Gel pen 0.5 mm", option: "Black · 0.5 mm", picture: "A black gel pen" },
-      notebook: {
-        name: "Spiral notebook A5",
-        option: "Lined · 80 sheets",
-        picture: "A spiral notebook",
-      },
+      coffee: { name: "Canned latte 240 ml", option: "Latte · 240 ml", picture: "A canned latte" },
+      nuts: { name: "Daily nuts 20 g", option: "Six nuts · 20 g", picture: "A pouch of nuts" },
     },
     unitPrice: (price: string) => `${price} each`,
     quantity: "Quantity",
@@ -686,11 +788,11 @@ const en: Messages = {
     won: (value: number) => `₩${value.toLocaleString("en-US")}`,
     problems: {
       empty: "Enter a quantity.",
-      stock: "Only 30 are in stock.",
+      stock: "Only 30 are left on sale.",
       pack: "These come in packs of 10.",
     },
     adjusted: {
-      stock: "Only 30 are in stock, so the quantity is now 30.",
+      stock: "Only 30 are left on sale, so the quantity is now 30.",
       pack: (count: string) => `These come in packs of 10, so the quantity is now ${count}.`,
     },
     orderSummary: "Order total",
@@ -705,18 +807,33 @@ const en: Messages = {
     changed: (name: string, count: string) => `${name}, quantity ${count}`,
     reasons: {
       few: "One press of + gets the quantity you want. The list takes two, opening and picking, and typing means clearing the field first.",
-      many: "Two digits make 50. The stepper takes 49 presses, and the list ends in typing anyway after you pick 10+.",
+      many: "Two digits make 40. The stepper takes 39 presses, and the list ends in typing anyway after you pick 10+.",
       packs:
-        "In packs of 10, the list shows 10 to 90 at once, so 50 is one pick. The stepper takes four presses, and typing lets people enter a number that isn't sold, like 25.",
+        "In packs of 10, the list shows 10 to 90 at once, so 40 is one pick. The stepper takes three presses, and typing lets people enter a number that isn't sold, like 25.",
     },
     packNote:
       "In packs of 10, the stepper moves by 10 and the list shows only multiples of 10. Typing says so only after a wrong number is in.",
     stockNote:
-      "With 30 in stock, the stepper's + stops at 30 and the list goes up to 30. Typing says so only after a larger number is in.",
+      "With 30 left on sale, there aren't enough for a team of 40. The stepper's + stops at 30 and the list goes up to 30, but typing says so only after 40 is in.",
   },
   deleteGuide: {
     title: "How should a mailbox confirm before deleting mail?",
-    entry: "Choosing a delete confirmation",
+    entry: "Clearing out promo mail",
+    steps: ["Open Promotions", "Select mail", "Delete", "Confirm or undo"],
+    tradeoffs: {
+      none: {
+        good: "One press and it's done, the fastest of the three.",
+        bad: "A mistake means a trip to the trash, and without a trash the mail is gone.",
+      },
+      undo: {
+        good: "It deletes without asking and offers a few seconds to undo, so clearing out keeps its pace.",
+        bad: "Missing the notice ends the chance, and it never says what else got deleted.",
+      },
+      dialog: {
+        good: "Before deleting, it points out how many, whether a starred mail is included, and whether they can come back.",
+        bad: "Every delete takes one more press, and a dialog seen often gets dismissed unread.",
+      },
+    },
     intro:
       "Delete the mail you want, then switch confirmations. When deleted mail can't come back or a starred mail is mixed in, which one fits?",
     conditions: "Delete conditions",
@@ -779,16 +896,37 @@ const en: Messages = {
   },
   listGuide: {
     title: "How should search results show the next products?",
-    entry: "Choosing how a list continues",
+    entry: "Shopping for a keyboard",
+    steps: [
+      "Search",
+      "Scroll the results",
+      "Open a product",
+      "Come back and compare",
+      "Add to cart",
+    ],
+    tradeoffs: {
+      pages: {
+        good: "Coming back from a product keeps the page you were on, and you can tell how far in you are.",
+        bad: "It takes a press every 12, and products on earlier pages can't sit beside these.",
+      },
+      more: {
+        good: "Products continue in one list, and the footer below the button stays within reach.",
+        bad: "It takes a press every 12, and coming back from a product often starts over at the first 12.",
+      },
+      infinite: {
+        good: "Scrolling alone brings the next products, which makes browsing easy.",
+        bad: "The footer is hard to reach, and coming back from a product often loses your place.",
+      },
+    },
     intro:
-      "Scroll the results and open a product, then switch methods. When there are many results or shoppers come back from a product, which method is easier?",
+      "Scroll the keyboard results and open a product, then switch methods. When there are many results or shoppers come back from a product, which method is easier?",
     conditions: "List conditions",
     results: "Results",
     counts: { few: "24", many: "300" },
     footer: "Footer used often",
     revisit: "Back from product pages",
     summary: {
-      results: (value: number) => `${value} results for “desk gear” · 12 at a time`,
+      results: (value: number) => `${value} results for “keyboard” · 12 at a time`,
       footer: "Shoppers often look for returns in the footer",
       noFooter: "The footer is rarely used",
       revisit: "Shoppers open products and come back",
@@ -798,26 +936,28 @@ const en: Messages = {
     pages: "Page numbers",
     more: "Load more",
     infinite: "Infinite scroll",
-    shop: "Desk gear",
+    shop: "Desk Market",
     search: "Search",
-    query: "desk gear",
+    query: "keyboard",
     resultCount: (value: number) => `${value} results`,
     sort: "Recommended",
     listLabel: "Search results",
     products: [
-      "Laptop stand",
-      "Mechanical keyboard",
-      "Wireless keyboard",
-      "USB-C hub",
-      "Monitor riser",
-      "Wireless mouse",
-      "27-inch monitor",
-      "Headphones",
-      "Webcam",
-      "Desk mat",
-      "Power strip",
-      "Cable organizer",
+      "Quiet wireless keyboard",
+      "Tenkeyless mechanical keyboard",
+      "Bluetooth mini keyboard",
+      "Number pad",
+      "Aluminium mechanical keyboard",
+      "Split ergonomic keyboard",
+      "Wired office keyboard",
+      "75% mechanical keyboard",
+      "Low-profile wireless keyboard",
+      "Folding travel keyboard",
+      "White mechanical keyboard",
+      "Quiet keyboard and mouse set",
     ],
+    rating: (rating: string, reviews: number) =>
+      `Rated ${rating} · ${reviews.toLocaleString("en-US")} ${reviews === 1 ? "review" : "reviews"}`,
     won: (value: number) => `₩${value.toLocaleString("en-US")}`,
     footerLinks: ["Help center", "Returns", "Terms"],
     openedLink: (link: string) => `Opened ${link}.`,
@@ -847,7 +987,22 @@ const en: Messages = {
   },
   dateGuide: {
     title: "How should guests pick the dates of a stay?",
-    entry: "Choosing a date input",
+    entry: "Booking a hotel room",
+    steps: ["Pick dates", "Set guests", "Check the price", "Book"],
+    tradeoffs: {
+      calendar: {
+        good: "Guests pick a stay while seeing weekdays, nightly prices and the nights that can't be booked.",
+        bad: "Even a common stay like the coming weekend takes opening the calendar and two presses.",
+      },
+      chips: {
+        good: "One press on a common stay sets check-in and check-out together.",
+        bad: "Dates no chip covers still need the calendar.",
+      },
+      typed: {
+        good: "Guests who already know their dates enter them quickly from the keyboard.",
+        bad: "Weekdays and prices stay hidden, and nights that can't be booked show up only once both dates are in.",
+      },
+    },
     intro:
       "Book the stay you want, then switch controls. When the trip is further away or prices change by night, which control makes it easier?",
     conditions: "Booking conditions",
@@ -959,7 +1114,7 @@ const en: Messages = {
     mobileMenu: "Mobile menu",
     categories: "Categories",
     allTopics: "All topics",
-    guides: "Guides",
+    guides: "User flows",
     browse: "Browse",
     breadcrumb: "Breadcrumb",
     backToResults: "Back to results",

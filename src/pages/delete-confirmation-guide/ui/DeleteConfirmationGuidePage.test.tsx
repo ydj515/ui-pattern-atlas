@@ -7,7 +7,7 @@ import { routes } from "@/app/router/routes";
 import { LocaleProvider } from "@/shared/i18n/locale";
 
 async function renderGuide() {
-  const router = createMemoryRouter(routes, { initialEntries: ["/guides/delete-confirmation"] });
+  const router = createMemoryRouter(routes, { initialEntries: ["/guides/promo-mail-cleanup"] });
   render(<RouterProvider router={router} />);
   await screen.findByRole("heading", { level: 1 });
   return userEvent.setup();
@@ -80,7 +80,7 @@ describe("delete confirmation guide", () => {
   });
 
   it("opens in English", async () => {
-    const router = createMemoryRouter(routes, { initialEntries: ["/guides/delete-confirmation"] });
+    const router = createMemoryRouter(routes, { initialEntries: ["/guides/promo-mail-cleanup"] });
     render(
       <LocaleProvider locale="en">
         <RouterProvider router={router} />

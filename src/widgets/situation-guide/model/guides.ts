@@ -1,8 +1,8 @@
-/** The "choosing by situation" guides, in the order the index and the catalog list them. */
+/** The user flow guides, in the order the index lists them. */
 export const GUIDES = [
-  { path: "/guides/shoe-size", messages: "shoeGuide" },
-  { path: "/guides/date-input", messages: "dateGuide" },
-  { path: "/guides/number-input", messages: "numberGuide" },
-  { path: "/guides/delete-confirmation", messages: "deleteGuide" },
-  { path: "/guides/list-loading", messages: "listGuide" },
+  { path: "/guides/sneaker-checkout", messages: "shoeGuide" },
+  { path: "/guides/hotel-booking", messages: "dateGuide" },
+  { path: "/guides/office-snacks", messages: "numberGuide" },
+  { path: "/guides/promo-mail-cleanup", messages: "deleteGuide" },
+  { path: "/guides/keyboard-search", messages: "listGuide" },
 ] as const;

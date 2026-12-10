@@ -326,7 +326,7 @@ export function DateInputGuidePage() {
   }
 
   return (
-    <SituationGuide entry={t.entry} title={t.title}>
+    <SituationGuide entry={t.entry} title={t.title} steps={t.steps}>
       <section aria-label={t.method} className="mt-8">
         <p className="text-body text-graphite">{t.intro}</p>
         <GuideConditions
@@ -483,6 +483,7 @@ export function DateInputGuidePage() {
             .filter(Boolean)
             .join(" ") || undefined
         }
+        tradeoffs={METHODS.map((item) => ({ label: t[item], ...t.tradeoffs[item] }))}
         relatedSlugs={relatedSlugs}
       />
     </SituationGuide>

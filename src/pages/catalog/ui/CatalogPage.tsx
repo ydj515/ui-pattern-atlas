@@ -42,7 +42,6 @@ import {
   searchPatterns,
 } from "@/features/search-patterns/model/searchPatterns";
 import { roadmapEntryMatcher } from "@/features/search-patterns/model/searchRoadmap";
-import { GUIDES } from "@/widgets/situation-guide/model/guides";
 import { CategoryFilter } from "@/features/search-patterns/ui/CategoryFilter";
 import { SearchField, SearchJumpButton } from "@/features/search-patterns/ui/SearchField";
 import { useLocale } from "@/shared/i18n/locale";
@@ -388,23 +387,6 @@ export function CatalogPage() {
               </button>
             ))}
           </p>
-          {isBrowsing && category === "all" && (
-            <p className="mt-4 flex flex-wrap items-center justify-center gap-x-2 text-caption">
-              <span className="text-graphite">{messages.guides.series}</span>
-              {GUIDES.map((guide) => (
-                <Link
-                  key={guide.path}
-                  to={guide.path}
-                  className={`${textLinkClassName} max-sm:hidden`}
-                >
-                  {messages[guide.messages].entry}
-                </Link>
-              ))}
-              <Link to="/guides" className={`${textLinkClassName} sm:hidden`}>
-                {messages.guides.all(GUIDES.length)}
-              </Link>
-            </p>
-          )}
           {messages.catalog.demoLanguageNote ? (
             <p className="mt-2 text-center text-caption text-graphite">
               {messages.catalog.demoLanguageNote}

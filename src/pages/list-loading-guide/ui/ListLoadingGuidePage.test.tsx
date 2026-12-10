@@ -14,7 +14,7 @@ function renderAt(path: string) {
 }
 
 async function renderGuide() {
-  const user = renderAt("/guides/list-loading");
+  const user = renderAt("/guides/keyboard-search");
   await screen.findByRole("heading", { level: 1 });
   return user;
 }
@@ -25,19 +25,19 @@ const results = () => screen.getByRole("region", { name: "검색 결과" });
 const firstProduct = () => within(results()).getAllByRole("listitem")[0]!;
 
 // jsdom has no layout: every scroll counts as reaching the end of the results.
-describe("list loading guide", () => {
+describe("keyboard search guide", () => {
   it("comes back to the same page after a product", async () => {
     const user = await renderGuide();
     expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(
       "검색 결과의 다음 상품을 어떻게 보여 줄까?",
     );
     await user.click(screen.getByRole("button", { name: "2쪽" }));
-    expect(firstProduct()).toHaveTextContent("노트북 거치대23,900원");
+    expect(firstProduct()).toHaveTextContent("저소음 무선 키보드63,900원별점 4.9 · 리뷰 1,818개");
     await user.click(within(firstProduct()).getByRole("button"));
-    expect(screen.getByRole("heading", { level: 2, name: "노트북 거치대" })).toBeVisible();
+    expect(screen.getByRole("heading", { level: 2, name: "저소음 무선 키보드" })).toBeVisible();
     await user.click(screen.getByRole("button", { name: /검색 결과로/ }));
     expect(screen.getByRole("button", { name: "2쪽" })).toHaveAttribute("aria-current", "page");
-    expect(firstProduct()).toHaveTextContent("노트북 거치대23,900원");
+    expect(firstProduct()).toHaveTextContent("저소음 무선 키보드63,900원별점 4.9 · 리뷰 1,818개");
   });
 
   it("starts load more over from the first 12 after a product", async () => {
@@ -49,7 +49,7 @@ describe("list loading guide", () => {
     expect(await screen.findByText("반품·교환 안내 페이지를 열었어요.")).toBeVisible();
     await user.click(within(firstProduct()).getByRole("button"));
     await user.click(screen.getByRole("button", { name: "장바구니 담기" }));
-    expect(await screen.findByText("노트북 거치대 1개를 장바구니에 담았어요.")).toBeVisible();
+    expect(await screen.findByText("저소음 무선 키보드 1개를 장바구니에 담았어요.")).toBeVisible();
     await user.click(screen.getByRole("button", { name: /검색 결과로/ }));
     expect(within(results()).getAllByRole("listitem")).toHaveLength(12);
     expect(screen.getByRole("button", { name: "더 보기 (12/24)" })).toBeVisible();
@@ -82,7 +82,7 @@ describe("list loading guide", () => {
   });
 
   it("opens in English", async () => {
-    const router = createMemoryRouter(routes, { initialEntries: ["/guides/list-loading"] });
+    const router = createMemoryRouter(routes, { initialEntries: ["/guides/keyboard-search"] });
     render(
       <LocaleProvider locale="en">
         <RouterProvider router={router} />
@@ -94,12 +94,14 @@ describe("list loading guide", () => {
     expect(screen.getByRole("button", { name: "Page 2" })).toBeVisible();
   });
 
-  it("lists every guide on the guides index", async () => {
+  it("lists every flow on the guides index by what people do", async () => {
     renderAt("/guides");
-    expect(await screen.findAllByRole("link", { name: /방식 선택|사이즈 선택/ })).toHaveLength(
-      GUIDES.length,
-    );
-    for (const name of ["숫자 입력 방식 선택", "삭제 확인 방식 선택", "목록 이어 보기 방식 선택"]) {
+    expect(await screen.findAllByRole("list", { name: "흐름" })).toHaveLength(GUIDES.length);
+    for (const name of [
+      "탕비실 간식 주문하기",
+      "프로모션 메일 정리하기",
+      "키보드 검색해서 고르기",
+    ]) {
       expect(screen.getByRole("link", { name: new RegExp(`^${name}`) })).toBeVisible();
     }
   });

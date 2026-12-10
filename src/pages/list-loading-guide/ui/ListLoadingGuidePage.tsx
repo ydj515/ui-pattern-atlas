@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { useEffect, useId, useLayoutEffect, useRef, useState } from "react";
 
 import { useMessages } from "@/shared/i18n/messages";
 import { Pagination } from "@/shared/ui/patterns/pagination/Pagination";
@@ -44,7 +44,10 @@ const relatedSlugs = [
 ];
 
 /** A made-up price per product, the same on every visit. */
-const priceOf = (item: number) => 12_900 + ((item * 7) % 20) * 1_000;
+const priceOf = (item: number) => 19_900 + ((item * 7) % 20) * 4_000;
+/** A made-up rating from 4.2 to 4.9 and review count per product. */
+const ratingOf = (item: number) => (4.2 + ((item * 3) % 8) / 10).toFixed(1);
+const reviewsOf = (item: number) => 37 + ((item * 137) % 2_400);
 
 export function ListLoadingGuidePage() {
   const t = useMessages().listGuide;
@@ -154,7 +157,7 @@ export function ListLoadingGuidePage() {
         : "few";
 
   return (
-    <SituationGuide entry={t.entry} title={t.title}>
+    <SituationGuide entry={t.entry} title={t.title} steps={t.steps}>
       <section aria-label={t.method} className="mt-8">
         <p className="text-body text-graphite">{t.intro}</p>
         <GuideConditions
@@ -226,6 +229,9 @@ export function ListLoadingGuidePage() {
                 <div>
                   <h2 className="text-title font-medium">{name(detail)}</h2>
                   <p className="mt-1 text-headword font-semibold">{t.won(priceOf(detail))}</p>
+                  <p className="mt-1 text-caption text-canvas-muted">
+                    {t.rating(ratingOf(detail), reviewsOf(detail))}
+                  </p>
                   <p className="mt-1 text-caption text-canvas-muted">{t.delivery}</p>
                   <button
                     type="button"
@@ -261,6 +267,9 @@ export function ListLoadingGuidePage() {
                         <span className="mt-1.5 block truncate text-body-sm">{name(item)}</span>
                         <span className="block text-body-sm font-semibold tabular-nums">
                           {t.won(priceOf(item))}
+                        </span>
+                        <span className="block truncate text-micro text-canvas-muted">
+                          {t.rating(ratingOf(item), reviewsOf(item))}
                         </span>
                       </button>
                     </li>
@@ -315,26 +324,136 @@ export function ListLoadingGuidePage() {
         choice={t[choice]}
         reason={t.reasons[reason]}
         note={rules.revisit ? t.revisitNote : undefined}
+        tradeoffs={METHODS.map((item) => ({ label: t[item], ...t.tradeoffs[item] }))}
         relatedSlugs={relatedSlugs}
       />
     </SituationGuide>
   );
 }
 
-/** A product photo stand-in: a soft tile with a plain shape, varied by product. */
+type Layout = "full" | "tenkeyless" | "compact" | "numpad" | "split";
+
+/** How each of the twelve products is drawn, in the order of their names. */
+const KEYBOARDS: readonly { layout: Layout; dark: boolean; mouse?: boolean }[] = [
+  { layout: "full", dark: false },
+  { layout: "tenkeyless", dark: true },
+  { layout: "compact", dark: false },
+  { layout: "numpad", dark: true },
+  { layout: "tenkeyless", dark: false },
+  { layout: "split", dark: true },
+  { layout: "full", dark: true },
+  { layout: "compact", dark: true },
+  { layout: "full", dark: false },
+  { layout: "split", dark: false },
+  { layout: "tenkeyless", dark: false },
+  { layout: "tenkeyless", dark: true, mouse: true },
+];
+const COLUMNS: Record<Layout, number> = {
+  full: 18,
+  tenkeyless: 15,
+  compact: 12,
+  numpad: 4,
+  split: 7,
+};
+/** One key's width and height, and the rows of keys, on the tile's 100 × 100 grid. */
+const KEY = 4.4;
+const ROWS = 5;
+const EDGE = 1.5;
+
+/** A product photo stand-in: the keyboard drawn from above, varied by layout and colour. */
 function ProductTile({ item, large = false }: { readonly item: number; readonly large?: boolean }) {
-  const shape = item % 3;
+  const id = useId();
+  const keyboard = KEYBOARDS[(item - 1) % KEYBOARDS.length]!;
+  const columns = COLUMNS[keyboard.layout];
+  const boardWidth = columns * KEY + 2 * EDGE;
+  const halves = keyboard.layout === "split" ? 2 : 1;
+  const gap = 8;
+  const mouseWidth = keyboard.mouse ? 14 : 0;
+  const width = halves * boardWidth + (halves - 1) * gap + mouseWidth;
+  const left = (100 - width) / 2;
+  const top = 50 - (ROWS * KEY + 2 * EDGE) / 2;
+  const body = keyboard.dark ? "fill-canvas-ink/85" : "fill-canvas-raised stroke-canvas-muted/60";
+  const key = keyboard.dark ? "fill-canvas-muted/70" : "fill-canvas-muted/35";
+  const boards = Array.from({ length: halves }, (_, half) => left + half * (boardWidth + gap));
   return (
     <svg
       aria-hidden="true"
       viewBox="0 0 100 100"
       className={`block aspect-square w-full rounded-control ${item % 2 ? "bg-canvas" : "bg-canvas-muted/20"} ${large ? "max-md:max-h-48" : ""}`}
     >
-      {shape === 0 && (
-        <rect x="22" y="38" width="56" height="30" rx="4" className="fill-canvas-muted/60" />
+      {boards.map((x, half) => {
+        const pattern = `${id}-${half}`;
+        const keysLeft = x + EDGE;
+        const bottom = top + EDGE + (ROWS - 1) * KEY;
+        // The space bar takes the middle of the bottom row on boards wide enough for one.
+        const space = columns >= 7 ? columns - 4 : 0;
+        return (
+          <g key={half}>
+            <defs>
+              <pattern
+                id={pattern}
+                x={keysLeft}
+                y={top + EDGE}
+                width={KEY}
+                height={KEY}
+                patternUnits="userSpaceOnUse"
+              >
+                <rect
+                  x="0.4"
+                  y="0.4"
+                  width={KEY - 0.8}
+                  height={KEY - 0.8}
+                  rx="0.6"
+                  className={key}
+                />
+              </pattern>
+            </defs>
+            <rect
+              x={x}
+              y={top}
+              width={boardWidth}
+              height={ROWS * KEY + 2 * EDGE}
+              rx="2"
+              strokeWidth="0.6"
+              className={body}
+            />
+            <rect
+              x={keysLeft}
+              y={top + EDGE}
+              width={columns * KEY}
+              height={(space ? ROWS - 1 : ROWS) * KEY}
+              fill={`url(#${pattern})`}
+            />
+            {space > 0 &&
+              [
+                [0, 2],
+                [2, space],
+                [2 + space, columns - 2 - space],
+              ].map(([from, span]) => (
+                <rect
+                  key={from}
+                  x={keysLeft + from! * KEY + 0.4}
+                  y={bottom + 0.4}
+                  width={span! * KEY - 0.8}
+                  height={KEY - 0.8}
+                  rx="0.6"
+                  className={key}
+                />
+              ))}
+          </g>
+        );
+      })}
+      {keyboard.mouse && (
+        <rect
+          x={left + width - 10}
+          y={45}
+          width="10"
+          height="15"
+          rx="5"
+          strokeWidth="0.6"
+          className={body}
+        />
       )}
-      {shape === 1 && <circle cx="50" cy="52" r="20" className="fill-canvas-muted/60" />}
-      {shape === 2 && <path d="M30 70h40L58 34H42Z" className="fill-canvas-muted/60" />}
     </svg>
   );
 }

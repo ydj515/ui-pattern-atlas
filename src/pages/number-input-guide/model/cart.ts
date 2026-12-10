@@ -2,15 +2,15 @@ export type Size = "few" | "many";
 export const SIZES: readonly Size[] = ["few", "many"];
 
 export interface Rules {
-  /** The pens are sold only in packs of 10. */
+  /** The canned lattes are sold only in packs of 10. */
   readonly packs: boolean;
-  /** Only 30 are left. */
+  /** Only 30 are left on sale. */
   readonly stock: boolean;
 }
 
-export type Item = "pen" | "notebook";
-export const ITEMS: readonly Item[] = ["pen", "notebook"];
-export const PRICES: Record<Item, number> = { pen: 1_200, notebook: 3_500 };
+export type Item = "coffee" | "nuts";
+export const ITEMS: readonly Item[] = ["coffee", "nuts"];
+export const PRICES: Record<Item, number> = { coffee: 900, nuts: 1_200 };
 export const SHIPPING = 3_000;
 export const FREE_FROM = 30_000;
 export const STOCK = 30;
@@ -23,9 +23,9 @@ export type Problem = "empty" | "stock" | "pack" | null;
 export const stepOf = (rules: Rules) => (rules.packs ? PACK : 1);
 export const maxOf = (rules: Rules) => (rules.stock ? STOCK : LIMIT);
 
-/** The quantity the guide asks for: two pens, or two packs, or fifty for a group. */
+/** The quantity the guide asks for: two cans, or two packs, or forty for a team of 40. */
 export function wantedQuantity(size: Size, rules: Rules) {
-  if (size === "many") return 50;
+  if (size === "many") return 40;
   return rules.packs ? 2 * PACK : 2;
 }
 

@@ -6,7 +6,7 @@ import { describe, expect, it } from "vitest";
 import { routes } from "@/app/router/routes";
 import { LocaleProvider } from "@/shared/i18n/locale";
 
-function renderGuide(path = "/guides/date-input") {
+function renderGuide(path = "/guides/hotel-booking") {
   const router = createMemoryRouter(routes, { initialEntries: [path] });
   render(<RouterProvider router={router} />);
   return userEvent.setup();
@@ -106,30 +106,32 @@ describe("date input guide", () => {
     expect(choice().getByText("달력", { selector: "p" })).toBeVisible();
   });
 
-  it("links both guides from the catalog home", async () => {
+  it("links the user flows from the header but not from the catalog home", async () => {
     renderGuide("/");
-    expect(await screen.findByRole("link", { name: "날짜 입력 방식 선택" })).toHaveAttribute(
+    expect(await screen.findByRole("link", { name: "사용 흐름" })).toHaveAttribute(
       "href",
-      "/guides/date-input",
+      "/guides",
     );
-    expect(screen.getByRole("link", { name: "상황별 선택" })).toHaveAttribute("href", "/guides");
+    expect(screen.queryByRole("link", { name: "호텔 객실 예약하기" })).toBeNull();
   });
 
-  it("lists both guides on the index and links it from the header", async () => {
+  it("lists the flow on the index with its steps", async () => {
     renderGuide("/guides");
-    expect(await screen.findByRole("link", { name: /^날짜 입력 방식 선택/ })).toHaveAttribute(
+    expect(await screen.findByRole("link", { name: /^호텔 객실 예약하기/ })).toHaveAttribute(
       "href",
-      "/guides/date-input",
+      "/guides/hotel-booking",
     );
-    expect(screen.getByRole("link", { name: /^운동화 사이즈 선택/ })).toHaveAttribute(
+    expect(screen.getByRole("link", { name: /^운동화 상세에서 주문까지/ })).toHaveAttribute(
       "href",
-      "/guides/shoe-size",
+      "/guides/sneaker-checkout",
     );
-    expect(screen.getByRole("link", { name: "상황별 선택" })).toHaveAttribute("href", "/guides");
+    expect(screen.getAllByRole("list", { name: "흐름" })[1]!.textContent).toBe(
+      "날짜 고르기→인원 정하기→요금 확인→예약",
+    );
   });
 
   it("opens in English", async () => {
-    const router = createMemoryRouter(routes, { initialEntries: ["/guides/date-input"] });
+    const router = createMemoryRouter(routes, { initialEntries: ["/guides/hotel-booking"] });
     render(
       <LocaleProvider locale="en">
         <RouterProvider router={router} />

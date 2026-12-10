@@ -7,7 +7,7 @@ import { routes } from "@/app/router/routes";
 import { LocaleProvider } from "@/shared/i18n/locale";
 
 function renderGuide() {
-  const router = createMemoryRouter(routes, { initialEntries: ["/guides/shoe-size"] });
+  const router = createMemoryRouter(routes, { initialEntries: ["/guides/sneaker-checkout"] });
   render(<RouterProvider router={router} />);
   return userEvent.setup();
 }
@@ -21,13 +21,23 @@ const lines = () => screen.queryAllByRole("spinbutton", { name: /mm 구매 수�
 const status = () => screen.getByRole("status");
 
 describe("shoe size guide", () => {
-  it("links to the guide from the catalog home", () => {
-    const router = createMemoryRouter(routes, { initialEntries: ["/"] });
-    render(<RouterProvider router={router} />);
-    expect(screen.getByRole("link", { name: "운동화 사이즈 선택" })).toHaveAttribute(
-      "href",
-      "/guides/shoe-size",
-    );
+  it("shows the flow from the photos to the order and what each control gives and costs", async () => {
+    renderGuide();
+    const steps = await screen.findByRole("list", { name: "흐름" });
+    expect(
+      within(steps)
+        .getAllByRole("listitem")
+        .map((step) => step.textContent),
+    ).toEqual(["사진 보기", "→사이즈 고르기", "→수량 정하기", "→담기 또는 구매"]);
+    // The header and the breadcrumb both lead back to the index.
+    for (const link of screen.getAllByRole("link", { name: "사용 흐름" })) {
+      expect(link).toHaveAttribute("href", "/guides");
+    }
+    expect(screen.getByRole("heading", { level: 3, name: "방식별 장단점" })).toBeVisible();
+    expect(
+      screen.getAllByRole("heading", { level: 4 }).map((heading) => heading.textContent),
+    ).toEqual(["버튼형", "펼침 목록형"]);
+    expect(screen.getByText(/목록을 열어야 사이즈가 보여/)).toBeVisible();
   });
 
   it("switches the size control in place and keeps shared conditions and chosen sizes", async () => {
@@ -40,7 +50,7 @@ describe("shoe size guide", () => {
     await user.click(screen.getByRole("button", { name: /^245/ }));
     expect(status()).toHaveTextContent("245 mm 선택 · 내일 도착");
     await user.click(screen.getByLabelText("사이즈별 도착일 다름"));
-    expect(recommendation.getByText("펼침 목록형")).toBeVisible();
+    expect(recommendation.getByText("펼침 목록형", { selector: "p" })).toBeVisible();
     expect(screen.getByText("3일 뒤 도착")).toBeVisible();
     await user.click(list);
     expect(screen.queryByRole("button", { name: "245 2개 남음" })).toBeNull();
@@ -74,9 +84,9 @@ describe("shoe size guide", () => {
     await user.keyboard("{Escape}");
     expect(trigger()).toHaveAttribute("aria-expanded", "false");
     await user.click(screen.getByLabelText("사이즈별 도착일 다름"));
-    expect(recommendation.getByText("버튼형")).toBeVisible();
+    expect(recommendation.getByText("버튼형", { selector: "p" })).toBeVisible();
     await user.click(screen.getByRole("button", { name: "12개" }));
-    expect(recommendation.getByText("버튼형")).toBeVisible();
+    expect(recommendation.getByText("버튼형", { selector: "p" })).toBeVisible();
     expect(recommendation.getByText(/수십 개라/)).toBeVisible();
     await user.click(trigger());
     await user.click(sizeRow(295));
@@ -285,7 +295,7 @@ describe("shoe size guide", () => {
   it("opens directly in English and links to the localized patterns", async () => {
     const router = createMemoryRouter(routes, {
       basename: "/en",
-      initialEntries: ["/en/guides/shoe-size"],
+      initialEntries: ["/en/guides/sneaker-checkout"],
     });
     render(
       <LocaleProvider locale="en">

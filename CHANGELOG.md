@@ -5,21 +5,20 @@ version's section below ([`release.yml`](.github/workflows/release.yml)).
 
 ## Unreleased
 
-- Add an interactive shoe-size guide comparing size buttons with a dropdown list. The demo covers
-  low-stock or full inventory counts, sold-out sizes with restock alerts, per-size delivery dates,
-  several sizes in one order with stock-limited quantities, like, cart and buy buttons that
-  confirm with a toast, and product photos that zoom in place with a minimap.
-- Add a date-input guide on a hotel room booking page, comparing a calendar, date chips and typed
-  dates for a stay this weekend or in three months. Conditions add nightly prices that vary,
-  sold-out nights and a two-night weekend minimum; the calendar shows prices and blocks days that
-  can't be booked, and a stay that no longer fits is cleared with a notice.
-- Add three more situation guides, each a working service page: a cart comparing a stepper, a
-  quantity list and typing for a few pens or a group order, with packs of 10 and limited stock; a
-  mailbox comparing deleting at once, undo and a dialog, with no trash or a starred mail mixed in
-  among the promos; and shop search results comparing page numbers, load more and infinite
-  scroll, with 24 or 300 results, a footer people use and coming back from a product.
-- Add a guides index at `/guides`, linked from the header on wider screens, the phone menu and
-  the catalog home.
+- Add user flow guides at `/guides`, linked from the header on wider screens and the phone menu.
+  Each one walks through a service flow from start to finish, lets you change the conditions,
+  switches the UI for its key step, and recommends one with what each option gives and costs:
+  - From a sneaker page to checkout: size buttons or a dropdown list, with low or full stock
+    counts, a sold-out size with restock alerts, delivery dates that differ by size, several sizes
+    in one order, and product photos that zoom in place with a minimap.
+  - Booking a hotel room: a calendar, date chips or typed dates for this weekend or three months
+    out, with nightly prices that vary, sold-out nights and a two-night weekend minimum.
+  - Ordering office snacks: a stepper, a quantity list or typing for canned lattes for yourself
+    or a team of 40, sold in packs of 10 or with only 30 left on sale.
+  - Clearing out promo mail: deleting at once, undo or a dialog, with no trash or a starred mail
+    mixed in among the promos.
+  - Shopping for a keyboard: page numbers, load more or infinite scroll over 24 or 300 results,
+    with a footer people use and coming back from a product.
 - Product Variant Selector guidance now points to an open list when delivery dates differ by
   size, and allows an enabled buy button that explains what is missing when pressed.
 

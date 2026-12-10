@@ -59,7 +59,7 @@ const line = (quantity: number | null): Line => ({
   text: quantity === null ? "" : String(quantity),
   typing: false,
 });
-const START: Record<Item, Line> = { pen: line(1), notebook: line(1) };
+const START: Record<Item, Line> = { coffee: line(1), nuts: line(1) };
 
 export function NumberInputGuidePage() {
   const messages = useMessages();
@@ -71,10 +71,10 @@ export function NumberInputGuidePage() {
   const [spoken, setSpoken] = useState("");
   const [toast, setToast] = useState<{ readonly id: number; readonly text: string } | null>(null);
 
-  // Packs and stock are the pen's; the notebook sells one at a time.
-  const rulesOf = (item: Item) => (item === "pen" ? rules : RULES_OFF);
+  // Packs and the sale limit are the latte's; the nuts sell one at a time.
+  const rulesOf = (item: Item) => (item === "coffee" ? rules : RULES_OFF);
   const problemOf = (item: Item) => quantityProblem(lines[item].quantity, rulesOf(item));
-  const problem = problemOf("pen") ?? problemOf("notebook");
+  const problem = problemOf("coffee") ?? problemOf("nuts");
   const subtotal = problem
     ? 0
     : ITEMS.reduce((sum, item) => sum + lines[item].quantity! * PRICES[item], 0);
@@ -100,15 +100,15 @@ export function NumberInputGuidePage() {
     setSpoken(t.changed(t.items[item].name, t.count(quantity)));
   }
 
-  /** A rule change keeps the pens in the cart unless they no longer sell that way. */
+  /** A rule change keeps the lattes in the cart unless they no longer sell that way. */
   function changeRules(next: Partial<Rules>) {
     const nextRules = { ...rules, ...next };
     setRules(nextRules);
-    const quantity = lines.pen.quantity;
+    const quantity = lines.coffee.quantity;
     if (quantity === null) return;
     const fitted = fitQuantity(quantity, nextRules);
     if (fitted === quantity) return;
-    change("pen", fitted);
+    change("coffee", fitted);
     showToast(fitted < quantity ? t.adjusted.stock : t.adjusted.pack(t.count(fitted)));
   }
 
@@ -185,7 +185,7 @@ export function NumberInputGuidePage() {
   }
 
   return (
-    <SituationGuide entry={t.entry} title={t.title}>
+    <SituationGuide entry={t.entry} title={t.title} steps={t.steps}>
       <section aria-label={t.method} className="mt-8">
         <p className="text-body text-graphite">{t.intro}</p>
         <GuideConditions
@@ -222,8 +222,8 @@ export function NumberInputGuidePage() {
           onChange={(next) => {
             setMethod(next);
             setLines((current) => ({
-              pen: line(current.pen.quantity),
-              notebook: line(current.notebook.quantity),
+              coffee: line(current.coffee.quantity),
+              nuts: line(current.nuts.quantity),
             }));
           }}
           onReset={reset}
@@ -245,7 +245,7 @@ export function NumberInputGuidePage() {
                     >
                       <ItemPicture item={item} label={t.items[item].picture} />
                       <div className="min-w-0 flex-1">
-                        {item === "pen" && (
+                        {item === "coffee" && (
                           <p className="text-caption text-canvas-muted">{t.shop}</p>
                         )}
                         <p className="text-body-sm font-medium">{t.items[item].name}</p>
@@ -309,6 +309,7 @@ export function NumberInputGuidePage() {
             .filter(Boolean)
             .join(" ") || undefined
         }
+        tradeoffs={METHODS.map((item) => ({ label: t[item], ...t.tradeoffs[item] }))}
         relatedSlugs={relatedSlugs}
       />
     </SituationGuide>

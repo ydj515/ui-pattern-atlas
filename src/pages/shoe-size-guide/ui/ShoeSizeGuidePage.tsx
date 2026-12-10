@@ -154,7 +154,7 @@ export function ShoeSizeGuidePage() {
   }
 
   return (
-    <SituationGuide entry={t.entry} title={t.title}>
+    <SituationGuide entry={t.entry} title={t.title} steps={t.steps}>
       <section aria-label={t.method} className="mt-8">
         <p className="text-body text-graphite">{t.intro}</p>
         <GuideConditions
@@ -381,6 +381,10 @@ export function ShoeSizeGuidePage() {
         choice={preferList ? t.list : t.buttons}
         reason={variedDates ? t.dateReason : count === 12 ? t.manyReason : t.fewReason}
         note={soldOut ? t.stockNote : undefined}
+        tradeoffs={(["buttons", "list"] as const).map((item) => ({
+          label: t[item],
+          ...t.tradeoffs[item],
+        }))}
         relatedSlugs={relatedSlugs}
       />
     </SituationGuide>

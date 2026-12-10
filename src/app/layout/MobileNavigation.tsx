@@ -9,7 +9,7 @@ import { navLinkClassName } from "@/shared/ui/primitives/textLink";
 const linkClassName = `flex min-h-11 w-full items-center justify-between rounded-control px-3 text-body-sm hover:bg-field aria-[current]:bg-marker aria-[current]:font-medium aria-[current]:text-marker-ink ${navLinkClassName}`;
 
 /**
- * Small-screen site menu: the full topic index, the situation guides, GitHub and the theme. Categories and topics
+ * Small-screen site menu: the full topic index, the user flow guides, GitHub and the theme. Categories and topics
  * are not repeated here; the catalog's tabs and topic picker, and each page's breadcrumb,
  * already lead to them. The language has its own button in the header.
  */

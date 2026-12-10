@@ -45,28 +45,28 @@ export const routes: RouteObject[] = [
         }),
       },
       {
-        path: "guides/shoe-size",
+        path: "guides/sneaker-checkout",
         lazy: async () => ({
           Component: (await import("@/pages/shoe-size-guide/ui/ShoeSizeGuidePage"))
             .ShoeSizeGuidePage,
         }),
       },
       {
-        path: "guides/date-input",
+        path: "guides/hotel-booking",
         lazy: async () => ({
           Component: (await import("@/pages/date-input-guide/ui/DateInputGuidePage"))
             .DateInputGuidePage,
         }),
       },
       {
-        path: "guides/number-input",
+        path: "guides/office-snacks",
         lazy: async () => ({
           Component: (await import("@/pages/number-input-guide/ui/NumberInputGuidePage"))
             .NumberInputGuidePage,
         }),
       },
       {
-        path: "guides/delete-confirmation",
+        path: "guides/promo-mail-cleanup",
         lazy: async () => ({
           Component: (
             await import("@/pages/delete-confirmation-guide/ui/DeleteConfirmationGuidePage")
@@ -74,7 +74,7 @@ export const routes: RouteObject[] = [
         }),
       },
       {
-        path: "guides/list-loading",
+        path: "guides/keyboard-search",
         lazy: async () => ({
           Component: (await import("@/pages/list-loading-guide/ui/ListLoadingGuidePage"))
             .ListLoadingGuidePage,

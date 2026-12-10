@@ -11,16 +11,19 @@ import { textLinkClassName } from "@/shared/ui/primitives/textLink";
 import { ResetDemoButton } from "@/widgets/pattern-detail/ui/PatternPreview";
 
 /**
- * Parts shared by the "choosing by situation" guides: one demo, conditions to change above it,
- * ways of doing the same task as tabs, and the choice that fits the current conditions below.
+ * Parts shared by the user flow guides: one service flow from start to finish as a demo,
+ * conditions to change above it, the ways of doing its key step as tabs, and below it the choice
+ * that fits the current conditions with what each way gives and costs.
  */
 export function SituationGuide({
   entry,
   title,
+  steps,
   children,
 }: {
   readonly entry: string;
   readonly title: string;
+  readonly steps: readonly string[];
   readonly children: ReactNode;
 }) {
   const t = useMessages().guides;
@@ -29,11 +32,36 @@ export function SituationGuide({
       <title>{`${entry} · UI Pattern Atlas`}</title>
       <CatalogBreadcrumb parents={[{ label: t.series, to: "/guides" }]} current={entry} />
       <header className="mt-8">
-        <p className="text-caption text-graphite">{t.series}</p>
+        <p className="text-caption text-graphite">{entry}</p>
         <h1 className="mt-2 text-display font-semibold">{title}</h1>
+        <FlowSteps steps={steps} className="mt-3" />
       </header>
       {children}
     </article>
+  );
+}
+
+/** The steps of a flow on one line, joined by arrows. */
+export function FlowSteps({
+  steps,
+  className = "",
+}: {
+  readonly steps: readonly string[];
+  readonly className?: string;
+}) {
+  const t = useMessages().guides;
+  return (
+    <ol
+      aria-label={t.steps}
+      className={`flex flex-wrap items-center gap-x-2 text-body-sm text-graphite ${className}`}
+    >
+      {steps.map((step, index) => (
+        <li key={step} className="flex items-center gap-x-2">
+          {index > 0 && <span aria-hidden="true">→</span>}
+          {step}
+        </li>
+      ))}
+    </ol>
   );
 }
 
@@ -178,16 +206,27 @@ export function MethodTabs<T extends string>({
   );
 }
 
-/** The choice that fits the current conditions, why, and the catalog patterns the demo uses. */
+export interface GuideTradeoff {
+  readonly label: string;
+  readonly good: string;
+  readonly bad: string;
+}
+
+/**
+ * The choice that fits the current conditions and why, what each way gives and costs, and the
+ * catalog patterns the demo uses.
+ */
 export function GuideChoice({
   choice,
   reason,
   note,
+  tradeoffs,
   relatedSlugs,
 }: {
   readonly choice: string;
   readonly reason: string;
   readonly note?: string;
+  readonly tradeoffs: readonly GuideTradeoff[];
   readonly relatedSlugs: readonly string[];
 }) {
   const t = useMessages().guides;
@@ -206,6 +245,22 @@ export function GuideChoice({
         <p className="mt-1 text-body text-graphite">{reason}</p>
         {note && <p className="mt-1 text-body-sm text-graphite">{note}</p>}
       </div>
+      <h3 className="mt-8 text-body font-semibold">{t.tradeoffs}</h3>
+      <ul
+        className={`mt-3 grid gap-x-6 gap-y-5 md:grid-cols-2 ${tradeoffs.length > 2 ? "lg:grid-cols-3" : ""}`}
+      >
+        {tradeoffs.map((item) => (
+          <li key={item.label} className="border-t border-rule pt-3">
+            <h4 className="text-body-sm font-semibold">{item.label}</h4>
+            <p className="mt-1.5 text-body-sm">
+              <span className="text-graphite">{t.good}</span> {item.good}
+            </p>
+            <p className="mt-1 text-body-sm">
+              <span className="text-graphite">{t.bad}</span> {item.bad}
+            </p>
+          </li>
+        ))}
+      </ul>
       <nav
         aria-label={t.related}
         className="mt-5 flex flex-wrap items-baseline gap-x-4 gap-y-2 text-caption"
