@@ -156,6 +156,55 @@ describe("room search guide", () => {
     expect(onMap()).toBeLessThan(42);
   });
 
+  it("counts the rooms in view and marks saved rooms on the map", async () => {
+    const user = await renderGuide();
+    // Saves the first room in the list, then finds it on the map inside a group.
+    const first = within(results()).getAllByRole("button", { name: /^월세 [\d,]+\/\d+$/ })[0]!;
+    const price = first.textContent!;
+    await user.click(within(results()).getAllByRole("button", { name: `${price} 찜하기` })[0]!);
+    await user.click(within(results()).getByRole("button", { name: "지도" }));
+    const map = () => within(screen.getByRole("list", { name: "지도의 매물" }));
+    expect(screen.getByText("이 지역 매물 42개")).toBeVisible();
+    expect(map().getAllByRole("button", { name: /\(찜 1개\)|^찜한 / })).toHaveLength(1);
+
+    // Only the saved room stays on the map, and the count says so.
+    await user.click(screen.getByRole("button", { name: "찜한 매물만 보기" }));
+    expect(screen.getByRole("button", { name: "찜한 매물만 보기" })).toHaveAttribute(
+      "aria-pressed",
+      "true",
+    );
+    expect(screen.getByText("이 지역 찜한 매물 1개")).toBeVisible();
+    expect(map().getAllByRole("button")).toHaveLength(1);
+    expect(map().getByRole("button", { name: /^찜한 / })).toBeVisible();
+    await user.click(map().getByRole("button", { name: /^찜한 / }));
+    await user.click(
+      within(screen.getByRole("region", { name: "이 근처 매물 1개" })).getByRole("button", {
+        name: / 찜하기$/,
+      }),
+    );
+    expect(screen.getByText("찜한 매물이 없어요")).toBeVisible();
+    expect(map().queryAllByRole("button")).toHaveLength(0);
+    await user.click(screen.getByRole("button", { name: "찜한 매물만 보기" }));
+
+    await user.click(screen.getByRole("button", { name: "지도 확대" }));
+    await user.click(screen.getByRole("button", { name: "지도 확대" }));
+    const shown = Number(/(\d+)개/.exec(screen.getByText(/^이 지역 매물/).textContent!)![1]);
+    expect(shown).toBeLessThan(42);
+    await user.click(screen.getByRole("button", { name: "처음 위치로" }));
+    expect(screen.getByText("이 지역 매물 42개")).toBeVisible();
+
+    // Saving from the sheet marks the room's own marker.
+    const pin = map().getAllByRole("button", { name: /^월세.* 매물$/ })[0]!;
+    const label = pin.getAttribute("aria-label")!;
+    await user.click(pin);
+    await user.click(
+      within(screen.getByRole("region", { name: "이 근처 매물 1개" })).getByRole("button", {
+        name: / 찜하기$/,
+      }),
+    );
+    expect(map().getByRole("button", { name: `찜한 ${label}` })).toBeVisible();
+  });
+
   it("lists a group that stays together at the closest zoom", async () => {
     const user = await renderGuide();
     await user.click(within(results()).getByRole("button", { name: "지도" }));

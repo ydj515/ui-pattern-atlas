@@ -442,6 +442,7 @@ export function RoomSearchGuidePage() {
                     loading={loading}
                     picked={picked}
                     onPick={setPicked}
+                    liked={liked}
                     renderRow={(listing) => (
                       <ListingRow
                         key={listing.id}
@@ -512,12 +513,14 @@ export function RoomSearchGuidePage() {
  */
 function RoomMap({
   area,
-  listings,
+  listings: all,
   loading,
   picked,
   onPick,
+  liked,
   renderRow,
 }: {
+  readonly liked: ReadonlySet<number>;
   readonly area: Area;
   readonly listings: readonly Listing[];
   readonly loading: boolean;
@@ -527,6 +530,9 @@ function RoomMap({
 }) {
   const t = useMessages().roomGuide;
   const frame = useRef<HTMLDivElement>(null);
+  // Whether the map shows only the saved rooms, to compare them by where they are.
+  const [savedOnly, setSavedOnly] = useState(false);
+  const listings = savedOnly ? all.filter((listing) => liked.has(listing.id)) : all;
   const [camera, setCamera] = useState<Camera>(START_CAMERA);
   const [dragging, setDragging] = useState(false);
   // The fingers or mouse on the map, and the camera and positions when the gesture began.
@@ -563,6 +569,10 @@ function RoomMap({
     clusters.flatMap((cluster) => cluster.members.map((listing) => [listing.id, cluster] as const)),
   );
   const maxZoom = ZOOMS.length - 1;
+  const inView = listings.filter((listing) => {
+    const spot = project(spotOf(listing, area), camera);
+    return spot.x >= 0 && spot.x <= 100 && spot.y >= 0 && spot.y <= 100;
+  }).length;
 
   /**
    * Pressing a group zooms in until its listings fit on screen, centred on them, and they spread
@@ -787,16 +797,20 @@ function RoomMap({
                 type="button"
                 data-listings={cluster.members.map((listing) => listing.id).join(" ")}
                 aria-pressed={camera.zoom === maxZoom ? picked === cluster.key : undefined}
-                aria-label={
-                  camera.zoom === maxZoom
-                    ? t.clusterList(cluster.members.length)
-                    : t.clusterLabel(cluster.members.length)
-                }
+                aria-label={(camera.zoom === maxZoom ? t.clusterList : t.clusterLabel)(
+                  cluster.members.length,
+                  cluster.members.filter((listing) => liked.has(listing.id)).length,
+                )}
                 onClick={() => openCluster(cluster)}
                 style={{ left: `${cluster.screen.x}%`, top: `${cluster.screen.y}%` }}
                 className={`absolute z-10 grid -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full bg-canvas-bank font-semibold text-canvas-raised shadow-sm ring-4 ring-canvas-bank/25 aria-pressed:bg-canvas-danger aria-pressed:ring-canvas-danger/25 ${cluster.members.length >= 5 ? "size-11 text-body-sm" : "size-9 text-caption"} ${dragging ? "" : "transition-[left,top] duration-300 motion-reduce:transition-none"}`}
               >
                 {cluster.members.length}
+                {cluster.members.some((listing) => liked.has(listing.id)) && (
+                  <span className="absolute -top-1 -right-1 grid size-5 place-items-center rounded-full bg-canvas-raised text-canvas-danger shadow-sm">
+                    <HeartIcon filled className="size-3.5" />
+                  </span>
+                )}
               </button>
             </li>
           ))}
@@ -815,11 +829,20 @@ function RoomMap({
                 disabled={!alone}
                 aria-hidden={!alone}
                 aria-pressed={alone ? picked === cluster.key : undefined}
-                aria-label={t.pinLabel(t.price(listing.deposit, listing.rent))}
+                aria-label={t.pinLabel(
+                  t.price(listing.deposit, listing.rent),
+                  liked.has(listing.id),
+                )}
                 onClick={() => onPick(picked === cluster.key ? null : cluster.key)}
                 style={{ left: `${at.x}%`, top: `${at.y}%` }}
-                className={`absolute min-h-7 -translate-x-1/2 -translate-y-1/2 rounded-full bg-canvas-ink px-2 text-caption font-semibold whitespace-nowrap text-canvas-raised shadow-sm disabled:pointer-events-none disabled:scale-50 disabled:opacity-0 aria-pressed:bg-canvas-danger ${dragging ? "" : "transition-[left,top,opacity,scale] duration-300 motion-reduce:transition-none"}`}
+                className={`group absolute flex min-h-7 -translate-x-1/2 -translate-y-1/2 items-center gap-0.5 rounded-full bg-canvas-ink px-2 text-caption font-semibold whitespace-nowrap text-canvas-raised shadow-sm disabled:pointer-events-none disabled:scale-50 disabled:opacity-0 aria-pressed:bg-canvas-danger ${dragging ? "" : "transition-[left,top,opacity,scale] duration-300 motion-reduce:transition-none"}`}
               >
+                {liked.has(listing.id) && (
+                  <HeartIcon
+                    filled
+                    className="-ml-0.5 size-3.5 text-canvas-danger group-aria-pressed:text-canvas-raised"
+                  />
+                )}
                 {t.rentShort(listing.rent)}
               </button>
             </li>
@@ -846,23 +869,48 @@ function RoomMap({
           −
         </button>
       </div>
+      <button
+        type="button"
+        aria-label={t.savedOnly}
+        aria-pressed={savedOnly}
+        title={t.savedOnly}
+        onClick={() => {
+          setSavedOnly(!savedOnly);
+          onPick(null);
+        }}
+        className="absolute top-22 right-2 z-20 grid size-9 place-items-center rounded-control bg-canvas-raised text-canvas-muted shadow-sm hover:bg-canvas aria-pressed:bg-canvas-danger aria-pressed:text-canvas-raised"
+      >
+        <HeartIcon filled={savedOnly} className="size-4.5" />
+      </button>
       {(camera.zoom > 0 || camera.x !== 0 || camera.y !== 0) && (
         <button
           type="button"
+          aria-label={t.recenter}
           onClick={() => setCamera(START_CAMERA)}
-          className="absolute top-2 left-2 z-20 min-h-8 rounded-full bg-canvas-raised px-3 text-caption shadow-sm hover:bg-canvas"
+          className="absolute top-33 right-2 z-20 grid size-9 place-items-center rounded-control bg-canvas-raised shadow-sm hover:bg-canvas"
         >
-          {t.recenter}
+          <svg aria-hidden="true" viewBox="0 0 20 20" className="size-4.5">
+            <circle cx="10" cy="10" r="5" fill="none" stroke="currentColor" strokeWidth="1.5" />
+            <circle cx="10" cy="10" r="1.6" fill="currentColor" />
+            <path d="M10 2v3M10 15v3M2 10h3M15 10h3" stroke="currentColor" strokeWidth="1.5" />
+          </svg>
         </button>
       )}
-      {(loading || listings.length === 0) && (
-        <p
-          aria-hidden={loading}
-          className="pointer-events-none absolute top-3 left-1/2 -translate-x-1/2 rounded-full bg-canvas-raised px-3 py-1 text-caption shadow-sm"
-        >
-          {loading ? t.loading : t.empty}
-        </p>
-      )}
+      {/* How many rooms are in view, as map apps say above the map; it follows every drag. */}
+      <p
+        aria-hidden={loading}
+        className="pointer-events-none absolute top-3 left-1/2 z-20 -translate-x-1/2 rounded-full bg-canvas-raised px-3 py-1 text-caption font-medium whitespace-nowrap shadow-sm"
+      >
+        {loading
+          ? t.loading
+          : savedOnly
+            ? listings.length === 0
+              ? t.noneSaved
+              : t.savedInView(inView)
+            : listings.length === 0
+              ? t.empty
+              : t.inView(inView)}
+      </p>
       {open && !loading && (
         <section
           data-map-sheet
@@ -1074,9 +1122,15 @@ function RoomDetail({
   );
 }
 
-function HeartIcon({ filled }: { readonly filled: boolean }) {
+function HeartIcon({
+  filled,
+  className = "size-5",
+}: {
+  readonly filled: boolean;
+  readonly className?: string;
+}) {
   return (
-    <svg aria-hidden="true" viewBox="0 0 20 20" className="size-5">
+    <svg aria-hidden="true" viewBox="0 0 20 20" className={className}>
       <path
         d="M10 16.5s-6.5-3.8-6.5-8.3A3.6 3.6 0 0 1 10 6a3.6 3.6 0 0 1 6.5 2.2c0 4.5-6.5 8.3-6.5 8.3Z"
         fill={filled ? "currentColor" : "none"}
