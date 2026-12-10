@@ -7,6 +7,7 @@ import { SITE_URL } from "@/app/englishIndexHtml";
 import { PATTERNS } from "@/entities/pattern/catalog";
 import { COMPARISON_TOPIC, comparisonSlug } from "@/entities/pattern/catalog/roadmap";
 import { patternPath } from "@/entities/pattern/model/pattern";
+import { GUIDES } from "@/widgets/situation-guide/model/guides";
 import { LOCALES, type Locale } from "@/shared/i18n/locale";
 
 /** Every page address in the Korean site; the English site has each under `/en`. */
@@ -15,6 +16,8 @@ export function sitemapPaths(): readonly string[] {
     "/",
     "/compare",
     "/roadmap",
+    "/guides",
+    ...GUIDES.map((guide) => guide.path),
     ...PATTERNS.map(patternPath),
     ...(COMPARISON_TOPIC?.entries ?? []).map((entry) => `/compare/${comparisonSlug(entry)}`),
   ];

@@ -128,6 +128,7 @@ export default defineConfig({
         // Chrome already installed on the machine (GitHub's Ubuntu runners ship one), so nothing
         // is downloaded.
         extends: true,
+        optimizeDeps: { include: ["react-router"] },
         test: {
           name: "layout",
           include: ["src/**/*.browser.test.{ts,tsx}"],

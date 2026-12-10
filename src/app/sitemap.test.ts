@@ -22,11 +22,17 @@ describe("sitemap", () => {
         "/",
         "/compare",
         "/roadmap",
+        "/guides",
+        "/guides/shoe-size",
+        "/guides/date-input",
+        "/guides/number-input",
+        "/guides/delete-confirmation",
+        "/guides/list-loading",
         ...PATTERNS.map(patternPath),
         ...comparisons.map((entry) => `/compare/${comparisonSlug(entry)}`),
       ]),
     );
-    expect(paths).toHaveLength(3 + PATTERNS.length + comparisons.length);
+    expect(paths).toHaveLength(9 + PATTERNS.length + comparisons.length);
   });
 
   it("renders valid XML with both languages of each page linked to each other", () => {

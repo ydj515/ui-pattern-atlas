@@ -1,0 +1,67 @@
+import "@/app/styles/global.css";
+import { flushSync } from "react-dom";
+import { createRoot } from "react-dom/client";
+import { MemoryRouter } from "react-router";
+import { expect, it } from "vitest";
+
+import { DateInputGuidePage } from "@/pages/date-input-guide/ui/DateInputGuidePage";
+import { LocaleProvider } from "@/shared/i18n/locale";
+
+it("keeps the booking page in place and the calendar inside it as conditions change", () => {
+  const host = document.createElement("div");
+  document.body.append(host);
+  const root = createRoot(host);
+  try {
+    flushSync(() =>
+      root.render(
+        <MemoryRouter>
+          <LocaleProvider locale="en">
+            <DateInputGuidePage />
+          </LocaleProvider>
+        </MemoryRouter>,
+      ),
+    );
+    const click = (element: HTMLElement) => flushSync(() => element.click());
+    const byLabel = (text: string) =>
+      Array.from(host.querySelectorAll<HTMLInputElement>("input")).find(
+        (input) => input.labels?.[0]?.textContent === text,
+      )!;
+    const stage = host.querySelector<HTMLElement>(".h-preview-guide-stacked")!;
+    const inner = stage.firstElementChild as HTMLElement;
+    const card = inner.firstElementChild as HTMLElement;
+    const top = stage.getBoundingClientRect().top;
+    const fits = () => {
+      expect(stage.getBoundingClientRect().top).toBe(top);
+      const padding = parseFloat(getComputedStyle(inner).paddingTop);
+      expect(card.getBoundingClientRect().height + 2 * padding).toBeLessThanOrEqual(
+        inner.clientHeight + 0.5,
+      );
+      const calendar = card.querySelector('[role="dialog"]');
+      if (calendar) {
+        expect(calendar.getBoundingClientRect().bottom).toBeLessThanOrEqual(
+          card.getBoundingClientRect().bottom,
+        );
+      }
+    };
+    for (const rules of [[], ["Prices vary by night", "Some nights sold out"]]) {
+      for (const rule of rules) click(byLabel(rule));
+      for (const control of ["Calendar", "Date chips", "Typed"]) {
+        click(byLabel(control));
+        fits();
+        const opener = card.querySelector<HTMLElement>('[aria-haspopup="dialog"]');
+        if (!opener) continue;
+        click(opener);
+        // Every month of the year, as six-week months are the tallest.
+        const next = () => card.querySelector<HTMLButtonElement>('[aria-label="Next month"]')!;
+        while (!next().disabled) {
+          fits();
+          click(next());
+        }
+        fits();
+      }
+    }
+  } finally {
+    root.unmount();
+    host.remove();
+  }
+});

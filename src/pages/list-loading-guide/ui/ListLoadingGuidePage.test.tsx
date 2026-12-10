@@ -1,0 +1,106 @@
+import { fireEvent, render, screen, within } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
+import { createMemoryRouter, RouterProvider } from "react-router";
+import { describe, expect, it } from "vitest";
+
+import { routes } from "@/app/router/routes";
+import { LocaleProvider } from "@/shared/i18n/locale";
+import { GUIDES } from "@/widgets/situation-guide/model/guides";
+
+function renderAt(path: string) {
+  const router = createMemoryRouter(routes, { initialEntries: [path] });
+  render(<RouterProvider router={router} />);
+  return userEvent.setup();
+}
+
+async function renderGuide() {
+  const user = renderAt("/guides/list-loading");
+  await screen.findByRole("heading", { level: 1 });
+  return user;
+}
+
+const choice = () => within(screen.getByRole("region", { name: "이 조건에서의 선택" }));
+const method = (name: string) => screen.getByRole("radio", { name });
+const results = () => screen.getByRole("region", { name: "검색 결과" });
+const firstProduct = () => within(results()).getAllByRole("listitem")[0]!;
+
+// jsdom has no layout: every scroll counts as reaching the end of the results.
+describe("list loading guide", () => {
+  it("comes back to the same page after a product", async () => {
+    const user = await renderGuide();
+    expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(
+      "검색 결과의 다음 상품을 어떻게 보여 줄까?",
+    );
+    await user.click(screen.getByRole("button", { name: "2쪽" }));
+    expect(firstProduct()).toHaveTextContent("노트북 거치대23,900원");
+    await user.click(within(firstProduct()).getByRole("button"));
+    expect(screen.getByRole("heading", { level: 2, name: "노트북 거치대" })).toBeVisible();
+    await user.click(screen.getByRole("button", { name: /검색 결과로/ }));
+    expect(screen.getByRole("button", { name: "2쪽" })).toHaveAttribute("aria-current", "page");
+    expect(firstProduct()).toHaveTextContent("노트북 거치대23,900원");
+  });
+
+  it("starts load more over from the first 12 after a product", async () => {
+    const user = await renderGuide();
+    await user.click(method("더 보기"));
+    await user.click(screen.getByRole("button", { name: "더 보기 (12/24)" }));
+    expect(within(results()).getAllByRole("listitem")).toHaveLength(24);
+    await user.click(screen.getByRole("button", { name: "반품·교환 안내" }));
+    expect(await screen.findByText("반품·교환 안내 페이지를 열었어요.")).toBeVisible();
+    await user.click(within(firstProduct()).getByRole("button"));
+    await user.click(screen.getByRole("button", { name: "장바구니 담기" }));
+    expect(await screen.findByText("노트북 거치대 1개를 장바구니에 담았어요.")).toBeVisible();
+    await user.click(screen.getByRole("button", { name: /검색 결과로/ }));
+    expect(within(results()).getAllByRole("listitem")).toHaveLength(12);
+    expect(screen.getByRole("button", { name: "더 보기 (12/24)" })).toBeVisible();
+  });
+
+  it("shows the footer below infinite scroll only once every product has loaded", async () => {
+    const user = await renderGuide();
+    await user.click(method("무한 스크롤"));
+    expect(screen.queryByRole("button", { name: "고객센터" })).not.toBeInTheDocument();
+    expect(screen.getByText("상품을 더 불러오는 중")).toBeVisible();
+    fireEvent.scroll(results());
+    expect(within(results()).getAllByRole("listitem")).toHaveLength(24);
+    expect(screen.getByRole("button", { name: "고객센터" })).toBeVisible();
+  });
+
+  it("recommends a method from the result count, the footer and coming back", async () => {
+    const user = await renderGuide();
+    expect(choice().getByText("더 보기", { selector: "p" })).toBeVisible();
+    await user.click(screen.getByRole("button", { name: "300개" }));
+    expect(choice().getByText("무한 스크롤", { selector: "p" })).toBeVisible();
+    await user.click(screen.getByLabelText("바닥글 자주 씀"));
+    expect(choice().getByText("더 보기", { selector: "p" })).toBeVisible();
+    await user.click(screen.getByLabelText("상세 보고 돌아옴"));
+    expect(choice().getByText("페이지 번호", { selector: "p" })).toBeVisible();
+    expect(
+      choice().getByText(
+        "더 보기와 무한 스크롤도 불러온 개수와 스크롤 위치를 기억해 두면 이 차이가 줄어요.",
+      ),
+    ).toBeVisible();
+  });
+
+  it("opens in English", async () => {
+    const router = createMemoryRouter(routes, { initialEntries: ["/guides/list-loading"] });
+    render(
+      <LocaleProvider locale="en">
+        <RouterProvider router={router} />
+      </LocaleProvider>,
+    );
+    expect(await screen.findByRole("heading", { level: 1 })).toHaveTextContent(
+      "How should search results show the next products?",
+    );
+    expect(screen.getByRole("button", { name: "Page 2" })).toBeVisible();
+  });
+
+  it("lists every guide on the guides index", async () => {
+    renderAt("/guides");
+    expect(await screen.findAllByRole("link", { name: /방식 선택|사이즈 선택/ })).toHaveLength(
+      GUIDES.length,
+    );
+    for (const name of ["숫자 입력 방식 선택", "삭제 확인 방식 선택", "목록 이어 보기 방식 선택"]) {
+      expect(screen.getByRole("link", { name: new RegExp(`^${name}`) })).toBeVisible();
+    }
+  });
+});

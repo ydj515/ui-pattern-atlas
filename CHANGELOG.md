@@ -5,6 +5,24 @@ version's section below ([`release.yml`](.github/workflows/release.yml)).
 
 ## Unreleased
 
+- Add an interactive shoe-size guide comparing size buttons with a dropdown list. The demo covers
+  low-stock or full inventory counts, sold-out sizes with restock alerts, per-size delivery dates,
+  several sizes in one order with stock-limited quantities, like, cart and buy buttons that
+  confirm with a toast, and product photos that zoom in place with a minimap.
+- Add a date-input guide on a hotel room booking page, comparing a calendar, date chips and typed
+  dates for a stay this weekend or in three months. Conditions add nightly prices that vary,
+  sold-out nights and a two-night weekend minimum; the calendar shows prices and blocks days that
+  can't be booked, and a stay that no longer fits is cleared with a notice.
+- Add three more situation guides, each a working service page: a cart comparing a stepper, a
+  quantity list and typing for a few pens or a group order, with packs of 10 and limited stock; a
+  mailbox comparing deleting at once, undo and a dialog, with no trash or a starred mail mixed in
+  among the promos; and shop search results comparing page numbers, load more and infinite
+  scroll, with 24 or 300 results, a footer people use and coming back from a product.
+- Add a guides index at `/guides`, linked from the header on wider screens, the phone menu and
+  the catalog home.
+- Product Variant Selector guidance now points to an open list when delivery dates differ by
+  size, and allows an enabled buy button that explains what is missing when pressed.
+
 ## 1.1.0 - 2026-12-08
 
 Release notes:

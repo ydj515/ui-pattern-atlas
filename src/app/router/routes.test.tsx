@@ -563,6 +563,7 @@ describe("mobile header navigation", () => {
     const menu = within(navigation);
     expect(menu.getAllByRole("link")).toEqual([
       menu.getByRole("link", { name: "전체 주제 보기" }),
+      menu.getByRole("link", { name: "상황별 선택" }),
       menu.getByRole("link", { name: "GitHub" }),
     ]);
     await user.tab();

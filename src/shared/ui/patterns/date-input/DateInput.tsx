@@ -24,6 +24,8 @@ export interface DateInputProps {
   readonly hint?: string;
   readonly incompleteText?: string;
   readonly invalidText?: string;
+  /** Autofill hint; the default suits a birthday. Pass "off" for a booking date. */
+  readonly autoComplete?: string;
 }
 
 /**
@@ -38,6 +40,7 @@ export function DateInput({
   hint = "YYYY.MM.DD",
   incompleteText = "8자리 숫자로 입력해 주세요",
   invalidText = "없는 날짜예요",
+  autoComplete = "bday",
 }: DateInputProps) {
   const id = useId();
   const [error, setError] = useState<string>();
@@ -56,7 +59,7 @@ export function DateInput({
       <input
         id={id}
         inputMode="numeric"
-        autoComplete="bday"
+        autoComplete={autoComplete}
         placeholder={hint}
         value={value}
         maxLength={10}

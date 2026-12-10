@@ -88,7 +88,9 @@ text lines up with the preview and code blocks beside it.
   The previous and next pattern links sit at opposite edges with outward-pointing chevrons.
 - The live demo stage has a fixed height, `h-preview` (24rem), so a demo changing state never
   moves the page. Keep each demo's tallest state within 288px of content; taller content
-  scrolls inside the stage.
+  scrolls inside the stage. Situation guides use the taller `h-preview-guide` (44rem) for a
+  product gallery and its order form. Below `md` (768px) they stack in
+  `h-preview-guide-stacked` (52rem). Switching controls keeps the stage height stable.
 - The catalog grid is 1 / 2 / 3 / 4 columns with `gap-x-6 gap-y-10`. Content is left aligned.
 
 ## Shape and depth

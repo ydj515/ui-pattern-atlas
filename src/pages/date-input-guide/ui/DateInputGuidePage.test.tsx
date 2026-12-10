@@ -1,0 +1,144 @@
+import { render, screen, within } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
+import { createMemoryRouter, RouterProvider } from "react-router";
+import { describe, expect, it } from "vitest";
+
+import { routes } from "@/app/router/routes";
+import { LocaleProvider } from "@/shared/i18n/locale";
+
+function renderGuide(path = "/guides/date-input") {
+  const router = createMemoryRouter(routes, { initialEntries: [path] });
+  render(<RouterProvider router={router} />);
+  return userEvent.setup();
+}
+
+const choice = () => within(screen.getByRole("region", { name: "이 조건에서의 선택" }));
+const method = (name: string) => screen.getByRole("radio", { name });
+const total = () =>
+  screen.getByText(
+    (_, element) => element?.tagName === "P" && /^총액 /.test(element.textContent ?? ""),
+  );
+const day = (name: string) => screen.getByRole("button", { name: new RegExp(`^${name}`) });
+
+describe("date input guide", () => {
+  it("books this weekend with one chip", async () => {
+    const user = renderGuide();
+    expect(await screen.findByRole("heading", { level: 1 })).toHaveTextContent(
+      "숙박 날짜를 어떻게 고르게 할까?",
+    );
+    expect(choice().getByText("날짜 칩", { selector: "p" })).toBeVisible();
+    await user.click(method("날짜 칩"));
+    await user.click(screen.getByRole("button", { name: /^이번 주말/, pressed: false }));
+    expect(total()).toHaveTextContent("149,000원");
+    await user.click(screen.getByRole("button", { name: "예약하기" }));
+    expect(await screen.findByText(/예약을 시작해요/)).toBeVisible();
+  });
+
+  it("picks a stay in the calendar and blocks a check-out past a sold-out night", async () => {
+    const user = renderGuide();
+    await user.click(await screen.findByLabelText("만실인 날 있음"));
+    await user.click(screen.getByRole("button", { name: /^체크인 – 체크아웃,/ }));
+    const calendar = screen.getByRole("dialog", { name: "숙박 날짜 달력" });
+    expect(day("2026년 12월 19일 토요일")).toBeDisabled();
+    await user.click(day("2026년 12월 18일 금요일"));
+    expect(within(calendar).getByText("체크아웃 날짜를 고르세요")).toBeVisible();
+    expect(day("2026년 12월 20일 일요일")).toHaveAccessibleName(
+      "2026년 12월 20일 일요일, 만실인 밤을 지나는 날",
+    );
+    expect(day("2026년 12월 20일 일요일")).toBeDisabled();
+    await user.click(day("2026년 12월 19일 토요일"));
+    expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
+    expect(total()).toHaveTextContent("149,000원");
+  });
+
+  it("shows nightly prices in the calendar when they vary", async () => {
+    const user = renderGuide();
+    await user.click(await screen.findByLabelText("요일별 요금 다름"));
+    await user.click(screen.getByRole("button", { name: /^체크인 – 체크아웃,/ }));
+    expect(day("2026년 12월 11일 금요일")).toHaveAccessibleName(
+      "2026년 12월 11일 금요일, 189,000원",
+    );
+    expect(screen.getByText("1박 요금, 만원 단위")).toBeVisible();
+    await user.keyboard("{Escape}");
+    expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
+    expect(choice().getByText("달력", { selector: "p" })).toBeVisible();
+  });
+
+  it("says a typed Friday stay is too short only once both dates are in", async () => {
+    const user = renderGuide();
+    await user.click(await screen.findByLabelText("주말 최소 2박"));
+    await user.click(method("직접 입력"));
+    await user.type(screen.getByLabelText("체크인"), "20261211");
+    expect(screen.queryByText("금·토요일 체크인은 2박부터예요.")).not.toBeInTheDocument();
+    await user.type(screen.getByLabelText("체크아웃"), "20261212");
+    expect(screen.getByText("금·토요일 체크인은 2박부터예요.")).toBeVisible();
+    expect(total()).toHaveTextContent("0원");
+  });
+
+  it("keeps the stay when prices change and clears it when it can no longer be booked", async () => {
+    const user = renderGuide();
+    await user.click(await screen.findByRole("radio", { name: "날짜 칩" }));
+    await user.click(screen.getByRole("button", { name: /^이번 주말/, pressed: false }));
+    await user.click(screen.getByLabelText("요일별 요금 다름"));
+    expect(total()).toHaveTextContent("189,000원");
+    await user.click(screen.getByLabelText("주말 최소 2박"));
+    expect(await screen.findByText("예약할 수 없게 된 날짜를 지웠어요.")).toBeVisible();
+    expect(total()).toHaveTextContent("0원");
+    expect(screen.getByRole("button", { name: /^이번 주말/, pressed: false })).toHaveTextContent(
+      "2박 · 378,000원",
+    );
+  });
+
+  it("recommends the calendar for a trip three months out", async () => {
+    const user = renderGuide();
+    const summary = await screen.findByRole("list", { name: "조건 요약" });
+    await user.click(screen.getByRole("button", { name: "석 달 뒤" }));
+    expect(
+      within(summary)
+        .getAllByRole("listitem")
+        .map((item) => item.textContent),
+    ).toEqual([
+      "원하는 날 3월 13일 (토) – 3월 14일 (일) · 1박",
+      "모든 날 149,000원",
+      "만실인 날 없음",
+      "1박부터 예약 가능",
+    ]);
+    expect(choice().getByText("달력", { selector: "p" })).toBeVisible();
+  });
+
+  it("links both guides from the catalog home", async () => {
+    renderGuide("/");
+    expect(await screen.findByRole("link", { name: "날짜 입력 방식 선택" })).toHaveAttribute(
+      "href",
+      "/guides/date-input",
+    );
+    expect(screen.getByRole("link", { name: "상황별 선택" })).toHaveAttribute("href", "/guides");
+  });
+
+  it("lists both guides on the index and links it from the header", async () => {
+    renderGuide("/guides");
+    expect(await screen.findByRole("link", { name: /^날짜 입력 방식 선택/ })).toHaveAttribute(
+      "href",
+      "/guides/date-input",
+    );
+    expect(screen.getByRole("link", { name: /^운동화 사이즈 선택/ })).toHaveAttribute(
+      "href",
+      "/guides/shoe-size",
+    );
+    expect(screen.getByRole("link", { name: "상황별 선택" })).toHaveAttribute("href", "/guides");
+  });
+
+  it("opens in English", async () => {
+    const router = createMemoryRouter(routes, { initialEntries: ["/guides/date-input"] });
+    render(
+      <LocaleProvider locale="en">
+        <RouterProvider router={router} />
+      </LocaleProvider>,
+    );
+    expect(await screen.findByRole("heading", { level: 1 })).toHaveTextContent(
+      "How should guests pick the dates of a stay?",
+    );
+    expect(screen.getByRole("radio", { name: "Date chips" })).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "Date Range Picker" })).toBeInTheDocument();
+  });
+});
