@@ -59,10 +59,10 @@ export const routes: RouteObject[] = [
         }),
       },
       {
-        path: "guides/office-snacks",
+        path: "guides/send-money",
         lazy: async () => ({
-          Component: (await import("@/pages/number-input-guide/ui/NumberInputGuidePage"))
-            .NumberInputGuidePage,
+          Component: (await import("@/pages/transfer-guide/ui/TransferGuidePage"))
+            .TransferGuidePage,
         }),
       },
       {
@@ -78,6 +78,27 @@ export const routes: RouteObject[] = [
         lazy: async () => ({
           Component: (await import("@/pages/list-loading-guide/ui/ListLoadingGuidePage"))
             .ListLoadingGuidePage,
+        }),
+      },
+      {
+        path: "guides/running-club-signup",
+        lazy: async () => ({
+          Component: (await import("@/pages/signup-guide/ui/SignupGuidePage")).SignupGuidePage,
+        }),
+      },
+      {
+        path: "guides/library-notifications",
+        lazy: async () => ({
+          Component: (
+            await import("@/pages/notification-settings-guide/ui/NotificationSettingsGuidePage")
+          ).NotificationSettingsGuidePage,
+        }),
+      },
+      {
+        path: "guides/studio-search",
+        lazy: async () => ({
+          Component: (await import("@/pages/room-search-guide/ui/RoomSearchGuidePage"))
+            .RoomSearchGuidePage,
         }),
       },
       { path: "roadmap", element: <RoadmapPage /> },

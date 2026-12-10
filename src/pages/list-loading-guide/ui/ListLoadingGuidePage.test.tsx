@@ -98,7 +98,12 @@ describe("keyboard search guide", () => {
     renderAt("/guides");
     expect(await screen.findAllByRole("list", { name: "흐름" })).toHaveLength(GUIDES.length);
     for (const name of [
-      "탕비실 간식 주문하기",
+      "운동화 상세에서 주문까지",
+      "회원가입하기",
+      "호텔 객실 예약하기",
+      "친구에게 송금하기",
+      "알림 설정 바꾸기",
+      "원룸 매물 찾기",
       "프로모션 메일 정리하기",
       "키보드 검색해서 고르기",
     ]) {

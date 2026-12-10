@@ -10,10 +10,17 @@ version's section below ([`release.yml`](.github/workflows/release.yml)).
   - From a sneaker page to checkout: size buttons or a dropdown list, with low or full stock
     counts, a sold-out size with restock alerts, delivery dates that differ by size, several sizes
     in one order, and product photos that zoom in place with a minimap.
+  - Signing up for a running club: pointing out mistakes while typing, on leaving a field or on
+    sign-up, with strict password rules, an email that is already registered and a screen reader
+    that reads every error aloud.
   - Booking a hotel room: a calendar, date chips or typed dates for this weekend or three months
     out, with nightly prices that vary, sold-out nights and a two-night weekend minimum.
-  - Ordering office snacks: a stepper, a quantity list or typing for canned lattes for yourself
-    or a team of 40, sold in packs of 10 or with only 30 left on sale.
+  - Sending money to a friend: picking an amount, add buttons or a keypad for club dues, a share
+    of dinner or a month's rent.
+  - Changing library notification settings: saving on every change, a Save button or asking on
+    leaving, with an unreliable network and an email field among the switches.
+  - Finding a studio to rent: filters that apply on every tap, on an Apply button or with the
+    matching count on the button, with slow results and a neighborhood with few listings.
   - Clearing out promo mail: deleting at once, undo or a dialog, with no trash or a starred mail
     mixed in among the promos.
   - Shopping for a keyboard: page numbers, load more or infinite scroll over 24 or 300 results,

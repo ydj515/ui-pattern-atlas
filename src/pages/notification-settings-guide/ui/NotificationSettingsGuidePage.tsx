@@ -1,0 +1,448 @@
+import { useEffect, useRef, useState } from "react";
+
+import { useMessages } from "@/shared/i18n/messages";
+import { PreviewStage } from "@/shared/ui/primitives/PreviewStage";
+import { Switch } from "@/shared/ui/patterns/switch/Switch";
+import {
+  CheckboxCondition,
+  DemoToast,
+  GuideChoice,
+  GuideConditions,
+  MethodTabs,
+  SituationGuide,
+} from "@/widgets/situation-guide/ui/SituationGuide";
+
+type Method = "instant" | "button" | "confirm";
+const METHODS: readonly Method[] = ["instant", "button", "confirm"];
+
+type Option = "loan" | "arrival" | "news" | "events";
+const OPTIONS: readonly Option[] = ["loan", "arrival", "news", "events"];
+
+interface Settings {
+  readonly loan: boolean;
+  readonly arrival: boolean;
+  readonly news: boolean;
+  readonly events: boolean;
+  readonly email: string;
+}
+
+const START: Settings = {
+  loan: true,
+  arrival: true,
+  news: false,
+  events: false,
+  email: "minji@seoul.kr",
+};
+
+/** How long a save takes on the unreliable network. */
+export const SLOW_SAVE_MS = 900;
+
+// Catalog entries for what the demo uses: the settings list, switches, saving states, the
+// question on leaving and the notices.
+const relatedSlugs = [
+  "notification-settings",
+  "switch",
+  "autosave-indicator",
+  "loading-button",
+  "unsaved-changes",
+  "toast",
+];
+
+const isEmail = (value: string) => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(value);
+
+export function NotificationSettingsGuidePage() {
+  const t = useMessages().notifyGuide;
+  const [slow, setSlow] = useState(false);
+  const [field, setField] = useState(false);
+  const [method, setMethod] = useState<Method>("instant");
+  const [screen, setScreen] = useState<"settings" | "shelf">("settings");
+  const [saved, setSaved] = useState<Settings>(START);
+  const [draft, setDraft] = useState<Settings>(START);
+  // Switches whose instant save is still on its way.
+  const [pending, setPending] = useState<readonly Option[]>([]);
+  const [saving, setSaving] = useState(false);
+  const [failed, setFailed] = useState(false);
+  const [emailInvalid, setEmailInvalid] = useState(false);
+  const [asking, setAsking] = useState(false);
+  const [toast, setToast] = useState<{ readonly id: number; readonly text: string } | null>(null);
+  // On the unreliable network the first save of each visit fails.
+  const failNext = useRef(false);
+  const timers = useRef<ReturnType<typeof setTimeout>[]>([]);
+  const backButton = useRef<HTMLButtonElement>(null);
+
+  const dirty = OPTIONS.some((key) => draft[key] !== saved[key]) || draft.email !== saved.email;
+
+  useEffect(() => {
+    if (!toast) return;
+    const timer = setTimeout(() => setToast(null), 2600);
+    return () => clearTimeout(timer);
+  }, [toast]);
+
+  useEffect(() => () => timers.current.forEach(clearTimeout), []);
+
+  function showToast(text: string) {
+    setToast((current) => ({ id: (current?.id ?? 0) + 1, text }));
+  }
+
+  /** Sends a save to the pretend server, which answers at once or late, and maybe fails. */
+  function send(done: (ok: boolean) => void) {
+    const ok = !failNext.current;
+    failNext.current = false;
+    if (!slow) {
+      done(true);
+      return;
+    }
+    timers.current.push(setTimeout(() => done(ok), SLOW_SAVE_MS));
+  }
+
+  function toggleInstant(key: Option, value: boolean) {
+    setDraft((current) => ({ ...current, [key]: value }));
+    setPending((current) => [...current, key]);
+    send((ok) => {
+      setPending((current) => current.filter((item) => item !== key));
+      if (ok) {
+        setSaved((current) => ({ ...current, [key]: value }));
+      } else {
+        setDraft((current) => ({ ...current, [key]: !value }));
+        showToast(t.switchFailed(t.options[key].label));
+      }
+    });
+  }
+
+  function saveEmailInstant() {
+    if (!isEmail(draft.email)) {
+      setEmailInvalid(true);
+      return;
+    }
+    if (draft.email === saved.email) return;
+    const email = draft.email;
+    send((ok) => {
+      if (ok) setSaved((current) => ({ ...current, email }));
+      else showToast(t.failed);
+    });
+  }
+
+  /** Saves every change at once; `then` runs only when it worked. */
+  function saveAll(then?: () => void) {
+    if (field && !isEmail(draft.email)) {
+      setEmailInvalid(true);
+      setAsking(false);
+      return;
+    }
+    const next = draft;
+    setSaving(true);
+    setFailed(false);
+    send((ok) => {
+      setSaving(false);
+      if (!ok) {
+        setFailed(true);
+        return;
+      }
+      setSaved(next);
+      showToast(t.saved);
+      then?.();
+    });
+  }
+
+  function leave() {
+    if (method === "confirm" && dirty) {
+      setAsking(true);
+      return;
+    }
+    goToShelf();
+  }
+
+  function goToShelf() {
+    setAsking(false);
+    setScreen("shelf");
+  }
+
+  function openSettings() {
+    setDraft(saved);
+    setFailed(false);
+    setEmailInvalid(false);
+    failNext.current = slow;
+    setScreen("settings");
+  }
+
+  /** Conditions and methods start the visit over from what is saved. */
+  function restart(nextSlow = slow) {
+    timers.current.forEach(clearTimeout);
+    timers.current = [];
+    setPending([]);
+    setSaving(false);
+    setFailed(false);
+    setAsking(false);
+    setEmailInvalid(false);
+    setDraft(saved);
+    setScreen("settings");
+    failNext.current = nextSlow;
+  }
+
+  function reset() {
+    timers.current.forEach(clearTimeout);
+    timers.current = [];
+    setSlow(false);
+    setField(false);
+    setMethod("instant");
+    setSaved(START);
+    setDraft(START);
+    setPending([]);
+    setSaving(false);
+    setFailed(false);
+    setAsking(false);
+    setEmailInvalid(false);
+    setToast(null);
+    setScreen("settings");
+    failNext.current = false;
+  }
+
+  const choice: Method = field ? "confirm" : slow ? "button" : "instant";
+  const reason = field ? "field" : slow ? "slow" : "plain";
+  const instant = method === "instant";
+  const enabled = OPTIONS.filter((key) => saved[key]);
+
+  return (
+    <SituationGuide entry={t.entry} title={t.title} steps={t.steps}>
+      <section aria-label={t.method} className="mt-8">
+        <p className="text-body text-graphite">{t.intro}</p>
+        <GuideConditions
+          legend={t.conditions}
+          summary={[
+            slow ? t.summary.slow : t.summary.fast,
+            field ? t.summary.field : t.summary.switches,
+          ]}
+        >
+          <CheckboxCondition
+            label={t.slow}
+            checked={slow}
+            onChange={(checked) => {
+              setSlow(checked);
+              restart(checked);
+            }}
+          />
+          <CheckboxCondition
+            label={t.field}
+            checked={field}
+            onChange={(checked) => {
+              setField(checked);
+              restart();
+            }}
+          />
+        </GuideConditions>
+        <MethodTabs
+          legend={t.method}
+          name="notify-method"
+          options={METHODS.map((value) => ({ value, label: t[value] }))}
+          value={method}
+          onChange={(value) => {
+            setMethod(value);
+            restart();
+          }}
+          onReset={reset}
+        />
+        <PreviewStage size="guide">
+          <div className="relative flex w-full max-w-md flex-col self-stretch overflow-hidden rounded-surface bg-canvas-raised text-canvas-ink scheme-light">
+            {screen === "shelf" ? (
+              <div className="flex-1 overflow-y-auto p-5">
+                <p className="text-caption text-canvas-muted">{t.library}</p>
+                <h2 className="mt-1 text-title font-medium">{t.shelf}</h2>
+                <p className="mt-1 text-body-sm text-canvas-muted">{t.loans}</p>
+                <section
+                  aria-labelledby="notify-current"
+                  className="mt-6 rounded-control bg-canvas p-4"
+                >
+                  <h3 id="notify-current" className="text-body-sm font-semibold">
+                    {t.current}
+                  </h3>
+                  {enabled.length === 0 ? (
+                    <p className="mt-2 text-body-sm text-canvas-muted">{t.none}</p>
+                  ) : (
+                    <ul className="mt-2 grid gap-1 text-body-sm">
+                      {enabled.map((key) => (
+                        <li key={key}>{t.options[key].label}</li>
+                      ))}
+                    </ul>
+                  )}
+                  {field && (
+                    <p className="mt-3 text-caption text-canvas-muted">{t.sendTo(saved.email)}</p>
+                  )}
+                </section>
+                <button
+                  type="button"
+                  onClick={openSettings}
+                  className="mt-4 flex min-h-12 w-full items-center justify-between rounded-control border border-canvas-muted/30 px-4 text-body-sm font-medium hover:bg-canvas"
+                >
+                  {t.settingsLink}
+                  <span aria-hidden="true">›</span>
+                </button>
+              </div>
+            ) : (
+              <>
+                <header className="flex min-h-14 items-center gap-1 border-b border-canvas-muted/20 px-2">
+                  <button
+                    ref={backButton}
+                    type="button"
+                    aria-label={t.back}
+                    onClick={leave}
+                    className="grid size-11 place-items-center rounded-control hover:bg-canvas"
+                  >
+                    <svg aria-hidden="true" viewBox="0 0 20 20" className="size-5">
+                      <path
+                        d="M12.5 4.5 7 10l5.5 5.5"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="1.8"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                      />
+                    </svg>
+                  </button>
+                  <h2 className="flex-1 text-body font-semibold">{t.heading}</h2>
+                  {!instant && (
+                    <button
+                      type="button"
+                      onClick={() => saveAll()}
+                      disabled={!dirty || saving}
+                      aria-disabled={saving || undefined}
+                      className="mr-2 min-h-10 rounded-control bg-canvas-ink px-4 text-body-sm font-medium text-canvas-raised hover:bg-canvas-ink/85 disabled:bg-canvas-muted/30 disabled:text-canvas-muted"
+                    >
+                      {saving ? t.saving : t.save}
+                    </button>
+                  )}
+                </header>
+                <div className="flex-1 overflow-y-auto px-5 pb-6">
+                  <p role="status" className="empty:hidden">
+                    {failed && (
+                      <span className="mt-3 flex flex-wrap items-center justify-between gap-2 rounded-control border-2 border-canvas-ink px-3 py-2 text-body-sm font-medium">
+                        {t.failed}
+                        <button
+                          type="button"
+                          onClick={() => saveAll()}
+                          className="min-h-9 underline underline-offset-2"
+                        >
+                          {t.retry}
+                        </button>
+                      </span>
+                    )}
+                  </p>
+                  <ul className="divide-y divide-canvas-muted/20">
+                    {OPTIONS.map((key) => {
+                      const waiting = pending.includes(key);
+                      return (
+                        <li key={key} className="py-4">
+                          <Switch
+                            label={t.options[key].label}
+                            description={waiting ? t.saving : t.options[key].description}
+                            checked={draft[key]}
+                            disabled={waiting || saving}
+                            onCheckedChange={(value) =>
+                              instant
+                                ? toggleInstant(key, value)
+                                : setDraft((current) => ({ ...current, [key]: value }))
+                            }
+                          />
+                        </li>
+                      );
+                    })}
+                  </ul>
+                  {field && (
+                    <div className="border-t border-canvas-muted/20 pt-4">
+                      <label className="block text-body-sm font-medium">
+                        {t.email}
+                        <input
+                          type="email"
+                          autoComplete="off"
+                          value={draft.email}
+                          disabled={saving}
+                          aria-invalid={emailInvalid}
+                          aria-describedby="notify-email-error"
+                          onChange={(event) => {
+                            setEmailInvalid(false);
+                            setDraft((current) => ({
+                              ...current,
+                              email: event.target.value.trim(),
+                            }));
+                          }}
+                          onBlur={instant ? saveEmailInstant : undefined}
+                          className="mt-1 h-11 w-full rounded-control border border-canvas-muted/50 bg-canvas-raised px-3 text-body-sm focus:border-canvas-ink focus:outline-none aria-invalid:border-2 aria-invalid:border-canvas-ink"
+                        />
+                      </label>
+                      <p id="notify-email-error" className="mt-1 min-h-5 text-caption font-medium">
+                        {emailInvalid ? t.emailError : ""}
+                      </p>
+                    </div>
+                  )}
+                </div>
+              </>
+            )}
+            {asking && (
+              <div className="absolute inset-0 z-30 grid place-items-center bg-canvas-ink/30 p-4">
+                <div
+                  role="alertdialog"
+                  aria-modal="true"
+                  aria-labelledby="notify-ask-title"
+                  aria-describedby="notify-ask-body"
+                  onKeyDown={(event) => {
+                    if (event.key === "Escape") {
+                      setAsking(false);
+                      backButton.current?.focus();
+                    }
+                  }}
+                  className="w-full max-w-sm rounded-surface bg-canvas-raised p-5 shadow-overlay"
+                >
+                  <h3 id="notify-ask-title" className="text-body font-semibold">
+                    {t.dialog.title}
+                  </h3>
+                  <p id="notify-ask-body" className="mt-2 text-body-sm text-canvas-muted">
+                    {t.dialog.description}
+                  </p>
+                  <div className="mt-5 grid gap-2">
+                    <button
+                      type="button"
+                      // Saving keeps the work, so it is the default answer.
+                      autoFocus
+                      onClick={() => {
+                        setAsking(false);
+                        saveAll(goToShelf);
+                      }}
+                      className="min-h-11 rounded-control bg-canvas-ink px-4 text-body-sm font-medium text-canvas-raised hover:bg-canvas-ink/85"
+                    >
+                      {t.dialog.save}
+                    </button>
+                    <div className="grid grid-cols-2 gap-2">
+                      <button
+                        type="button"
+                        onClick={goToShelf}
+                        className="min-h-11 rounded-control px-4 text-body-sm font-medium hover:bg-canvas"
+                      >
+                        {t.dialog.discard}
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setAsking(false);
+                          backButton.current?.focus();
+                        }}
+                        className="min-h-11 rounded-control px-4 text-body-sm font-medium hover:bg-canvas"
+                      >
+                        {t.dialog.cancel}
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            )}
+            <DemoToast toast={toast} />
+          </div>
+        </PreviewStage>
+      </section>
+      <GuideChoice
+        choice={t[choice]}
+        reason={t.reasons[reason]}
+        tradeoffs={METHODS.map((item) => ({ label: t[item], ...t.tradeoffs[item] }))}
+        relatedSlugs={relatedSlugs}
+      />
+    </SituationGuide>
+  );
+}

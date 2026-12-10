@@ -129,7 +129,7 @@ describe("date input guide", () => {
       "href",
       "/guides/sneaker-checkout",
     );
-    expect(screen.getAllByRole("list", { name: "흐름" })[1]!.textContent).toBe(
+    expect(screen.getAllByRole("list", { name: "흐름" })[2]!.textContent).toBe(
       "날짜 고르기→인원 정하기→요금 확인→예약",
     );
     await user.type(screen.getByRole("searchbox"), "예약");

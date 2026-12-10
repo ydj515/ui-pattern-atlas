@@ -7,11 +7,13 @@ import { expect, it } from "vitest";
 
 import { DeleteConfirmationGuidePage } from "@/pages/delete-confirmation-guide/ui/DeleteConfirmationGuidePage";
 import { ListLoadingGuidePage } from "@/pages/list-loading-guide/ui/ListLoadingGuidePage";
-import { NumberInputGuidePage } from "@/pages/number-input-guide/ui/NumberInputGuidePage";
+import { SignupGuidePage } from "@/pages/signup-guide/ui/SignupGuidePage";
+import { TransferGuidePage } from "@/pages/transfer-guide/ui/TransferGuidePage";
 import { LocaleProvider } from "@/shared/i18n/locale";
 
 const PAGES: readonly [string, ComponentType][] = [
-  ["number input", NumberInputGuidePage],
+  ["transfer", TransferGuidePage],
+  ["sign-up", SignupGuidePage],
   ["delete confirmation", DeleteConfirmationGuidePage],
   ["list loading", ListLoadingGuidePage],
 ];

@@ -24,14 +24,17 @@ describe("sitemap", () => {
         "/roadmap",
         "/guides/sneaker-checkout",
         "/guides/hotel-booking",
-        "/guides/office-snacks",
+        "/guides/send-money",
         "/guides/promo-mail-cleanup",
         "/guides/keyboard-search",
+        "/guides/running-club-signup",
+        "/guides/library-notifications",
+        "/guides/studio-search",
         ...PATTERNS.map(patternPath),
         ...comparisons.map((entry) => `/compare/${comparisonSlug(entry)}`),
       ]),
     );
-    expect(paths).toHaveLength(8 + PATTERNS.length + comparisons.length);
+    expect(paths).toHaveLength(11 + PATTERNS.length + comparisons.length);
   });
 
   it("renders valid XML with both languages of each page linked to each other", () => {
