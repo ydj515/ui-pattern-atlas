@@ -14,6 +14,7 @@ import {
   SituationGuide,
 } from "@/widgets/situation-guide/ui/SituationGuide";
 
+import { OrderDone, OrderSheet } from "@/pages/shoe-size-guide/ui/OrderScreens";
 import { ProductGallery } from "@/pages/shoe-size-guide/ui/ProductGallery";
 import { SizeDropdown } from "@/pages/shoe-size-guide/ui/SizeDropdown";
 
@@ -29,6 +30,8 @@ const relatedSlugs = [
   "number-stepper",
   "wishlist-bookmark",
   "cart",
+  "checkout-summary",
+  "payment-method",
   "image-gallery",
   "image-magnifier",
   "minimap",
@@ -56,6 +59,9 @@ export function ShoeSizeGuidePage() {
   const [listOpen, setListOpen] = useState(false);
   const [alerts, setAlerts] = useState<ReadonlySet<number>>(new Set());
   const [liked, setLiked] = useState(false);
+  // Buying opens the order sheet, and paying the order page; the cart keeps a count.
+  const [screen, setScreen] = useState<"product" | "order" | "done">("product");
+  const [cart, setCart] = useState(0);
   const [spoken, setSpoken] = useState("");
   const [toast, setToast] = useState<{ readonly id: number; readonly text: string } | null>(null);
   const sizeButtons = useRef<HTMLDivElement>(null);
@@ -119,7 +125,12 @@ export function ShoeSizeGuidePage() {
       else sizeButtons.current?.querySelector<HTMLButtonElement>("button:enabled")?.focus();
       return;
     }
-    showToast(kind === "cart" ? t.added(pairs) : t.checkout(pairs));
+    if (kind === "cart") {
+      setCart(cart + pairs);
+      showToast(t.added(pairs));
+    } else {
+      setScreen("order");
+    }
   }
   const preferList = variedDates;
   function updateAvailability(nextCount: number, nextSoldOut: boolean) {
@@ -149,6 +160,8 @@ export function ShoeSizeGuidePage() {
     setListOpen(false);
     setAlerts(new Set());
     setLiked(false);
+    setScreen("product");
+    setCart(0);
     setSpoken("");
     setToast(null);
   }
@@ -200,7 +213,45 @@ export function ShoeSizeGuidePage() {
           onReset={reset}
         />
         <PreviewStage size="guide">
-          <div className="relative grid w-full max-w-4xl overflow-hidden rounded-surface bg-canvas-raised text-canvas-ink scheme-light md:grid-cols-2">
+          {screen === "order" && (
+            <OrderSheet
+              lines={lines.map((line) => ({ ...line, arrival: arrival(line.size) }))}
+              unitPrice={unitPrice}
+              onBack={() => setScreen("product")}
+              onPaid={() => setScreen("done")}
+            />
+          )}
+          {screen === "done" && (
+            <OrderDone
+              lines={lines.map((line) => ({ ...line, arrival: arrival(line.size) }))}
+              onContinue={() => {
+                setLines([]);
+                setScreen("product");
+              }}
+            />
+          )}
+          <div
+            hidden={screen !== "product"}
+            className="relative grid w-full max-w-4xl overflow-hidden rounded-surface bg-canvas-raised text-canvas-ink scheme-light md:grid-cols-2"
+          >
+            <div className="flex min-h-11 items-center justify-between border-b border-canvas-muted/20 px-4 md:col-span-2 md:px-5">
+              <p className="text-body-sm font-semibold tracking-tight">{t.store}</p>
+              <span
+                role="img"
+                aria-label={t.cartCount(cart)}
+                className="relative grid size-9 place-items-center"
+              >
+                <CartIcon />
+                {cart > 0 && (
+                  <span
+                    aria-hidden="true"
+                    className="absolute top-0.5 right-0 grid min-w-4 place-items-center rounded-full bg-canvas-ink px-1 text-micro leading-4 font-semibold text-canvas-raised tabular-nums"
+                  >
+                    {cart}
+                  </span>
+                )}
+              </span>
+            </div>
             <div className="flex items-center justify-center p-3 pb-0 md:p-5 md:pr-0">
               <ProductGallery />
             </div>
@@ -349,22 +400,7 @@ export function ShoeSizeGuidePage() {
                   onClick={() => order("cart")}
                   className="inline-flex h-12 min-w-0 flex-1 items-center justify-center gap-1.5 whitespace-nowrap rounded-control border border-canvas-muted/50 bg-canvas-raised px-2 text-body-sm font-medium hover:bg-canvas"
                 >
-                  <svg
-                    aria-hidden="true"
-                    viewBox="0 0 20 20"
-                    className="size-5 shrink-0 max-[360px]:hidden"
-                  >
-                    <path
-                      d="M2.5 3.5h2l1.8 9h9.2l1.5-6.5H5.4"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth="1.5"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                    />
-                    <circle cx="7.5" cy="16" r="1.25" fill="currentColor" />
-                    <circle cx="14" cy="16" r="1.25" fill="currentColor" />
-                  </svg>
+                  <CartIcon className="size-5 shrink-0 max-[360px]:hidden" />
                   {t.cart}
                 </button>
                 <button
@@ -394,5 +430,22 @@ export function ShoeSizeGuidePage() {
         relatedSlugs={relatedSlugs}
       />
     </SituationGuide>
+  );
+}
+
+function CartIcon({ className = "size-5" }: { readonly className?: string }) {
+  return (
+    <svg aria-hidden="true" viewBox="0 0 20 20" className={className}>
+      <path
+        d="M2.5 3.5h2l1.8 9h9.2l1.5-6.5H5.4"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.5"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+      <circle cx="7.5" cy="16" r="1.25" fill="currentColor" />
+      <circle cx="14" cy="16" r="1.25" fill="currentColor" />
+    </svg>
   );
 }

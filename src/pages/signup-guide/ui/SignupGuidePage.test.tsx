@@ -63,7 +63,14 @@ describe("sign-up guide", () => {
     await user.tab();
     expect(form().getByText("이미 가입된 이메일이에요.")).toBeVisible();
     await user.click(form().getByRole("button", { name: "로그인하기" }));
-    expect(await screen.findByText("로그인 화면으로 이동해요.")).toBeVisible();
+    const login = within(screen.getByRole("form", { name: "로그인" }));
+    expect(login.getByRole("textbox", { name: "이메일" })).toHaveValue("minji@seoul.kr");
+    expect(login.getByLabelText("비밀번호")).toHaveFocus();
+    await user.click(login.getByRole("button", { name: "로그인" }));
+    expect(login.getByText("비밀번호를 입력해 주세요.")).toBeVisible();
+    await user.type(login.getByLabelText("비밀번호"), "hangang77");
+    await user.click(login.getByRole("button", { name: "로그인" }));
+    expect(screen.getByRole("heading", { name: "다시 만나 반가워요" })).toHaveFocus();
   });
 
   it("gathers everything to fix at the top on sign-up and reads it once", async () => {
@@ -88,9 +95,26 @@ describe("sign-up guide", () => {
     await user.type(password(), "hangang77");
     await user.click(form().getByRole("checkbox", { name: /이용약관/ }));
     await user.click(form().getByRole("button", { name: "가입하기" }));
+    expect(screen.getByRole("heading", { name: "가입을 환영해요" })).toHaveFocus();
     expect(
-      await screen.findByText("가입을 마쳤어요. jiho@seoul.kr로 인증 메일을 보냈어요."),
+      screen.getByText("jiho@seoul.kr로 인증 메일을 보냈어요. 첫 모임부터 함께해요."),
     ).toBeVisible();
+    await user.click(screen.getByRole("button", { name: "참석할게요" }));
+    expect(screen.getByRole("button", { name: "참석 예정" })).toHaveAttribute(
+      "aria-pressed",
+      "true",
+    );
+    expect(screen.getByText("15명 참석")).toBeVisible();
+    await user.click(screen.getByRole("button", { name: "처음 화면으로" }));
+    expect(email()).toHaveValue("");
+  });
+
+  it("shows the password while it is typed when asked", async () => {
+    const user = await renderGuide();
+    await user.type(password(), "hangang77");
+    expect(password()).toHaveAttribute("type", "password");
+    await user.click(form().getByRole("button", { name: "비밀번호 보기" }));
+    expect(password()).toHaveAttribute("type", "text");
   });
 
   it("opens in English", async () => {

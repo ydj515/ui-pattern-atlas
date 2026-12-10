@@ -254,12 +254,15 @@ export function GuideChoice({
   choice,
   reason,
   note,
+  also,
   tradeoffs,
   relatedSlugs,
 }: {
   readonly choice: string;
   readonly reason: string;
   readonly note?: string;
+  /** A second, smaller pick the same conditions point to, such as how to lay out the list. */
+  readonly also?: { readonly label: string; readonly choice: string; readonly reason: string };
   readonly tradeoffs: readonly GuideTradeoff[];
   readonly relatedSlugs: readonly string[];
 }) {
@@ -278,6 +281,13 @@ export function GuideChoice({
         <p className="text-headword font-semibold">{choice}</p>
         <p className="mt-1 text-body text-graphite">{reason}</p>
         {note && <p className="mt-1 text-body-sm text-graphite">{note}</p>}
+        {also && (
+          <p className="mt-3 border-t border-rule pt-3 text-body-sm">
+            <span className="text-graphite">{also.label}</span>{" "}
+            <span className="font-semibold">{also.choice}</span>{" "}
+            <span className="text-graphite">{also.reason}</span>
+          </p>
+        )}
       </div>
       <h3 className="mt-8 text-body font-semibold">{t.tradeoffs}</h3>
       <ul

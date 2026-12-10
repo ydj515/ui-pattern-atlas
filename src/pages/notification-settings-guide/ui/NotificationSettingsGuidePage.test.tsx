@@ -36,6 +36,12 @@ describe("notification settings guide", () => {
     await changeTwo(user);
     await user.click(back());
     expect(current()).toHaveTextContent("예약한 책 도착새로 들어온 책");
+    // The loans no longer warn before they are due; the reserved book still says when it comes.
+    const loans = within(screen.getByRole("region", { name: "빌린 책" }));
+    expect(loans.getAllByText("알림 꺼짐")).toHaveLength(2);
+    const reserved = within(screen.getByRole("region", { name: "예약한 책" }));
+    expect(reserved.getByText("도착 알림")).toBeVisible();
+    expect(screen.getByRole("button", { name: /알림 설정/ })).toHaveTextContent("2개 켜짐");
   });
 
   it("loses changes left without pressing Save", async () => {

@@ -1,4 +1,4 @@
-import { render, screen, within } from "@testing-library/react";
+import { render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { createMemoryRouter, RouterProvider } from "react-router";
 import { describe, expect, it } from "vitest";
@@ -89,6 +89,119 @@ describe("room search guide", () => {
     expect(within(results()).getByText("조건에 맞는 매물이 없어요.")).toBeVisible();
     await user.click(filters().getByRole("button", { name: "초기화" }));
     expect(count()).toHaveTextContent("매물 9개");
+  });
+
+  it("opens a listing, saves it and asks the agent, then goes back to the list", async () => {
+    const user = await renderGuide();
+    const row = within(results()).getAllByRole("button", { name: "월세 500/38" })[0]!;
+    await user.click(row);
+    expect(screen.getByRole("heading", { name: "월세 500/38" })).toHaveFocus();
+    expect(screen.getByText("관리비 3만 · 1월 중 입주")).toBeVisible();
+    await user.click(screen.getByRole("button", { name: "찜하기" }));
+    await user.click(screen.getByRole("button", { name: "문의하기" }));
+    expect(screen.getByRole("status")).toHaveTextContent("중개사에게 문의를 보냈어요.");
+    expect(screen.getByRole("button", { name: "문의 보냄" })).toBeDisabled();
+    await user.click(screen.getByRole("button", { name: "목록으로" }));
+    await waitFor(() => expect(row).toHaveFocus());
+    expect(screen.getByText("찜 1")).toBeVisible();
+    expect(
+      within(results()).getAllByRole("button", { name: "월세 500/38 찜하기" })[0],
+    ).toHaveAttribute("aria-pressed", "true");
+  });
+
+  it("groups close listings on the map and zooms into a group when it is pressed", async () => {
+    const user = await renderGuide();
+    await user.click(within(results()).getByRole("button", { name: "지도" }));
+    const map = () => within(screen.getByRole("list", { name: "지도의 매물" }));
+    // Groups zoom in when pressed, or list their rooms once the map is as close as it goes.
+    const groups = () => map().queryAllByRole("button", { name: /매물 \d+개 (묶음|목록)/ });
+    const singles = () => map().queryAllByRole("button", { name: / 매물$/ });
+    const onMap = () =>
+      singles().length +
+      groups().reduce(
+        (sum, group) => sum + Number(/매물 (\d+)개/.exec(group.getAttribute("aria-label")!)![1]),
+        0,
+      );
+    expect(onMap()).toBe(42);
+    const before = groups().length;
+    const group = groups()[0]!;
+    const members = group.dataset.listings!.split(" ");
+    await user.click(group);
+    expect(screen.getByRole("button", { name: "지도 축소" })).toBeEnabled();
+    expect(group).not.toBeInTheDocument();
+    expect(onMap()).toBe(42);
+    expect(groups().length).not.toBe(before);
+    // The first listing of the group takes the focus, on its own or in a smaller group.
+    await waitFor(() =>
+      expect(document.activeElement?.getAttribute("data-listings")?.split(" ")).toContain(
+        members[0],
+      ),
+    );
+
+    const pin = singles()[0]!;
+    await user.click(pin);
+    expect(pin).toHaveAttribute("aria-pressed", "true");
+    const sheet = screen.getByRole("region", { name: "이 근처 매물 1개" });
+    const row = within(sheet).getByRole("button", { name: /^월세 [\d,]+\/\d+$/ });
+    const price = row.textContent!;
+    await user.click(row);
+    expect(screen.getByRole("heading", { name: price })).toBeVisible();
+    await user.click(screen.getByRole("button", { name: "목록으로" }));
+    await waitFor(() => expect(within(sheet).getByRole("button", { name: price })).toHaveFocus());
+    await user.click(within(sheet).getByRole("button", { name: "닫기" }));
+    expect(screen.queryByRole("region", { name: "이 근처 매물 1개" })).not.toBeInTheDocument();
+
+    await user.click(filters().getByRole("button", { name: "반려동물" }));
+    expect(count()).toHaveTextContent(`매물 ${onMap()}개`);
+    expect(onMap()).toBeLessThan(42);
+  });
+
+  it("lists a group that stays together at the closest zoom", async () => {
+    const user = await renderGuide();
+    await user.click(within(results()).getByRole("button", { name: "지도" }));
+    for (let step = 0; step < 3; step++) {
+      await user.click(screen.getByRole("button", { name: "지도 확대" }));
+    }
+    expect(screen.getByRole("button", { name: "지도 확대" })).toBeDisabled();
+    const group = within(screen.getByRole("list", { name: "지도의 매물" })).getAllByRole("button", {
+      name: /^같은 자리 매물 \d+개 목록$/,
+    })[0]!;
+    const size = /(\d+)개/.exec(group.getAttribute("aria-label")!)![1]!;
+    await user.click(group);
+    expect(group).toHaveAttribute("aria-pressed", "true");
+    const sheet = screen.getByRole("region", { name: `이 근처 매물 ${size}개` });
+    expect(within(sheet).getAllByRole("listitem")).toHaveLength(Number(size));
+  });
+
+  it("splits the markers as the map zooms in and goes back to the start", async () => {
+    const user = await renderGuide();
+    await user.click(within(results()).getByRole("button", { name: "지도" }));
+    const markers = () =>
+      within(screen.getByRole("list", { name: "지도의 매물" })).getAllByRole("button");
+    const singles = () =>
+      markers().filter((marker) => / 매물$/.test(marker.getAttribute("aria-label")!)).length;
+    const before = singles();
+    expect(screen.getByRole("button", { name: "지도 축소" })).toBeDisabled();
+    await user.click(screen.getByRole("button", { name: "지도 확대" }));
+    await user.click(screen.getByRole("button", { name: "지도 확대" }));
+    expect(singles()).toBeGreaterThan(before);
+    await user.click(screen.getByRole("button", { name: "처음 위치로" }));
+    expect(singles()).toBe(before);
+    expect(screen.queryByRole("button", { name: "처음 위치로" })).not.toBeInTheDocument();
+    screen.getByRole("group", { name: "망원동 일대" }).focus();
+    await user.keyboard("+");
+    expect(screen.getByRole("button", { name: "지도 축소" })).toBeEnabled();
+    await user.keyboard("{ArrowLeft}");
+    expect(screen.getByRole("button", { name: "처음 위치로" })).toBeVisible();
+  });
+
+  it("suggests the list or the map for what renters look at first", async () => {
+    const user = await renderGuide();
+    const also = () => choice().getByText("보기 방식").parentElement;
+    expect(also()).toHaveTextContent("보기 방식 목록 월세, 관리비, 옵션이");
+    await user.click(screen.getByRole("button", { name: "위치" }));
+    expect(also()).toHaveTextContent("보기 방식 지도 역과 큰길, 공원 사이");
+    expect(screen.getByText("역과 동네 위치를 먼저 봄")).toBeInTheDocument();
   });
 
   it("opens in English", async () => {

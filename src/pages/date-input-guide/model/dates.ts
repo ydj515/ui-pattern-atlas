@@ -14,7 +14,7 @@ export interface DateRange {
 }
 
 export interface Rules {
-  /** Fridays and Saturdays cost more than other nights. */
+  /** Weekend and holiday-eve nights cost far more than weeknights, not just a little. */
   readonly variedPrices: boolean;
   /** Some nights are fully booked. */
   readonly soldOut: boolean;
@@ -48,11 +48,38 @@ export const FULL_NIGHTS = [date(2026, 12, 19), date(2027, 3, 6), date(2027, 3, 
 
 const weekendNight = (night: Date) => night.getDay() === 5 || night.getDay() === 6;
 
-export const PRICE = { flat: 149_000, weekday: 129_000, weekend: 189_000, extraGuest: 20_000 };
+/** Nights before a holiday: Christmas, New Year's Day and the 1 March holiday. */
+export const PEAK_NIGHTS = [date(2026, 12, 24), date(2026, 12, 31), date(2027, 2, 28)];
+
+/**
+ * A night's base price by kind, with the differences small or large. Every date then moves a
+ * little with demand, as on stay apps, so no two weeks read the same.
+ */
+export const PRICE = {
+  small: { weeknight: 139_000, weekend: 159_000, peak: 179_000 },
+  large: { weeknight: 119_000, weekend: 189_000, peak: 259_000 },
+  extraGuest: 20_000,
+};
+// Eleven steps, so the pattern does not line up with the week.
+const WOBBLE = [0, 6_000, -4_000, 3_000, 10_000, -6_000, 2_000, -2_000, 8_000, -3_000, 4_000];
 
 export function nightPrice(night: Date, rules: Rules) {
-  if (!rules.variedPrices) return PRICE.flat;
-  return weekendNight(night) ? PRICE.weekend : PRICE.weekday;
+  const base = PRICE[rules.variedPrices ? "large" : "small"];
+  const kind = PEAK_NIGHTS.some((peak) => sameDay(peak, night))
+    ? "peak"
+    : weekendNight(night)
+      ? "weekend"
+      : "weeknight";
+  return base[kind] + WOBBLE[(night.getDate() * 7 + night.getMonth() * 5) % WOBBLE.length]!;
+}
+
+/** The cheapest night that can still be booked, for "from" on the room. */
+export function lowestPrice(rules: Rules) {
+  let lowest = Infinity;
+  for (let night = TODAY; night < addDays(LAST_MONTH, 30); night = addDays(night, 1)) {
+    if (!isFull(night, rules)) lowest = Math.min(lowest, nightPrice(night, rules));
+  }
+  return lowest;
 }
 
 const isFull = (night: Date, rules: Rules) =>

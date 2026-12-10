@@ -18,6 +18,9 @@ export interface Listing {
   readonly station: number;
   readonly walk: number;
   readonly features: readonly Feature[];
+  /** The monthly maintenance fee, in units of 10,000 won. */
+  readonly maintenance: number;
+  readonly moveIn: "now" | "later";
 }
 
 export interface Filters {
@@ -51,6 +54,8 @@ function makeListings(count: number, offset: number, stations: number): readonly
       station: seed % stations,
       walk: 3 + ((seed * 5) % 14),
       features,
+      maintenance: 3 + ((seed * 3) % 8),
+      moveIn: seed % 3 === 0 ? "later" : "now",
     };
   });
 }

@@ -32,12 +32,16 @@ describe("keyboard search guide", () => {
       "검색 결과의 다음 상품을 어떻게 보여 줄까?",
     );
     await user.click(screen.getByRole("button", { name: "2쪽" }));
-    expect(firstProduct()).toHaveTextContent("저소음 무선 키보드63,900원별점 4.9 · 리뷰 1,818개");
+    expect(firstProduct()).toHaveTextContent(
+      "저소음 무선 키보드10%정가 71,000원63,900원별점 4.9 · 리뷰 1,818개내일 도착",
+    );
     await user.click(within(firstProduct()).getByRole("button"));
     expect(screen.getByRole("heading", { level: 2, name: "저소음 무선 키보드" })).toBeVisible();
     await user.click(screen.getByRole("button", { name: /검색 결과로/ }));
     expect(screen.getByRole("button", { name: "2쪽" })).toHaveAttribute("aria-current", "page");
-    expect(firstProduct()).toHaveTextContent("저소음 무선 키보드63,900원별점 4.9 · 리뷰 1,818개");
+    expect(firstProduct()).toHaveTextContent(
+      "저소음 무선 키보드10%정가 71,000원63,900원별점 4.9 · 리뷰 1,818개내일 도착",
+    );
   });
 
   it("starts load more over from the first 12 after a product", async () => {
@@ -48,11 +52,58 @@ describe("keyboard search guide", () => {
     await user.click(screen.getByRole("button", { name: "반품·교환 안내" }));
     expect(await screen.findByText("반품·교환 안내 페이지를 열었어요.")).toBeVisible();
     await user.click(within(firstProduct()).getByRole("button"));
+    await user.click(screen.getByRole("button", { name: "수량 늘리기" }));
     await user.click(screen.getByRole("button", { name: "장바구니 담기" }));
-    expect(await screen.findByText("저소음 무선 키보드 1개를 장바구니에 담았어요.")).toBeVisible();
+    expect(await screen.findByText("저소음 무선 키보드 2개를 장바구니에 담았어요.")).toBeVisible();
+    expect(screen.getByRole("img", { name: "장바구니 2개" })).toBeVisible();
     await user.click(screen.getByRole("button", { name: /검색 결과로/ }));
     expect(within(results()).getAllByRole("listitem")).toHaveLength(12);
     expect(screen.getByRole("button", { name: "더 보기 (12/24)" })).toBeVisible();
+  });
+
+  it("sorts the results and starts them over from the top", async () => {
+    const user = await renderGuide();
+    await user.click(screen.getByRole("button", { name: "2쪽" }));
+    await user.selectOptions(screen.getByRole("combobox", { name: "정렬" }), "낮은가격순");
+    expect(screen.getByRole("button", { name: "1쪽" })).toHaveAttribute("aria-current", "page");
+    expect(firstProduct()).toHaveTextContent("19,900원");
+    await user.selectOptions(screen.getByRole("combobox", { name: "정렬" }), "리뷰 많은순");
+    expect(firstProduct()).toHaveTextContent("리뷰 2,");
+  });
+
+  it("lays the product cards out as a list, big photos or small photos", async () => {
+    const user = await renderGuide();
+    expect(screen.getByRole("button", { name: "사진 크게 보기" })).toHaveAttribute(
+      "aria-pressed",
+      "true",
+    );
+    await user.click(screen.getByRole("button", { name: "사진 작게 보기" }));
+    expect(firstProduct()).toHaveTextContent("저소음 무선 키보드10%정가 53,200원47,900원");
+    expect(firstProduct()).not.toHaveTextContent("별점");
+    await user.click(screen.getByRole("button", { name: "목록으로 보기" }));
+    expect(firstProduct()).toHaveTextContent("별점 4.5 · 리뷰 174개내일 도착");
+    await user.click(within(firstProduct()).getByRole("button"));
+    await user.click(screen.getByRole("button", { name: /검색 결과로/ }));
+    expect(screen.getByRole("button", { name: "목록으로 보기" })).toHaveAttribute(
+      "aria-pressed",
+      "true",
+    );
+  });
+
+  it("suggests a card layout for what shoppers go by", async () => {
+    const user = await renderGuide();
+    expect(choice().getByText("보기 방식").parentElement).toHaveTextContent(
+      "보기 방식 목록으로 보기 가격, 할인, 리뷰, 도착일이 한 줄에 놓여",
+    );
+    await user.click(screen.getByRole("button", { name: "디자인" }));
+    expect(choice().getByText("보기 방식").parentElement).toHaveTextContent(
+      "보기 방식 사진 크게 보기",
+    );
+    await user.click(screen.getByRole("button", { name: "많이 훑기" }));
+    expect(choice().getByText("보기 방식").parentElement).toHaveTextContent(
+      "보기 방식 사진 작게 보기",
+    );
+    expect(screen.getByText("여러 상품을 빠르게 훑어봄")).toBeInTheDocument();
   });
 
   it("shows the footer below infinite scroll only once every product has loaded", async () => {
@@ -100,10 +151,14 @@ describe("keyboard search guide", () => {
     for (const name of [
       "운동화 상세에서 주문까지",
       "회원가입하기",
+      "공유오피스 앱 로그인",
       "호텔 객실 예약하기",
       "친구에게 송금하기",
+      "중고 물건 팔기",
       "알림 설정 바꾸기",
+      "가계부 앱 처음 쓰기",
       "원룸 매물 찾기",
+      "재생목록 순서 바꾸기",
       "프로모션 메일 정리하기",
       "키보드 검색해서 고르기",
     ]) {

@@ -1,0 +1,100 @@
+import { render, screen, within } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
+import { createMemoryRouter, RouterProvider } from "react-router";
+import { describe, expect, it } from "vitest";
+
+import { routes } from "@/app/router/routes";
+import { LocaleProvider } from "@/shared/i18n/locale";
+
+async function renderGuide() {
+  const router = createMemoryRouter(routes, { initialEntries: ["/guides/playlist-order"] });
+  render(<RouterProvider router={router} />);
+  await screen.findByRole("heading", { level: 1 });
+  return userEvent.setup();
+}
+
+const choice = () => within(screen.getByRole("region", { name: "이 조건에서의 선택" }));
+const method = (name: string) => screen.getByRole("radio", { name });
+const songs = () =>
+  within(screen.getByRole("list", { name: "퇴근길" }))
+    .getAllByRole("listitem")
+    .map((item) => item.querySelector("p")!.textContent);
+const status = () => screen.getByRole("status");
+
+describe("playlist order guide", () => {
+  it("moves the song with the keyboard on its drag handle", async () => {
+    const user = await renderGuide();
+    expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(
+      "재생목록 순서를 어떻게 바꾸게 할까?",
+    );
+    expect(choice().getByText("손잡이 끌기", { selector: "p" })).toBeVisible();
+    expect(songs()[4]).toBe("첫눈 오는 날");
+    const handle = screen.getByRole("button", { name: "첫눈 오는 날 순서 바꾸기" });
+    handle.focus();
+    await user.keyboard(" ");
+    expect(status()).toHaveTextContent("첫눈 오는 날, 들었어요.");
+    await user.keyboard("{ArrowUp}{ArrowUp}");
+    expect(status()).toHaveTextContent("첫눈 오는 날, 6곡 중 3번째");
+    expect(handle).toHaveFocus();
+    await user.keyboard("{Escape}");
+    expect(songs()[4]).toBe("첫눈 오는 날");
+    await user.keyboard(" {ArrowUp}{ArrowUp}{ArrowUp}{ArrowUp} ");
+    expect(songs()[0]).toBe("첫눈 오는 날");
+    expect(status()).toHaveTextContent("첫눈 오는 날, 1번째에 내려놓았어요.");
+    expect(await screen.findByText("첫눈 오는 날이 맨 위로 올라갔어요.")).toBeVisible();
+  });
+
+  it("moves the song one place a press with the up button", async () => {
+    const user = await renderGuide();
+    await user.click(screen.getByLabelText("키보드로 사용"));
+    expect(choice().getByText("위아래 버튼", { selector: "p" })).toBeVisible();
+    await user.click(method("위아래 버튼"));
+    expect(screen.getByRole("button", { name: "늦은 버스 위로" })).toBeDisabled();
+    for (let press = 0; press < 4; press += 1) {
+      await user.click(screen.getByRole("button", { name: "첫눈 오는 날 위로" }));
+    }
+    expect(songs()[0]).toBe("첫눈 오는 날");
+    expect(screen.getByRole("button", { name: "첫눈 오는 날 아래로" })).toHaveFocus();
+    expect(screen.getByText("누른 횟수 4번")).toBeVisible();
+  });
+
+  it("sends the song to the top of a long list from its menu", async () => {
+    const user = await renderGuide();
+    await user.click(screen.getByRole("button", { name: "20곡" }));
+    expect(choice().getByText("더보기 메뉴", { selector: "p" })).toBeVisible();
+    await user.click(method("더보기 메뉴"));
+    expect(songs()[16]).toBe("첫눈 오는 날");
+    await user.click(screen.getByRole("button", { name: "첫눈 오는 날 더보기" }));
+    const menu = within(screen.getByRole("menu", { name: "첫눈 오는 날 더보기" }));
+    expect(menu.getByRole("menuitem", { name: "맨 위로" })).toHaveFocus();
+    await user.click(menu.getByRole("menuitem", { name: "맨 위로" }));
+    expect(songs()[0]).toBe("첫눈 오는 날");
+    expect(screen.queryByRole("menu")).not.toBeInTheDocument();
+    expect(screen.getByText("누른 횟수 2번")).toBeVisible();
+  });
+
+  it("closes the menu with Escape and leaves the order", async () => {
+    const user = await renderGuide();
+    await user.click(method("더보기 메뉴"));
+    await user.click(screen.getByRole("button", { name: "늦은 버스 더보기" }));
+    const menu = within(screen.getByRole("menu"));
+    expect(menu.queryByRole("menuitem", { name: "맨 위로" })).not.toBeInTheDocument();
+    await user.keyboard("{Escape}");
+    expect(screen.queryByRole("menu")).not.toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "늦은 버스 더보기" })).toHaveFocus();
+    expect(songs()[0]).toBe("늦은 버스");
+  });
+
+  it("opens in English", async () => {
+    const router = createMemoryRouter(routes, { initialEntries: ["/guides/playlist-order"] });
+    render(
+      <LocaleProvider locale="en">
+        <RouterProvider router={router} />
+      </LocaleProvider>,
+    );
+    expect(await screen.findByRole("heading", { level: 1 })).toHaveTextContent(
+      "How should people reorder a playlist?",
+    );
+    expect(screen.getByRole("button", { name: "Reorder First Snow" })).toBeVisible();
+  });
+});

@@ -48,6 +48,13 @@ const relatedSlugs = [
   "toast",
 ];
 
+// Book covers, drawn as coloured blocks with the title's first letter.
+const COVERS = [
+  "bg-canvas-success/15 text-canvas-success",
+  "bg-canvas-warning/15 text-canvas-warning",
+  "bg-canvas-bank/15 text-canvas-bank",
+];
+
 const isEmail = (value: string) => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(value);
 
 export function NotificationSettingsGuidePage() {
@@ -248,9 +255,40 @@ export function NotificationSettingsGuidePage() {
                 <p className="text-caption text-canvas-muted">{t.library}</p>
                 <h2 className="mt-1 text-title font-medium">{t.shelf}</h2>
                 <p className="mt-1 text-body-sm text-canvas-muted">{t.loans}</p>
+                <section aria-labelledby="notify-loans" className="mt-5">
+                  <h3 id="notify-loans" className="text-caption font-medium text-canvas-muted">
+                    {t.loansHeading}
+                  </h3>
+                  <ul className="mt-2 grid gap-3">
+                    {t.books.map((book, index) => (
+                      <BookRow
+                        key={book.title}
+                        book={book}
+                        tone={COVERS[index]!}
+                        status={t.due}
+                        alert={saved.loan ? t.loanAlert : null}
+                        off={t.alertOff}
+                      />
+                    ))}
+                  </ul>
+                </section>
+                <section aria-labelledby="notify-reserved" className="mt-5">
+                  <h3 id="notify-reserved" className="text-caption font-medium text-canvas-muted">
+                    {t.reservedHeading}
+                  </h3>
+                  <ul className="mt-2">
+                    <BookRow
+                      book={t.reserved}
+                      tone={COVERS[2]!}
+                      status={t.reservedStatus}
+                      alert={saved.arrival ? t.arrivalAlert : null}
+                      off={t.alertOff}
+                    />
+                  </ul>
+                </section>
                 <section
                   aria-labelledby="notify-current"
-                  className="mt-6 rounded-control bg-canvas p-4"
+                  className="mt-5 rounded-control bg-canvas p-4"
                 >
                   <h3 id="notify-current" className="text-body-sm font-semibold">
                     {t.current}
@@ -274,7 +312,12 @@ export function NotificationSettingsGuidePage() {
                   className="mt-4 flex min-h-12 w-full items-center justify-between rounded-control border border-canvas-muted/30 px-4 text-body-sm font-medium hover:bg-canvas"
                 >
                   {t.settingsLink}
-                  <span aria-hidden="true">›</span>
+                  <span className="flex items-center gap-2 text-caption font-normal text-canvas-muted">
+                    {t.onCount(enabled.length)}
+                    <span aria-hidden="true" className="text-body-sm">
+                      ›
+                    </span>
+                  </span>
                 </button>
               </div>
             ) : (
@@ -346,6 +389,39 @@ export function NotificationSettingsGuidePage() {
                       );
                     })}
                   </ul>
+                  <section aria-labelledby="notify-preview" className="mb-4">
+                    <h3 id="notify-preview" className="text-caption font-medium text-canvas-muted">
+                      {t.preview}
+                    </h3>
+                    {OPTIONS.some((key) => draft[key]) ? (
+                      <ul className="mt-2 grid gap-2">
+                        {OPTIONS.filter((key) => draft[key])
+                          .slice(0, 2)
+                          .map((key) => (
+                            <li
+                              key={key}
+                              className="flex gap-3 rounded-control bg-canvas p-3 text-body-sm"
+                            >
+                              <span
+                                aria-hidden="true"
+                                className="grid size-8 shrink-0 place-items-center rounded-control bg-canvas-success text-caption font-semibold text-canvas-raised"
+                              >
+                                {t.library.slice(0, 1)}
+                              </span>
+                              <span className="min-w-0 flex-1">
+                                <span className="flex justify-between gap-2 text-caption text-canvas-muted">
+                                  {t.library}
+                                  <span>{t.now}</span>
+                                </span>
+                                <span className="block">{t.samples[key]}</span>
+                              </span>
+                            </li>
+                          ))}
+                      </ul>
+                    ) : (
+                      <p className="mt-2 text-body-sm text-canvas-muted">{t.none}</p>
+                    )}
+                  </section>
                   {field && (
                     <div className="border-t border-canvas-muted/20 pt-4">
                       <label className="block text-body-sm font-medium">
@@ -447,5 +523,52 @@ export function NotificationSettingsGuidePage() {
         relatedSlugs={relatedSlugs}
       />
     </SituationGuide>
+  );
+}
+
+/** A book on the shelf, with whether a notification will come for it. */
+function BookRow({
+  book,
+  tone,
+  status,
+  alert,
+  off,
+}: {
+  readonly book: { readonly title: string; readonly author: string };
+  readonly tone: string;
+  readonly status: string;
+  readonly alert: string | null;
+  readonly off: string;
+}) {
+  return (
+    <li className="flex items-center gap-3">
+      <span
+        aria-hidden="true"
+        className={`grid h-12 w-9 shrink-0 place-items-center rounded-control text-caption font-semibold ${tone}`}
+      >
+        {book.title.slice(0, 1)}
+      </span>
+      <div className="min-w-0 flex-1">
+        <p className="truncate text-body-sm font-medium">{book.title}</p>
+        <p className="truncate text-caption text-canvas-muted">
+          {book.author} · {status}
+        </p>
+      </div>
+      <span
+        className={`flex shrink-0 items-center gap-1 text-caption ${alert ? "text-canvas-ink" : "text-canvas-muted"}`}
+      >
+        <svg aria-hidden="true" viewBox="0 0 16 16" className="size-3.5">
+          <path
+            d="M8 2.5a3.5 3.5 0 0 0-3.5 3.5v2.5L3 10.5h10l-1.5-2V6A3.5 3.5 0 0 0 8 2.5ZM6.5 12.5a1.5 1.5 0 0 0 3 0"
+            fill={alert ? "currentColor" : "none"}
+            stroke="currentColor"
+            strokeWidth="1.2"
+            strokeLinejoin="round"
+          />
+          {!alert && <path d="m2.5 2.5 11 11" stroke="currentColor" strokeWidth="1.2" />}
+        </svg>
+        {alert ?? off}
+      </span>
+    </li>
   );
 }

@@ -1,0 +1,100 @@
+import { render, screen, within } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
+import { createMemoryRouter, RouterProvider } from "react-router";
+import { describe, expect, it } from "vitest";
+
+import { routes } from "@/app/router/routes";
+import { LocaleProvider } from "@/shared/i18n/locale";
+
+async function renderGuide() {
+  const router = createMemoryRouter(routes, { initialEntries: ["/guides/sign-in-code"] });
+  render(<RouterProvider router={router} />);
+  await screen.findByRole("heading", { level: 1 });
+  return userEvent.setup();
+}
+
+const choice = () => within(screen.getByRole("region", { name: "이 조건에서의 선택" }));
+const method = (name: string) => screen.getByRole("radio", { name });
+const box = (index: number) => screen.getByRole("textbox", { name: `인증번호 ${index}/6자리` });
+const signedIn = () => screen.getByRole("status");
+
+describe("sign-in code guide", () => {
+  it("fills the boxes as digits are typed and signs in", async () => {
+    const user = await renderGuide();
+    expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(
+      "인증번호를 어떻게 넣게 할까?",
+    );
+    expect(choice().getByText("한 칸 입력", { selector: "p" })).toBeVisible();
+    expect(screen.getByText(/인증번호 482913/)).toBeVisible();
+    await user.click(box(1));
+    await user.keyboard("4829");
+    expect(box(5)).toHaveFocus();
+    await user.keyboard("{Backspace}{Backspace}");
+    expect(box(4)).toHaveValue("");
+    expect(box(3)).toHaveFocus();
+    await user.keyboard("2913");
+    expect(signedIn()).toHaveTextContent("로그인했어요");
+  });
+
+  it("says when the code does not match", async () => {
+    const user = await renderGuide();
+    await user.click(box(1));
+    await user.keyboard("482914");
+    expect(screen.getByText("인증번호가 맞지 않아요. 다시 확인해 주세요.")).toBeVisible();
+    expect(box(6)).toBeInvalid();
+  });
+
+  it("offers the code from the text above the keyboard in one field", async () => {
+    const user = await renderGuide();
+    await user.click(method("한 칸 입력"));
+    const field = screen.getByRole("textbox", { name: "인증번호" });
+    expect(field).toHaveAttribute("autocomplete", "one-time-code");
+    await user.click(screen.getByRole("button", { name: "메시지에서 가져오기 482913" }));
+    expect(signedIn()).toHaveTextContent("로그인했어요");
+  });
+
+  it("reads every box on its own to a screen reader", async () => {
+    const user = await renderGuide();
+    await user.click(screen.getByLabelText("화면 낭독기 사용"));
+    await user.click(box(1));
+    await user.keyboard("48");
+    const log = within(screen.getByRole("list", { name: "화면 낭독기가 읽은 내용" }));
+    expect(log.getAllByRole("listitem").map((item) => item.textContent)).toEqual([
+      "인증번호 1/6자리, 편집 창",
+      "인증번호 2/6자리, 편집 창",
+      "인증번호 3/6자리, 편집 창",
+    ]);
+  });
+
+  it("signs in with the mail link only where the mail opens", async () => {
+    const user = await renderGuide();
+    await user.click(screen.getByRole("button", { name: "내 노트북" }));
+    expect(choice().getByText("메일 링크", { selector: "p" })).toBeVisible();
+    await user.click(method("메일 링크"));
+    expect(screen.getByRole("region", { name: "이 노트북 · 메일" })).toBeVisible();
+    await user.click(screen.getByRole("button", { name: "로그인하기" }));
+    expect(signedIn()).toHaveTextContent("로그인했어요");
+
+    await user.click(screen.getByRole("button", { name: "회의실 PC" }));
+    expect(choice().getByText("칸 나눈 입력", { selector: "p" })).toBeVisible();
+    expect(screen.getByRole("region", { name: "내 휴대폰 · 메일" })).toBeVisible();
+    await user.click(screen.getByRole("button", { name: "로그인하기" }));
+    expect(
+      await screen.findByText("휴대폰에서 로그인됐어요. 회의실 PC는 그대로예요."),
+    ).toBeVisible();
+    expect(screen.queryByRole("status")).not.toBeInTheDocument();
+  });
+
+  it("opens in English", async () => {
+    const router = createMemoryRouter(routes, { initialEntries: ["/guides/sign-in-code"] });
+    render(
+      <LocaleProvider locale="en">
+        <RouterProvider router={router} />
+      </LocaleProvider>,
+    );
+    expect(await screen.findByRole("heading", { level: 1 })).toHaveTextContent(
+      "How should people enter a sign-in code?",
+    );
+    expect(screen.getByRole("textbox", { name: "Code digit 1 of 6" })).toBeVisible();
+  });
+});

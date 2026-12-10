@@ -4,7 +4,6 @@ import { useMessages } from "@/shared/i18n/messages";
 import { PreviewStage } from "@/shared/ui/primitives/PreviewStage";
 import {
   CheckboxCondition,
-  DemoToast,
   GuideChoice,
   GuideConditions,
   MethodTabs,
@@ -12,6 +11,7 @@ import {
   SituationGuide,
 } from "@/widgets/situation-guide/ui/SituationGuide";
 
+import { LogIn, NextRun, Welcome } from "@/pages/signup-guide/ui/ClubScreens";
 import {
   emailProblem,
   passwordChecks,
@@ -34,7 +34,8 @@ const relatedSlugs = [
   "password-field",
   "helper-text",
   "checkbox",
-  "toast",
+  "login-form",
+  "welcome-screen",
 ];
 
 const NONE: Record<Field, boolean> = { email: false, password: false, terms: false };
@@ -48,12 +49,14 @@ export function SignupGuidePage() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [agreed, setAgreed] = useState(false);
+  const [showPassword, setShowPassword] = useState(false);
+  // Signing up leads to the welcome; an email already registered leads to logging in.
+  const [screen, setScreen] = useState<"form" | "welcome" | "login" | "back">("form");
   const [touched, setTouched] = useState<Record<Field, boolean>>(NONE);
   const [submitted, setSubmitted] = useState(false);
   const [readout, setReadout] = useState<readonly string[]>([]);
   // Bumped on each failed sign-up so the summary takes the focus once it is drawn.
   const [summaryFocus, setSummaryFocus] = useState(0);
-  const [toast, setToast] = useState<{ readonly id: number; readonly text: string } | null>(null);
   const form = useRef<HTMLFormElement>(null);
   const summary = useRef<HTMLDivElement>(null);
   const announced = useRef<Record<Field, string | null>>({
@@ -92,13 +95,6 @@ export function SignupGuidePage() {
     return t.errors.passwordMissing(missing.join(", "));
   }
 
-  // A toast stays for a moment; a newer one restarts the wait.
-  useEffect(() => {
-    if (!toast) return;
-    const timer = setTimeout(() => setToast(null), 2400);
-    return () => clearTimeout(timer);
-  }, [toast]);
-
   useEffect(() => {
     if (summaryFocus > 0) summary.current?.focus();
   }, [summaryFocus]);
@@ -118,10 +114,6 @@ export function SignupGuidePage() {
     }
   }, [emailShown, passwordShown, termsShown, reader, method]);
 
-  function showToast(text: string) {
-    setToast((current) => ({ id: (current?.id ?? 0) + 1, text }));
-  }
-
   /** Conditions and methods start the checking over; what was typed stays. */
   function restart() {
     setTouched(NONE);
@@ -133,7 +125,7 @@ export function SignupGuidePage() {
   function submit() {
     setSubmitted(true);
     if (errors.length === 0) {
-      showToast(t.joined(email));
+      setScreen("welcome");
       return;
     }
     if (method === "submit") {
@@ -161,7 +153,18 @@ export function SignupGuidePage() {
     setEmail("");
     setPassword("");
     setAgreed(false);
-    setToast(null);
+    setShowPassword(false);
+    setScreen("form");
+    restart();
+  }
+
+  /** Back to an empty form, as if someone else were signing up. */
+  function startOver() {
+    setEmail("");
+    setPassword("");
+    setAgreed(false);
+    setShowPassword(false);
+    setScreen("form");
     restart();
   }
 
@@ -220,11 +223,28 @@ export function SignupGuidePage() {
           onReset={reset}
         />
         <PreviewStage size="guide">
-          <div className="relative grid w-full max-w-4xl overflow-hidden rounded-surface bg-canvas-raised text-canvas-ink scheme-light md:grid-cols-[2fr_3fr] md:grid-rows-[auto_1fr]">
+          {(screen === "welcome" || screen === "back") && (
+            <Welcome email={email} back={screen === "back"} onDone={startOver} />
+          )}
+          {screen === "login" && (
+            <LogIn
+              email={email}
+              onBack={() => setScreen("form")}
+              onLoggedIn={() => setScreen("back")}
+            />
+          )}
+          <div
+            hidden={screen !== "form"}
+            className="relative grid w-full max-w-4xl overflow-hidden rounded-surface bg-canvas-raised text-canvas-ink ring-1 ring-canvas-muted/15 scheme-light md:grid-cols-[2fr_3fr] md:grid-rows-[auto_1fr]"
+          >
             <div className="bg-canvas p-4 md:p-6 md:pb-0">
               <RouteMark />
               <p className="mt-3 text-title font-semibold">{t.brand}</p>
               <p className="mt-1 text-body-sm text-canvas-muted">{t.pitch}</p>
+              <p className="mt-1 text-caption text-canvas-muted">{t.members}</p>
+              <div className="mt-4 hidden md:block">
+                <NextRun />
+              </div>
             </div>
             <form
               ref={form}
@@ -293,27 +313,39 @@ export function SignupGuidePage() {
                 {visible.email === t.errors.emailTaken && (
                   <button
                     type="button"
-                    onClick={() => showToast(t.toLogin)}
+                    onClick={() => setScreen("login")}
                     className="text-canvas-ink underline underline-offset-2"
                   >
                     {t.login}
                   </button>
                 )}
               </p>
-              <label className="mt-2 block text-body-sm font-medium">
+              <label htmlFor="signup-password" className="mt-2 block text-body-sm font-medium">
                 {t.password}
+              </label>
+              <div className="relative">
                 <input
+                  id="signup-password"
                   name="password"
-                  type="password"
+                  type={showPassword ? "text" : "password"}
                   autoComplete="new-password"
                   value={password}
                   aria-invalid={!!visible.password}
                   aria-describedby="signup-password-hint signup-password-error"
                   onChange={(event) => setPassword(event.target.value)}
                   onBlur={() => setTouched((current) => ({ ...current, password: true }))}
-                  className={input}
+                  className={`${input} pr-12`}
                 />
-              </label>
+                <button
+                  type="button"
+                  aria-pressed={showPassword}
+                  aria-label={t.showPassword}
+                  onClick={() => setShowPassword(!showPassword)}
+                  className="absolute top-1 right-0.5 grid size-11 place-items-center rounded-control text-canvas-muted hover:text-canvas-ink"
+                >
+                  <EyeIcon open={showPassword} />
+                </button>
+              </div>
               <div id="signup-password-hint" className="mt-1 text-caption text-canvas-muted">
                 {rule === "strict" && method === "typing" ? (
                   <ul className="flex flex-wrap gap-x-3">
@@ -395,7 +427,6 @@ export function SignupGuidePage() {
                 </div>
               )}
             </div>
-            <DemoToast toast={toast} />
           </div>
         </PreviewStage>
       </section>
@@ -430,6 +461,21 @@ function RouteMark() {
         strokeLinecap="round"
       />
       <circle cx="62" cy="10" r="3" className="fill-canvas-ink" />
+    </svg>
+  );
+}
+
+function EyeIcon({ open }: { readonly open: boolean }) {
+  return (
+    <svg aria-hidden="true" viewBox="0 0 20 20" className="size-5">
+      <path
+        d="M2 10s3-5.5 8-5.5S18 10 18 10s-3 5.5-8 5.5S2 10 2 10Z"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.5"
+      />
+      <circle cx="10" cy="10" r="2.5" fill="none" stroke="currentColor" strokeWidth="1.5" />
+      {!open && <path d="m3.5 16.5 13-13" stroke="currentColor" strokeWidth="1.5" />}
     </svg>
   );
 }

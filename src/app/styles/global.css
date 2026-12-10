@@ -42,6 +42,12 @@
   --color-canvas-danger: #c4202b;
   --color-canvas-success: #157038;
   --color-canvas-warning: #b54708;
+  /* Brand colours of the services drawn on the canvas, for their main buttons and choices. */
+  --color-canvas-bank: #2b63e0;
+  --color-canvas-market: #c4480c;
+  --color-canvas-office: #0b7a5a;
+  --color-canvas-music: #6b3fd4;
+  --color-canvas-budget: #0e6f8a;
 
   /* Type scale: size + line height per role. Large Pretendard sets loose, so titles tighten. */
   --text-display: 2.5rem;

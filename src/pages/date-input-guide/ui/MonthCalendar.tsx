@@ -25,8 +25,9 @@ function weeksOf(month: Date) {
 
 /**
  * A month of a stay calendar. The first day pressed is the check-in and the second the
- * check-out; days that cannot be pressed say why. `price` puts the night's price, shortened,
- * under each day that can be booked.
+ * check-out; days that cannot be pressed say why. Like stay apps, `price` puts the night's
+ * price, shortened, under each day that can be booked, the month's cheapest in green, and
+ * "sold out" under full nights.
  */
 export function MonthCalendar({
   value,
@@ -59,6 +60,15 @@ export function MonthCalendar({
   const move = (by: number) => setMonth(new Date(month.getFullYear(), month.getMonth() + by, 1));
   const arrow = "grid size-9 place-items-center rounded-control hover:bg-canvas disabled:invisible";
   const height = price ? "h-11" : "h-9";
+  // The cheapest nights of the month stand out when prices differ.
+  const prices = price
+    ? weeksOf(month)
+        .flat()
+        .filter((day): day is Date => day !== null && problem(day) === null)
+        .map(price)
+    : [];
+  const lowest =
+    prices.length && Math.min(...prices) < Math.max(...prices) ? Math.min(...prices) : 0;
 
   return (
     <div>
@@ -138,13 +148,29 @@ export function MonthCalendar({
                       onClick={() => onPick(day)}
                       className={`relative mx-auto flex ${height} w-full max-w-11 flex-col items-center justify-center rounded-control text-body-sm tabular-nums hover:bg-canvas disabled:text-canvas-muted/60 disabled:hover:bg-transparent aria-pressed:bg-canvas-ink aria-pressed:font-semibold aria-pressed:text-canvas-raised`}
                     >
-                      <span className={reason ? "line-through" : ""}>{day.getDate()}</span>
+                      <span className={reason && reason !== "full" ? "line-through" : ""}>
+                        {day.getDate()}
+                      </span>
                       {night > 0 && (
                         <span
                           aria-hidden="true"
-                          className="text-micro leading-none tracking-tighter whitespace-nowrap opacity-70"
+                          className={`text-micro leading-none tracking-tighter whitespace-nowrap ${
+                            edge
+                              ? ""
+                              : night === lowest
+                                ? "text-canvas-success"
+                                : "text-canvas-muted"
+                          }`}
                         >
                           {t.short(night)}
+                        </span>
+                      )}
+                      {price && reason === "full" && (
+                        <span
+                          aria-hidden="true"
+                          className="text-micro leading-none tracking-tighter whitespace-nowrap text-canvas-danger"
+                        >
+                          {t.blockedDay.full}
                         </span>
                       )}
                     </button>

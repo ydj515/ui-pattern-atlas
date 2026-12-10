@@ -30,11 +30,15 @@ describe("sitemap", () => {
         "/guides/running-club-signup",
         "/guides/library-notifications",
         "/guides/studio-search",
+        "/guides/sell-used-item",
+        "/guides/sign-in-code",
+        "/guides/playlist-order",
+        "/guides/budget-app-start",
         ...PATTERNS.map(patternPath),
         ...comparisons.map((entry) => `/compare/${comparisonSlug(entry)}`),
       ]),
     );
-    expect(paths).toHaveLength(11 + PATTERNS.length + comparisons.length);
+    expect(paths).toHaveLength(15 + PATTERNS.length + comparisons.length);
   });
 
   it("renders valid XML with both languages of each page linked to each other", () => {

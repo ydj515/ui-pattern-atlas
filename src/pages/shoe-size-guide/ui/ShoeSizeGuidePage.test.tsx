@@ -183,7 +183,7 @@ describe("shoe size guide", () => {
     expect(screen.getByText("0원")).toBeVisible();
   });
 
-  it("asks for a size before ordering, then confirms the cart and checkout in a toast", async () => {
+  it("asks for a size first, counts the cart, and checks out through the order sheet", async () => {
     const user = renderGuide();
     await user.click(await screen.findByRole("button", { name: "장바구니" }));
     expect(screen.getByText("사이즈를 먼저 골라 주세요.")).toBeVisible();
@@ -194,23 +194,135 @@ describe("shoe size guide", () => {
     await user.click(screen.getByRole("button", { name: "255 mm 구매 수량 늘리기" }));
     await user.click(screen.getByRole("button", { name: "장바구니" }));
     expect(screen.getByText("총 3개를 장바구니에 담았어요.")).toBeVisible();
+    expect(screen.getByRole("img", { name: "장바구니 3개" })).toBeVisible();
+
     await user.click(screen.getByRole("button", { name: "구매하기" }));
-    expect(screen.queryByText("총 3개를 장바구니에 담았어요.")).toBeNull();
-    expect(screen.getByText("총 3개 주문을 시작해요.")).toBeVisible();
-    await waitFor(() => expect(screen.queryByText("총 3개 주문을 시작해요.")).toBeNull(), {
-      timeout: 3000,
-    });
-    await user.click(screen.getByRole("button", { name: "255 mm 빼기" }));
+    expect(screen.getByRole("heading", { name: "주문서" })).toHaveFocus();
+    expect(screen.getByRole("heading", { name: "주문 상품 3개" })).toBeVisible();
+    expect(screen.getByText("아이보리 · 255 mm · 2개")).toBeVisible();
+    expect(screen.getByRole("radio", { name: "도토리 체크카드 끝자리 4821" })).toBeChecked();
+    expect(screen.getByRole("combobox", { name: "할부" })).toBeDisabled();
+    await user.click(screen.getByRole("button", { name: "다음 카드" }));
+    expect(screen.getByRole("radio", { name: "하루 신용카드 끝자리 0372" })).toBeChecked();
+    await user.selectOptions(screen.getByRole("combobox", { name: "할부" }), "3개월 무이자");
+    expect(screen.getByText("하루 신용카드(0372) · 3개월 무이자")).toBeVisible();
+    await user.click(screen.getByRole("radio", { name: "모아 신용카드 끝자리 9150" }));
+    expect(screen.getByText("결제 금액의 1% 적립")).toBeVisible();
+    await user.click(screen.getByRole("radio", { name: "계좌이체" }));
+    expect(screen.getByRole("radio", { name: "계좌이체" })).toBeChecked();
+    expect(screen.queryByRole("radiogroup", { name: "결제할 카드" })).not.toBeInTheDocument();
+    await user.click(screen.getByRole("button", { name: "상품으로 돌아가기" }));
     expect(screen.getByRole("button", { name: "255 3개 남음" })).toHaveAttribute(
       "aria-pressed",
-      "false",
+      "true",
     );
-    await user.click(screen.getByRole("button", { name: "240 mm 빼기" }));
+    await user.click(screen.getByRole("button", { name: "구매하기" }));
+    await user.click(screen.getByRole("button", { name: "267,000원 결제하기" }));
+    expect(screen.getByRole("button", { name: "결제하는 중" })).toBeDisabled();
+    expect(
+      await screen.findByRole("heading", { name: "주문이 완료됐어요" }, { timeout: 3000 }),
+    ).toHaveFocus();
+    await user.click(screen.getByRole("button", { name: "쇼핑 계속하기" }));
     expect(screen.getByText("총 0개")).toBeVisible();
+
     await user.click(screen.getByRole("radio", { name: "펼침 목록형" }));
     await user.click(screen.getByRole("button", { name: "구매하기" }));
     expect(trigger()).toHaveAttribute("aria-expanded", "true");
     expect(sizeRow(240)).toHaveFocus();
+  });
+
+  it("adds a new card from the order sheet and pays with it", async () => {
+    const user = renderGuide();
+    await user.click(await screen.findByRole("button", { name: "240" }));
+    await user.click(screen.getByRole("button", { name: "구매하기" }));
+    await user.click(screen.getByRole("button", { name: "새 카드 등록" }));
+    expect(screen.getByRole("heading", { name: "카드 등록" })).toHaveFocus();
+    await user.click(screen.getByRole("button", { name: "등록하기" }));
+    expect(screen.getByText("카드 번호 16자리를 입력해 주세요.")).toBeVisible();
+    expect(screen.getByRole("textbox", { name: "카드 번호" })).toHaveFocus();
+    await user.type(screen.getByRole("textbox", { name: "카드 번호" }), "1234567812345678");
+    expect(screen.getByRole("textbox", { name: "카드 번호" })).toHaveValue("1234 5678 1234 5678");
+    expect(screen.queryByText("카드 번호 16자리를 입력해 주세요.")).not.toBeInTheDocument();
+    await user.type(screen.getByRole("textbox", { name: "유효기간" }), "1126");
+    expect(screen.getByRole("textbox", { name: "유효기간" })).toHaveValue("11/26");
+    expect(screen.getByText("유효기간이 지난 카드예요.")).toBeVisible();
+    await user.clear(screen.getByRole("textbox", { name: "유효기간" }));
+    await user.type(screen.getByRole("textbox", { name: "유효기간" }), "0429");
+    await user.type(screen.getByRole("textbox", { name: "생년월일 6자리" }), "990101");
+    await user.type(screen.getByLabelText("비밀번호 앞 2자리"), "12");
+    await user.click(screen.getByRole("button", { name: "등록하기" }));
+    expect(screen.getByText("필수 약관에 동의해 주세요.")).toBeVisible();
+    expect(screen.getByRole("checkbox", { name: "(필수) 카드 등록 약관" })).toHaveFocus();
+    await user.click(screen.getByRole("button", { name: "개인정보 수집·이용 보기" }));
+    expect(screen.getByRole("dialog", { name: "개인정보 수집·이용" })).toBeVisible();
+    expect(screen.getByRole("heading", { name: "개인정보 수집·이용" })).toHaveFocus();
+    await user.click(screen.getByRole("button", { name: "카드 등록으로 돌아가기" }));
+    expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
+    expect(screen.getByRole("checkbox", { name: "(필수) 개인정보 수집·이용" })).not.toBeChecked();
+    await waitFor(() =>
+      expect(screen.getByRole("button", { name: "개인정보 수집·이용 보기" })).toHaveFocus(),
+    );
+    await user.click(screen.getByRole("button", { name: "카드 등록 약관 보기" }));
+    expect(screen.getByRole("heading", { name: "제3조 카드 정보 보관" })).toBeVisible();
+    await user.click(screen.getByRole("button", { name: "동의하고 돌아가기" }));
+    expect(screen.getByRole("checkbox", { name: "(필수) 카드 등록 약관" })).toBeChecked();
+    await waitFor(() =>
+      expect(screen.getByRole("button", { name: "카드 등록 약관 보기" })).toHaveFocus(),
+    );
+    expect(screen.getByRole("checkbox", { name: "전체 동의" })).toHaveProperty(
+      "indeterminate",
+      true,
+    );
+    await user.click(screen.getByRole("checkbox", { name: "전체 동의" }));
+    expect(screen.getByRole("checkbox", { name: "(선택) 카드 혜택 알림 받기" })).toBeChecked();
+    expect(screen.queryByText("필수 약관에 동의해 주세요.")).not.toBeInTheDocument();
+    await user.click(screen.getByRole("button", { name: "등록하기" }));
+    const added = screen.getByRole("radio", { name: "내 신용카드 끝자리 5678" });
+    expect(added).toBeChecked();
+    expect(added).toHaveFocus();
+    expect(screen.getByText("방금 등록한 카드예요")).toBeVisible();
+    expect(screen.getByText("4 / 4")).toBeVisible();
+    expect(screen.getByRole("combobox", { name: "할부" })).toBeEnabled();
+    expect(screen.getByText("내 신용카드(5678) · 일시불")).toBeVisible();
+  });
+
+  it("scans a card with the camera to fill the number and expiry", async () => {
+    const user = renderGuide();
+    await user.click(await screen.findByRole("button", { name: "240" }));
+    await user.click(screen.getByRole("button", { name: "구매하기" }));
+    await user.click(screen.getByRole("button", { name: "새 카드 등록" }));
+    await user.click(screen.getByRole("button", { name: "카메라로 스캔" }));
+    expect(screen.getByRole("dialog", { name: "카드 스캔" })).toBeVisible();
+    expect(screen.getByRole("heading", { name: "카드 스캔" })).toHaveFocus();
+    await user.click(screen.getByRole("button", { name: "직접 입력하기" }));
+    expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
+    await waitFor(() =>
+      expect(screen.getByRole("button", { name: "카메라로 스캔" })).toHaveFocus(),
+    );
+
+    await user.click(screen.getByRole("button", { name: "카메라로 스캔" }));
+    expect(
+      await screen.findByText("카드 번호와 유효기간을 읽었어요", {}, { timeout: 3000 }),
+    ).toBeVisible();
+    await waitFor(() => expect(screen.queryByRole("dialog")).not.toBeInTheDocument(), {
+      timeout: 3000,
+    });
+    expect(screen.getByRole("textbox", { name: "카드 번호" })).toHaveValue("9410 2048 7745 1609");
+    expect(screen.getByRole("textbox", { name: "유효기간" })).toHaveValue("08/29");
+    expect(screen.getByText(/생년월일과 비밀번호는 직접 입력해 주세요/)).toBeVisible();
+    await waitFor(() =>
+      expect(screen.getByRole("textbox", { name: "생년월일 6자리" })).toHaveFocus(),
+    );
+  });
+
+  it("ships sizes that arrive on different days apart", async () => {
+    const user = renderGuide();
+    await user.click(await screen.findByLabelText("사이즈별 도착일 다름"));
+    await user.click(screen.getByRole("radio", { name: "버튼형" }));
+    await user.click(screen.getByRole("button", { name: /^240/ }));
+    await user.click(screen.getByRole("button", { name: /^245/ }));
+    await user.click(screen.getByRole("button", { name: "구매하기" }));
+    expect(screen.getByText("도착일이 달라 나눠서 보내요.")).toBeVisible();
   });
 
   it("toggles the like count and a restock alert on a sold-out row", async () => {

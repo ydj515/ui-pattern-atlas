@@ -7,12 +7,20 @@ import { expect, it } from "vitest";
 
 import { DeleteConfirmationGuidePage } from "@/pages/delete-confirmation-guide/ui/DeleteConfirmationGuidePage";
 import { ListLoadingGuidePage } from "@/pages/list-loading-guide/ui/ListLoadingGuidePage";
+import { OnboardingGuidePage } from "@/pages/onboarding-guide/ui/OnboardingGuidePage";
+import { PlaylistOrderGuidePage } from "@/pages/playlist-order-guide/ui/PlaylistOrderGuidePage";
+import { PhotoUploadGuidePage } from "@/pages/photo-upload-guide/ui/PhotoUploadGuidePage";
+import { SignInCodeGuidePage } from "@/pages/sign-in-code-guide/ui/SignInCodeGuidePage";
 import { SignupGuidePage } from "@/pages/signup-guide/ui/SignupGuidePage";
 import { TransferGuidePage } from "@/pages/transfer-guide/ui/TransferGuidePage";
 import { LocaleProvider } from "@/shared/i18n/locale";
 
 const PAGES: readonly [string, ComponentType][] = [
   ["transfer", TransferGuidePage],
+  ["photo upload", PhotoUploadGuidePage],
+  ["sign-in code", SignInCodeGuidePage],
+  ["playlist order", PlaylistOrderGuidePage],
+  ["onboarding", OnboardingGuidePage],
   ["sign-up", SignupGuidePage],
   ["delete confirmation", DeleteConfirmationGuidePage],
   ["list loading", ListLoadingGuidePage],

@@ -21,6 +21,7 @@ import {
   TODAY,
   chipOptions,
   dayProblem,
+  lowestPrice,
   nightPrice,
   nightsBetween,
   nightsOf,
@@ -86,6 +87,11 @@ export function DateInputGuidePage() {
   const compact = (day: Date) =>
     tag === "ko-KR"
       ? `${day.getMonth() + 1}.${day.getDate()} (${weekday(tag, day)})`
+      : withWeekday(tag, day, { month: "short", day: "numeric" });
+  // The field reads like stay apps: "12.12(토) – 12.13(일), 1박".
+  const fieldDay = (day: Date) =>
+    tag === "ko-KR"
+      ? `${day.getMonth() + 1}.${day.getDate()}(${weekday(tag, day)})`
       : withWeekday(tag, day, { month: "short", day: "numeric" });
   const stayText = (start: Date, end: Date) =>
     `${dayText(start)} – ${dayText(end)} · ${t.nights(nightsBetween(start, end))}`;
@@ -219,7 +225,7 @@ export function DateInputGuidePage() {
         value={value}
         initialMonth={value.start ?? TODAY}
         problem={(day) => dayProblem(day, value, rules)}
-        price={rules.variedPrices ? (day) => nightPrice(day, rules) : undefined}
+        price={(day) => nightPrice(day, rules)}
         onPick={pick}
       />
     </div>
@@ -241,9 +247,9 @@ export function DateInputGuidePage() {
         >
           <span className={value.start ? "" : "text-canvas-muted"}>
             {value.start && value.end
-              ? stayText(value.start, value.end)
+              ? `${fieldDay(value.start)} – ${fieldDay(value.end)}, ${t.nights(nightsBetween(value.start, value.end))}`
               : value.start
-                ? `${dayText(value.start)} –`
+                ? `${fieldDay(value.start)} – ${t.pickCheckOut}`
                 : t.pick}
           </span>
           <CalendarIcon />
@@ -391,9 +397,7 @@ export function DateInputGuidePage() {
                 <h2 className="text-title font-medium">{t.room}</h2>
                 <p className="mt-0.5 text-body-sm text-canvas-muted">{t.roomFacts}</p>
                 <p className="mt-2 text-headword font-semibold">
-                  {rules.variedPrices
-                    ? t.from(t.won(PRICE.weekday))
-                    : t.perNight(t.won(PRICE.flat))}
+                  {t.from(t.won(lowestPrice(rules)))}
                 </p>
               </header>
               <div ref={dateArea} className="relative mt-3">

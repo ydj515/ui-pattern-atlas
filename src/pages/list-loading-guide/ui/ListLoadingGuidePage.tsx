@@ -1,4 +1,4 @@
-import { useEffect, useId, useLayoutEffect, useRef, useState } from "react";
+import { useEffect, useId, useLayoutEffect, useMemo, useRef, useState } from "react";
 
 import { useMessages } from "@/shared/i18n/messages";
 import { Pagination } from "@/shared/ui/patterns/pagination/Pagination";
@@ -41,13 +41,36 @@ const relatedSlugs = [
   "footer",
   "history-back",
   "toast",
+  "grid-list-toggle",
 ];
+
+/** What shoppers go by when they pick a keyboard, which decides the card layout to suggest. */
+type Pick = "compare" | "look" | "scan";
+const PICKS: readonly Pick[] = ["compare", "look", "scan"];
+const VIEW_FOR: Record<Pick, View> = { compare: "list", look: "grid", scan: "dense" };
 
 /** A made-up price per product, the same on every visit. */
 const priceOf = (item: number) => 19_900 + ((item * 7) % 20) * 4_000;
 /** A made-up rating from 4.2 to 4.9 and review count per product. */
 const ratingOf = (item: number) => (4.2 + ((item * 3) % 8) / 10).toFixed(1);
 const reviewsOf = (item: number) => 37 + ((item * 137) % 2_400);
+/** A made-up discount, and the list price it comes off, as shops show both. */
+const discountOf = (item: number) => [0, 10, 5, 15][item % 4]!;
+const listPriceOf = (item: number) =>
+  Math.round(priceOf(item) / (1 - discountOf(item) / 100) / 100) * 100;
+const arrivesTomorrow = (item: number) => item % 3 !== 0;
+
+type Sort = "recommended" | "low" | "reviews";
+const SORTS: readonly Sort[] = ["recommended", "low", "reviews"];
+
+/** How the product cards are laid out: rows with the photo beside, big photos or small ones. */
+type View = "list" | "grid" | "dense";
+const VIEWS: readonly View[] = ["list", "grid", "dense"];
+const VIEW_LIST: Record<View, string> = {
+  list: "grid gap-3 md:grid-cols-2",
+  grid: "grid grid-cols-2 gap-x-3 gap-y-4 sm:grid-cols-3 md:grid-cols-5 lg:grid-cols-6",
+  dense: "grid grid-cols-3 gap-x-2 gap-y-3 sm:grid-cols-4 md:grid-cols-7 lg:grid-cols-8",
+};
 
 export function ListLoadingGuidePage() {
   const t = useMessages().listGuide;
@@ -57,6 +80,11 @@ export function ListLoadingGuidePage() {
   const [page, setPage] = useState(1);
   const [shown, setShown] = useState(BATCH);
   const [detail, setDetail] = useState<number | null>(null);
+  const [sort, setSort] = useState<Sort>("recommended");
+  const [view, setView] = useState<View>("grid");
+  const [pick, setPick] = useState<Pick>("compare");
+  const [cart, setCart] = useState(0);
+  const [quantity, setQuantity] = useState(1);
   const [toast, setToast] = useState<{ readonly id: number; readonly text: string } | null>(null);
   const scroller = useRef<HTMLDivElement>(null);
   // Where the results were scrolled to, and where they were when a product opened.
@@ -66,7 +94,14 @@ export function ListLoadingGuidePage() {
   const total = TOTAL[count];
   const first = method === "pages" ? (page - 1) * BATCH + 1 : 1;
   const last = method === "pages" ? Math.min(page * BATCH, total) : Math.min(shown, total);
-  const items = Array.from({ length: last - first + 1 }, (_, index) => first + index);
+  // Every product in the chosen order; the method decides how much of it shows.
+  const order = useMemo(() => {
+    const ids = Array.from({ length: total }, (_, index) => index + 1);
+    if (sort === "low") ids.sort((a, b) => priceOf(a) - priceOf(b) || a - b);
+    if (sort === "reviews") ids.sort((a, b) => reviewsOf(b) - reviewsOf(a) || a - b);
+    return ids;
+  }, [total, sort]);
+  const items = order.slice(first - 1, last);
   const footerShown = method !== "infinite" || shown >= total;
   const name = (item: number) => t.products[(item - 1) % t.products.length]!;
 
@@ -119,7 +154,13 @@ export function ListLoadingGuidePage() {
 
   function open(item: number) {
     savedTop.current = lastTop.current;
+    setQuantity(1);
     setDetail(item);
+  }
+
+  function addToCart(item: number) {
+    setCart(cart + quantity);
+    showToast(t.added(name(item), quantity));
   }
 
   /** Page numbers keep the page and its place; the others start again from the first 12. */
@@ -137,6 +178,10 @@ export function ListLoadingGuidePage() {
     setCount("few");
     setRules(RULES_OFF);
     setMethod("pages");
+    setSort("recommended");
+    setView("grid");
+    setPick("compare");
+    setCart(0);
     setToast(null);
     restart();
   }
@@ -166,6 +211,7 @@ export function ListLoadingGuidePage() {
             t.summary.results(total),
             rules.footer ? t.summary.footer : t.summary.noFooter,
             rules.revisit ? t.summary.revisit : t.summary.noRevisit,
+            t.summary.picks[pick],
           ]}
         >
           <SegmentedCondition
@@ -176,6 +222,12 @@ export function ListLoadingGuidePage() {
               setCount(next);
               restart();
             }}
+          />
+          <SegmentedCondition
+            label={t.pick}
+            options={PICKS.map((item) => ({ value: item, label: t.picks[item] }))}
+            value={pick}
+            onChange={setPick}
           />
           <CheckboxCondition
             label={t.footer}
@@ -214,6 +266,32 @@ export function ListLoadingGuidePage() {
                 </svg>
                 {t.query}
               </p>
+              <span
+                role="img"
+                aria-label={t.cartCount(cart)}
+                className="relative grid size-10 place-items-center"
+              >
+                <svg aria-hidden="true" viewBox="0 0 20 20" className="size-5">
+                  <path
+                    d="M2.5 3.5h2l1.8 9h9.2l1.5-6.5H5.4"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="1.5"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  />
+                  <circle cx="7.5" cy="16" r="1.25" fill="currentColor" />
+                  <circle cx="14" cy="16" r="1.25" fill="currentColor" />
+                </svg>
+                {cart > 0 && (
+                  <span
+                    aria-hidden="true"
+                    className="absolute top-0.5 right-0 grid min-w-4 place-items-center rounded-full bg-canvas-danger px-1 text-micro leading-4 font-semibold text-canvas-raised tabular-nums"
+                  >
+                    {cart}
+                  </span>
+                )}
+              </span>
             </header>
             {detail !== null ? (
               <div className="grid h-118 content-start gap-4 p-4 md:h-122 md:grid-cols-2 md:p-6">
@@ -228,14 +306,51 @@ export function ListLoadingGuidePage() {
                 <ProductTile item={detail} large />
                 <div>
                   <h2 className="text-title font-medium">{name(detail)}</h2>
-                  <p className="mt-1 text-headword font-semibold">{t.won(priceOf(detail))}</p>
                   <p className="mt-1 text-caption text-canvas-muted">
                     {t.rating(ratingOf(detail), reviewsOf(detail))}
                   </p>
-                  <p className="mt-1 text-caption text-canvas-muted">{t.delivery}</p>
+                  <Price item={detail} large />
+                  <p className="mt-2 text-body-sm">
+                    <span className="font-semibold text-canvas-success">
+                      {arrivesTomorrow(detail) ? t.arriveTomorrow : t.arriveLater}
+                    </span>{" "}
+                    <span className="text-canvas-muted">· {t.freeShipping}</span>
+                  </p>
+                  <div className="mt-4 flex items-center gap-3">
+                    <span className="text-body-sm">{t.quantityLabel}</span>
+                    <span className="inline-flex items-center rounded-control border border-canvas-muted/50">
+                      <button
+                        type="button"
+                        aria-label={t.decrease}
+                        disabled={quantity === 1}
+                        onClick={() => setQuantity(quantity - 1)}
+                        className="grid size-10 place-items-center disabled:text-canvas-muted/50"
+                      >
+                        −
+                      </button>
+                      <output
+                        aria-live="polite"
+                        className="w-8 text-center text-body-sm tabular-nums"
+                      >
+                        {quantity}
+                      </output>
+                      <button
+                        type="button"
+                        aria-label={t.increase}
+                        disabled={quantity === 9}
+                        onClick={() => setQuantity(quantity + 1)}
+                        className="grid size-10 place-items-center disabled:text-canvas-muted/50"
+                      >
+                        +
+                      </button>
+                    </span>
+                    <span className="ml-auto text-body-sm font-semibold tabular-nums">
+                      {t.won(priceOf(detail) * quantity)}
+                    </span>
+                  </div>
                   <button
                     type="button"
-                    onClick={() => showToast(t.added(name(detail)))}
+                    onClick={() => addToCart(detail)}
                     className="mt-4 h-12 w-full rounded-control bg-canvas-ink text-body-sm font-medium text-canvas-raised hover:bg-canvas-ink/85"
                   >
                     {t.addToCart}
@@ -251,25 +366,70 @@ export function ListLoadingGuidePage() {
                 onScroll={onScroll}
                 className="h-118 overflow-y-auto px-4 focus-visible:outline-2 focus-visible:outline-offset-2 md:h-122 md:px-6"
               >
-                <div className="flex items-center justify-between py-3 text-caption text-canvas-muted">
+                <div className="flex items-center gap-2 py-3 text-caption text-canvas-muted">
                   <p>{t.resultCount(total)}</p>
-                  <p>{t.sort}</p>
+                  <div role="group" aria-label={t.viewLabel} className="ml-auto flex items-center">
+                    {VIEWS.map((item) => (
+                      <button
+                        key={item}
+                        type="button"
+                        aria-label={t.views[item]}
+                        aria-pressed={view === item}
+                        onClick={() => setView(item)}
+                        className="grid size-9 place-items-center rounded-control text-canvas-muted hover:bg-canvas aria-pressed:text-canvas-ink"
+                      >
+                        <ViewIcon view={item} />
+                      </button>
+                    ))}
+                  </div>
+                  <label className="flex items-center">
+                    <span className="sr-only">{t.sortLabel}</span>
+                    <select
+                      value={sort}
+                      onChange={(event) => {
+                        setSort(event.target.value as Sort);
+                        restart();
+                      }}
+                      className="min-h-9 rounded-control bg-transparent px-1 text-caption text-canvas-ink hover:bg-canvas"
+                    >
+                      {SORTS.map((item) => (
+                        <option key={item} value={item}>
+                          {t.sorts[item]}
+                        </option>
+                      ))}
+                    </select>
+                  </label>
                 </div>
-                <ul className="grid grid-cols-2 gap-x-3 gap-y-4 sm:grid-cols-3 md:grid-cols-5 lg:grid-cols-6">
+                <ul className={VIEW_LIST[view]}>
                   {items.map((item) => (
                     <li key={item}>
                       <button
                         type="button"
                         onClick={() => open(item)}
-                        className="w-full rounded-control text-left hover:opacity-80"
+                        className={`w-full rounded-control text-left hover:opacity-80 ${view === "list" ? "flex items-center gap-3" : ""}`}
                       >
-                        <ProductTile item={item} />
-                        <span className="mt-1.5 block truncate text-body-sm">{name(item)}</span>
-                        <span className="block text-body-sm font-semibold tabular-nums">
-                          {t.won(priceOf(item))}
+                        <span className={`block ${view === "list" ? "w-24 shrink-0 md:w-28" : ""}`}>
+                          <ProductTile item={item} />
                         </span>
-                        <span className="block truncate text-micro text-canvas-muted">
-                          {t.rating(ratingOf(item), reviewsOf(item))}
+                        <span className="block min-w-0 flex-1">
+                          <span
+                            className={`block truncate ${view === "dense" ? "mt-1 text-caption" : "text-body-sm"} ${view === "grid" ? "mt-1.5" : ""}`}
+                          >
+                            {name(item)}
+                          </span>
+                          <Price item={item} />
+                          {view !== "dense" && (
+                            <>
+                              <span className="block truncate text-micro text-canvas-muted">
+                                {t.rating(ratingOf(item), reviewsOf(item))}
+                              </span>
+                              <span
+                                className={`block text-micro font-medium ${arrivesTomorrow(item) ? "text-canvas-success" : "text-canvas-muted"}`}
+                              >
+                                {arrivesTomorrow(item) ? t.arriveTomorrow : t.arriveLater}
+                              </span>
+                            </>
+                          )}
                         </span>
                       </button>
                     </li>
@@ -324,10 +484,70 @@ export function ListLoadingGuidePage() {
         choice={t[choice]}
         reason={t.reasons[reason]}
         note={rules.revisit ? t.revisitNote : undefined}
+        also={{ label: t.viewLabel, choice: t.views[VIEW_FOR[pick]], reason: t.viewReasons[pick] }}
         tradeoffs={METHODS.map((item) => ({ label: t[item], ...t.tradeoffs[item] }))}
         relatedSlugs={relatedSlugs}
       />
     </SituationGuide>
+  );
+}
+
+function ViewIcon({ view }: { readonly view: View }) {
+  const cells =
+    view === "list"
+      ? [0, 6, 12].flatMap((y) => [
+          { x: 2, y: y + 2, w: 4, h: 4 },
+          { x: 8, y: y + 3, w: 10, h: 2 },
+        ])
+      : Array.from({ length: view === "grid" ? 4 : 9 }, (_, index) => {
+          const side = view === "grid" ? 2 : 3;
+          const size = view === "grid" ? 7 : 4.5;
+          const step = 16 / side;
+          return {
+            x: 2 + (index % side) * step,
+            y: 2 + Math.floor(index / side) * step,
+            w: size,
+            h: size,
+          };
+        });
+  return (
+    <svg aria-hidden="true" viewBox="0 0 20 20" className="size-4.5">
+      {cells.map((cell, index) => (
+        <rect
+          key={index}
+          x={cell.x}
+          y={cell.y}
+          width={cell.w}
+          height={cell.h}
+          rx="1"
+          fill="currentColor"
+        />
+      ))}
+    </svg>
+  );
+}
+
+/** The sale price, with the discount and the list price above it when there is one. */
+function Price({ item, large = false }: { readonly item: number; readonly large?: boolean }) {
+  const t = useMessages().listGuide;
+  const discount = discountOf(item);
+  return (
+    <span className={`block ${large ? "mt-3" : ""}`}>
+      {discount > 0 && (
+        <span className={`flex items-baseline gap-1 ${large ? "text-body-sm" : "text-micro"}`}>
+          <span className="font-semibold text-canvas-danger">{t.discount(discount)}</span>
+          <s className="text-canvas-muted tabular-nums">
+            <span className="sr-only">{t.listPrice} </span>
+            {t.won(listPriceOf(item))}
+          </s>
+        </span>
+      )}
+      <span
+        className={`block font-semibold tabular-nums ${large ? "text-headword" : "text-body-sm"}`}
+      >
+        {t.won(priceOf(item))}
+      </span>
+    </span>
   );
 }
 
@@ -379,7 +599,7 @@ function ProductTile({ item, large = false }: { readonly item: number; readonly 
     <svg
       aria-hidden="true"
       viewBox="0 0 100 100"
-      className={`block aspect-square w-full rounded-control ${item % 2 ? "bg-canvas" : "bg-canvas-muted/20"} ${large ? "max-md:max-h-48" : ""}`}
+      className={`block w-full rounded-control ${item % 2 ? "bg-canvas" : "bg-canvas-muted/20"} ${large ? "h-40 md:h-80" : "aspect-square"}`}
     >
       {boards.map((x, half) => {
         const pattern = `${id}-${half}`;

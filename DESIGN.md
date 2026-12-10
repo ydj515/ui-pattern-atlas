@@ -41,6 +41,11 @@ names. Use the `dark:` variant only when a role genuinely needs a different util
 | `canvas-danger`  | `#c4202b`               | same      | Errors and destructive actions in demo services                   |
 | `canvas-success` | `#157038`               | same      | Met rules and finished steps in demo services                     |
 | `canvas-warning` | `#b54708`               | same      | Low stock and other cautions in demo services                     |
+| `canvas-bank`    | `#2b63e0`               | same      | Brand colour of the bank in the money demo: main button, choices  |
+| `canvas-market`  | `#c4480c`               | same      | Brand colour of the second-hand market demo: main button          |
+| `canvas-office`  | `#0b7a5a`               | same      | Brand colour of the coworking demo: links, focused fields         |
+| `canvas-music`   | `#6b3fd4`               | same      | Brand colour of the music demo: covers, next song                 |
+| `canvas-budget`  | `#0e6f8a`               | same      | Brand colour of the budget app demo: add button, progress         |
 | `scrim`          | `rgb(0 0 0 / .45)`      | same      | Backdrop behind modal UI (search palette)                         |
 | `code-bg`        | `#1e1e1e`               | same      | Code block surface (VS Code Dark+)                                |
 | `code-fg`        | `#d4d4d4`               | same      | Plain code and code toolbar text                                  |

@@ -101,6 +101,34 @@ export const routes: RouteObject[] = [
             .RoomSearchGuidePage,
         }),
       },
+      {
+        path: "guides/sell-used-item",
+        lazy: async () => ({
+          Component: (await import("@/pages/photo-upload-guide/ui/PhotoUploadGuidePage"))
+            .PhotoUploadGuidePage,
+        }),
+      },
+      {
+        path: "guides/sign-in-code",
+        lazy: async () => ({
+          Component: (await import("@/pages/sign-in-code-guide/ui/SignInCodeGuidePage"))
+            .SignInCodeGuidePage,
+        }),
+      },
+      {
+        path: "guides/playlist-order",
+        lazy: async () => ({
+          Component: (await import("@/pages/playlist-order-guide/ui/PlaylistOrderGuidePage"))
+            .PlaylistOrderGuidePage,
+        }),
+      },
+      {
+        path: "guides/budget-app-start",
+        lazy: async () => ({
+          Component: (await import("@/pages/onboarding-guide/ui/OnboardingGuidePage"))
+            .OnboardingGuidePage,
+        }),
+      },
       { path: "roadmap", element: <RoadmapPage /> },
       { path: "compare", element: <ComparisonPage /> },
       { path: "compare/:slug", element: <ComparisonPage /> },

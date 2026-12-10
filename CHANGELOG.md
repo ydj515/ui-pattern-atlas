@@ -9,22 +9,47 @@ version's section below ([`release.yml`](.github/workflows/release.yml)).
   switches the UI for its key step, and recommends one with what each option gives and costs:
   - From a sneaker page to checkout: size buttons or a dropdown list, with low or full stock
     counts, a sold-out size with restock alerts, delivery dates that differ by size, several sizes
-    in one order, and product photos that zoom in place with a minimap.
+    in one order, and product photos that zoom in place with a minimap. A cart badge, an order
+    sheet with address, per-size arrival and saved cards to swipe through, with instalments on
+    credit cards and a screen to add a new card (scan it with the camera or type it in, and
+    agree to the card terms, each opening in full
+    with an Agree button), and an order confirmation follow.
   - Signing up for a running club: pointing out mistakes while typing, on leaving a field or on
     sign-up, with strict password rules, an email that is already registered and a screen reader
-    that reads every error aloud.
+    that reads every error aloud. Signing up opens a welcome screen with the next run to join, an
+    already registered email leads to a log-in screen, and the password can be shown while typed.
+  - Signing in to a coworking app: code boxes, one field with autofill from the text, or a mail
+    link, on the phone the text comes to, a laptop with mail open or a shared meeting room PC, with
+    a screen reader.
   - Booking a hotel room: a calendar, date chips or typed dates for this weekend or three months
-    out, with nightly prices that vary, sold-out nights and a two-night weekend minimum.
+    out, with weekend and holiday-eve prices far above weeknights, sold-out nights and a two-night
+    weekend minimum. Every night has its own price, shown under its date in the calendar with the
+    month's cheapest in green. The date field reads like a booking app's, such as
+    "12.12(Sat) – 12.13(Sun), 1 night".
   - Sending money to a friend: picking an amount, add buttons or a keypad for club dues, a share
-    of dinner or a month's rent.
+    of dinner or a month's rent, from a request in a chat to a transfer screen.
+  - Selling a used item: uploading photos on posting, as they are picked or after posting, on a
+    fast, slow or dropping connection.
   - Changing library notification settings: saving on every change, a Save button or asking on
-    leaving, with an unreliable network and an email field among the switches.
+    leaving, with an unreliable network and an email field among the switches. The shelf lists
+    borrowed and reserved books with their alerts, and settings preview the notifications.
+  - Starting a budget app: welcome slides, a tour, a setup checklist or empty states, for a
+    first-timer, someone who installed it from an ad, someone moving from another app or someone
+    back after an update.
   - Finding a studio to rent: filters that apply on every tap, on an Apply button or with the
-    matching count on the button, with slow results and a neighborhood with few listings.
+    matching count on the button, with slow results and a neighborhood with few listings. Each
+    listing opens with its price breakdown, room details and an inquiry button, and can be saved. A map view groups listings that sit
+    close together into one marker with their count, drags and zooms, and splits the groups as it
+    zooms in. Pressing a group zooms in on its rooms, which slide out to their own spots; the guide suggests the list or the map for what renters look at first.
+  - Reordering a playlist: a drag handle, up and down buttons or a row menu, in a short or long
+    list, with a keyboard.
   - Clearing out promo mail: deleting at once, undo or a dialog, with no trash or a starred mail
-    mixed in among the promos.
+    mixed in among the promos. Any mail can be starred, and the dialog warns about it. Folders
+    switch, mail opens to read and delete, and the trash restores what was deleted.
   - Shopping for a keyboard: page numbers, load more or infinite scroll over 24 or 300 results,
-    with a footer people use and coming back from a product.
+    with a footer people use and coming back from a product. Results sort by price or reviews, switch between a list, large photos and small photos (the guide suggests one for what shoppers
+    go by),
+    show discounts and arrival days, and a product can go into the cart by quantity.
 - Product Variant Selector guidance now points to an open list when delivery dates differ by
   size, and allows an enabled buy button that explains what is missing when pressed.
 

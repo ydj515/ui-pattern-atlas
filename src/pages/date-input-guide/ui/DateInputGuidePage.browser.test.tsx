@@ -43,7 +43,7 @@ it("keeps the booking page in place and the calendar inside it as conditions cha
         );
       }
     };
-    for (const rules of [[], ["Prices vary by night", "Some nights sold out"]]) {
+    for (const rules of [[], ["Weekends and holidays cost far more", "Some nights sold out"]]) {
       for (const rule of rules) click(byLabel(rule));
       for (const control of ["Calendar", "Date chips", "Typed"]) {
         click(byLabel(control));
