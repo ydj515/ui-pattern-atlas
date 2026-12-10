@@ -106,17 +106,21 @@ describe("date input guide", () => {
     expect(choice().getByText("달력", { selector: "p" })).toBeVisible();
   });
 
-  it("links the user flows from the header but not from the catalog home", async () => {
-    renderGuide("/");
-    expect(await screen.findByRole("link", { name: "사용 흐름" })).toHaveAttribute(
+  it("lists the flows under their catalog tab, not in the header", async () => {
+    const user = renderGuide("/");
+    const tabs = within(await screen.findByRole("group", { name: "카테고리" }));
+    expect(screen.queryByRole("link", { name: "사용 흐름" })).toBeNull();
+    expect(screen.queryByRole("link", { name: /^호텔 객실 예약하기/ })).toBeNull();
+    await user.click(tabs.getByRole("button", { name: "사용 흐름" }));
+    expect(screen.getByRole("heading", { level: 2, name: "사용 흐름" })).toBeVisible();
+    expect(screen.getByRole("link", { name: /^호텔 객실 예약하기/ })).toHaveAttribute(
       "href",
-      "/guides",
+      "/guides/hotel-booking",
     );
-    expect(screen.queryByRole("link", { name: "호텔 객실 예약하기" })).toBeNull();
   });
 
-  it("lists the flow on the index with its steps", async () => {
-    renderGuide("/guides");
+  it("opens the flows tab from the old index address and filters it by a search", async () => {
+    const user = renderGuide("/guides");
     expect(await screen.findByRole("link", { name: /^호텔 객실 예약하기/ })).toHaveAttribute(
       "href",
       "/guides/hotel-booking",
@@ -128,6 +132,12 @@ describe("date input guide", () => {
     expect(screen.getAllByRole("list", { name: "흐름" })[1]!.textContent).toBe(
       "날짜 고르기→인원 정하기→요금 확인→예약",
     );
+    await user.type(screen.getByRole("searchbox"), "예약");
+    expect(
+      within(screen.getByRole("list", { name: "사용 흐름" }))
+        .getAllByRole("heading", { level: 3 })
+        .map((heading) => heading.textContent),
+    ).toEqual(["호텔 객실 예약하기"]);
   });
 
   it("opens in English", async () => {

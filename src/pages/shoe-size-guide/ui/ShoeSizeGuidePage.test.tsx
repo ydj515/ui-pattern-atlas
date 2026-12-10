@@ -29,10 +29,10 @@ describe("shoe size guide", () => {
         .getAllByRole("listitem")
         .map((step) => step.textContent),
     ).toEqual(["사진 보기", "→사이즈 고르기", "→수량 정하기", "→담기 또는 구매"]);
-    // The header and the breadcrumb both lead back to the index.
-    for (const link of screen.getAllByRole("link", { name: "사용 흐름" })) {
-      expect(link).toHaveAttribute("href", "/guides");
-    }
+    expect(screen.getByRole("link", { name: "사용 흐름" })).toHaveAttribute(
+      "href",
+      "/?category=flows",
+    );
     expect(screen.getByRole("heading", { level: 3, name: "방식별 장단점" })).toBeVisible();
     expect(
       screen.getAllByRole("heading", { level: 4 }).map((heading) => heading.textContent),

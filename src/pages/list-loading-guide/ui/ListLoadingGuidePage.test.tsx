@@ -94,7 +94,7 @@ describe("keyboard search guide", () => {
     expect(screen.getByRole("button", { name: "Page 2" })).toBeVisible();
   });
 
-  it("lists every flow on the guides index by what people do", async () => {
+  it("lists every flow under the flows tab by what people do", async () => {
     renderAt("/guides");
     expect(await screen.findAllByRole("list", { name: "흐름" })).toHaveLength(GUIDES.length);
     for (const name of [

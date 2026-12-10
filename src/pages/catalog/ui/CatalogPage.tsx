@@ -3,6 +3,7 @@ import { Link, useLocation, useNavigationType, useSearchParams } from "react-rou
 
 import {
   CATALOG_TABS,
+  FLOWS_TAB,
   resolveCatalogCategory,
   ROADMAP_TOPICS,
   catalogCategoryHref,
@@ -52,6 +53,8 @@ import { Button } from "@/shared/ui/primitives/Button";
 import { textLinkClassName } from "@/shared/ui/primitives/textLink";
 
 import { BackToTopButton } from "@/shared/ui/BackToTopButton";
+import { GUIDES } from "@/widgets/situation-guide/model/guides";
+import { FlowList } from "@/widgets/situation-guide/ui/SituationGuide";
 
 import {
   TopicIndex,
@@ -81,17 +84,22 @@ const TOPICS = ROADMAP_TOPICS.map((topic) => ({
   }),
 }));
 
-/** Entries under each category tab while browsing: demos plus roadmap and comparison entries. */
+/**
+ * Entries under each category tab while browsing: demos plus roadmap and comparison entries,
+ * and under the flows tab its guides.
+ */
 const TAB_COUNTS: Readonly<Record<string, number>> = Object.fromEntries(
   CATALOG_TABS.map(({ id }) => [
     id,
-    TOPICS.filter((topic) => id === "all" || topic.section?.id === id).reduce(
-      (sum, topic) =>
-        sum +
-        PATTERNS.filter((pattern) => pattern.category === topic.id).length +
-        topic.references.length,
-      0,
-    ),
+    id === FLOWS_TAB
+      ? GUIDES.length
+      : TOPICS.filter((topic) => id === "all" || topic.section?.id === id).reduce(
+          (sum, topic) =>
+            sum +
+            PATTERNS.filter((pattern) => pattern.category === topic.id).length +
+            topic.references.length,
+          0,
+        ),
   ]),
 );
 
@@ -256,13 +264,16 @@ export function CatalogPage() {
   const trimmedText = text.trim();
   const isBrowsing = !trimmedText;
   const selectedTopic = ROADMAP_TOPICS.find((topic) => topic.id === category);
+  const onFlows = activeTab === FLOWS_TAB;
   const currentScopeLabel = selectedTopic
     ? topicName(selectedTopic, locale)
     : selectedSection
       ? messages.sections[selectedSection.id]
       : category === "status"
         ? messages.sections.components
-        : null;
+        : onFlows
+          ? messages.sections.flows
+          : null;
   // Keep sibling topics available when narrowing a search to one topic.
   const scope = category === "status" ? category : activeTab;
   const visibleTopics = TOPICS.filter((topic) => {
@@ -288,8 +299,18 @@ export function CatalogPage() {
   // Comparison guides keep their thumbnail cards in search results, as when browsing.
   const comparisons = related.filter(({ topic }) => topic.kind === "비교");
   const otherReferences = related.filter(({ topic }) => topic.kind !== "비교");
-  const total = results.length + related.length;
-  const demoCount = results.length + related.filter(({ hasDemo }) => hasDemo).length;
+  // A search under the flows tab looks through each flow's name, question and steps.
+  const flows = GUIDES.filter((guide) => {
+    if (!trimmedText) return true;
+    const copy = messages[guide.messages];
+    return [copy.entry, copy.title, ...copy.steps].some((value) =>
+      value.toLocaleLowerCase().includes(trimmedText.toLocaleLowerCase()),
+    );
+  });
+  const total = onFlows ? flows.length : results.length + related.length;
+  const demoCount = onFlows
+    ? flows.length
+    : results.length + related.filter(({ hasDemo }) => hasDemo).length;
   const partialResults =
     total === 0 && trimmedText && !currentScopeLabel
       ? searchPartialPatterns(allLocalizedPatterns, { text, category: "all" }, 6)
@@ -417,7 +438,8 @@ export function CatalogPage() {
                 />
                 <SearchJumpButton inputRef={searchInputRef} />
               </div>
-              {showTopics ? null : (
+              {/* The roadmap lists topics, which the flows tab has none of. */}
+              {showTopics || onFlows ? null : (
                 <Link
                   to="/roadmap"
                   className="group ml-auto inline-flex min-h-10 items-center gap-1 text-caption text-ink"
@@ -504,6 +526,21 @@ export function CatalogPage() {
                 </section>
               ) : null}
             </div>
+          ) : onFlows ? (
+            <section aria-labelledby="flows-heading" className="py-8">
+              <div className="mb-5 flex items-baseline justify-between gap-4">
+                <div>
+                  <h2 id="flows-heading" tabIndex={-1} className="text-title font-medium">
+                    {messages.sections.flows}
+                  </h2>
+                  <p className="mt-1.5 text-body-sm text-graphite">{messages.guides.intro}</p>
+                </div>
+                <span className="shrink-0 text-caption text-graphite tabular-nums">
+                  {messages.guides.count(flows.length)}
+                </span>
+              </div>
+              <FlowList label={messages.sections.flows} guides={flows} />
+            </section>
           ) : isBrowsing ? (
             groups.map(({ topic, patterns, references, count }) => {
               if (count === 0) return null;

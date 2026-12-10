@@ -5,8 +5,7 @@ version's section below ([`release.yml`](.github/workflows/release.yml)).
 
 ## Unreleased
 
-- Add user flow guides at `/guides`, linked from the header on wider screens and the phone menu.
-  Each one walks through a service flow from start to finish, lets you change the conditions,
+- Add user flow guides under a new User flows tab in the catalog (`/guides` opens it). Each one walks through a service flow from start to finish, lets you change the conditions,
   switches the UI for its key step, and recommends one with what each option gives and costs:
   - From a sneaker page to checkout: size buttons or a dropdown list, with low or full stock
     counts, a sold-out size with restock alerts, delivery dates that differ by size, several sizes

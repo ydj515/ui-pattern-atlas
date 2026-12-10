@@ -316,12 +316,20 @@ describe("catalog page", () => {
   });
 
   // Renders the whole catalog under six tabs; under coverage on CI it takes 3-5 s.
-  it("shows six category controls and switches between their topic groups", async () => {
+  it("shows seven category controls and switches between their topic groups", async () => {
     const router = renderAt("/");
     const categories = within(screen.getByRole("group", { name: "카테고리" }));
     expect(
       categories.getAllByRole("button").map((button) => button.firstChild?.textContent),
-    ).toEqual(["전체", "컴포넌트", "상황별 화면", "UX 심리", "디자인 스타일", "헷갈리는 UI"]);
+    ).toEqual([
+      "전체",
+      "컴포넌트",
+      "상황별 화면",
+      "UX 심리",
+      "디자인 스타일",
+      "헷갈리는 UI",
+      "사용 흐름",
+    ]);
     await userEvent.click(categories.getByRole("button", { name: "컴포넌트" }));
     expect(router.state.location.search).toBe("?category=components");
     expect(
@@ -563,7 +571,6 @@ describe("mobile header navigation", () => {
     const menu = within(navigation);
     expect(menu.getAllByRole("link")).toEqual([
       menu.getByRole("link", { name: "전체 주제 보기" }),
-      menu.getByRole("link", { name: "사용 흐름" }),
       menu.getByRole("link", { name: "GitHub" }),
     ]);
     await user.tab();

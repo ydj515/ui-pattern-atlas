@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import { Link } from "react-router";
 
 import { findPatternBySlug } from "@/entities/pattern/catalog";
+import { catalogCategoryHref, FLOWS_TAB } from "@/entities/pattern/catalog/roadmap";
 import { patternHeadword, patternPath } from "@/entities/pattern/model/pattern";
 import { CatalogBreadcrumb } from "@/entities/pattern/ui/CatalogBreadcrumb";
 import { useLocale } from "@/shared/i18n/locale";
@@ -9,6 +10,7 @@ import { useMessages } from "@/shared/i18n/messages";
 import { Button } from "@/shared/ui/primitives/Button";
 import { textLinkClassName } from "@/shared/ui/primitives/textLink";
 import { ResetDemoButton } from "@/widgets/pattern-detail/ui/PatternPreview";
+import type { GUIDES } from "@/widgets/situation-guide/model/guides";
 
 /**
  * Parts shared by the user flow guides: one service flow from start to finish as a demo,
@@ -30,7 +32,10 @@ export function SituationGuide({
   return (
     <article className="mx-auto max-w-page px-4 pt-8 pb-24 sm:px-6">
       <title>{`${entry} · UI Pattern Atlas`}</title>
-      <CatalogBreadcrumb parents={[{ label: t.series, to: "/guides" }]} current={entry} />
+      <CatalogBreadcrumb
+        parents={[{ label: t.series, to: catalogCategoryHref(FLOWS_TAB) }]}
+        current={entry}
+      />
       <header className="mt-8">
         <p className="text-caption text-graphite">{entry}</p>
         <h1 className="mt-2 text-display font-semibold">{title}</h1>
@@ -38,6 +43,35 @@ export function SituationGuide({
       </header>
       {children}
     </article>
+  );
+}
+
+/** The flow guides as a list: each flow's name, the question it answers and its steps. */
+export function FlowList({
+  label,
+  guides,
+}: {
+  readonly label: string;
+  readonly guides: readonly (typeof GUIDES)[number][];
+}) {
+  const messages = useMessages();
+  return (
+    <ul aria-label={label} className="grid gap-x-6 sm:grid-cols-2 lg:grid-cols-3">
+      {guides.map((guide) => {
+        const copy = messages[guide.messages];
+        return (
+          <li key={guide.path} className="border-t border-rule py-4">
+            <Link to={guide.path} className="group block">
+              <h3 className="text-headword font-semibold underline-offset-4 group-hover:underline">
+                {copy.entry}
+              </h3>
+              <p className="mt-1 text-body-sm text-ink/80">{copy.title}</p>
+            </Link>
+            <FlowSteps steps={copy.steps} className="mt-2" />
+          </li>
+        );
+      })}
+    </ul>
   );
 }
 
