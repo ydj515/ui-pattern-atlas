@@ -179,6 +179,8 @@ export function RoomSearchGuidePage() {
   const [pick, setPick] = useState<Pick>("terms");
   // The map marker picked, whose listings show in the sheet under the map.
   const [picked, setPicked] = useState<string | null>(null);
+  // Whether the list and the map show only the saved rooms; switching views keeps it.
+  const [savedOnly, setSavedOnly] = useState(false);
 
   function toggleLike(id: number) {
     const next = new Set(liked);
@@ -191,6 +193,7 @@ export function RoomSearchGuidePage() {
 
   const area: Area = few ? "few" : "many";
   const results = filterListings(area, shown);
+  const visible = savedOnly ? results.filter((listing) => liked.has(listing.id)) : results;
   const previewCount = filterListings(area, draft).length;
 
   /** Loads the list for these filters; a newer load replaces one still on its way. */
@@ -410,14 +413,29 @@ export function RoomSearchGuidePage() {
                 <h2 id="room-results" className="sr-only">
                   {t.results}
                 </h2>
-                <div className="flex items-center justify-between gap-3">
-                  <p aria-live="polite" className="text-body-sm font-medium">
-                    {loading ? t.loading : t.count(results.length)}
+                <div className="flex items-center justify-between gap-2">
+                  <p aria-live="polite" className="text-body-sm font-medium whitespace-nowrap">
+                    {loading
+                      ? t.loading
+                      : savedOnly
+                        ? t.savedCount(visible.length)
+                        : t.count(results.length)}
                   </p>
+                  {view === "list" && (
+                    <button
+                      type="button"
+                      aria-pressed={savedOnly}
+                      onClick={() => setSavedOnly(!savedOnly)}
+                      className="ml-auto flex min-h-8 shrink-0 items-center gap-1 rounded-full border border-canvas-muted/40 px-2.5 text-caption whitespace-nowrap text-canvas-muted hover:text-canvas-ink aria-pressed:border-canvas-danger aria-pressed:bg-canvas-danger aria-pressed:text-canvas-raised"
+                    >
+                      <HeartIcon filled={savedOnly} className="size-3.5" />
+                      {t.savedChip}
+                    </button>
+                  )}
                   <div
                     role="group"
                     aria-label={t.viewLabel}
-                    className="flex rounded-control bg-canvas p-0.5 text-caption"
+                    className="flex shrink-0 rounded-control bg-canvas p-0.5 text-caption whitespace-nowrap"
                   >
                     {VIEWS.map((item) => (
                       <button
@@ -443,6 +461,11 @@ export function RoomSearchGuidePage() {
                     picked={picked}
                     onPick={setPicked}
                     liked={liked}
+                    savedOnly={savedOnly}
+                    onSavedOnly={(on) => {
+                      setSavedOnly(on);
+                      setPicked(null);
+                    }}
                     renderRow={(listing) => (
                       <ListingRow
                         key={listing.id}
@@ -472,9 +495,14 @@ export function RoomSearchGuidePage() {
                     <p className="text-body-sm font-medium">{t.empty}</p>
                     <p className="mt-1 text-caption text-canvas-muted">{t.emptyHint}</p>
                   </div>
+                ) : visible.length === 0 ? (
+                  <div className="mt-10 text-center">
+                    <p className="text-body-sm font-medium">{t.noneSaved}</p>
+                    <p className="mt-1 text-caption text-canvas-muted">{t.savedHint}</p>
+                  </div>
                 ) : (
                   <ul aria-label={t.results} className="mt-3 grid gap-3">
-                    {results.map((listing) => (
+                    {visible.map((listing) => (
                       <ListingRow
                         key={listing.id}
                         listing={listing}
@@ -518,9 +546,13 @@ function RoomMap({
   picked,
   onPick,
   liked,
+  savedOnly,
+  onSavedOnly,
   renderRow,
 }: {
   readonly liked: ReadonlySet<number>;
+  readonly savedOnly: boolean;
+  readonly onSavedOnly: (on: boolean) => void;
   readonly area: Area;
   readonly listings: readonly Listing[];
   readonly loading: boolean;
@@ -530,8 +562,6 @@ function RoomMap({
 }) {
   const t = useMessages().roomGuide;
   const frame = useRef<HTMLDivElement>(null);
-  // Whether the map shows only the saved rooms, to compare them by where they are.
-  const [savedOnly, setSavedOnly] = useState(false);
   const listings = savedOnly ? all.filter((listing) => liked.has(listing.id)) : all;
   const [camera, setCamera] = useState<Camera>(START_CAMERA);
   const [dragging, setDragging] = useState(false);
@@ -874,10 +904,7 @@ function RoomMap({
         aria-label={t.savedOnly}
         aria-pressed={savedOnly}
         title={t.savedOnly}
-        onClick={() => {
-          setSavedOnly(!savedOnly);
-          onPick(null);
-        }}
+        onClick={() => onSavedOnly(!savedOnly)}
         className="absolute top-22 right-2 z-20 grid size-9 place-items-center rounded-control bg-canvas-raised text-canvas-muted shadow-sm hover:bg-canvas aria-pressed:bg-canvas-danger aria-pressed:text-canvas-raised"
       >
         <HeartIcon filled={savedOnly} className="size-4.5" />

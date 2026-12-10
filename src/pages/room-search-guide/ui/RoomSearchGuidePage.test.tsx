@@ -156,6 +156,31 @@ describe("room search guide", () => {
     expect(onMap()).toBeLessThan(42);
   });
 
+  it("shows only the saved rooms in the list, and keeps that on the map", async () => {
+    const user = await renderGuide();
+    const rows = () => within(results()).getAllByRole("button", { name: / 찜하기$/ });
+    await user.click(rows()[0]!);
+    await user.click(rows()[2]!);
+    await user.click(within(results()).getByRole("button", { name: "찜만 보기" }));
+    expect(within(results()).getByText("찜한 매물 2개")).toBeVisible();
+    expect(rows()).toHaveLength(2);
+
+    await user.click(within(results()).getByRole("button", { name: "지도" }));
+    expect(screen.getByRole("button", { name: "찜한 매물만 보기" })).toHaveAttribute(
+      "aria-pressed",
+      "true",
+    );
+    expect(screen.getByText("이 지역 찜한 매물 2개")).toBeVisible();
+    await user.click(within(results()).getByRole("button", { name: "목록" }));
+
+    await user.click(rows()[0]!);
+    await user.click(rows()[0]!);
+    expect(screen.getByText("찜한 매물이 없어요")).toBeVisible();
+    expect(screen.getByText("찜만 보기를 끄면 모든 매물이 보여요.")).toBeVisible();
+    await user.click(within(results()).getByRole("button", { name: "찜만 보기" }));
+    expect(within(results()).getByText("매물 42개")).toBeVisible();
+  });
+
   it("counts the rooms in view and marks saved rooms on the map", async () => {
     const user = await renderGuide();
     // Saves the first room in the list, then finds it on the map inside a group.
