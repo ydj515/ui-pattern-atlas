@@ -333,7 +333,9 @@ export function DeleteConfirmationGuidePage() {
                   </h3>
                   <div id="delete-confirm-body" className="mt-2 grid gap-1 text-body-sm">
                     {starredChosen > 0 && (
-                      <p className="font-semibold">{t.confirm.starred(starredChosen)}</p>
+                      <p className="font-semibold text-canvas-danger">
+                        {t.confirm.starred(starredChosen)}
+                      </p>
                     )}
                     <p className="text-canvas-muted">
                       {rules.noTrash ? t.confirm.gone : t.confirm.trash}
@@ -358,7 +360,7 @@ export function DeleteConfirmationGuidePage() {
                           true,
                         );
                       }}
-                      className="min-h-10 rounded-control bg-canvas-ink px-4 text-body-sm font-medium text-canvas-raised hover:bg-canvas-ink/85"
+                      className="min-h-10 rounded-control bg-canvas-danger px-4 text-body-sm font-medium text-canvas-raised hover:bg-canvas-danger/85"
                     >
                       {t.confirm.delete}
                     </button>

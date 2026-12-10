@@ -152,7 +152,7 @@ export function TransferGuidePage() {
                 <output
                   aria-labelledby="transfer-amount-label"
                   aria-describedby="transfer-amount-read"
-                  className={`mt-1 block border-b-2 pb-1 text-display font-semibold tabular-nums ${over ? "border-canvas-ink" : "border-canvas-muted/30"} ${amount === 0 ? "text-canvas-muted/60" : ""}`}
+                  className={`mt-1 block border-b-2 pb-1 text-display font-semibold tabular-nums ${over ? "border-canvas-danger text-canvas-danger" : "border-canvas-muted/30"} ${amount === 0 ? "text-canvas-muted/60" : ""}`}
                 >
                   {t.money(amount)}
                 </output>
@@ -162,7 +162,7 @@ export function TransferGuidePage() {
                   className="mt-1 min-h-5 text-caption"
                 >
                   {over ? (
-                    <span className="font-semibold">{t.over}</span>
+                    <span className="font-medium text-canvas-danger">{t.over}</span>
                   ) : amount > 0 ? (
                     <span className="text-canvas-muted">{read}</span>
                   ) : null}

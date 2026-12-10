@@ -67,7 +67,7 @@ export function ShoeSizeGuidePage() {
     if (quantity === 0) label = t.soldOut;
     else if (showAllStock) label = t.quantity(quantity);
     else if (quantity <= 3) label = t.remaining(quantity);
-    return { size, quantity, label };
+    return { size, quantity, label, low: quantity > 0 && quantity <= 3 };
   });
   const total = options.reduce((sum, option) => sum + option.quantity, 0);
   const chosen = new Set(lines.map((line) => line.size));
@@ -226,7 +226,7 @@ export function ShoeSizeGuidePage() {
                     <span>{t.fit}</span>
                   </legend>
                   <div ref={sizeButtons} className="grid grid-cols-4 gap-1.5 sm:gap-2">
-                    {options.map(({ size, quantity, label }) => (
+                    {options.map(({ size, quantity, label, low }) => (
                       <Button
                         variant="quietOnCanvas"
                         key={size}
@@ -237,7 +237,13 @@ export function ShoeSizeGuidePage() {
                         className="h-12 flex-col justify-center gap-0 border border-canvas-muted/50 px-0.5 text-body-sm disabled:bg-canvas disabled:opacity-100 aria-pressed:border-canvas-ink aria-pressed:bg-canvas-ink aria-pressed:text-canvas-raised"
                       >
                         <span className={quantity === 0 ? "line-through" : ""}>{size}</span>
-                        {label && <span className="whitespace-nowrap text-micro">{label}</span>}
+                        {label && (
+                          <span
+                            className={`whitespace-nowrap text-micro ${low && !chosen.has(size) ? "font-medium text-canvas-warning" : ""}`}
+                          >
+                            {label}
+                          </span>
+                        )}
                       </Button>
                     ))}
                   </div>

@@ -38,6 +38,10 @@
   --color-canvas-raised: #ffffff;
   --color-canvas-ink: #1d1f23;
   --color-canvas-muted: #5f6670;
+  /* Status colours of the services drawn on the canvas: errors, done, running low. */
+  --color-canvas-danger: #c4202b;
+  --color-canvas-success: #157038;
+  --color-canvas-warning: #b54708;
 
   /* Type scale: size + line height per role. Large Pretendard sets loose, so titles tighten. */
   --text-display: 2.5rem;

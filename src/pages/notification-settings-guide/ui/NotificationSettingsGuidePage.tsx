@@ -314,7 +314,7 @@ export function NotificationSettingsGuidePage() {
                 <div className="flex-1 overflow-y-auto px-5 pb-6">
                   <p role="status" className="empty:hidden">
                     {failed && (
-                      <span className="mt-3 flex flex-wrap items-center justify-between gap-2 rounded-control border-2 border-canvas-ink px-3 py-2 text-body-sm font-medium">
+                      <span className="mt-3 flex flex-wrap items-center justify-between gap-2 rounded-control bg-canvas-danger/10 px-3 py-2 text-body-sm font-medium text-canvas-danger">
                         {t.failed}
                         <button
                           type="button"
@@ -365,10 +365,13 @@ export function NotificationSettingsGuidePage() {
                             }));
                           }}
                           onBlur={instant ? saveEmailInstant : undefined}
-                          className="mt-1 h-11 w-full rounded-control border border-canvas-muted/50 bg-canvas-raised px-3 text-body-sm focus:border-canvas-ink focus:outline-none aria-invalid:border-2 aria-invalid:border-canvas-ink"
+                          className="mt-1 h-11 w-full rounded-control border border-canvas-muted/50 bg-canvas-raised px-3 text-body-sm focus:border-canvas-ink focus:outline-none aria-invalid:border-2 aria-invalid:border-canvas-danger"
                         />
                       </label>
-                      <p id="notify-email-error" className="mt-1 min-h-5 text-caption font-medium">
+                      <p
+                        id="notify-email-error"
+                        className="mt-1 min-h-5 text-caption font-medium text-canvas-danger"
+                      >
                         {emailInvalid ? t.emailError : ""}
                       </p>
                     </div>

@@ -168,7 +168,7 @@ export function SignupGuidePage() {
   const choice: Method = reader ? "submit" : rule === "strict" ? "typing" : "blur";
   const reason = reader ? "reader" : rule === "strict" ? "strict" : taken ? "taken" : "plain";
   const input =
-    "mt-1 h-11 w-full rounded-control border border-canvas-muted/50 bg-canvas-raised px-3 text-body-sm focus:border-canvas-ink focus:outline-none aria-invalid:border-2 aria-invalid:border-canvas-ink";
+    "mt-1 h-11 w-full rounded-control border border-canvas-muted/50 bg-canvas-raised px-3 text-body-sm focus:border-canvas-ink focus:outline-none aria-invalid:border-2 aria-invalid:border-canvas-danger";
 
   return (
     <SituationGuide entry={t.entry} title={t.title} steps={t.steps}>
@@ -246,9 +246,12 @@ export function SignupGuidePage() {
                     tabIndex={-1}
                     role="group"
                     aria-labelledby="signup-summary"
-                    className="rounded-control border-2 border-canvas-ink px-3 py-2 focus:outline-none"
+                    className="rounded-control border-2 border-canvas-danger px-3 py-2 focus:outline-none"
                   >
-                    <p id="signup-summary" className="text-body-sm font-semibold">
+                    <p
+                      id="signup-summary"
+                      className="text-body-sm font-semibold text-canvas-danger"
+                    >
                       {t.summaryTitle(errors.length)}
                     </p>
                     <ul className="mt-0.5 grid text-caption">
@@ -284,14 +287,14 @@ export function SignupGuidePage() {
               <p
                 id="signup-email-error"
                 aria-live={method === "submit" ? undefined : "polite"}
-                className="mt-1 flex min-h-5 flex-wrap gap-x-2 text-caption font-medium"
+                className="mt-1 flex min-h-5 flex-wrap gap-x-2 text-caption font-medium text-canvas-danger"
               >
                 {visible.email}
                 {visible.email === t.errors.emailTaken && (
                   <button
                     type="button"
                     onClick={() => showToast(t.toLogin)}
-                    className="underline underline-offset-2"
+                    className="text-canvas-ink underline underline-offset-2"
                   >
                     {t.login}
                   </button>
@@ -318,7 +321,7 @@ export function SignupGuidePage() {
                     {passwordChecks(password).map((check) => (
                       <li
                         key={check.key}
-                        className={check.met ? "font-medium text-canvas-ink" : ""}
+                        className={check.met ? "font-medium text-canvas-success" : ""}
                       >
                         <span aria-hidden="true">{check.met ? "✓ " : "· "}</span>
                         {t.checks[check.key]}{" "}
@@ -333,7 +336,7 @@ export function SignupGuidePage() {
               <p
                 id="signup-password-error"
                 aria-live={method === "submit" ? undefined : "polite"}
-                className="mt-0.5 min-h-5 text-caption font-medium"
+                className="mt-0.5 min-h-5 text-caption font-medium text-canvas-danger"
               >
                 {visible.password}
               </p>
@@ -352,7 +355,7 @@ export function SignupGuidePage() {
               <p
                 id="signup-terms-error"
                 aria-live={method === "submit" ? undefined : "polite"}
-                className="min-h-5 text-caption font-medium"
+                className="min-h-5 text-caption font-medium text-canvas-danger"
               >
                 {visible.terms}
               </p>

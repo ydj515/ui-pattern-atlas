@@ -6,6 +6,8 @@ export interface SizeOption {
   readonly size: number;
   readonly quantity: number;
   readonly label: string;
+  /** Few pairs left, shown in the caution colour. */
+  readonly low: boolean;
 }
 
 /**
@@ -104,7 +106,7 @@ export function SizeDropdown({
         onKeyDown={moveFocus}
         className="absolute inset-x-0 top-full z-10 mt-1 max-h-60 overflow-y-auto overscroll-contain rounded-input border border-canvas-muted/30 bg-canvas-raised shadow-overlay"
       >
-        {options.map(({ size, quantity, label }) =>
+        {options.map(({ size, quantity, label, low }) =>
           quantity === 0 ? (
             <li
               key={size}
@@ -146,7 +148,13 @@ export function SizeDropdown({
                 <span className="grid gap-0.5">
                   <span className="text-body-sm text-canvas-ink">
                     {size}
-                    {label && <span className="ml-2 text-caption text-canvas-muted">{label}</span>}
+                    {label && (
+                      <span
+                        className={`ml-2 text-caption ${low ? "font-medium text-canvas-warning" : "text-canvas-muted"}`}
+                      >
+                        {label}
+                      </span>
+                    )}
                   </span>
                   <span className="text-caption font-medium text-canvas-ink">{arrival(size)}</span>
                 </span>

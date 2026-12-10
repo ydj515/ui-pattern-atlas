@@ -55,6 +55,7 @@ export function MonthCalendar({
     weekday: "long",
   });
   const inside = (day: Date) => value.start && value.end && day > value.start && day < value.end;
+  const range = value.start && value.end && !sameDay(value.start, value.end);
   const move = (by: number) => setMonth(new Date(month.getFullYear(), month.getMonth() + by, 1));
   const arrow = "grid size-9 place-items-center rounded-control hover:bg-canvas disabled:invisible";
   const height = price ? "h-11" : "h-9";
@@ -111,8 +112,19 @@ export function MonthCalendar({
                 const reason = problem(day);
                 const edge = sameDay(day, value.start) || sameDay(day, value.end);
                 const night = price && !reason ? price(day) : 0;
+                // The stay is one band from check-in to check-out, under the two end days.
+                const band = inside(day)
+                  ? "inset-x-0"
+                  : range && sameDay(day, value.start)
+                    ? "right-0 left-1/2"
+                    : range && sameDay(day, value.end)
+                      ? "right-1/2 left-0"
+                      : null;
                 return (
-                  <td key={column} className={`${height} p-0 ${inside(day) ? "bg-canvas" : ""}`}>
+                  <td key={column} className={`relative ${height} p-0`}>
+                    {band && (
+                      <span aria-hidden="true" className={`absolute inset-y-0 bg-canvas ${band}`} />
+                    )}
                     <button
                       type="button"
                       aria-pressed={edge}
@@ -124,7 +136,7 @@ export function MonthCalendar({
                         .join(", ")}
                       disabled={reason !== null}
                       onClick={() => onPick(day)}
-                      className={`mx-auto flex ${height} w-full max-w-11 flex-col items-center justify-center rounded-control text-body-sm tabular-nums hover:bg-canvas disabled:text-canvas-muted/60 disabled:hover:bg-transparent aria-pressed:bg-canvas-ink aria-pressed:font-semibold aria-pressed:text-canvas-raised`}
+                      className={`relative mx-auto flex ${height} w-full max-w-11 flex-col items-center justify-center rounded-control text-body-sm tabular-nums hover:bg-canvas disabled:text-canvas-muted/60 disabled:hover:bg-transparent aria-pressed:bg-canvas-ink aria-pressed:font-semibold aria-pressed:text-canvas-raised`}
                     >
                       <span className={reason ? "line-through" : ""}>{day.getDate()}</span>
                       {night > 0 && (

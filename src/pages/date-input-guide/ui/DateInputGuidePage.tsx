@@ -320,7 +320,9 @@ export function DateInputGuidePage() {
             />
           ))}
         </div>
-        <p className="mt-1 min-h-5 text-caption font-medium">{problem && t.problems[problem]}</p>
+        <p className="mt-1 min-h-5 text-caption font-medium text-canvas-danger">
+          {problem && t.problems[problem]}
+        </p>
       </>
     );
   }
