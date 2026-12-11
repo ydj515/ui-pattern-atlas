@@ -56,7 +56,10 @@ version's section below ([`release.yml`](.github/workflows/release.yml)).
     draft, which opens again later.
   - Changing library notification settings: saving on every change, a Save button or asking on
     leaving, with an unreliable network and an email field among the switches. The shelf lists
-    borrowed and reserved books with their alerts, and settings preview the notifications.
+    borrowed and reserved books with their alerts, and settings preview the notifications. The
+    due-date reminder can come 1, 3 or 7 days before, and quiet hours silence notifications
+    overnight, which the preview marks. When the phone's own setting blocks notifications, the
+    settings and the shelf say that none will arrive.
   - Starting a budget app: welcome slides, a tour, a setup checklist or empty states, for a
     first-timer, someone who installed it from an ad, someone moving from another app or someone
     back after an update.

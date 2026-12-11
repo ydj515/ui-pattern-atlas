@@ -24,7 +24,17 @@ interface Settings {
   readonly news: boolean;
   readonly events: boolean;
   readonly email: string;
+  /** How many days before a loan is due its reminder comes. */
+  readonly lead: number;
+  /** Quiet hours: notifications arrive without sound between these hours. */
+  readonly quiet: boolean;
+  readonly quietFrom: number;
+  readonly quietTo: number;
 }
+
+const LEADS = [1, 3, 7];
+const HOURS = Array.from({ length: 24 }, (_, hour) => hour);
+const hour = (value: number) => `${String(value).padStart(2, "0")}:00`;
 
 const START: Settings = {
   loan: true,
@@ -32,7 +42,12 @@ const START: Settings = {
   news: false,
   events: false,
   email: "minji@seoul.kr",
+  lead: 3,
+  quiet: false,
+  quietFrom: 22,
+  quietTo: 8,
 };
+const KEYS = Object.keys(START) as (keyof Settings)[];
 
 /** How long a save takes on the unreliable network. */
 export const SLOW_SAVE_MS = 900;
@@ -71,13 +86,17 @@ export function NotificationSettingsGuidePage() {
   const [failed, setFailed] = useState(false);
   const [emailInvalid, setEmailInvalid] = useState(false);
   const [asking, setAsking] = useState(false);
+  // Whether the phone lets the app notify at all, and whether its settings page is open.
+  const [allowed, setAllowed] = useState(true);
+  const [phoneSettings, setPhoneSettings] = useState(false);
+  const phoneButton = useRef<HTMLButtonElement>(null);
   const [toast, setToast] = useState<{ readonly id: number; readonly text: string } | null>(null);
   // On the unreliable network the first save of each visit fails.
   const failNext = useRef(false);
   const timers = useRef<ReturnType<typeof setTimeout>[]>([]);
   const backButton = useRef<HTMLButtonElement>(null);
 
-  const dirty = OPTIONS.some((key) => draft[key] !== saved[key]) || draft.email !== saved.email;
+  const dirty = KEYS.some((key) => draft[key] !== saved[key]);
 
   useEffect(() => {
     if (!toast) return;
@@ -114,6 +133,32 @@ export function NotificationSettingsGuidePage() {
         showToast(t.switchFailed(t.options[key].label));
       }
     });
+  }
+
+  /** Saves one setting the moment it changes, and puts it back if the save fails. */
+  function changeInstant<K extends "lead" | "quiet" | "quietFrom" | "quietTo">(
+    key: K,
+    value: Settings[K],
+  ) {
+    const before = draft[key];
+    setDraft((current) => ({ ...current, [key]: value }));
+    send((ok) => {
+      if (ok) {
+        setSaved((current) => ({ ...current, [key]: value }));
+      } else {
+        setDraft((current) => ({ ...current, [key]: before }));
+        showToast(t.failed);
+      }
+    });
+  }
+
+  /** Changes a setting the way the method saves: at once, or in the draft until Save. */
+  function change<K extends "lead" | "quiet" | "quietFrom" | "quietTo">(
+    key: K,
+    value: Settings[K],
+  ) {
+    if (instant) changeInstant(key, value);
+    else setDraft((current) => ({ ...current, [key]: value }));
   }
 
   function saveEmailInstant() {
@@ -201,6 +246,8 @@ export function NotificationSettingsGuidePage() {
     setEmailInvalid(false);
     setToast(null);
     setScreen("settings");
+    setAllowed(true);
+    setPhoneSettings(false);
     failNext.current = false;
   }
 
@@ -208,6 +255,8 @@ export function NotificationSettingsGuidePage() {
   const reason = field ? "field" : slow ? "slow" : "plain";
   const instant = method === "instant";
   const enabled = OPTIONS.filter((key) => saved[key]);
+  const select =
+    "min-h-10 rounded-control border border-canvas-muted/50 bg-canvas-raised px-2 text-body-sm";
 
   return (
     <SituationGuide entry={t.entry} title={t.title} steps={t.steps}>
@@ -266,7 +315,7 @@ export function NotificationSettingsGuidePage() {
                         book={book}
                         tone={COVERS[index]!}
                         status={t.due}
-                        alert={saved.loan ? t.loanAlert : null}
+                        alert={saved.loan ? t.loanAlert(saved.lead) : null}
                         off={t.alertOff}
                       />
                     ))}
@@ -293,7 +342,9 @@ export function NotificationSettingsGuidePage() {
                   <h3 id="notify-current" className="text-body-sm font-semibold">
                     {t.current}
                   </h3>
-                  {enabled.length === 0 ? (
+                  {!allowed ? (
+                    <p className="mt-2 text-body-sm font-medium text-canvas-danger">{t.phoneOff}</p>
+                  ) : enabled.length === 0 ? (
                     <p className="mt-2 text-body-sm text-canvas-muted">{t.none}</p>
                   ) : (
                     <ul className="mt-2 grid gap-1 text-body-sm">
@@ -301,6 +352,11 @@ export function NotificationSettingsGuidePage() {
                         <li key={key}>{t.options[key].label}</li>
                       ))}
                     </ul>
+                  )}
+                  {saved.quiet && (
+                    <p className="mt-3 text-caption text-canvas-muted">
+                      {t.quietOn(hour(saved.quietFrom), hour(saved.quietTo))}
+                    </p>
                   )}
                   {field && (
                     <p className="mt-3 text-caption text-canvas-muted">{t.sendTo(saved.email)}</p>
@@ -369,6 +425,24 @@ export function NotificationSettingsGuidePage() {
                       </span>
                     )}
                   </p>
+                  <div
+                    className={`mt-3 flex items-center gap-3 rounded-control px-3 py-2 text-body-sm ${allowed ? "bg-canvas" : "bg-canvas-danger/10 text-canvas-danger"}`}
+                  >
+                    <p className="min-w-0 flex-1">
+                      <span className="block font-medium">
+                        {allowed ? t.phoneAllowed : t.phoneBlocked}
+                      </span>
+                      {!allowed && <span className="block text-caption">{t.phoneOff}</span>}
+                    </p>
+                    <button
+                      ref={phoneButton}
+                      type="button"
+                      onClick={() => setPhoneSettings(true)}
+                      className="min-h-9 shrink-0 rounded-control px-2 text-caption font-medium text-canvas-ink underline underline-offset-2"
+                    >
+                      {t.openPhoneSettings}
+                    </button>
+                  </div>
                   <ul className="divide-y divide-canvas-muted/20">
                     {OPTIONS.map((key) => {
                       const waiting = pending.includes(key);
@@ -385,14 +459,89 @@ export function NotificationSettingsGuidePage() {
                                 : setDraft((current) => ({ ...current, [key]: value }))
                             }
                           />
+                          {key === "loan" && draft.loan && (
+                            <label className="mt-3 flex items-center justify-between gap-3 text-body-sm">
+                              {t.leadLabel}
+                              <select
+                                value={draft.lead}
+                                disabled={saving}
+                                onChange={(event) => change("lead", Number(event.target.value))}
+                                className={select}
+                              >
+                                {LEADS.map((days) => (
+                                  <option key={days} value={days}>
+                                    {t.leadOption(days)}
+                                  </option>
+                                ))}
+                              </select>
+                            </label>
+                          )}
                         </li>
                       );
                     })}
+                    <li className="py-4">
+                      <Switch
+                        label={t.quiet}
+                        description={t.quietHint}
+                        checked={draft.quiet}
+                        disabled={saving}
+                        onCheckedChange={(value) => change("quiet", value)}
+                      />
+                      {draft.quiet && (
+                        <div className="mt-3 flex items-center gap-2 text-body-sm">
+                          <label className="flex flex-1 items-center gap-2">
+                            <span className="shrink-0 text-canvas-muted">{t.quietFrom}</span>
+                            <select
+                              value={draft.quietFrom}
+                              disabled={saving}
+                              onChange={(event) => change("quietFrom", Number(event.target.value))}
+                              className={`${select} flex-1`}
+                            >
+                              {HOURS.map((value) => (
+                                <option key={value} value={value}>
+                                  {hour(value)}
+                                </option>
+                              ))}
+                            </select>
+                          </label>
+                          <label className="flex flex-1 items-center gap-2">
+                            <span className="shrink-0 text-canvas-muted">{t.quietTo}</span>
+                            <select
+                              value={draft.quietTo}
+                              disabled={saving}
+                              onChange={(event) => change("quietTo", Number(event.target.value))}
+                              className={`${select} flex-1`}
+                            >
+                              {HOURS.map((value) => (
+                                <option key={value} value={value}>
+                                  {hour(value)}
+                                </option>
+                              ))}
+                            </select>
+                          </label>
+                        </div>
+                      )}
+                      {draft.quiet && draft.quietFrom === draft.quietTo && (
+                        <p className="mt-2 text-caption font-medium text-canvas-warning">
+                          {t.quietSame}
+                        </p>
+                      )}
+                    </li>
                   </ul>
                   <section aria-labelledby="notify-preview" className="mb-4">
                     <h3 id="notify-preview" className="text-caption font-medium text-canvas-muted">
                       {t.preview}
                     </h3>
+                    {allowed && draft.quiet && (
+                      <p className="mt-1 text-caption text-canvas-muted">
+                        {t.quietPreview(hour(draft.quietFrom), hour(draft.quietTo))}
+                      </p>
+                    )}
+                    {!allowed && (
+                      <p className="mt-1 text-caption font-medium text-canvas-danger">
+                        {t.previewBlocked}
+                      </p>
+                    )}
                     {OPTIONS.some((key) => draft[key]) ? (
                       <ul className="mt-2 grid gap-2">
                         {OPTIONS.filter((key) => draft[key])
@@ -400,7 +549,7 @@ export function NotificationSettingsGuidePage() {
                           .map((key) => (
                             <li
                               key={key}
-                              className="flex gap-3 rounded-control bg-canvas p-3 text-body-sm"
+                              className={`flex gap-3 rounded-control bg-canvas p-3 text-body-sm ${allowed ? "" : "opacity-50"}`}
                             >
                               <span
                                 aria-hidden="true"
@@ -411,9 +560,29 @@ export function NotificationSettingsGuidePage() {
                               <span className="min-w-0 flex-1">
                                 <span className="flex justify-between gap-2 text-caption text-canvas-muted">
                                   {t.library}
-                                  <span>{t.now}</span>
+                                  <span className="flex items-center gap-1">
+                                    {draft.quiet && (
+                                      <svg
+                                        role="img"
+                                        aria-label={t.silent}
+                                        viewBox="0 0 16 16"
+                                        className="size-3.5"
+                                      >
+                                        <path
+                                          d="M8 2.5a3.5 3.5 0 0 0-3.5 3.5v2.5L3 10.5h10l-1.5-2V6A3.5 3.5 0 0 0 8 2.5ZM6.5 12.5a1.5 1.5 0 0 0 3 0M2.5 2.5l11 11"
+                                          fill="none"
+                                          stroke="currentColor"
+                                          strokeWidth="1.2"
+                                          strokeLinejoin="round"
+                                        />
+                                      </svg>
+                                    )}
+                                    {t.now}
+                                  </span>
                                 </span>
-                                <span className="block">{t.samples[key]}</span>
+                                <span className="block">
+                                  {key === "loan" ? t.loanSample(draft.lead) : t.samples[key]}
+                                </span>
                               </span>
                             </li>
                           ))}
@@ -509,6 +678,46 @@ export function NotificationSettingsGuidePage() {
                       </button>
                     </div>
                   </div>
+                </div>
+              </div>
+            )}
+            {phoneSettings && (
+              <div className="absolute inset-0 z-30 flex flex-col justify-end bg-canvas-ink/30">
+                <div
+                  role="dialog"
+                  aria-modal="true"
+                  aria-labelledby="notify-phone-title"
+                  onKeyDown={(event) => {
+                    if (event.key === "Escape") {
+                      setPhoneSettings(false);
+                      phoneButton.current?.focus();
+                    }
+                  }}
+                  className="rounded-t-surface bg-canvas p-5 shadow-overlay"
+                >
+                  <p className="text-caption text-canvas-muted">{t.phoneSettingsApp}</p>
+                  <h3 id="notify-phone-title" className="mt-1 text-body font-semibold">
+                    {t.phoneSettingsTitle(t.library)}
+                  </h3>
+                  <div className="mt-4 rounded-control bg-canvas-raised px-4 py-3">
+                    <Switch
+                      label={t.allowNotifications}
+                      checked={allowed}
+                      onCheckedChange={setAllowed}
+                    />
+                  </div>
+                  <button
+                    type="button"
+                    autoFocus
+                    onClick={() => {
+                      setPhoneSettings(false);
+                      showToast(allowed ? t.phoneOnToast : t.phoneOffToast);
+                      requestAnimationFrame(() => phoneButton.current?.focus());
+                    }}
+                    className="mt-4 min-h-11 w-full rounded-control bg-canvas-ink px-4 text-body-sm font-medium text-canvas-raised hover:bg-canvas-ink/85"
+                  >
+                    {t.backToApp}
+                  </button>
                 </div>
               </div>
             )}

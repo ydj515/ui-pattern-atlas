@@ -119,6 +119,56 @@ describe("notification settings guide", () => {
     expect(current()).toHaveTextContent("이메일로 받는 곳: minji@mangwon.kr");
   });
 
+  it("moves the due-date reminder earlier and keeps quiet hours", async () => {
+    const user = await renderGuide();
+    await user.selectOptions(
+      screen.getByRole("combobox", { name: "반납 며칠 전에 알릴까요" }),
+      "7일 전",
+    );
+    await user.click(toggle("방해 금지 시간"));
+    await user.selectOptions(screen.getByRole("combobox", { name: "시작" }), "23:00");
+    await user.selectOptions(screen.getByRole("combobox", { name: "끝" }), "23:00");
+    expect(screen.getByText("시작과 끝이 같으면 하루 종일 조용해져요.")).toBeVisible();
+    await user.selectOptions(screen.getByRole("combobox", { name: "끝" }), "07:00");
+    await user.click(back());
+    const loans = within(screen.getByRole("region", { name: "빌린 책" }));
+    expect(loans.getAllByText("7일 전 알림")).toHaveLength(2);
+    expect(current()).toHaveTextContent("방해 금지 23:00–07:00");
+  });
+
+  it("keeps quiet hours unsaved until Save under the button method", async () => {
+    const user = await renderGuide();
+    await user.click(method("저장 버튼"));
+    await user.click(toggle("반납일 알림"));
+    expect(
+      screen.queryByRole("combobox", { name: "반납 며칠 전에 알릴까요" }),
+    ).not.toBeInTheDocument();
+    await user.click(toggle("반납일 알림"));
+    await user.click(toggle("방해 금지 시간"));
+    expect(screen.getByRole("button", { name: "저장" })).toBeEnabled();
+    await user.click(screen.getByRole("button", { name: "저장" }));
+    await user.click(back());
+    expect(current()).toHaveTextContent("방해 금지 22:00–08:00");
+  });
+
+  it("shows when the phone blocks notifications and marks quiet hours in the preview", async () => {
+    const user = await renderGuide();
+    expect(screen.getByText("휴대폰 알림 허용됨")).toBeVisible();
+    await user.click(toggle("방해 금지 시간"));
+    expect(screen.getByText("22:00–08:00에는 소리 없이 와요.")).toBeVisible();
+    expect(screen.getAllByRole("img", { name: "무음" }).length).toBeGreaterThan(0);
+
+    await user.click(screen.getByRole("button", { name: "휴대폰 설정 열기" }));
+    const phone = within(screen.getByRole("dialog", { name: "망원 작은도서관" }));
+    await user.click(phone.getByRole("switch", { name: "알림 허용" }));
+    await user.click(phone.getByRole("button", { name: "앱으로 돌아가기" }));
+    expect(await screen.findByText("휴대폰 알림이 꺼졌어요.")).toBeVisible();
+    expect(screen.getByText("휴대폰 알림이 꺼져 있어요")).toBeVisible();
+    expect(screen.getByText("지금은 알림이 오지 않아요.")).toBeVisible();
+    await user.click(back());
+    expect(current()).toHaveTextContent("휴대폰 설정에서 켜기 전에는 어떤 알림도 오지 않아요.");
+  });
+
   it("opens in English", async () => {
     const router = createMemoryRouter(routes, {
       initialEntries: ["/guides/library-notifications"],
