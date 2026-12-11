@@ -54,7 +54,11 @@ version's section below ([`release.yml`](.github/workflows/release.yml)).
     list, with a keyboard.
   - Clearing out promo mail: deleting at once, undo or a dialog, with no trash or a starred mail
     mixed in among the promos. Any mail can be starred, and the dialog warns about it. Folders
-    switch, mail opens to read and delete, and the trash restores what was deleted.
+    switch, mail opens to read and delete, and the trash restores what was deleted. Mail can be
+    searched by sender or subject, unread mail is bold and counted per folder until it is opened
+    or marked as read, a promo sender can be unsubscribed from, and the trash empties after a
+    confirmation. Mail can be archived and moved back, a promo moved to the inbox, and every
+    promo from one sender picked at once.
   - Shopping for a keyboard: page numbers, load more or infinite scroll over 24 or 300 results,
     with a footer people use and coming back from a product. Results sort by price or reviews, switch between a list, large photos and small photos (the guide suggests one for what shoppers
     go by),

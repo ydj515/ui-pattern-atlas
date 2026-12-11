@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
 
 import { useLocale } from "@/shared/i18n/locale";
 import { useMessages } from "@/shared/i18n/messages";
@@ -31,11 +31,14 @@ interface Rules {
 // once, and the notices.
 const relatedSlugs = ["undo", "confirmation-dialog", "trash", "bulk-actions", "checkbox", "toast"];
 
-type Folder = "inbox" | "promotions" | "starred" | "trash";
+type Folder = "inbox" | "promotions" | "starred" | "archive" | "trash";
+const FOLDERS: readonly Folder[] = ["inbox", "promotions", "starred", "archive", "trash"];
 
 const RULES_OFF: Rules = { noTrash: false, starred: false };
 const PROMOS = 30;
 const STARRED = "star";
+// Mail not opened yet when the demo starts: the newest promos and the newest inbox mail.
+const UNREAD: ReadonlySet<string> = new Set(["m0", "m1", "m2", "m3", "m4", "m5", "i0"]);
 
 interface Mail {
   readonly id: string;
@@ -67,6 +70,30 @@ export function DeleteConfirmationGuidePage() {
   // The mails the confirmation dialog asks about.
   const [confirmIds, setConfirmIds] = useState<readonly string[] | null>(null);
   const [toast, setToast] = useState<{ readonly id: number; readonly text: string } | null>(null);
+  const [unread, setUnread] = useState<ReadonlySet<string>>(UNREAD);
+  const [query, setQuery] = useState("");
+  // Senders whose promos the person stopped, and whether emptying the trash is being asked.
+  const [unsubscribed, setUnsubscribed] = useState<ReadonlySet<string>>(new Set());
+  const [askEmpty, setAskEmpty] = useState(false);
+  // Promos moved out of Promotions, to the inbox or the archive, in the order they moved.
+  const [moved, setMoved] = useState<ReadonlyMap<string, "inbox" | "archive">>(new Map());
+  /** What an empty search says, with a way to clear it. */
+  const noResults = (
+    <>
+      {t.noResults(query.trim())}{" "}
+      <button
+        type="button"
+        onClick={() => {
+          setQuery("");
+          setSelected(new Set());
+        }}
+        className="font-medium text-canvas-ink underline underline-offset-2"
+      >
+        {t.clearSearch}
+      </button>
+    </>
+  );
+  const emptyButton = useRef<HTMLButtonElement>(null);
 
   // The starred mail only gets mixed in when the promos go all at once.
   const starred = amount === "all" && rules.starred;
@@ -87,7 +114,7 @@ export function DeleteConfirmationGuidePage() {
       ]
     : promos;
   const withStars = all.map((mail) => ({ ...mail, starred: stars.has(mail.id) }));
-  const mails = withStars.filter((mail) => !removed.has(mail.id));
+  const mails = withStars.filter((mail) => !removed.has(mail.id) && !moved.has(mail.id));
   const inbox: Mail[] = t.inbox.map((mail, index) => ({
     id: `i${index}`,
     sender: mail.sender,
@@ -103,7 +130,15 @@ export function DeleteConfirmationGuidePage() {
       : id.startsWith("i")
         ? t.inbox[Number(id.slice(1))]!.body
         : t.promoBody;
-  const chosen = mails.filter((mail) => selected.has(mail.id));
+  const needle = query.trim().toLowerCase();
+  const found = (list: readonly Mail[]) =>
+    needle
+      ? list.filter((mail) => `${mail.sender} ${mail.subject}`.toLowerCase().includes(needle))
+      : list;
+  // The promos the list shows: all of them, or those the search finds.
+  const shown = found(mails);
+  const chosen = shown.filter((mail) => selected.has(mail.id));
+  const chosenUnread = chosen.filter((mail) => unread.has(mail.id));
   // The one mail the guide asks to delete.
   const target = promos[1]!;
 
@@ -127,6 +162,11 @@ export function DeleteConfirmationGuidePage() {
     setReading(null);
     setFolder("promotions");
     setToast(null);
+    setUnread(UNREAD);
+    setQuery("");
+    setUnsubscribed(new Set());
+    setAskEmpty(false);
+    setMoved(new Map());
   }
 
   function changeRules(next: Partial<Rules>) {
@@ -187,6 +227,56 @@ export function DeleteConfirmationGuidePage() {
   function openFolder(next: Folder) {
     setFolder(next);
     setReading(null);
+    setQuery("");
+  }
+
+  /** Opens a mail to read, which marks it read. */
+  function openMail(id: string) {
+    setReading(id);
+    setUnread((current) => new Set([...current].filter((item) => item !== id)));
+  }
+
+  function markRead() {
+    const ids = new Set(chosenUnread.map((mail) => mail.id));
+    setUnread((current) => new Set([...current].filter((item) => !ids.has(item))));
+    setSelected(new Set());
+    showToast(t.markedRead(ids.size));
+  }
+
+  /** Moves mails out of Promotions, to the inbox or the archive. */
+  function moveTo(ids: readonly string[], to: "inbox" | "archive") {
+    setMoved((current) => {
+      const next = new Map(current);
+      for (const id of ids) {
+        next.delete(id);
+        next.set(id, to);
+      }
+      return next;
+    });
+    setSelected(new Set());
+    setReading(null);
+    showToast(to === "archive" ? t.archived(ids.length) : t.movedToInbox);
+  }
+
+  /** Puts an archived mail back in Promotions. */
+  function moveBack(id: string) {
+    setMoved((current) => new Map([...current].filter(([item]) => item !== id)));
+    showToast(t.movedBack(1));
+  }
+
+  /** Finds every promo from this sender and ticks them, to archive or delete together. */
+  function pickSender(sender: string) {
+    const ids = mails.filter((mail) => mail.sender === sender).map((mail) => mail.id);
+    setReading(null);
+    setFolder("promotions");
+    setQuery(sender);
+    setSelected(new Set(ids));
+    showToast(t.senderPicked(sender, ids.length));
+  }
+
+  function closeEmpty() {
+    setAskEmpty(false);
+    requestAnimationFrame(() => emptyButton.current?.focus());
   }
 
   function reset() {
@@ -205,17 +295,43 @@ export function DeleteConfirmationGuidePage() {
     setStars(next);
   }
 
-  const allTicked = mails.length > 0 && chosen.length === mails.length;
+  const allTicked = shown.length > 0 && chosen.length === shown.length;
   const asked = (confirmIds ?? []).map(byId);
   const starredAsked = asked.filter((mail) => mail.starred).length;
-  const starredList = mails.filter((mail) => mail.starred);
+  const starredList = withStars.filter((mail) => mail.starred && !removed.has(mail.id));
+  const movedTo = (to: "inbox" | "archive") =>
+    [...moved]
+      .filter(([id, place]) => place === to && !removed.has(id))
+      .map(([id]) => byId(id))
+      .reverse();
   const folderMails: Record<Folder, readonly Mail[]> = {
-    inbox,
+    inbox: [...movedTo("inbox"), ...inbox],
     promotions: mails,
     starred: starredList,
+    archive: movedTo("archive"),
     trash: trash.map(byId),
   };
   const open = reading ? byId(reading) : null;
+  /** Mails in a folder that are not read yet, which is what the folder list counts. */
+  const unreadIn = (list: readonly Mail[]) => list.filter((mail) => unread.has(mail.id)).length;
+  const counts: Record<Folder, number> = {
+    inbox: unreadIn(folderMails.inbox),
+    promotions: unreadIn(mails),
+    starred: starredList.length,
+    archive: 0,
+    trash: trash.length,
+  };
+  const listed = folder === "promotions" ? shown : found(folderMails[folder]);
+  const isPromo = (mail: Mail) => !mail.id.startsWith("i") && mail.id !== STARRED;
+  const line = (mail: Mail) => (
+    <MailLine
+      mail={mail}
+      unread={unread.has(mail.id)}
+      unreadLabel={t.unread}
+      date={day.format(mail.date)}
+      onOpen={() => openMail(mail.id)}
+    />
+  );
   const star = (mail: Mail) => (
     <button
       type="button"
@@ -283,28 +399,44 @@ export function DeleteConfirmationGuidePage() {
               className="border-b border-canvas-muted/25 p-2 text-body-sm md:border-r md:border-b-0 md:p-4"
             >
               <ul className="flex gap-0.5 overflow-x-auto md:grid">
-                {(["inbox", "promotions", "starred", "trash"] as const)
-                  .filter((item) => item !== "trash" || !rules.noTrash)
-                  .map((item) => (
-                    <li key={item} className="shrink-0">
-                      <button
-                        type="button"
-                        aria-current={folder === item ? "page" : undefined}
-                        onClick={() => openFolder(item)}
-                        className="flex min-h-9 w-full items-center justify-between gap-3 rounded-control px-2.5 hover:bg-canvas aria-[current]:bg-canvas aria-[current]:font-semibold"
-                      >
-                        {t.folders[item]}
-                        <span className="text-caption font-normal text-canvas-muted tabular-nums">
-                          {folderMails[item].length}
-                        </span>
-                      </button>
-                    </li>
-                  ))}
+                {FOLDERS.filter((item) => item !== "trash" || !rules.noTrash).map((item) => (
+                  <li key={item} className="shrink-0">
+                    <button
+                      type="button"
+                      aria-current={folder === item ? "page" : undefined}
+                      onClick={() => openFolder(item)}
+                      className="flex min-h-9 w-full items-center justify-between gap-3 rounded-control px-2.5 hover:bg-canvas aria-[current]:bg-canvas aria-[current]:font-semibold"
+                    >
+                      {t.folders[item]}
+                      <span className="text-caption font-normal text-canvas-muted tabular-nums">
+                        {counts[item] || ""}
+                      </span>
+                    </button>
+                  </li>
+                ))}
               </ul>
             </nav>
             <div className="min-w-0">
+              <search className="border-b border-canvas-muted/25 px-4 py-2">
+                <input
+                  type="search"
+                  aria-label={t.search}
+                  placeholder={t.searchPlaceholder}
+                  value={query}
+                  onChange={(event) => {
+                    setQuery(event.target.value);
+                    setReading(null);
+                    // A new search starts the choice over, so nothing hidden stays chosen.
+                    setSelected(new Set());
+                  }}
+                  className="h-9 w-full rounded-control bg-canvas px-3 text-body-sm placeholder:text-canvas-muted"
+                />
+                <p role="status" className="sr-only">
+                  {needle && !open ? t.results(listed.length) : ""}
+                </p>
+              </search>
               {open ? (
-                <article aria-labelledby="mail-subject" className="flex h-112 flex-col md:h-122">
+                <article aria-labelledby="mail-subject" className="flex h-99 flex-col md:h-109">
                   <div className="flex min-h-14 items-center gap-1 border-b border-canvas-muted/25 px-2">
                     <button
                       type="button"
@@ -325,6 +457,15 @@ export function DeleteConfirmationGuidePage() {
                       {!open.id.startsWith("i") && !trash.includes(open.id) && (
                         <>
                           <span className="grid size-10 place-items-center">{star(open)}</span>
+                          {!moved.has(open.id) && (
+                            <button
+                              type="button"
+                              onClick={() => moveTo([open.id], "archive")}
+                              className="min-h-9 rounded-control px-3 text-body-sm font-medium hover:bg-canvas"
+                            >
+                              {t.archive}
+                            </button>
+                          )}
                           <button
                             type="button"
                             onClick={() => deleteIds([open.id])}
@@ -348,9 +489,44 @@ export function DeleteConfirmationGuidePage() {
                         {open.sender.slice(0, 1)}
                       </span>
                       <span className="font-medium">{open.sender}</span>
+                      {isPromo(open) && !unsubscribed.has(open.sender) && (
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setUnsubscribed((current) => new Set([...current, open.sender]));
+                          }}
+                          className="text-caption text-canvas-muted underline underline-offset-2 hover:text-canvas-ink"
+                        >
+                          {t.unsubscribe}
+                        </button>
+                      )}
                       <span className="ml-auto text-caption text-canvas-muted">
                         {day.format(open.date)}
                       </span>
+                    </p>
+                    {isPromo(open) && !moved.has(open.id) && !trash.includes(open.id) && (
+                      <p className="mt-2 flex flex-wrap gap-x-4 gap-y-1 pl-10 text-caption">
+                        <button
+                          type="button"
+                          onClick={() => pickSender(open.sender)}
+                          className="min-h-8 text-canvas-muted underline underline-offset-2 hover:text-canvas-ink"
+                        >
+                          {t.fromSender(open.sender)}
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => moveTo([open.id], "inbox")}
+                          className="min-h-8 text-canvas-muted underline underline-offset-2 hover:text-canvas-ink"
+                        >
+                          {t.toInbox}
+                        </button>
+                      </p>
+                    )}
+                    <p
+                      role="status"
+                      className="mt-3 rounded-control bg-canvas px-3 py-2 text-caption text-canvas-muted empty:hidden"
+                    >
+                      {unsubscribed.has(open.sender) ? t.unsubscribed(open.sender) : ""}
                     </p>
                     <p className="mt-5 text-body-sm leading-relaxed">{bodyOf(open.id)}</p>
                   </div>
@@ -366,7 +542,7 @@ export function DeleteConfirmationGuidePage() {
                           if (input) input.indeterminate = chosen.length > 0 && !allTicked;
                         }}
                         onChange={() =>
-                          setSelected(allTicked ? new Set() : new Set(mails.map((mail) => mail.id)))
+                          setSelected(allTicked ? new Set() : new Set(shown.map((mail) => mail.id)))
                         }
                         className="size-4 accent-canvas-ink"
                       />
@@ -374,16 +550,37 @@ export function DeleteConfirmationGuidePage() {
                     </label>
                     <button
                       type="button"
+                      disabled={!chosenUnread.length}
+                      onClick={markRead}
+                      className="ml-auto min-h-9 rounded-control px-3 text-body-sm font-medium hover:bg-canvas disabled:opacity-40 disabled:hover:bg-transparent"
+                    >
+                      {t.markRead}
+                    </button>
+                    <button
+                      type="button"
+                      disabled={!chosen.length}
+                      onClick={() =>
+                        moveTo(
+                          chosen.map((mail) => mail.id),
+                          "archive",
+                        )
+                      }
+                      className="min-h-9 rounded-control px-3 text-body-sm font-medium hover:bg-canvas disabled:opacity-40 disabled:hover:bg-transparent"
+                    >
+                      {t.archive}
+                    </button>
+                    <button
+                      type="button"
                       disabled={!chosen.length}
                       onClick={deleteChosen}
-                      className="ml-auto min-h-9 rounded-control border border-canvas-muted/50 px-3 text-body-sm font-medium hover:bg-canvas disabled:opacity-40 disabled:hover:bg-transparent"
+                      className="min-h-9 rounded-control border border-canvas-muted/50 px-3 text-body-sm font-medium hover:bg-canvas disabled:opacity-40 disabled:hover:bg-transparent"
                     >
                       {t.delete}
                     </button>
                   </div>
                   <h2 className="sr-only">{t.folders.promotions}</h2>
-                  <ul className="h-98 overflow-y-auto md:h-108">
-                    {mails.map((mail) => (
+                  <ul className="h-85 overflow-y-auto md:h-95">
+                    {shown.map((mail) => (
                       <li
                         key={mail.id}
                         className="relative flex min-h-12 items-center gap-3 border-b border-canvas-muted/15 px-4 py-2 hover:bg-canvas has-checked:bg-canvas"
@@ -401,15 +598,13 @@ export function DeleteConfirmationGuidePage() {
                           className="relative z-10 size-4 shrink-0 accent-canvas-ink"
                         />
                         {star(mail)}
-                        <MailLine
-                          mail={mail}
-                          date={day.format(mail.date)}
-                          onOpen={() => setReading(mail.id)}
-                        />
+                        {line(mail)}
                       </li>
                     ))}
-                    {mails.length === 0 && (
-                      <li className="p-8 text-center text-body-sm text-canvas-muted">{t.empty}</li>
+                    {shown.length === 0 && (
+                      <li className="p-8 text-center text-body-sm text-canvas-muted">
+                        {needle ? noResults : t.empty}
+                      </li>
                     )}
                   </ul>
                 </>
@@ -418,21 +613,40 @@ export function DeleteConfirmationGuidePage() {
                   <div className="flex min-h-14 items-center border-b border-canvas-muted/25 px-4">
                     <h2 className="text-body-sm font-semibold">{t.folders[folder]}</h2>
                     {folder === "trash" && (
-                      <span className="ml-auto text-caption text-canvas-muted">{t.trashNote}</span>
+                      <>
+                        <span className="ml-auto text-caption text-canvas-muted max-sm:hidden">
+                          {t.trashNote}
+                        </span>
+                        <button
+                          ref={emptyButton}
+                          type="button"
+                          disabled={trash.length === 0}
+                          onClick={() => setAskEmpty(true)}
+                          className="ml-auto min-h-9 rounded-control px-3 text-body-sm font-medium text-canvas-danger hover:bg-canvas disabled:opacity-40 disabled:hover:bg-transparent sm:ml-3"
+                        >
+                          {t.emptyTrash}
+                        </button>
+                      </>
                     )}
                   </div>
-                  <ul className="h-98 overflow-y-auto md:h-108">
-                    {folderMails[folder].map((mail) => (
+                  <ul className="h-85 overflow-y-auto md:h-95">
+                    {listed.map((mail) => (
                       <li
                         key={mail.id}
                         className="relative flex min-h-12 items-center gap-3 border-b border-canvas-muted/15 px-4 py-2 hover:bg-canvas"
                       >
                         {folder === "starred" && star(mail)}
-                        <MailLine
-                          mail={mail}
-                          date={day.format(mail.date)}
-                          onOpen={() => setReading(mail.id)}
-                        />
+                        {line(mail)}
+                        {folder === "archive" && (
+                          <button
+                            type="button"
+                            aria-label={t.toPromotionsMail(mail.sender)}
+                            onClick={() => moveBack(mail.id)}
+                            className="relative z-10 min-h-9 shrink-0 rounded-control border border-canvas-muted/50 px-3 text-caption font-medium hover:bg-canvas-raised"
+                          >
+                            {t.toPromotions}
+                          </button>
+                        )}
                         {folder === "trash" && (
                           <button
                             type="button"
@@ -445,9 +659,13 @@ export function DeleteConfirmationGuidePage() {
                         )}
                       </li>
                     ))}
-                    {folderMails[folder].length === 0 && (
+                    {listed.length === 0 && (
                       <li className="p-8 text-center text-body-sm text-canvas-muted">
-                        {t.emptyFolder[folder === "trash" ? "trash" : "starred"]}
+                        {needle && folderMails[folder].length > 0
+                          ? noResults
+                          : folder === "inbox"
+                            ? t.empty
+                            : t.emptyFolder[folder]}
                       </li>
                     )}
                   </ul>
@@ -466,21 +684,11 @@ export function DeleteConfirmationGuidePage() {
               </div>
             )}
             {confirmIds && (
-              <div className="absolute inset-0 z-30 grid place-items-center bg-canvas-ink/30 p-4">
-                <div
-                  role="alertdialog"
-                  aria-modal="true"
-                  aria-labelledby="delete-confirm-title"
-                  aria-describedby="delete-confirm-body"
-                  onKeyDown={(event) => {
-                    if (event.key === "Escape") setConfirmIds(null);
-                  }}
-                  className="w-full max-w-sm rounded-surface bg-canvas-raised p-5 shadow-overlay"
-                >
-                  <h3 id="delete-confirm-title" className="text-body font-semibold">
-                    {t.confirm.title(asked.length)}
-                  </h3>
-                  <div id="delete-confirm-body" className="mt-2 grid gap-1 text-body-sm">
+              <ConfirmDialog
+                id="delete-confirm"
+                title={t.confirm.title(asked.length)}
+                body={
+                  <>
                     {starredAsked > 0 && (
                       <p className="font-semibold text-canvas-danger">
                         {t.confirm.starred(starredAsked)}
@@ -489,31 +697,33 @@ export function DeleteConfirmationGuidePage() {
                     <p className="text-canvas-muted">
                       {rules.noTrash ? t.confirm.gone : t.confirm.trash}
                     </p>
-                  </div>
-                  <div className="mt-5 flex justify-end gap-2">
-                    <button
-                      type="button"
-                      // The safe choice gets the focus, so Enter does not delete.
-                      autoFocus
-                      onClick={() => setConfirmIds(null)}
-                      className="min-h-10 rounded-control px-4 text-body-sm font-medium hover:bg-canvas"
-                    >
-                      {t.confirm.cancel}
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => {
-                        remove([...confirmIds], true);
-                        setConfirmIds(null);
-                        setReading(null);
-                      }}
-                      className="min-h-10 rounded-control bg-canvas-danger px-4 text-body-sm font-medium text-canvas-raised hover:bg-canvas-danger/85"
-                    >
-                      {t.confirm.delete}
-                    </button>
-                  </div>
-                </div>
-              </div>
+                  </>
+                }
+                cancel={t.confirm.cancel}
+                confirm={t.confirm.delete}
+                onCancel={() => setConfirmIds(null)}
+                onConfirm={() => {
+                  remove([...confirmIds], true);
+                  setConfirmIds(null);
+                  setReading(null);
+                }}
+              />
+            )}
+            {askEmpty && (
+              <ConfirmDialog
+                id="empty-confirm"
+                title={t.emptyConfirm.title}
+                body={<p className="text-canvas-muted">{t.emptyConfirm.body(trash.length)}</p>}
+                cancel={t.confirm.cancel}
+                confirm={t.emptyConfirm.confirm}
+                onCancel={closeEmpty}
+                onConfirm={() => {
+                  setTrash([]);
+                  setReading(null);
+                  showToast(t.emptied(trash.length));
+                  closeEmpty();
+                }}
+              />
             )}
             <DemoToast toast={toast} />
           </div>
@@ -530,25 +740,91 @@ export function DeleteConfirmationGuidePage() {
   );
 }
 
-/** Who sent a mail and what about; pressing it opens the mail. */
+/** Asks before a delete that cannot be taken back; the safe choice holds the focus. */
+function ConfirmDialog({
+  id,
+  title,
+  body,
+  cancel,
+  confirm,
+  onCancel,
+  onConfirm,
+}: {
+  readonly id: string;
+  readonly title: string;
+  readonly body: ReactNode;
+  readonly cancel: string;
+  readonly confirm: string;
+  readonly onCancel: () => void;
+  readonly onConfirm: () => void;
+}) {
+  return (
+    <div className="absolute inset-0 z-30 grid place-items-center bg-canvas-ink/30 p-4">
+      <div
+        role="alertdialog"
+        aria-modal="true"
+        aria-labelledby={`${id}-title`}
+        aria-describedby={`${id}-body`}
+        onKeyDown={(event) => {
+          if (event.key === "Escape") onCancel();
+        }}
+        className="w-full max-w-sm rounded-surface bg-canvas-raised p-5 shadow-overlay"
+      >
+        <h3 id={`${id}-title`} className="text-body font-semibold">
+          {title}
+        </h3>
+        <div id={`${id}-body`} className="mt-2 grid gap-1 text-body-sm">
+          {body}
+        </div>
+        <div className="mt-5 flex justify-end gap-2">
+          <button
+            type="button"
+            // The safe choice gets the focus, so Enter does not delete.
+            autoFocus
+            onClick={onCancel}
+            className="min-h-10 rounded-control px-4 text-body-sm font-medium hover:bg-canvas"
+          >
+            {cancel}
+          </button>
+          <button
+            type="button"
+            onClick={onConfirm}
+            className="min-h-10 rounded-control bg-canvas-danger px-4 text-body-sm font-medium text-canvas-raised hover:bg-canvas-danger/85"
+          >
+            {confirm}
+          </button>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+/** Who sent a mail and what about, in bold until it is read; pressing it opens the mail. */
 function MailLine({
   mail,
+  unread,
+  unreadLabel,
   date,
   onOpen,
 }: {
   readonly mail: Mail;
+  readonly unread: boolean;
+  readonly unreadLabel: string;
   readonly date: string;
   readonly onOpen: () => void;
 }) {
   return (
     <>
+      {unread && <span className="sr-only">{unreadLabel}</span>}
       <button
         type="button"
         onClick={onOpen}
         className="grid min-w-0 flex-1 gap-x-3 text-left text-body-sm after:absolute after:inset-0 md:grid-cols-[8rem_1fr]"
       >
-        <span className={`truncate ${mail.starred ? "font-semibold" : ""}`}>{mail.sender}</span>{" "}
-        <span className="truncate text-canvas-muted">{mail.subject}</span>
+        <span className={`truncate ${unread ? "font-semibold" : ""}`}>{mail.sender}</span>{" "}
+        <span className={`truncate ${unread ? "font-medium" : "text-canvas-muted"}`}>
+          {mail.subject}
+        </span>
       </button>
       <span className="shrink-0 text-caption text-canvas-muted tabular-nums">{date}</span>
     </>

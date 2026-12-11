@@ -1,4 +1,4 @@
-import { render, screen, within } from "@testing-library/react";
+import { render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { createMemoryRouter, RouterProvider } from "react-router";
 import { describe, expect, it } from "vitest";
@@ -119,6 +119,107 @@ describe("delete confirmation guide", () => {
       mailbox().getByRole("button", { name: "성수 슈즈 주문하신 상품이 출발했어요" }),
     );
     expect(mailbox().getByText(/내일 도착할 예정이에요/)).toBeVisible();
+  });
+
+  it("finds mail by sender or subject and acts only on what it finds", async () => {
+    const user = await renderGuide();
+    const search = mailbox().getByRole("searchbox", { name: "메일 검색" });
+    await user.type(search, "북촌");
+    expect(screen.getByText("검색 결과 5통")).toBeInTheDocument();
+    await user.click(mailbox().getByRole("checkbox", { name: "전체 선택" }));
+    expect(mailbox().getByText("5통 선택")).toBeVisible();
+    await user.clear(search);
+    await user.type(search, "없는 메일");
+    expect(mailbox().getByText("‘없는 메일’에 맞는 메일이 없어요.")).toBeVisible();
+    await user.click(mailbox().getByRole("button", { name: "검색어 지우기" }));
+    expect(search).toHaveValue("");
+    expect(mailbox().getByRole("checkbox", { name: "전체 선택" })).not.toBeChecked();
+  });
+
+  it("counts unread mail and marks it read when opened or chosen", async () => {
+    const user = await renderGuide();
+    const promos = () => mailbox().getByRole("button", { name: /^프로모션/ });
+    expect(promos()).toHaveTextContent("프로모션6");
+    await user.click(mailbox().getAllByRole("button", { name: "북촌 서점 새로 들어온 상품" })[0]!);
+    expect(promos()).toHaveTextContent("프로모션5");
+    await user.click(mailbox().getByRole("button", { name: "목록으로" }));
+    await user.click(mailbox().getByRole("checkbox", { name: "전체 선택" }));
+    await user.click(mailbox().getByRole("button", { name: "읽음 표시" }));
+    expect(screen.getByText("5통을 읽음으로 표시했어요.")).toBeVisible();
+    expect(promos()).toHaveTextContent(/^프로모션$/);
+    expect(mailbox().getByRole("button", { name: "읽음 표시" })).toBeDisabled();
+  });
+
+  it("stops a sender's promos from an open mail", async () => {
+    const user = await renderGuide();
+    await user.click(mailbox().getAllByRole("button", { name: "북촌 서점 새로 들어온 상품" })[0]!);
+    await user.click(mailbox().getByRole("button", { name: "수신 거부" }));
+    expect(mailbox().getAllByText("북촌 서점의 광고 메일을 더 이상 받지 않아요.")[0]).toBeVisible();
+    expect(mailbox().queryByRole("button", { name: "수신 거부" })).not.toBeInTheDocument();
+  });
+
+  it("archives chosen mail and moves it back to Promotions", async () => {
+    const user = await renderGuide();
+    const before = mailbox().getAllByRole("listitem").length;
+    await user.click(target());
+    await user.click(mailbox().getByRole("button", { name: "보관" }));
+    expect(screen.getByText("1통을 보관함으로 옮겼어요.")).toBeVisible();
+    expect(mailbox().getAllByRole("listitem")).toHaveLength(before - 1);
+    await user.click(mailbox().getByRole("button", { name: /^보관함/ }));
+    await user.click(mailbox().getByRole("button", { name: "북촌 서점 메일 프로모션으로 옮기기" }));
+    expect(screen.getByText("1통을 프로모션으로 옮겼어요.")).toBeVisible();
+    expect(mailbox().getByText("보관한 메일이 없어요.")).toBeVisible();
+    await user.click(mailbox().getByRole("button", { name: /^프로모션/ }));
+    expect(mailbox().getAllByRole("listitem")).toHaveLength(before);
+  });
+
+  it("moves an open promo to the inbox", async () => {
+    const user = await renderGuide();
+    await user.click(mailbox().getAllByRole("button", { name: "북촌 서점 새로 들어온 상품" })[0]!);
+    await user.click(mailbox().getByRole("button", { name: "받은편지함으로 옮기기" }));
+    expect(screen.getByText("받은편지함으로 옮겼어요.")).toBeVisible();
+    expect(
+      mailbox().getAllByRole("checkbox", { name: /^북촌 서점 새로 들어온 상품/ }),
+    ).toHaveLength(1);
+    await user.click(mailbox().getByRole("button", { name: /^받은편지함/ }));
+    expect(mailbox().getByRole("button", { name: "북촌 서점 새로 들어온 상품" })).toBeVisible();
+  });
+
+  it("ticks every promo from a sender to clear them together", async () => {
+    const user = await renderGuide();
+    await user.click(mailbox().getAllByRole("button", { name: "북촌 서점 새로 들어온 상품" })[0]!);
+    await user.click(mailbox().getByRole("button", { name: "북촌 서점 메일 모두 선택" }));
+    expect(
+      screen.getByText("북촌 서점 메일 5통을 골랐어요. 한꺼번에 보관하거나 지울 수 있어요."),
+    ).toBeVisible();
+    expect(mailbox().getByRole("searchbox", { name: "메일 검색" })).toHaveValue("북촌 서점");
+    expect(mailbox().getByText("5통 선택")).toBeVisible();
+    await user.click(mailbox().getByRole("button", { name: "보관" }));
+    expect(screen.getByText("5통을 보관함으로 옮겼어요.")).toBeVisible();
+    expect(mailbox().getByText("‘북촌 서점’에 맞는 메일이 없어요.")).toBeVisible();
+  });
+
+  it("asks before emptying the trash and gives the focus back when kept", async () => {
+    const user = await renderGuide();
+    await user.click(method("바로 삭제"));
+    await user.click(target());
+    await user.click(mailbox().getByRole("button", { name: "삭제" }));
+    await user.click(mailbox().getByRole("button", { name: /^휴지통/ }));
+    const empty = mailbox().getByRole("button", { name: "휴지통 비우기" });
+    await user.click(empty);
+    const dialog = screen.getByRole("alertdialog", { name: "휴지통을 비울까요?" });
+    expect(dialog).toHaveAccessibleDescription("메일 1통을 영구 삭제해요. 되살릴 수 없어요.");
+    expect(within(dialog).getByRole("button", { name: "취소" })).toHaveFocus();
+    await user.keyboard("{Escape}");
+    expect(screen.queryByRole("alertdialog")).not.toBeInTheDocument();
+    await waitFor(() => expect(empty).toHaveFocus());
+    await user.click(empty);
+    await user.click(
+      within(screen.getByRole("alertdialog")).getByRole("button", { name: "비우기" }),
+    );
+    expect(screen.getByText("1통을 영구 삭제했어요.")).toBeVisible();
+    expect(mailbox().getByText("휴지통이 비어 있어요.")).toBeVisible();
+    expect(mailbox().getByRole("button", { name: "휴지통 비우기" })).toBeDisabled();
   });
 
   it("opens in English", async () => {
