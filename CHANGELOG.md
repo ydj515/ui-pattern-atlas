@@ -29,7 +29,10 @@ version's section below ([`release.yml`](.github/workflows/release.yml)).
     the password, locks after five wrong ones, and sends a password reset link.
   - Signing in to a coworking app: code boxes, one field with autofill from the text, or a mail
     link, on the phone the text comes to, a laptop with mail open or a shared meeting room PC, with
-    a screen reader.
+    a screen reader. The code counts down and expires, a wrong code shows the tries left and locks
+    after five, a new code can be sent after a wait (older codes stop working), and signing in on
+    a shared PC warns before keeping the session; the signed-in screen can log out. A day allows
+    five codes, and the resend link counts down what is left.
   - Booking a hotel room: a calendar, date chips or typed dates for this weekend or three months
     out, with weekend and holiday-eve prices far above weeknights, sold-out nights and a two-night
     weekend minimum. Every night has its own price, shown under its date in the calendar with the

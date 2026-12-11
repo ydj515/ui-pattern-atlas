@@ -21,6 +21,30 @@ const DEVICES: readonly Device[] = ["phone", "laptop", "shared"];
 
 export const CODE = "482913";
 const LENGTH = CODE.length;
+// Each "send again" sends the next code; only the newest one signs in. A day allows as many
+// sends as there are codes, the first included.
+const CODES: readonly string[] = [CODE, "730516", "159284", "604371", "281947"];
+/** Seconds a code works for, tries before it stops working, and the wait between sends. */
+const VALID_FOR = 180;
+const MAX_TRIES = 5;
+const RESEND_WAIT = 30;
+
+type Problem = "wrong" | "old" | "expired" | "locked" | "resent";
+
+/** A countdown in seconds that runs while it is above zero. */
+function useCountdown(start = 0) {
+  const [left, setLeft] = useState(start);
+  const running = left > 0;
+  useEffect(() => {
+    if (!running) return;
+    const timer = setInterval(() => setLeft((current) => Math.max(0, current - 1)), 1000);
+    return () => clearInterval(timer);
+  }, [running]);
+  return [left, setLeft] as const;
+}
+
+const clock = (seconds: number) =>
+  `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, "0")}`;
 
 // Catalog entries for what the demo uses: the code boxes, the code sent by text, the sign-in
 // link by mail, and the notice when the link opens elsewhere.
@@ -32,7 +56,23 @@ export function SignInCodeGuidePage() {
   const [reader, setReader] = useState(false);
   const [method, setMethod] = useState<Method>("boxes");
   const [code, setCode] = useState("");
-  const [wrong, setWrong] = useState(false);
+  // How many codes have gone out, what is wrong with the last try, and how many tries missed.
+  const [sends, setSends] = useState(1);
+  const [problem, setProblem] = useState<Problem | null>(null);
+  const [misses, setMisses] = useState(0);
+  // The first code goes out as the screen opens.
+  const [validLeft, setValidLeft] = useCountdown(VALID_FOR);
+  const [waitLeft, setWaitLeft] = useCountdown();
+  const [keep, setKeep] = useState(false);
+  const screenHeading = useRef<HTMLHeadingElement>(null);
+  const thread = useRef<HTMLDivElement>(null);
+  // A new text shows at the bottom of the thread, as a messages app scrolls to it.
+  useEffect(() => {
+    if (thread.current) thread.current.scrollTop = thread.current.scrollHeight;
+  }, [sends]);
+  const current = CODES[sends - 1]!;
+  const wrong = problem !== null && problem !== "resent";
+  const locked = problem === "locked";
   const [signedIn, setSignedIn] = useState(false);
   const [spoken, setSpoken] = useState<readonly string[]>([]);
   const [toast, setToast] = useState<{ readonly id: number; readonly text: string } | null>(null);
@@ -51,18 +91,50 @@ export function SignInCodeGuidePage() {
     if (reader) setSpoken((current) => [...current, line].slice(-4));
   }
 
+  function fail(next: Problem, line: string) {
+    setProblem(next);
+    speak(line);
+  }
+
   function enter(next: string) {
+    if (locked) return;
     const clean = next.replace(/\D/g, "").slice(0, LENGTH);
     setCode(clean);
-    setWrong(false);
+    setProblem(null);
     if (clean.length < LENGTH) return;
-    if (clean === CODE) {
+    if (validLeft === 0) return fail("expired", t.expired);
+    if (clean === current) {
       setSignedIn(true);
       speak(t.signedIn);
-    } else {
-      setWrong(true);
-      speak(t.wrong);
+      return;
     }
+    if (CODES.slice(0, sends - 1).includes(clean)) return fail("old", t.oldCode);
+    const missed = misses + 1;
+    setMisses(missed);
+    if (missed >= MAX_TRIES) fail("locked", t.locked(MAX_TRIES));
+    else fail("wrong", t.wrong);
+  }
+
+  /** Sends the next code: the clock and the tries start over, and the old code stops working. */
+  function resend() {
+    setSends((count) => Math.min(count + 1, CODES.length));
+    setCode("");
+    setMisses(0);
+    setProblem("resent");
+    setValidLeft(VALID_FOR);
+    setWaitLeft(RESEND_WAIT);
+    speak(t.resent);
+  }
+
+  function resendMail() {
+    setWaitLeft(RESEND_WAIT);
+    showToast(t.mailResent);
+  }
+
+  function logOut() {
+    restart();
+    showToast(t.loggedOut);
+    requestAnimationFrame(() => screenHeading.current?.focus());
   }
 
   function openLink() {
@@ -76,7 +148,12 @@ export function SignInCodeGuidePage() {
 
   function restart() {
     setCode("");
-    setWrong(false);
+    setProblem(null);
+    setMisses(0);
+    setSends(1);
+    setValidLeft(VALID_FOR);
+    setWaitLeft(0);
+    setKeep(false);
     setSignedIn(false);
     setSpoken([]);
   }
@@ -104,6 +181,29 @@ export function SignInCodeGuidePage() {
   const autofill = method === "single" && device === "phone" && !signedIn;
   const place = inbox === device ? t.here[device] : t.myPhone;
   const app = t.apps[method === "link" ? "mail" : "messages"];
+  // Staying signed in, which a shared PC should not.
+  const keepBox = (
+    <div className="mt-3">
+      <label className="flex min-h-10 items-center gap-2 text-body-sm">
+        <input
+          type="checkbox"
+          checked={keep}
+          aria-describedby={device === "shared" ? "keep-note" : undefined}
+          onChange={(event) => setKeep(event.target.checked)}
+          className="size-4 accent-canvas-office"
+        />
+        {t.keep}
+      </label>
+      {device === "shared" && (
+        <p
+          id="keep-note"
+          className={`text-caption ${keep ? "font-medium text-canvas-warning" : "text-canvas-muted"}`}
+        >
+          {t.keepShared}
+        </p>
+      )}
+    </div>
+  );
 
   return (
     <SituationGuide entry={t.entry} title={t.title} steps={t.steps}>
@@ -152,7 +252,7 @@ export function SignInCodeGuidePage() {
                 <span className="font-medium text-canvas-ink">{app}</span>
                 <span>{place}</span>
               </header>
-              <div className="flex-1 p-3">
+              <div ref={thread} className="flex-1 overflow-y-auto p-3 max-md:max-h-44">
                 {method === "link" ? (
                   <article className="rounded-control border border-canvas-muted/20 p-3">
                     <p className="text-caption text-canvas-muted">{t.office}</p>
@@ -168,10 +268,17 @@ export function SignInCodeGuidePage() {
                     </button>
                   </article>
                 ) : (
-                  <article className="mr-6 rounded-control rounded-tl-none bg-canvas px-3 py-2">
-                    <p className="text-caption text-canvas-muted">{t.office}</p>
-                    <p className="mt-0.5 text-body-sm">{t.sms(CODE)}</p>
-                  </article>
+                  <ol className="grid gap-2">
+                    {CODES.slice(0, sends).map((sent) => (
+                      <li
+                        key={sent}
+                        className="mr-6 rounded-control rounded-tl-none bg-canvas px-3 py-2"
+                      >
+                        <p className="text-caption text-canvas-muted">{t.office}</p>
+                        <p className="mt-0.5 text-body-sm">{t.sms(sent)}</p>
+                      </li>
+                    ))}
+                  </ol>
                 )}
               </div>
             </section>
@@ -213,20 +320,49 @@ export function SignInCodeGuidePage() {
                     <p className="mt-4 rounded-control bg-canvas px-3 py-2 text-body-sm">
                       {t.booking}
                     </p>
+                    <p className="mt-3 text-caption text-canvas-muted">
+                      {keep ? t.kept : t.notKept}
+                    </p>
+                    <button
+                      type="button"
+                      onClick={logOut}
+                      className="mt-2 min-h-10 rounded-control border border-canvas-muted/40 px-3 text-body-sm hover:bg-canvas"
+                    >
+                      {t.logout}
+                    </button>
                   </div>
                 ) : method === "link" ? (
                   <div className="mt-6">
-                    <h2 id="code-screen" className="text-title font-semibold">
+                    <h2
+                      id="code-screen"
+                      ref={screenHeading}
+                      tabIndex={-1}
+                      className="text-title font-semibold outline-none"
+                    >
                       {t.linkTitle}
                     </h2>
                     <p className="mt-2 text-body-sm text-canvas-muted">{t.linkBody}</p>
                     {device === "shared" && (
                       <p className="mt-4 text-body-sm text-canvas-warning">{t.noMail}</p>
                     )}
+                    <button
+                      type="button"
+                      disabled={waitLeft > 0}
+                      onClick={resendMail}
+                      className="mt-4 min-h-10 text-caption font-medium underline underline-offset-2 disabled:text-canvas-muted disabled:no-underline"
+                    >
+                      {waitLeft > 0 ? t.resendIn(waitLeft) : t.resendMail}
+                    </button>
+                    {keepBox}
                   </div>
                 ) : (
                   <div className="mt-6">
-                    <h2 id="code-screen" className="text-title font-semibold">
+                    <h2
+                      id="code-screen"
+                      ref={screenHeading}
+                      tabIndex={-1}
+                      className="text-title font-semibold outline-none"
+                    >
                       {t.codeTitle}
                     </h2>
                     <p className="mt-2 text-body-sm text-canvas-muted">{t.sent}</p>
@@ -235,6 +371,7 @@ export function SignInCodeGuidePage() {
                         <CodeBoxes
                           value={code}
                           invalid={wrong}
+                          disabled={locked}
                           onChange={enter}
                           onFocusBox={(index) => speak(t.speakBox(index + 1, LENGTH))}
                         />
@@ -243,6 +380,7 @@ export function SignInCodeGuidePage() {
                           aria-label={t.codeLabel}
                           aria-describedby="code-error"
                           aria-invalid={wrong || undefined}
+                          disabled={locked}
                           value={code}
                           inputMode="numeric"
                           autoComplete="one-time-code"
@@ -250,14 +388,50 @@ export function SignInCodeGuidePage() {
                           placeholder={t.codeHint}
                           onChange={(event) => enter(event.target.value)}
                           onFocus={() => speak(t.speakSingle(LENGTH))}
-                          className="min-h-12 w-full rounded-control border border-canvas-muted/40 px-3 text-title font-semibold tracking-widest tabular-nums placeholder:text-body-sm placeholder:font-normal placeholder:tracking-normal placeholder:text-canvas-muted/80 focus:border-canvas-office focus:outline-none aria-invalid:border-canvas-danger"
+                          className="min-h-12 w-full rounded-control border border-canvas-muted/40 px-3 disabled:bg-canvas text-title font-semibold tracking-widest tabular-nums placeholder:text-body-sm placeholder:font-normal placeholder:tracking-normal placeholder:text-canvas-muted/80 focus:border-canvas-office focus:outline-none aria-invalid:border-canvas-danger"
                         />
                       )}
                       <p id="code-error" aria-live="polite" className="mt-2 min-h-5 text-caption">
-                        {wrong && <span className="text-canvas-danger">{t.wrong}</span>}
+                        {problem === "resent" ? (
+                          <span className="text-canvas-success">{t.resent}</span>
+                        ) : problem === "wrong" ? (
+                          <>
+                            <span className="text-canvas-danger">{t.wrong}</span>{" "}
+                            <span className="text-canvas-muted">
+                              {t.triesLeft(MAX_TRIES - misses)}
+                            </span>
+                          </>
+                        ) : (
+                          problem && (
+                            <span className="text-canvas-danger">
+                              {problem === "old"
+                                ? t.oldCode
+                                : problem === "expired"
+                                  ? t.expired
+                                  : t.locked(MAX_TRIES)}
+                            </span>
+                          )
+                        )}
                       </p>
                     </div>
-                    <p className="text-caption text-canvas-muted">{t.expires}</p>
+                    <p className="flex flex-wrap items-center justify-between gap-x-3 text-caption text-canvas-muted">
+                      <span className="tabular-nums">
+                        {validLeft > 0 ? t.timeLeft(clock(validLeft)) : t.timeUp}
+                      </span>
+                      {sends === CODES.length ? (
+                        <span className="min-h-10 content-center">{t.sendLimit(CODES.length)}</span>
+                      ) : (
+                        <button
+                          type="button"
+                          disabled={waitLeft > 0}
+                          onClick={resend}
+                          className="min-h-10 font-medium text-canvas-ink underline underline-offset-2 disabled:text-canvas-muted disabled:no-underline"
+                        >
+                          {waitLeft > 0 ? t.resendIn(waitLeft) : t.resendLeft(CODES.length - sends)}
+                        </button>
+                      )}
+                    </p>
+                    {keepBox}
                   </div>
                 )}
                 {(autofill || reader) && (
@@ -266,10 +440,10 @@ export function SignInCodeGuidePage() {
                       <div className="flex justify-center border-t border-canvas-muted/15 bg-canvas-muted/10 px-3 py-2">
                         <button
                           type="button"
-                          onClick={() => enter(CODE)}
+                          onClick={() => enter(current)}
                           className="min-h-10 rounded-full bg-canvas-raised px-4 text-body-sm shadow-overlay hover:bg-canvas"
                         >
-                          {t.autofill(CODE)}
+                          {t.autofill(current)}
                         </button>
                       </div>
                     )}
@@ -310,11 +484,13 @@ export function SignInCodeGuidePage() {
 function CodeBoxes({
   value,
   invalid,
+  disabled,
   onChange,
   onFocusBox,
 }: {
   readonly value: string;
   readonly invalid: boolean;
+  readonly disabled: boolean;
   readonly onChange: (value: string) => void;
   readonly onFocusBox: (index: number) => void;
 }) {
@@ -366,6 +542,7 @@ function CodeBoxes({
           autoComplete={index === 0 ? "one-time-code" : "off"}
           aria-label={t.boxLabel(index + 1, LENGTH)}
           aria-invalid={invalid || undefined}
+          disabled={disabled}
           onChange={(event) => type(index, event.target.value)}
           onKeyDown={(event) => key(index, event)}
           onPaste={paste}
@@ -373,7 +550,7 @@ function CodeBoxes({
             event.target.select();
             onFocusBox(index);
           }}
-          className="h-12 w-full min-w-0 rounded-control border border-canvas-muted/40 text-center text-title font-semibold tabular-nums focus:border-canvas-office focus:outline-none aria-invalid:border-canvas-danger"
+          className="h-12 w-full min-w-0 rounded-control border border-canvas-muted/40 disabled:bg-canvas text-center text-title font-semibold tabular-nums focus:border-canvas-office focus:outline-none aria-invalid:border-canvas-danger"
         />
       ))}
     </div>

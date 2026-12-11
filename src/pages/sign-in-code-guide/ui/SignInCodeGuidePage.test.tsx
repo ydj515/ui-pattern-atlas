@@ -1,7 +1,7 @@
-import { render, screen, within } from "@testing-library/react";
+import { act, render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { createMemoryRouter, RouterProvider } from "react-router";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 
 import { routes } from "@/app/router/routes";
 import { LocaleProvider } from "@/shared/i18n/locale";
@@ -41,7 +41,93 @@ describe("sign-in code guide", () => {
     await user.click(box(1));
     await user.keyboard("482914");
     expect(screen.getByText("인증번호가 맞지 않아요. 다시 확인해 주세요.")).toBeVisible();
+    expect(screen.getByText("남은 기회 4번")).toBeVisible();
     expect(box(6)).toBeInvalid();
+  });
+
+  it("stops taking a code after five misses until a new one is sent", async () => {
+    vi.useFakeTimers({ shouldAdvanceTime: true });
+    try {
+      const user = await renderGuide();
+      for (let miss = 0; miss < 5; miss += 1) {
+        await user.click(box(1));
+        await user.keyboard("000000");
+      }
+      expect(screen.getByText(/5번 틀려서 이 인증번호는 더 쓸 수 없어요/)).toBeVisible();
+      expect(box(1)).toBeDisabled();
+
+      await user.click(screen.getByRole("button", { name: "인증번호 다시 받기 (4번 남음)" }));
+      expect(screen.getByText("새 인증번호를 보냈어요.")).toBeVisible();
+      expect(screen.getByText(/인증번호 730516/)).toBeVisible();
+      expect(screen.getByRole("button", { name: "30초 뒤에 다시 받을 수 있어요" })).toBeDisabled();
+      // The first code no longer signs in once a newer one has gone out.
+      await user.click(box(1));
+      await user.keyboard("482913");
+      expect(screen.getByText(/이전 인증번호예요/)).toBeVisible();
+      await user.click(box(1));
+      await user.keyboard("730516");
+      expect(signedIn()).toHaveTextContent("로그인했어요");
+      expect(signedIn()).toHaveTextContent("브라우저를 닫으면 로그아웃돼요.");
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it("stops sending codes after five a day", async () => {
+    vi.useFakeTimers({ shouldAdvanceTime: true });
+    try {
+      const user = await renderGuide();
+      for (let left = 4; left > 0; left -= 1) {
+        await user.click(
+          screen.getByRole("button", { name: `인증번호 다시 받기 (${left}번 남음)` }),
+        );
+        await act(() => vi.advanceTimersByTimeAsync(30_000));
+      }
+      expect(
+        screen.getByText("인증번호는 하루 5번까지 받을 수 있어요. 내일 다시 시도해 주세요."),
+      ).toBeVisible();
+      expect(screen.queryByRole("button", { name: /인증번호 다시 받기/ })).not.toBeInTheDocument();
+      await user.click(box(1));
+      await user.keyboard("281947");
+      expect(signedIn()).toHaveTextContent("로그인했어요");
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it("lets a code run out after three minutes", async () => {
+    vi.useFakeTimers({ shouldAdvanceTime: true });
+    try {
+      const user = await renderGuide();
+      expect(screen.getByText("남은 시간 3:00")).toBeVisible();
+      await act(() => vi.advanceTimersByTimeAsync(61_000));
+      expect(screen.getByText("남은 시간 1:59")).toBeVisible();
+      await act(() => vi.advanceTimersByTimeAsync(120_000));
+      expect(screen.getByText("유효 시간이 지났어요")).toBeVisible();
+      await user.click(box(1));
+      await user.keyboard("482913");
+      expect(screen.getByText("인증번호 유효 시간이 지났어요. 새로 받아 주세요.")).toBeVisible();
+      expect(screen.queryByRole("status")).not.toBeInTheDocument();
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it("warns against staying signed in on a shared PC and signs out", async () => {
+    const user = await renderGuide();
+    await user.click(screen.getByRole("button", { name: "회의실 PC" }));
+    const keep = screen.getByRole("checkbox", { name: "로그인 상태 유지" });
+    expect(keep).toHaveAccessibleDescription("여러 사람이 쓰는 PC에서는 켜지 마세요.");
+    await user.click(keep);
+    await user.click(box(1));
+    await user.keyboard("482913");
+    expect(signedIn()).toHaveTextContent("30일 동안 로그인 상태가 유지돼요.");
+    await user.click(screen.getByRole("button", { name: "로그아웃" }));
+    expect(screen.getByText("로그아웃했어요.")).toBeVisible();
+    await waitFor(() =>
+      expect(screen.getByRole("heading", { name: "인증번호를 입력해 주세요" })).toHaveFocus(),
+    );
+    expect(screen.getByRole("checkbox", { name: "로그인 상태 유지" })).not.toBeChecked();
   });
 
   it("offers the code from the text above the keyboard in one field", async () => {
@@ -76,6 +162,8 @@ describe("sign-in code guide", () => {
     expect(signedIn()).toHaveTextContent("로그인했어요");
 
     await user.click(screen.getByRole("button", { name: "회의실 PC" }));
+    await user.click(screen.getByRole("button", { name: "메일 다시 보내기" }));
+    expect(screen.getByText("로그인 링크를 다시 보냈어요.")).toBeVisible();
     expect(choice().getByText("칸 나눈 입력", { selector: "p" })).toBeVisible();
     expect(screen.getByRole("region", { name: "내 휴대폰 · 메일" })).toBeVisible();
     await user.click(screen.getByRole("button", { name: "로그인하기" }));
