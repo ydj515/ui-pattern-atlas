@@ -1,12 +1,18 @@
 import { describe, expect, it } from "vitest";
 
-import { filterListings, NO_FILTERS, sortListings } from "@/pages/room-search-guide/model/listings";
+import {
+  filterListings,
+  type Listing,
+  monthlyCost,
+  NO_FILTERS,
+  sortListings,
+} from "@/pages/room-search-guide/model/listings";
 
 const steps = [
   NO_FILTERS,
   { ...NO_FILTERS, rent: 50 },
   { ...NO_FILTERS, rent: 50, walk: 10 },
-  { rent: 50, walk: 10, features: ["pet"] as const },
+  { ...NO_FILTERS, rent: 50, walk: 10, features: ["pet"] as const },
 ];
 
 describe("room listings", () => {
@@ -21,25 +27,36 @@ describe("room listings", () => {
 
 describe("sortListings", () => {
   const listings = filterListings("many", NO_FILTERS);
+  /** Whether every pair next to each other is in order by these keys, compared in turn. */
+  const inOrder = (sorted: readonly Listing[], ...keys: ((listing: Listing) => number)[]) =>
+    sorted.slice(1).every((next, index) => {
+      const listing = sorted[index]!;
+      for (const key of keys) {
+        if (key(listing) !== key(next)) return key(listing) < key(next);
+      }
+      return true;
+    });
 
   it("keeps the recommended order", () => {
     expect(sortListings(listings, "recommended")).toBe(listings);
   });
 
-  it("puts the lowest rent first", () => {
-    const rents = sortListings(listings, "rent").map((listing) => listing.rent);
-    expect(rents).toEqual(rents.toSorted((a, b) => a - b));
-    expect(sortListings(listings, "rent")).toHaveLength(listings.length);
+  it("puts the lowest rent and maintenance together first, then the lowest deposit", () => {
+    const sorted = sortListings(listings, "cost");
+    expect(sorted).toHaveLength(listings.length);
+    expect(inOrder(sorted, monthlyCost, (listing) => listing.deposit)).toBe(true);
+    expect(inOrder(listings, monthlyCost)).toBe(false);
   });
 
-  it("puts the closest to the station first, then the lowest rent", () => {
-    const sorted = sortListings(listings, "walk");
-    for (const [index, listing] of sorted.entries()) {
-      const next = sorted[index + 1];
-      if (!next) break;
-      expect(
-        listing.walk < next.walk || (listing.walk === next.walk && listing.rent <= next.rent),
-      ).toBe(true);
-    }
+  it("puts the closest to the station first, then the lowest monthly cost", () => {
+    expect(inOrder(sortListings(listings, "walk"), (listing) => listing.walk, monthlyCost)).toBe(
+      true,
+    );
+  });
+
+  it("puts the largest first, then the lowest monthly cost", () => {
+    expect(inOrder(sortListings(listings, "area"), (listing) => -listing.area, monthlyCost)).toBe(
+      true,
+    );
   });
 });

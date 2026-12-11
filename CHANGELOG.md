@@ -47,9 +47,10 @@ version's section below ([`release.yml`](.github/workflows/release.yml)).
     back after an update.
   - Finding a studio to rent: filters that apply on every tap, on an Apply button or with the
     matching count on the button, with slow results and a neighborhood with few listings. Each
-    listing opens with its price breakdown, room details and an inquiry button, and can be saved. A map view groups listings that sit
+    listing opens with its price breakdown, room details, photos to step through and an inquiry
+    form (questions, a visit day and a phone number), and can be saved. A map view groups listings that sit
     close together into one marker with their count, drags and zooms, and splits the groups as it
-    zooms in. Pressing a group zooms in on its rooms, which slide out to their own spots. The map counts the rooms in view and marks saved rooms with a heart, the list and the map can both show only the saved rooms, and the list sorts by rent or by the walk to the station; the guide suggests the list or the map for what renters look at first.
+    zooms in. Pressing a group zooms in on its rooms, which slide out to their own spots. The map counts the rooms in view and marks saved rooms with a heart, the list and the map can both show only the saved rooms, and the list sorts by monthly cost (rent and maintenance, shown on each room), the walk to the station or size. Taking a room off the saved list moves the focus to the next one, and Escape closes the map sheet; filters for layout, deposit, rent with or without the maintenance fee, size and move-in date, the conditions applied as chips that take them off, an alert for the current conditions, and an empty result that says which condition to drop; the guide suggests the list or the map for what renters look at first.
   - Reordering a playlist: a drag handle, up and down buttons or a row menu, in a short or long
     list, with a keyboard.
   - Clearing out promo mail: deleting at once, undo or a dialog, with no trash or a starred mail

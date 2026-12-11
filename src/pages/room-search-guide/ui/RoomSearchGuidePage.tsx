@@ -12,19 +12,26 @@ import {
 } from "@/widgets/situation-guide/ui/SituationGuide";
 
 import {
+  DEPOSIT_CAPS,
   FEATURES,
+  KINDS,
   LISTINGS,
   NO_FILTERS,
   RENTS,
+  SIZES,
+  SORTS,
   WALKS,
+  filterCount,
   filterListings,
+  filtersKey,
+  monthlyCost,
+  sameFilters,
+  sortListings,
   type Area,
   type Feature,
   type Filters,
   type Kind,
   type Listing,
-  SORTS,
-  sortListings,
   type Sort,
 } from "@/pages/room-search-guide/model/listings";
 
@@ -157,12 +164,6 @@ function clusterListings(
   });
 }
 
-const sameFilters = (a: Filters, b: Filters) =>
-  a.rent === b.rent &&
-  a.walk === b.walk &&
-  a.features.length === b.features.length &&
-  a.features.every((feature) => b.features.includes(feature));
-
 export function RoomSearchGuidePage() {
   const t = useMessages().roomGuide;
   const [slow, setSlow] = useState(false);
@@ -185,12 +186,58 @@ export function RoomSearchGuidePage() {
   // Whether the list and the map show only the saved rooms; switching views keeps it.
   const [savedOnly, setSavedOnly] = useState(false);
   const [sort, setSort] = useState<Sort>("recommended");
+  // The sets of conditions saved for new-listing alerts.
+  const [alerts, setAlerts] = useState<ReadonlySet<string>>(new Set());
+  // On a phone the filters fold away above the results, as room apps keep them behind a button.
+  const [filtersOpen, setFiltersOpen] = useState(false);
 
-  function toggleLike(id: number) {
+  // What the results say to screen readers besides the count, such as a room leaving the list.
+  const [notice, setNotice] = useState("");
+  const resultsRef = useRef<HTMLElement>(null);
+
+  /**
+   * Saves a room or takes it off. With only saved rooms showing, taking one off removes its row,
+   * so the focus moves on to the next heart in the same list (or the one before), and failing
+   * that to what is left: the button to show every room, or the map.
+   */
+  function toggleLike(id: number, button?: HTMLElement) {
     const next = new Set(liked);
-    if (next.has(id)) next.delete(id);
+    const removing = next.has(id);
+    if (removing) next.delete(id);
     else next.add(id);
     setLiked(next);
+    setNotice(removing ? t.unsaved : t.saved);
+    if (!button || !removing || !savedOnly) return;
+    const hearts = [...(button.closest("ul")?.querySelectorAll<HTMLElement>("[data-like]") ?? [])];
+    const at = hearts.indexOf(button);
+    const after = [hearts[at + 1], hearts[at - 1]].map((heart) => heart?.dataset.like);
+    requestAnimationFrame(() => {
+      if (button.isConnected) return;
+      const scope = resultsRef.current;
+      const target =
+        after
+          .map((like) => (like ? scope?.querySelector<HTMLElement>(`[data-like="${like}"]`) : null))
+          .find(Boolean) ?? scope?.querySelector<HTMLElement>("#room-show-all, [data-map-frame]");
+      target?.focus();
+    });
+  }
+
+  /** Brings the first room into view after the order or the rooms shown change. */
+  function toTop() {
+    const section = resultsRef.current;
+    if (!section) return;
+    section.scrollTop = 0;
+    const outer = section.parentElement;
+    if (!outer) return;
+    const above = section.getBoundingClientRect().top - outer.getBoundingClientRect().top;
+    if (above < 0) outer.scrollTop += above;
+  }
+
+  function showSavedOnly(on: boolean) {
+    setSavedOnly(on);
+    setPicked(null);
+    setNotice("");
+    toTop();
   }
 
   useEffect(() => () => clearTimeout(timer.current), []);
@@ -206,6 +253,7 @@ export function RoomSearchGuidePage() {
   /** Loads the list for these filters; a newer load replaces one still on its way. */
   function load(filters: Filters) {
     setApplied(filters);
+    toTop();
     clearTimeout(timer.current);
     if (!slow) {
       setShown(filters);
@@ -225,12 +273,128 @@ export function RoomSearchGuidePage() {
   }
 
   function toggleFeature(feature: Feature) {
-    choose({
-      ...draft,
-      features: draft.features.includes(feature)
-        ? draft.features.filter((item) => item !== feature)
-        : [...draft.features, feature],
-    });
+    choose({ ...draft, features: toggled(draft.features, feature) });
+  }
+
+  function toggleKind(kind: Kind) {
+    choose({ ...draft, kinds: toggled(draft.kinds, kind) });
+  }
+
+  /**
+   * The conditions the list shows now, one chip each with a button that takes it off. Taking
+   * one off searches again at once, whichever way the filters apply, as room apps do.
+   */
+  const chips: readonly { id: string; label: string; without: (filters: Filters) => Filters }[] = [
+    ...applied.kinds.map((kind) => ({
+      id: `kind-${kind}`,
+      label: t.kinds[kind],
+      without: (filters: Filters) => ({
+        ...filters,
+        kinds: filters.kinds.filter((k) => k !== kind),
+      }),
+    })),
+    ...(applied.deposit === null
+      ? []
+      : [
+          {
+            id: "deposit",
+            label: `${t.deposit} ${t.capOption(applied.deposit)}`,
+            without: (filters: Filters) => ({ ...filters, deposit: null }),
+          },
+        ]),
+    ...(applied.rent === null
+      ? []
+      : [
+          {
+            id: "rent",
+            label: `${applied.withFee ? t.rentWithFee : t.rent} ${t.capOption(applied.rent)}`,
+            without: (filters: Filters) => ({ ...filters, rent: null, withFee: false }),
+          },
+        ]),
+    ...(applied.size === null
+      ? []
+      : [
+          {
+            id: "size",
+            label: t.sizeOption(applied.size),
+            without: (filters: Filters) => ({ ...filters, size: null }),
+          },
+        ]),
+    ...(applied.walk === null
+      ? []
+      : [
+          {
+            id: "walk",
+            label: `${t.walk} ${t.walkOption(applied.walk)}`,
+            without: (filters: Filters) => ({ ...filters, walk: null }),
+          },
+        ]),
+    ...(applied.moveInNow
+      ? [
+          {
+            id: "move-in",
+            label: t.moveIn.now,
+            without: (filters: Filters) => ({ ...filters, moveInNow: false }),
+          },
+        ]
+      : []),
+    ...applied.features.map((feature) => ({
+      id: `feature-${feature}`,
+      label: t.optionNames[feature],
+      without: (filters: Filters) => ({
+        ...filters,
+        features: filters.features.filter((item) => item !== feature),
+      }),
+    })),
+  ];
+
+  /** Takes one condition off what is shown and what is being chosen, and searches again. */
+  function removeChip(chip: (typeof chips)[number], index: number) {
+    setDraft(chip.without(draft));
+    load(chip.without(applied));
+    setNotice(t.removed(chip.label));
+    // The focus moves on to the chip that takes this one's place, or to the filter title.
+    const next = chips[index + 1] ?? chips[index - 1];
+    requestAnimationFrame(() =>
+      (next
+        ? document.getElementById(`room-chip-${next.id}`)
+        : document.getElementById("room-filters")
+      )?.focus(),
+    );
+  }
+
+  /**
+   * When nothing matches, the conditions whose removal brings rooms back, most rooms first, as
+   * search pages suggest what to loosen instead of leaving the renter to guess.
+   */
+  const loosen =
+    results.length === 0
+      ? chips
+          .map((chip, index) => ({
+            chip,
+            index,
+            found: filterListings(area, chip.without(applied)).length,
+          }))
+          .filter(({ found }) => found > 0)
+          .toSorted((a, b) => b.found - a.found)
+          .slice(0, 2)
+      : [];
+
+  /** Clears every condition from the empty result and searches again. */
+  function clearAll() {
+    setDraft(NO_FILTERS);
+    load(NO_FILTERS);
+    setNotice(t.cleared);
+  }
+
+  const alertKey = filtersKey(applied);
+  const alerted = alerts.has(alertKey);
+  function toggleAlert() {
+    const next = new Set(alerts);
+    if (alerted) next.delete(alertKey);
+    else next.add(alertKey);
+    setAlerts(next);
+    setNotice(alerted ? t.alertOff : t.alertOn);
   }
 
   /** Conditions and methods start the search over. */
@@ -242,6 +406,7 @@ export function RoomSearchGuidePage() {
     setLoading(false);
     setOpened(null);
     setPicked(null);
+    toTop();
   }
 
   function reset() {
@@ -252,6 +417,11 @@ export function RoomSearchGuidePage() {
     setPick("terms");
     setLiked(new Set());
     setAsked(new Set());
+    setSavedOnly(false);
+    setSort("recommended");
+    setAlerts(new Set());
+    setFiltersOpen(false);
+    setNotice("");
     restart();
   }
 
@@ -321,8 +491,13 @@ export function RoomSearchGuidePage() {
               onBack={() => {
                 const id = opened;
                 setOpened(null);
-                // Back on the list, the row that was opened takes the focus again.
-                requestAnimationFrame(() => document.getElementById(`room-${id}`)?.focus());
+                // Back on the list, the row that was opened takes the focus again; if it left the
+                // list (taken off while only saved rooms show), the results do.
+                requestAnimationFrame(() =>
+                  (
+                    document.getElementById(`room-${id}`) ?? document.getElementById("room-results")
+                  )?.focus(),
+                );
               }}
             />
           )}
@@ -341,85 +516,190 @@ export function RoomSearchGuidePage() {
                 {t.likedCount(liked.size)}
               </span>
             </header>
-            <div className="grid min-h-0 flex-1 max-md:overflow-y-auto md:grid-cols-[16rem_1fr]">
+            <div className="grid min-h-0 flex-1 max-md:content-start max-md:overflow-y-auto md:grid-cols-[16rem_minmax(0,1fr)]">
               <section
-                aria-labelledby="room-filters"
-                className="flex flex-col gap-4 border-b border-canvas-muted/20 p-4 md:overflow-y-auto md:border-r md:border-b-0"
+                aria-label={t.filters}
+                className="flex min-w-0 flex-col gap-4 border-b border-canvas-muted/20 p-4 md:overflow-y-auto md:border-r md:border-b-0"
               >
-                <div className="flex items-baseline justify-between">
-                  <h2 id="room-filters" className="text-body font-semibold">
-                    {t.filters}
+                <div className="flex items-center gap-2">
+                  <h2
+                    id="room-filters"
+                    tabIndex={-1}
+                    className="flex items-center gap-1.5 text-body font-semibold outline-none"
+                  >
+                    {t.filters}{" "}
+                    {filterCount(draft) > 0 && (
+                      <span className="grid h-5 min-w-5 place-items-center rounded-full bg-canvas-ink px-1.5 text-caption text-canvas-raised">
+                        <span aria-hidden="true">{filterCount(draft)}</span>
+                        <span className="sr-only">{t.filterCount(filterCount(draft))}</span>
+                      </span>
+                    )}
                   </h2>
                   <button
                     type="button"
                     onClick={() => choose(NO_FILTERS)}
-                    className="min-h-9 text-caption text-canvas-muted underline underline-offset-2 hover:text-canvas-ink"
+                    className="ml-auto min-h-9 text-caption text-canvas-muted underline underline-offset-2 hover:text-canvas-ink"
                   >
                     {t.clear}
                   </button>
-                </div>
-                <FilterGroup label={t.rent}>
-                  {[null, ...RENTS].map((value) => (
-                    <button
-                      key={String(value)}
-                      type="button"
-                      aria-pressed={draft.rent === value}
-                      onClick={() => choose({ ...draft, rent: value })}
-                      className={pill}
-                    >
-                      {value === null ? t.any : t.rentOption(value)}
-                    </button>
-                  ))}
-                </FilterGroup>
-                <FilterGroup label={t.walk}>
-                  {[null, ...WALKS].map((value) => (
-                    <button
-                      key={String(value)}
-                      type="button"
-                      aria-pressed={draft.walk === value}
-                      onClick={() => choose({ ...draft, walk: value })}
-                      className={pill}
-                    >
-                      {value === null ? t.any : t.walkOption(value)}
-                    </button>
-                  ))}
-                </FilterGroup>
-                <FilterGroup label={t.options}>
-                  {FEATURES.map((feature) => (
-                    <button
-                      key={feature}
-                      type="button"
-                      aria-pressed={draft.features.includes(feature)}
-                      onClick={() => toggleFeature(feature)}
-                      className={pill}
-                    >
-                      {t.optionNames[feature]}
-                    </button>
-                  ))}
-                </FilterGroup>
-                {method !== "instant" && (
                   <button
                     type="button"
-                    onClick={() => load(draft)}
-                    disabled={method === "apply" ? !unapplied : previewCount === 0}
-                    className="mt-auto min-h-12 rounded-control bg-canvas-ink px-4 text-body-sm font-medium text-canvas-raised hover:bg-canvas-ink/85 disabled:bg-canvas-muted/25 disabled:text-canvas-muted"
+                    aria-expanded={filtersOpen}
+                    aria-controls="room-filter-body"
+                    onClick={() => setFiltersOpen(!filtersOpen)}
+                    className="flex min-h-9 items-center gap-1 rounded-control border border-canvas-muted/40 px-2.5 text-caption md:hidden"
                   >
-                    {method === "apply"
-                      ? t.applyFilters
-                      : previewCount === 0
-                        ? t.showNone
-                        : t.show(previewCount)}
+                    {filtersOpen ? t.hideFilters : t.showFilters}
+                    <svg
+                      aria-hidden="true"
+                      viewBox="0 0 20 20"
+                      className={`size-3.5 transition-transform motion-reduce:transition-none ${filtersOpen ? "rotate-180" : ""}`}
+                    >
+                      <path
+                        d="m5 7.5 5 5 5-5"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="1.8"
+                      />
+                    </svg>
                   </button>
-                )}
+                </div>
+                <div
+                  id="room-filter-body"
+                  className={`flex flex-1 flex-col gap-4 ${filtersOpen ? "" : "max-md:hidden"}`}
+                >
+                  <FilterGroup label={t.kind}>
+                    {KINDS.map((kind) => (
+                      <button
+                        key={kind}
+                        type="button"
+                        aria-pressed={draft.kinds.includes(kind)}
+                        onClick={() => toggleKind(kind)}
+                        className={pill}
+                      >
+                        {t.kindShort[kind]}
+                      </button>
+                    ))}
+                  </FilterGroup>
+                  <FilterGroup label={t.deposit}>
+                    {[null, ...DEPOSIT_CAPS].map((value) => (
+                      <button
+                        key={String(value)}
+                        type="button"
+                        aria-pressed={draft.deposit === value}
+                        onClick={() => choose({ ...draft, deposit: value })}
+                        className={pill}
+                      >
+                        {value === null ? t.any : t.capOption(value)}
+                      </button>
+                    ))}
+                  </FilterGroup>
+                  <FilterGroup label={t.rent}>
+                    {[null, ...RENTS].map((value) => (
+                      <button
+                        key={String(value)}
+                        type="button"
+                        aria-pressed={draft.rent === value}
+                        onClick={() => choose({ ...draft, rent: value })}
+                        className={pill}
+                      >
+                        {value === null ? t.any : t.rentOption(value)}
+                      </button>
+                    ))}
+                    <label className="flex min-h-9 w-full items-center gap-2 text-body-sm">
+                      <input
+                        type="checkbox"
+                        checked={draft.withFee}
+                        disabled={draft.rent === null}
+                        onChange={() => choose({ ...draft, withFee: !draft.withFee })}
+                        className="size-4 accent-canvas-ink"
+                      />
+                      <span className={draft.rent === null ? "text-canvas-muted" : ""}>
+                        {t.withFee}
+                      </span>
+                    </label>
+                  </FilterGroup>
+                  <FilterGroup label={t.size}>
+                    {[null, ...SIZES].map((value) => (
+                      <button
+                        key={String(value)}
+                        type="button"
+                        aria-pressed={draft.size === value}
+                        onClick={() => choose({ ...draft, size: value })}
+                        className={pill}
+                      >
+                        {value === null ? t.any : t.sizeOption(value)}
+                      </button>
+                    ))}
+                  </FilterGroup>
+                  <FilterGroup label={t.walk}>
+                    {[null, ...WALKS].map((value) => (
+                      <button
+                        key={String(value)}
+                        type="button"
+                        aria-pressed={draft.walk === value}
+                        onClick={() => choose({ ...draft, walk: value })}
+                        className={pill}
+                      >
+                        {value === null ? t.any : t.walkOption(value)}
+                      </button>
+                    ))}
+                  </FilterGroup>
+                  <FilterGroup label={t.moveInLabel}>
+                    <button
+                      type="button"
+                      aria-pressed={draft.moveInNow}
+                      onClick={() => choose({ ...draft, moveInNow: !draft.moveInNow })}
+                      className={pill}
+                    >
+                      {t.moveIn.now}
+                    </button>
+                  </FilterGroup>
+                  <FilterGroup label={t.options}>
+                    {FEATURES.map((feature) => (
+                      <button
+                        key={feature}
+                        type="button"
+                        aria-pressed={draft.features.includes(feature)}
+                        onClick={() => toggleFeature(feature)}
+                        className={pill}
+                      >
+                        {t.optionNames[feature]}
+                      </button>
+                    ))}
+                  </FilterGroup>
+                  {method !== "instant" && (
+                    <button
+                      type="button"
+                      onClick={() => {
+                        load(draft);
+                        // On a phone the panel folds and the results it asked for come into view.
+                        setFiltersOpen(false);
+                      }}
+                      disabled={method === "apply" ? !unapplied : previewCount === 0}
+                      className="mt-auto min-h-12 rounded-control bg-canvas-ink px-4 text-body-sm font-medium text-canvas-raised hover:bg-canvas-ink/85 disabled:bg-canvas-muted/25 disabled:text-canvas-muted"
+                    >
+                      {method === "apply"
+                        ? t.applyFilters
+                        : previewCount === 0
+                          ? t.showNone
+                          : t.show(previewCount)}
+                    </button>
+                  )}
+                </div>
               </section>
               <section
+                ref={resultsRef}
                 aria-labelledby="room-results"
                 aria-busy={loading}
-                className="flex min-h-0 flex-col p-4 md:overflow-y-auto"
+                className="flex min-h-0 min-w-0 flex-col p-4 md:overflow-y-auto"
               >
-                <h2 id="room-results" className="sr-only">
+                <h2 id="room-results" tabIndex={-1} className="sr-only">
                   {t.results}
                 </h2>
+                <p role="status" className="sr-only">
+                  {notice}
+                </p>
                 <div className="flex items-center justify-between gap-2">
                   <p aria-live="polite" className="text-body-sm font-medium whitespace-nowrap">
                     {loading
@@ -432,7 +712,7 @@ export function RoomSearchGuidePage() {
                     <button
                       type="button"
                       aria-pressed={savedOnly}
-                      onClick={() => setSavedOnly(!savedOnly)}
+                      onClick={() => showSavedOnly(!savedOnly)}
                       className="ml-auto flex min-h-8 shrink-0 items-center gap-1 rounded-full border border-canvas-muted/40 px-2.5 text-caption whitespace-nowrap text-canvas-muted hover:text-canvas-ink aria-pressed:border-canvas-danger aria-pressed:bg-canvas-danger aria-pressed:text-canvas-raised"
                     >
                       <HeartIcon filled={savedOnly} className="size-3.5" />
@@ -460,6 +740,44 @@ export function RoomSearchGuidePage() {
                     ))}
                   </div>
                 </div>
+                {chips.length > 0 && (
+                  <div className="-mx-4 mt-2 flex items-center gap-1.5 overflow-x-auto px-4 pb-1 md:flex-wrap md:overflow-visible">
+                    <ul
+                      aria-label={t.appliedFilters}
+                      className="flex shrink-0 gap-1.5 md:shrink md:flex-wrap"
+                    >
+                      {chips.map((chip, index) => (
+                        <li key={chip.id}>
+                          <button
+                            id={`room-chip-${chip.id}`}
+                            type="button"
+                            aria-label={t.removeFilter(chip.label)}
+                            onClick={() => removeChip(chip, index)}
+                            className="flex min-h-8 items-center gap-1 rounded-full bg-canvas pr-2 pl-3 text-caption whitespace-nowrap hover:bg-canvas-muted/20"
+                          >
+                            {chip.label}
+                            <svg aria-hidden="true" viewBox="0 0 20 20" className="size-3.5">
+                              <path
+                                d="m6 6 8 8M14 6l-8 8"
+                                stroke="currentColor"
+                                strokeWidth="1.8"
+                              />
+                            </svg>
+                          </button>
+                        </li>
+                      ))}
+                    </ul>
+                    <button
+                      type="button"
+                      aria-pressed={alerted}
+                      onClick={toggleAlert}
+                      className="flex min-h-8 shrink-0 items-center gap-1 rounded-full border border-canvas-muted/40 px-3 text-caption whitespace-nowrap text-canvas-ink hover:bg-canvas aria-pressed:border-canvas-bank aria-pressed:text-canvas-bank"
+                    >
+                      <BellIcon filled={alerted} />
+                      {t.alert}
+                    </button>
+                  </div>
+                )}
                 {view === "map" ? (
                   <RoomMap
                     area={area}
@@ -469,10 +787,7 @@ export function RoomSearchGuidePage() {
                     onPick={setPicked}
                     liked={liked}
                     savedOnly={savedOnly}
-                    onSavedOnly={(on) => {
-                      setSavedOnly(on);
-                      setPicked(null);
-                    }}
+                    onSavedOnly={showSavedOnly}
                     renderRow={(listing) => (
                       <ListingRow
                         key={listing.id}
@@ -480,41 +795,23 @@ export function RoomSearchGuidePage() {
                         station={t.stations[area][listing.station]!}
                         liked={liked.has(listing.id)}
                         onOpen={() => setOpened(listing.id)}
-                        onLike={() => toggleLike(listing.id)}
+                        onLike={(button) => toggleLike(listing.id, button)}
                       />
                     )}
                   />
-                ) : loading ? (
-                  <ul aria-hidden="true" className="mt-3 grid gap-3">
-                    {[0, 1, 2].map((item) => (
-                      <li key={item} className="flex gap-3">
-                        <span className="h-20 w-24 shrink-0 animate-pulse rounded-control bg-canvas motion-reduce:animate-none" />
-                        <span className="grid flex-1 content-start gap-2 pt-1">
-                          <span className="h-4 w-2/3 animate-pulse rounded-control bg-canvas motion-reduce:animate-none" />
-                          <span className="h-3 w-1/2 animate-pulse rounded-control bg-canvas motion-reduce:animate-none" />
-                          <span className="h-3 w-3/4 animate-pulse rounded-control bg-canvas motion-reduce:animate-none" />
-                        </span>
-                      </li>
-                    ))}
-                  </ul>
-                ) : results.length === 0 ? (
-                  <div className="mt-10 text-center">
-                    <p className="text-body-sm font-medium">{t.empty}</p>
-                    <p className="mt-1 text-caption text-canvas-muted">{t.emptyHint}</p>
-                  </div>
-                ) : visible.length === 0 ? (
-                  <div className="mt-10 text-center">
-                    <p className="text-body-sm font-medium">{t.noneSaved}</p>
-                    <p className="mt-1 text-caption text-canvas-muted">{t.savedHint}</p>
-                  </div>
                 ) : (
                   <>
+                    {/* The sort stays put while the list loads or is empty, so nothing jumps. */}
                     <label className="mt-2 flex items-center justify-end">
                       <span className="sr-only">{t.sortLabel}</span>
                       <select
                         value={sort}
-                        onChange={(event) => setSort(event.target.value as Sort)}
-                        className="min-h-9 rounded-control bg-transparent px-1 text-caption text-canvas-ink hover:bg-canvas"
+                        disabled={loading || visible.length < 2}
+                        onChange={(event) => {
+                          setSort(event.target.value as Sort);
+                          toTop();
+                        }}
+                        className="min-h-9 rounded-control bg-transparent px-1 text-caption text-canvas-ink hover:bg-canvas disabled:text-canvas-muted disabled:hover:bg-transparent"
                       >
                         {SORTS.map((item) => (
                           <option key={item} value={item}>
@@ -523,18 +820,76 @@ export function RoomSearchGuidePage() {
                         ))}
                       </select>
                     </label>
-                    <ul aria-label={t.results} className="mt-1 grid gap-3">
-                      {visible.map((listing) => (
-                        <ListingRow
-                          key={listing.id}
-                          listing={listing}
-                          station={t.stations[area][listing.station]!}
-                          liked={liked.has(listing.id)}
-                          onOpen={() => setOpened(listing.id)}
-                          onLike={() => toggleLike(listing.id)}
-                        />
-                      ))}
-                    </ul>
+                    {loading ? (
+                      <ul aria-hidden="true" className="mt-1 grid gap-3">
+                        {[0, 1, 2].map((item) => (
+                          <li key={item} className="flex gap-3">
+                            <span className="h-20 w-24 shrink-0 animate-pulse rounded-control bg-canvas motion-reduce:animate-none" />
+                            <span className="grid flex-1 content-start gap-2 pt-1">
+                              <span className="h-4 w-2/3 animate-pulse rounded-control bg-canvas motion-reduce:animate-none" />
+                              <span className="h-3 w-1/2 animate-pulse rounded-control bg-canvas motion-reduce:animate-none" />
+                              <span className="h-3 w-3/4 animate-pulse rounded-control bg-canvas motion-reduce:animate-none" />
+                            </span>
+                          </li>
+                        ))}
+                      </ul>
+                    ) : results.length === 0 ? (
+                      <div className="mt-8 grid justify-items-center gap-1 text-center">
+                        <p className="text-body-sm font-medium">{t.empty}</p>
+                        <p className="text-caption text-canvas-muted">
+                          {loosen.length > 0 ? t.loosenHint : t.emptyHint}
+                        </p>
+                        {loosen.length > 0 && (
+                          <ul aria-label={t.loosenLabel} className="mt-2 grid gap-1.5">
+                            {loosen.map(({ chip, index, found }) => (
+                              <li key={chip.id}>
+                                <button
+                                  type="button"
+                                  onClick={() => removeChip(chip, index)}
+                                  className="min-h-10 rounded-control bg-canvas px-4 text-body-sm hover:bg-canvas-muted/20"
+                                >
+                                  {t.loosen(chip.label, found)}
+                                </button>
+                              </li>
+                            ))}
+                          </ul>
+                        )}
+                        <button
+                          type="button"
+                          onClick={clearAll}
+                          className="mt-2 min-h-10 rounded-control border border-canvas-muted/40 px-4 text-body-sm hover:bg-canvas"
+                        >
+                          {t.clearAll}
+                        </button>
+                      </div>
+                    ) : visible.length === 0 ? (
+                      <div className="mt-8 grid justify-items-center gap-1 text-center">
+                        <p className="text-body-sm font-medium">{t.noneSaved}</p>
+                        <p className="text-caption text-canvas-muted">{t.savedHint}</p>
+                        <button
+                          id="room-show-all"
+                          type="button"
+                          onClick={() => showSavedOnly(false)}
+                          className="mt-2 min-h-10 rounded-control border border-canvas-muted/40 px-4 text-body-sm hover:bg-canvas"
+                        >
+                          {t.showAll}
+                        </button>
+                      </div>
+                    ) : (
+                      <ul aria-label={t.results} className="mt-1 grid gap-3">
+                        {visible.map((listing) => (
+                          <ListingRow
+                            showCost={sort === "cost"}
+                            key={listing.id}
+                            listing={listing}
+                            station={t.stations[area][listing.station]!}
+                            liked={liked.has(listing.id)}
+                            onOpen={() => setOpened(listing.id)}
+                            onLike={(button) => toggleLike(listing.id, button)}
+                          />
+                        ))}
+                      </ul>
+                    )}
                   </>
                 )}
               </section>
@@ -657,6 +1012,18 @@ function RoomMap({
       frame.current
         ?.querySelector<HTMLButtonElement>(`[data-listings~="${first}"]:not([disabled])`)
         ?.focus(),
+    );
+  }
+
+  /** Closes the sheet, and the marker that opened it takes the focus back. */
+  function closeSheet() {
+    const first = open?.members[0]?.id;
+    onPick(null);
+    requestAnimationFrame(() =>
+      (
+        frame.current?.querySelector<HTMLElement>(`[data-listings~="${first}"]:not([disabled])`) ??
+        frame.current
+      )?.focus(),
     );
   }
 
@@ -787,6 +1154,7 @@ function RoomMap({
       aria-roledescription={t.mapRole}
       aria-label={t.mapArea(t.area[area])}
       tabIndex={0}
+      data-map-frame
       onKeyDown={onKeyDown}
       onPointerDown={onPointerDown}
       onPointerMove={onPointerMove}
@@ -965,13 +1333,19 @@ function RoomMap({
         <section
           data-map-sheet
           aria-label={t.mapSheet(open.members.length)}
+          onKeyDown={(event) => {
+            if (event.key === "Escape") {
+              event.stopPropagation();
+              closeSheet();
+            }
+          }}
           className="absolute inset-x-2 bottom-2 max-h-48 cursor-auto overflow-y-auto rounded-control bg-canvas-raised p-2 shadow-md"
         >
           <div className="flex items-center justify-between px-1">
             <p className="text-caption font-medium">{t.mapSheet(open.members.length)}</p>
             <button
               type="button"
-              onClick={() => onPick(null)}
+              onClick={closeSheet}
               className="min-h-8 px-2 text-caption text-canvas-muted hover:text-canvas-ink"
             >
               {t.closeSheet}
@@ -981,6 +1355,25 @@ function RoomMap({
         </section>
       )}
     </div>
+  );
+}
+
+/** The list with this item taken out if it was in, or put in if it was not. */
+function toggled<T>(items: readonly T[], item: T): readonly T[] {
+  return items.includes(item) ? items.filter((other) => other !== item) : [...items, item];
+}
+
+function BellIcon({ filled }: { readonly filled: boolean }) {
+  return (
+    <svg aria-hidden="true" viewBox="0 0 20 20" className="size-3.5">
+      <path
+        d="M5 13.5V9a5 5 0 0 1 10 0v4.5l1.5 1.5h-13ZM8.2 16.8a2 2 0 0 0 3.6 0"
+        fill={filled ? "currentColor" : "none"}
+        stroke="currentColor"
+        strokeWidth="1.5"
+        strokeLinejoin="round"
+      />
+    </svg>
   );
 }
 
@@ -1007,12 +1400,15 @@ function ListingRow({
   liked,
   onOpen,
   onLike,
+  showCost = false,
 }: {
   readonly listing: Listing;
   readonly station: string;
   readonly liked: boolean;
+  /** Whether to add up rent and maintenance, when the list is sorted by it. */
+  readonly showCost?: boolean;
   readonly onOpen: () => void;
-  readonly onLike: () => void;
+  readonly onLike: (button: HTMLButtonElement) => void;
 }) {
   const t = useMessages().roomGuide;
   return (
@@ -1028,6 +1424,11 @@ function ListingRow({
         >
           {t.price(listing.deposit, listing.rent)}
         </button>
+        {showCost && (
+          <p className="text-caption font-semibold text-canvas-bank">
+            {t.monthlyCost(monthlyCost(listing))}
+          </p>
+        )}
         <p className="text-caption">
           {t.kinds[listing.kind]} · {t.maintenance(listing.maintenance)}
         </p>
@@ -1048,7 +1449,8 @@ function ListingRow({
         type="button"
         aria-pressed={liked}
         aria-label={`${t.price(listing.deposit, listing.rent)} ${t.like}`}
-        onClick={onLike}
+        data-like={listing.id}
+        onClick={(event) => onLike(event.currentTarget)}
         className="relative z-10 grid size-10 shrink-0 place-items-center rounded-control text-canvas-muted hover:bg-canvas-raised aria-pressed:text-canvas-danger"
       >
         <HeartIcon filled={liked} />
@@ -1077,6 +1479,8 @@ function RoomDetail({
 }) {
   const t = useMessages().roomGuide;
   const heading = useRef<HTMLHeadingElement>(null);
+  const askButton = useRef<HTMLButtonElement>(null);
+  const [asking, setAsking] = useState(false);
   useEffect(() => heading.current?.focus(), []);
   const rows: [string, string][] = [
     [t.size, t.sizeValue(listing.area)],
@@ -1085,7 +1489,7 @@ function RoomDetail({
     [t.moveInLabel, t.moveIn[listing.moveIn]],
   ];
   return (
-    <div className="flex w-full max-w-4xl flex-col self-stretch overflow-hidden rounded-surface bg-canvas-raised text-canvas-ink scheme-light">
+    <div className="relative flex w-full max-w-4xl flex-col self-stretch overflow-hidden rounded-surface bg-canvas-raised text-canvas-ink scheme-light">
       <header className="flex min-h-12 items-center gap-1 border-b border-canvas-muted/20 px-2">
         <button
           type="button"
@@ -1100,9 +1504,7 @@ function RoomDetail({
         <span className="text-body-sm text-canvas-muted">{t.kinds[listing.kind]}</span>
       </header>
       <div className="grid min-h-0 flex-1 overflow-y-auto md:grid-cols-[1fr_1fr]">
-        <div className="grid place-items-center bg-canvas p-4">
-          <FloorPlan kind={listing.kind} large />
-        </div>
+        <RoomPhotos kind={listing.kind} />
         <div className="p-4 md:p-6">
           <h2 ref={heading} tabIndex={-1} className="text-title font-semibold outline-none">
             {t.price(listing.deposit, listing.rent)}
@@ -1159,15 +1561,400 @@ function RoomDetail({
             <HeartIcon filled={liked} />
           </button>
           <button
+            ref={askButton}
             type="button"
             disabled={asked}
-            onClick={onAsk}
+            onClick={() => setAsking(true)}
             className="min-h-12 flex-1 rounded-control bg-canvas-ink px-4 text-body-sm font-semibold text-canvas-raised hover:bg-canvas-ink/85 disabled:bg-canvas-muted/25 disabled:text-canvas-muted"
           >
             {asked ? t.inquirySent : t.inquiry}
           </button>
         </div>
       </div>
+      {asking && (
+        <InquirySheet
+          onClose={() => {
+            setAsking(false);
+            requestAnimationFrame(() => askButton.current?.focus());
+          }}
+          onSend={() => {
+            setAsking(false);
+            onAsk();
+            requestAnimationFrame(() => heading.current?.focus());
+          }}
+        />
+      )}
+    </div>
+  );
+}
+
+type Photo = "plan" | "room" | "kitchen" | "bath";
+const PHOTOS: readonly Photo[] = ["plan", "room", "kitchen", "bath"];
+
+/** The listing's photos, one at a time with the floor plan first, as listing apps show them. */
+function RoomPhotos({ kind }: { readonly kind: Kind }) {
+  const t = useMessages().roomGuide;
+  const [index, setIndex] = useState(0);
+  const photo = PHOTOS[index]!;
+  const arrow =
+    "absolute top-1/2 grid size-9 -translate-y-1/2 place-items-center rounded-full bg-canvas-raised/90 text-canvas-ink shadow-sm hover:bg-canvas-raised disabled:opacity-0";
+  return (
+    <section
+      aria-label={t.photos}
+      onKeyDown={(event) => {
+        if (event.key === "ArrowRight") setIndex(Math.min(PHOTOS.length - 1, index + 1));
+        if (event.key === "ArrowLeft") setIndex(Math.max(0, index - 1));
+      }}
+      className="relative grid place-items-center bg-canvas p-4"
+    >
+      <figure className="grid place-items-center">
+        {photo === "plan" ? <FloorPlan kind={kind} large /> : <RoomPhoto photo={photo} />}
+        <figcaption
+          aria-live="polite"
+          className="absolute right-3 bottom-3 rounded-full bg-canvas-ink/70 px-2 py-0.5 text-caption text-canvas-raised tabular-nums"
+        >
+          {t.photoCount(t.photoNames[photo], index + 1, PHOTOS.length)}
+        </figcaption>
+      </figure>
+      <button
+        type="button"
+        aria-label={t.prevPhoto}
+        disabled={index === 0}
+        onClick={() => setIndex(index - 1)}
+        className={`${arrow} left-3`}
+      >
+        <svg aria-hidden="true" viewBox="0 0 20 20" className="size-4">
+          <path d="m12.5 4-6 6 6 6" fill="none" stroke="currentColor" strokeWidth="1.8" />
+        </svg>
+      </button>
+      <button
+        type="button"
+        aria-label={t.nextPhoto}
+        disabled={index === PHOTOS.length - 1}
+        onClick={() => setIndex(index + 1)}
+        className={`${arrow} right-3`}
+      >
+        <svg aria-hidden="true" viewBox="0 0 20 20" className="size-4">
+          <path d="m7.5 4 6 6-6 6" fill="none" stroke="currentColor" strokeWidth="1.8" />
+        </svg>
+      </button>
+    </section>
+  );
+}
+
+/** A drawn photo of the room, the kitchen or the bathroom, the size of the large floor plan. */
+function RoomPhoto({ photo }: { readonly photo: Exclude<Photo, "plan"> }) {
+  return (
+    <svg
+      aria-hidden="true"
+      viewBox="0 0 96 80"
+      className="h-40 w-48 shrink-0 rounded-control bg-canvas-raised md:h-60 md:w-72"
+    >
+      <rect x="0" y="58" width="96" height="22" className="fill-canvas-muted/25" />
+      {photo === "room" && (
+        <>
+          {/* Window with the view outside, a bed and a desk. */}
+          <rect
+            x="34"
+            y="12"
+            width="28"
+            height="22"
+            className="fill-canvas-bank/15 stroke-canvas-muted"
+            strokeWidth="1.5"
+          />
+          <path d="M48 12v22M34 23h28" className="stroke-canvas-muted" strokeWidth="1" />
+          <rect x="8" y="44" width="34" height="18" rx="2" className="fill-canvas-muted/40" />
+          <rect
+            x="8"
+            y="40"
+            width="10"
+            height="8"
+            rx="2"
+            className="fill-canvas-raised stroke-canvas-muted"
+            strokeWidth="1"
+          />
+          <rect x="62" y="42" width="26" height="3" className="fill-canvas-ink/70" />
+          <path d="M65 45v15M85 45v15" className="stroke-canvas-ink/70" strokeWidth="1.5" />
+          <rect x="70" y="34" width="10" height="8" rx="1" className="fill-canvas-muted/50" />
+        </>
+      )}
+      {photo === "kitchen" && (
+        <>
+          {/* Wall cupboards, a counter with a sink and two burners, and a small fridge. */}
+          <rect
+            x="8"
+            y="10"
+            width="56"
+            height="14"
+            className="fill-canvas-muted/30 stroke-canvas-muted"
+            strokeWidth="1"
+          />
+          <path d="M22 10v14M36 10v14M50 10v14" className="stroke-canvas-muted" strokeWidth="1" />
+          <rect
+            x="8"
+            y="40"
+            width="56"
+            height="20"
+            className="fill-canvas-muted/30 stroke-canvas-muted"
+            strokeWidth="1"
+          />
+          <rect x="8" y="38" width="56" height="3" className="fill-canvas-ink/60" />
+          <rect
+            x="14"
+            y="34"
+            width="16"
+            height="4"
+            rx="1"
+            className="fill-canvas-raised stroke-canvas-muted"
+            strokeWidth="1"
+          />
+          <path d="M22 34v-6h4" fill="none" className="stroke-canvas-muted" strokeWidth="1.5" />
+          <circle
+            cx="44"
+            cy="36"
+            r="3"
+            fill="none"
+            className="stroke-canvas-ink/70"
+            strokeWidth="1.5"
+          />
+          <circle
+            cx="55"
+            cy="36"
+            r="3"
+            fill="none"
+            className="stroke-canvas-ink/70"
+            strokeWidth="1.5"
+          />
+          <rect
+            x="70"
+            y="24"
+            width="18"
+            height="36"
+            rx="2"
+            className="fill-canvas-raised stroke-canvas-muted"
+            strokeWidth="1.5"
+          />
+          <path d="M70 38h18M84 28v6M84 42v8" className="stroke-canvas-muted" strokeWidth="1.5" />
+        </>
+      )}
+      {photo === "bath" && (
+        <>
+          {/* Tiled wall, a mirror over the basin, a toilet and the shower head. */}
+          <path
+            d="M0 18h96M0 30h96M0 42h96M16 0v58M32 0v58M48 0v58M64 0v58M80 0v58"
+            className="stroke-canvas-muted/30"
+            strokeWidth="1"
+          />
+          <rect
+            x="14"
+            y="12"
+            width="20"
+            height="16"
+            rx="2"
+            className="fill-canvas-bank/15 stroke-canvas-muted"
+            strokeWidth="1.5"
+          />
+          <path
+            d="M12 38h24l-3 8H15Z"
+            className="fill-canvas-raised stroke-canvas-muted"
+            strokeWidth="1.5"
+          />
+          <path d="M24 46v14" className="stroke-canvas-muted" strokeWidth="2" />
+          <rect
+            x="46"
+            y="36"
+            width="12"
+            height="10"
+            rx="1"
+            className="fill-canvas-raised stroke-canvas-muted"
+            strokeWidth="1.5"
+          />
+          <path
+            d="M44 48h16a2 2 0 0 1-2 6h-4v6h-4v-6h-4a2 2 0 0 1-2-6Z"
+            className="fill-canvas-raised stroke-canvas-muted"
+            strokeWidth="1.5"
+          />
+          <path d="M80 8v8h-6" fill="none" className="stroke-canvas-ink/70" strokeWidth="1.5" />
+          <circle cx="72" cy="17" r="3" className="fill-canvas-ink/60" />
+          <path
+            d="M70 24l-2 8M72 24v8M74 24l2 8"
+            className="stroke-canvas-bank/50"
+            strokeWidth="1"
+          />
+        </>
+      )}
+    </svg>
+  );
+}
+
+/** Puts dashes in a Korean mobile number as it is typed: 010-1234-5678. */
+function phoneText(value: string) {
+  const digits = value.replace(/\D/g, "").slice(0, 11);
+  if (digits.length < 4) return digits;
+  if (digits.length < 8) return `${digits.slice(0, 3)}-${digits.slice(3)}`;
+  return `${digits.slice(0, 3)}-${digits.slice(3, digits.length - 4)}-${digits.slice(-4)}`;
+}
+
+/** What to ask the agent, when to visit and how to be reached; the phone and a question are needed. */
+function InquirySheet({
+  onClose,
+  onSend,
+}: {
+  readonly onClose: () => void;
+  readonly onSend: () => void;
+}) {
+  const t = useMessages().roomGuide;
+  const [picked, setPicked] = useState<ReadonlySet<number>>(new Set());
+  const [message, setMessage] = useState("");
+  const [visit, setVisit] = useState(-1);
+  const [phone, setPhone] = useState("");
+  const [safe, setSafe] = useState(true);
+  const [tried, setTried] = useState(false);
+  const title = useRef<HTMLHeadingElement>(null);
+  const form = useRef<HTMLFormElement>(null);
+  useEffect(() => title.current?.focus(), []);
+  const noQuestion = picked.size === 0 && !message.trim();
+  const badPhone = !/^01\d{8,9}$/.test(phone.replace(/\D/g, ""));
+  const field =
+    "mt-1 w-full rounded-control border border-canvas-muted/50 bg-canvas-raised px-3 text-body-sm focus:border-canvas-ink focus:outline-none aria-invalid:border-canvas-danger";
+  return (
+    <div
+      className="absolute inset-0 z-30 flex items-end bg-canvas-ink/40 md:items-center md:justify-center"
+      onKeyDown={(event) => {
+        if (event.key === "Escape") onClose();
+      }}
+    >
+      <form
+        ref={form}
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="inquiry-title"
+        noValidate
+        onSubmit={(event) => {
+          event.preventDefault();
+          setTried(true);
+          if (noQuestion) {
+            form.current?.querySelector<HTMLInputElement>("[data-question]")?.focus();
+            return;
+          }
+          if (badPhone) {
+            form.current?.querySelector<HTMLInputElement>("input[type=tel]")?.focus();
+            return;
+          }
+          onSend();
+        }}
+        className="max-h-full w-full overflow-y-auto rounded-t-surface bg-canvas-raised p-4 md:max-w-md md:rounded-surface md:p-5"
+      >
+        <div className="flex items-center justify-between">
+          <h3
+            ref={title}
+            id="inquiry-title"
+            tabIndex={-1}
+            className="text-body font-semibold outline-none"
+          >
+            {t.inquiryTitle}
+          </h3>
+          <button
+            type="button"
+            onClick={onClose}
+            className="min-h-9 rounded-control px-2 text-body-sm text-canvas-muted hover:bg-canvas"
+          >
+            {t.closeInquiry}
+          </button>
+        </div>
+        <fieldset className="mt-3">
+          <legend className="text-caption font-medium text-canvas-muted">{t.questionsLabel}</legend>
+          <div className="mt-1 grid gap-1">
+            {t.questions.map((question, index) => (
+              <label key={question} className="flex min-h-9 items-center gap-2 text-body-sm">
+                <input
+                  type="checkbox"
+                  data-question={index === 0 ? "" : undefined}
+                  checked={picked.has(index)}
+                  aria-invalid={tried && noQuestion}
+                  aria-describedby="inquiry-question-error"
+                  onChange={() => {
+                    const next = new Set(picked);
+                    if (next.has(index)) next.delete(index);
+                    else next.add(index);
+                    setPicked(next);
+                  }}
+                  className="size-4 accent-canvas-ink"
+                />
+                {question}
+              </label>
+            ))}
+          </div>
+        </fieldset>
+        <label className="mt-2 block text-caption font-medium text-canvas-muted">
+          {t.messageLabel}
+          <textarea
+            value={message}
+            rows={2}
+            maxLength={200}
+            placeholder={t.messagePlaceholder}
+            aria-describedby="inquiry-question-error"
+            onChange={(event) => setMessage(event.target.value)}
+            className={`${field} resize-none py-2 placeholder:text-canvas-muted`}
+          />
+        </label>
+        <p
+          id="inquiry-question-error"
+          className="text-caption font-medium text-canvas-danger empty:hidden"
+        >
+          {tried && noQuestion ? t.needQuestion : ""}
+        </p>
+        <label className="mt-2 block text-caption font-medium text-canvas-muted">
+          {t.visitLabel}
+          <select
+            value={visit}
+            onChange={(event) => setVisit(Number(event.target.value))}
+            className={`${field} h-10`}
+          >
+            <option value={-1}>{t.visitNone}</option>
+            {t.visitDays.map((day, index) => (
+              <option key={day} value={index}>
+                {day}
+              </option>
+            ))}
+          </select>
+        </label>
+        <label className="mt-2 block text-caption font-medium text-canvas-muted">
+          {t.phoneLabel}
+          <input
+            type="tel"
+            inputMode="numeric"
+            autoComplete="tel"
+            value={phone}
+            placeholder={t.phonePlaceholder}
+            aria-invalid={tried && badPhone}
+            aria-describedby="inquiry-phone-error"
+            onChange={(event) => setPhone(phoneText(event.target.value))}
+            className={`${field} h-10 placeholder:text-canvas-muted`}
+          />
+        </label>
+        <p
+          id="inquiry-phone-error"
+          className="text-caption font-medium text-canvas-danger empty:hidden"
+        >
+          {tried && badPhone ? t.needPhone : ""}
+        </p>
+        <label className="mt-2 flex min-h-9 items-center gap-2 text-body-sm">
+          <input
+            type="checkbox"
+            checked={safe}
+            onChange={(event) => setSafe(event.target.checked)}
+            className="size-4 accent-canvas-ink"
+          />
+          {t.safeNumber}
+        </label>
+        <button
+          type="submit"
+          className="mt-3 min-h-11 w-full rounded-control bg-canvas-ink px-4 text-body-sm font-semibold text-canvas-raised hover:bg-canvas-ink/85"
+        >
+          {t.sendInquiry}
+        </button>
+      </form>
     </div>
   );
 }
