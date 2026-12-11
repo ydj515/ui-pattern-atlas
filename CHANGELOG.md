@@ -22,6 +22,11 @@ version's section below ([`release.yml`](.github/workflows/release.yml)).
     sign-up, with strict password rules, an email that is already registered and a screen reader
     that reads every error aloud. Signing up opens a welcome screen with the next run to join, an
     already registered email leads to a log-in screen, and the password can be shown while typed.
+    The form asks for the password twice, splits the terms into required and optional ones with
+    an agree-all box and each term readable in place, and suggests the address meant when an email
+    domain looks mistyped. The welcome screen resends the verification email after a wait, and
+    the email has to be verified from the inbox before joining a run; the log-in screen checks
+    the password, locks after five wrong ones, and sends a password reset link.
   - Signing in to a coworking app: code boxes, one field with autofill from the text, or a mail
     link, on the phone the text comes to, a laptop with mail open or a shared meeting room PC, with
     a screen reader.

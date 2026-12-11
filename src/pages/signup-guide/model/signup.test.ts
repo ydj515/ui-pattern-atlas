@@ -1,6 +1,12 @@
 import { describe, expect, it } from "vitest";
 
-import { emailProblem, passwordChecks, passwordProblem } from "@/pages/signup-guide/model/signup";
+import {
+  confirmProblem,
+  emailProblem,
+  passwordChecks,
+  passwordProblem,
+  suggestEmail,
+} from "@/pages/signup-guide/model/signup";
 
 describe("sign-up checks", () => {
   it("finds what is wrong with an email, the taken address only when that condition is on", () => {
@@ -19,5 +25,19 @@ describe("sign-up checks", () => {
     expect(passwordProblem("hangang7", "strict")).toBe("passwordMissing");
     expect(passwordProblem("hangang7!", "strict")).toBeNull();
     expect(passwordChecks("hangang7").map((check) => check.met)).toEqual([true, true, false]);
+  });
+
+  it("checks the second password only once there is a first", () => {
+    expect(confirmProblem("", "")).toBeNull();
+    expect(confirmProblem("hangang77", "")).toBe("confirmEmpty");
+    expect(confirmProblem("hangang77", "hangang7")).toBe("confirmMismatch");
+    expect(confirmProblem("hangang77", "hangang77")).toBeNull();
+  });
+
+  it("suggests the domain people meant for common typos only", () => {
+    expect(suggestEmail("jiho@gmial.com")).toBe("jiho@gmail.com");
+    expect(suggestEmail("jiho@Naver.con")).toBe("jiho@naver.com");
+    expect(suggestEmail("jiho@seoul.kr")).toBeNull();
+    expect(suggestEmail("@gmial.com")).toBeNull();
   });
 });
