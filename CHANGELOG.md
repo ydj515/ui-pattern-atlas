@@ -39,7 +39,10 @@ version's section below ([`release.yml`](.github/workflows/release.yml)).
     month's cheapest in green. The date field reads like a booking app's, such as
     "12.12(Sat) – 12.13(Sun), 1 night".
   - Sending money to a friend: picking an amount, add buttons or a keypad for club dues, a share
-    of dinner or a month's rent, from a request in a chat to a transfer screen.
+    of dinner or a month's rent, from a request in a chat to a transfer screen. Sending asks to
+    confirm the account, fee and a memo, warns about a mismatched or repeated amount, asks for a
+    six-digit PIN on a shuffled keypad, keeps to a daily limit, and ends on a done screen with the
+    balance left; the chat shows each transfer.
   - Selling a used item: uploading photos on posting, as they are picked or after posting, on a
     fast, slow or dropping connection.
   - Changing library notification settings: saving on every change, a Save button or asking on
