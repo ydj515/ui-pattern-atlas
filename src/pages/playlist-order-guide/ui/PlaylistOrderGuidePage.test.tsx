@@ -1,7 +1,7 @@
-import { render, screen, within } from "@testing-library/react";
+import { act, render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { createMemoryRouter, RouterProvider } from "react-router";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 
 import { routes } from "@/app/router/routes";
 import { LocaleProvider } from "@/shared/i18n/locale";
@@ -83,6 +83,80 @@ describe("playlist order guide", () => {
     expect(screen.queryByRole("menu")).not.toBeInTheDocument();
     expect(screen.getByRole("button", { name: "늦은 버스 더보기" })).toHaveFocus();
     expect(songs()[0]).toBe("늦은 버스");
+  });
+
+  it("takes a song out from its menu and puts it back with undo", async () => {
+    const user = await renderGuide();
+    await user.click(method("더보기 메뉴"));
+    expect(screen.getByText(/6곡 · 22분/)).toBeVisible();
+    await user.click(screen.getByRole("button", { name: "창문 너머 더보기" }));
+    await user.click(screen.getByRole("menuitem", { name: "재생목록에서 빼기" }));
+    expect(songs()).not.toContain("창문 너머");
+    expect(screen.getByText(/5곡 · 18분/)).toBeVisible();
+    expect(screen.getByRole("button", { name: "여름 골목 더보기" })).toHaveFocus();
+    expect(status()).toHaveTextContent("‘창문 너머’ 곡을 뺐어요.");
+    await user.click(screen.getByRole("button", { name: "되돌리기" }));
+    expect(songs()[2]).toBe("창문 너머");
+    expect(screen.getByRole("button", { name: "창문 너머 더보기" })).toHaveFocus();
+    expect(screen.queryByRole("button", { name: "되돌리기" })).not.toBeInTheDocument();
+  });
+
+  it("plays the song on top", async () => {
+    const user = await renderGuide();
+    await user.click(screen.getByRole("button", { name: "재생" }));
+    expect(screen.getByRole("button", { name: "일시정지" })).toBeVisible();
+    expect(screen.getByText("재생 중")).toBeVisible();
+    const rows = within(screen.getByRole("list", { name: "퇴근길" })).getAllByRole("listitem");
+    expect(rows[0]).toHaveTextContent("재생 중 · 소란한 오후 · 3:34");
+    expect(rows[1]).not.toHaveTextContent("재생 중");
+  });
+
+  it("takes a song out with its remove button under the drag and button methods", async () => {
+    const user = await renderGuide();
+    await user.click(screen.getByRole("button", { name: "한강 산책 빼기" }));
+    expect(songs()).not.toContain("한강 산책");
+    expect(screen.getByRole("button", { name: "창문 너머 빼기" })).toHaveFocus();
+    await user.click(screen.getByRole("button", { name: "되돌리기" }));
+    expect(songs()[1]).toBe("한강 산책");
+    expect(screen.getByRole("button", { name: "한강 산책 빼기" })).toHaveFocus();
+    await user.click(method("위아래 버튼"));
+    expect(screen.getByRole("button", { name: "늦은 버스 빼기" })).toBeVisible();
+  });
+
+  it("adds songs that are not in the playlist yet", async () => {
+    const user = await renderGuide();
+    await user.click(screen.getByRole("button", { name: "곡 추가" }));
+    const sheet = within(screen.getByRole("dialog", { name: "곡 추가" }));
+    await user.click(sheet.getByRole("button", { name: "을지로 네온 추가" }));
+    expect(sheet.queryByRole("button", { name: "을지로 네온 추가" })).not.toBeInTheDocument();
+    expect(status()).toHaveTextContent("‘을지로 네온’ 곡을 맨 아래에 넣었어요.");
+    await waitFor(() =>
+      expect(sheet.getByRole("button", { name: "비 오는 서촌 추가" })).toHaveFocus(),
+    );
+    await user.keyboard("{Escape}");
+    expect(songs().at(-1)).toBe("을지로 네온");
+    expect(screen.getByRole("button", { name: "곡 추가" })).toHaveFocus();
+  });
+
+  it("plays on through the song and into the next", async () => {
+    vi.useFakeTimers({ shouldAdvanceTime: true });
+    try {
+      const user = await renderGuide();
+      await user.click(screen.getByRole("button", { name: "재생" }));
+      await act(() => vi.advanceTimersByTimeAsync(10_000));
+      expect(screen.getByRole("progressbar", { name: "재생 위치" })).toHaveAttribute(
+        "aria-valuetext",
+        "0:10 / 3:34",
+      );
+      await user.click(screen.getByRole("button", { name: "일시정지" }));
+      expect(screen.getByText("일시정지됨")).toBeVisible();
+      await user.click(screen.getByRole("button", { name: "재생" }));
+      await act(() => vi.advanceTimersByTimeAsync(205_000));
+      const rows = within(screen.getByRole("list", { name: "퇴근길" })).getAllByRole("listitem");
+      expect(rows[1]).toHaveTextContent("재생 중");
+    } finally {
+      vi.useRealTimers();
+    }
   });
 
   it("opens in English", async () => {

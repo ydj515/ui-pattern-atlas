@@ -12,6 +12,22 @@ export const ORDERS: Record<Size, readonly number[]> = {
   long: [0, 1, 2, 3, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 4, 17, 18, 19],
 };
 
+/** How long each song runs, in seconds, by its index in the song list. */
+export const DURATIONS: readonly number[] = [
+  214, 187, 242, 198, 231, 263, 205, 179, 252, 224, 196, 238, 211, 183, 247, 202, 269, 191, 226,
+  215,
+];
+
+/** A song's length as minutes and seconds, such as 3:34. */
+export function clock(seconds: number) {
+  return `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, "0")}`;
+}
+
+/** The whole playlist's length in minutes, rounded. */
+export function totalMinutes(songs: readonly number[]) {
+  return Math.round(songs.reduce((sum, song) => sum + (DURATIONS[song] ?? 0), 0) / 60);
+}
+
 /** The list with the item at `from` moved to `to`, clamped to the list. */
 export function moveItem<T>(list: readonly T[], from: number, to: number): T[] {
   const next = [...list];

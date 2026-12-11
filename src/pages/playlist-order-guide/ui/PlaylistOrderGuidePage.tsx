@@ -1,5 +1,6 @@
 import {
   useEffect,
+  useId,
   useLayoutEffect,
   useRef,
   useState,
@@ -19,13 +20,23 @@ import {
   SituationGuide,
 } from "@/widgets/situation-guide/ui/SituationGuide";
 
-import { ORDERS, TARGET, moveItem, type Size } from "@/pages/playlist-order-guide/model/playlist";
+import {
+  DURATIONS,
+  ORDERS,
+  TARGET,
+  clock,
+  moveItem,
+  totalMinutes,
+  type Size,
+} from "@/pages/playlist-order-guide/model/playlist";
 
 type Method = "drag" | "buttons" | "menu";
 const METHODS: readonly Method[] = ["drag", "buttons", "menu"];
 const SIZES: readonly Size[] = ["short", "long"];
-type MenuItem = "top" | "up" | "down" | "bottom";
-const MENU_ITEMS: readonly MenuItem[] = ["top", "up", "down", "bottom"];
+type MenuItem = "top" | "up" | "down" | "bottom" | "remove";
+const MENU_ITEMS: readonly MenuItem[] = ["top", "up", "down", "bottom", "remove"];
+/** How long the undo bar stays after a song is taken out. */
+const UNDO_MS = 5000;
 
 // Catalog entries for what the demo uses: the list with handles, dragging, the handle itself,
 // the row menu and the notice once the song is on top.
@@ -77,6 +88,33 @@ export function PlaylistOrderGuidePage() {
   // Rows in the lower half open their menu upwards so it stays inside the list.
   const [menuUp, setMenuUp] = useState(false);
   const [message, setMessage] = useState("");
+  const [playing, setPlaying] = useState(false);
+  // The song started and how far into it, in seconds; it plays on to the next in the list.
+  const [play, setPlay] = useState<{ readonly song: number; readonly at: number } | null>(null);
+  const [adding, setAdding] = useState(false);
+  const latestOrder = useRef(order);
+  useEffect(() => {
+    latestOrder.current = order;
+  }, [order]);
+  useEffect(() => {
+    if (!playing) return;
+    const timer = setInterval(() => {
+      setPlay((current) => {
+        if (!current) return current;
+        if (current.at + 1 < DURATIONS[current.song]!) return { ...current, at: current.at + 1 };
+        const list = latestOrder.current;
+        const next = list[list.indexOf(current.song) + 1];
+        return next === undefined ? null : { song: next, at: 0 };
+      });
+    }, 1000);
+    return () => clearInterval(timer);
+  }, [playing]);
+  // The end of the list stops the player.
+  const playingNow = playing && play !== null;
+  // The song last taken out and where it was, so it can be put back.
+  const [removed, setRemoved] = useState<{ readonly song: number; readonly index: number } | null>(
+    null,
+  );
   const [toast, setToast] = useState<{ readonly id: number; readonly text: string } | null>(null);
   const listRef = useRef<HTMLOListElement>(null);
   const scrollRef = useRef<HTMLDivElement>(null);
@@ -90,6 +128,12 @@ export function PlaylistOrderGuidePage() {
   useEffect(() => {
     if (focus) document.getElementById(focus.id)?.focus();
   }, [focus]);
+
+  useEffect(() => {
+    if (!removed) return;
+    const timer = setTimeout(() => setRemoved(null), UNDO_MS);
+    return () => clearTimeout(timer);
+  }, [removed]);
 
   function refocus(id: string) {
     setFocus((current) => ({ id, count: (current?.count ?? 0) + 1 }));
@@ -188,18 +232,65 @@ export function PlaylistOrderGuidePage() {
     setMessage(t.position(title(song), next.indexOf(song) + 1, next.length));
   }
 
+  /** The control that stands for a song in this method, for focus after a removal or undo. */
+  const controlOf = (song: number) => `${method === "menu" ? "more" : "remove"}-${song}`;
+
+  function remove(song: number) {
+    const index = order.indexOf(song);
+    const next = order.filter((other) => other !== song);
+    setOrder(next);
+    setRemoved({ song, index });
+    setMessage(t.removed(title(song)));
+    const neighbour = next[Math.min(index, next.length - 1)];
+    refocus(neighbour === undefined ? "playlist-undo" : controlOf(neighbour));
+  }
+
+  function add(song: number) {
+    setOrder([...order, song]);
+    setMessage(t.added(title(song)));
+  }
+
+  function togglePlay() {
+    if (playingNow) {
+      setPlaying(false);
+      return;
+    }
+    if (play === null || !order.includes(play.song)) {
+      setPlay(order[0] === undefined ? null : { song: order[0], at: 0 });
+    }
+    setPlaying(true);
+  }
+
   function choose(song: number, item: MenuItem) {
     setTaps((current) => current + 1);
     setMenu(null);
     const index = order.indexOf(song);
+    if (item === "remove") {
+      remove(song);
+      return;
+    }
     const to = { top: 0, up: index - 1, down: index + 1, bottom: order.length - 1 }[item];
     const next = move(song, to);
     setMessage(t.position(title(song), next.indexOf(song) + 1, next.length));
     refocus(`more-${song}`);
   }
 
+  function undo() {
+    if (!removed) return;
+    const next = [...order];
+    next.splice(removed.index, 0, removed.song);
+    setOrder(next);
+    setRemoved(null);
+    setMessage(t.restored(title(removed.song)));
+    refocus(controlOf(removed.song));
+  }
+
   function restart(nextSize = size) {
     setOrder(ORDERS[nextSize]);
+    setRemoved(null);
+    setPlaying(false);
+    setPlay(null);
+    setAdding(false);
     setTaps(0);
     setDragged(null);
     setLifted(null);
@@ -265,7 +356,7 @@ export function PlaylistOrderGuidePage() {
           <div className="relative flex w-full justify-center">
             <section
               aria-labelledby="playlist-name"
-              className="flex h-[46rem] w-full flex-col overflow-hidden rounded-surface bg-canvas-raised text-canvas-ink scheme-light md:h-[36rem] md:w-80"
+              className="relative flex h-[46rem] w-full flex-col overflow-hidden rounded-surface contain-inline-size bg-canvas-raised text-canvas-ink scheme-light md:h-[36rem] md:w-80"
             >
               <header className="flex min-h-12 items-center gap-2 px-4">
                 <svg aria-hidden="true" viewBox="0 0 24 24" className="-ml-1 size-6">
@@ -283,7 +374,7 @@ export function PlaylistOrderGuidePage() {
                     {t.playlist}
                   </h2>
                   <p className="text-caption text-canvas-muted">
-                    {t.app} · {t.songCount(order.length)}
+                    {t.app} · {t.songCount(order.length)} · {t.minutes(totalMinutes(order))}
                   </p>
                 </div>
               </header>
@@ -308,7 +399,29 @@ export function PlaylistOrderGuidePage() {
                         data-song={song}
                         className={`relative flex items-center gap-3 px-4 py-2 ${state}`}
                       >
-                        <SongInfo song={song} />
+                        {method !== "menu" && (
+                          <button
+                            id={`remove-${song}`}
+                            type="button"
+                            aria-label={t.removeSong(name)}
+                            onClick={() => {
+                              setTaps((current) => current + 1);
+                              remove(song);
+                            }}
+                            className="-mr-1 grid size-8 shrink-0 place-items-center rounded-full text-canvas-danger hover:bg-canvas-danger/10"
+                          >
+                            <svg aria-hidden="true" viewBox="0 0 20 20" className="size-5">
+                              <circle cx="10" cy="10" r="8" fill="currentColor" />
+                              <path
+                                d="M6 10h8"
+                                strokeWidth="1.8"
+                                strokeLinecap="round"
+                                className="stroke-canvas-raised"
+                              />
+                            </svg>
+                          </button>
+                        )}
+                        <SongInfo song={song} playing={playingNow && play.song === song} />
                         {method === "drag" && (
                           <button
                             id={`handle-${song}`}
@@ -394,6 +507,15 @@ export function PlaylistOrderGuidePage() {
                     );
                   })}
                 </ol>
+                <button
+                  id="playlist-add"
+                  type="button"
+                  onClick={() => setAdding(true)}
+                  className="mx-4 mb-3 flex min-h-11 w-[calc(100%-2rem)] items-center justify-center gap-2 rounded-control border border-dashed border-canvas-muted/40 text-body-sm font-medium text-canvas-muted hover:bg-canvas hover:text-canvas-ink"
+                >
+                  <span aria-hidden="true">+</span>
+                  {t.addSongs}
+                </button>
                 {dragged !== null && (
                   <div
                     aria-hidden="true"
@@ -413,27 +535,80 @@ export function PlaylistOrderGuidePage() {
               <p role="status" className="sr-only">
                 {message}
               </p>
+              {removed && (
+                <div className="flex items-center gap-2 border-b border-canvas-muted/15 bg-canvas-ink px-4 py-1.5 text-body-sm text-canvas-raised">
+                  <span className="min-w-0 flex-1 truncate">{t.removed(title(removed.song))}</span>
+                  <button
+                    id="playlist-undo"
+                    type="button"
+                    onClick={undo}
+                    className="min-h-9 shrink-0 rounded-control px-2 font-semibold text-canvas-raised underline underline-offset-2 hover:bg-canvas-raised/10"
+                  >
+                    {t.undo}
+                  </button>
+                </div>
+              )}
               <footer className="flex items-center gap-3 px-4 py-3">
                 <span
                   aria-hidden="true"
                   className={`grid size-10 shrink-0 place-items-center rounded-control text-caption font-semibold ${COVERS[order[0]! % COVERS.length]}`}
                 >
-                  {title(order[0]!).slice(0, 1)}
+                  {title(play?.song ?? order[0] ?? 0).slice(0, 1)}
                 </span>
                 <div className="min-w-0 flex-1">
-                  <p className="text-caption text-canvas-muted">{t.next}</p>
-                  <p className="truncate text-body-sm font-medium">{title(order[0]!)}</p>
+                  <p className="text-caption text-canvas-muted">
+                    {play ? (playingNow ? t.nowPlaying : t.paused) : t.next}
+                  </p>
+                  <p className="truncate text-body-sm font-medium">
+                    {order.length === 0 && !play ? t.empty : title(play?.song ?? order[0]!)}
+                  </p>
+                  {play && (
+                    <div className="mt-1 flex items-center gap-2 text-micro text-canvas-muted tabular-nums">
+                      <span
+                        role="progressbar"
+                        aria-label={t.progress}
+                        aria-valuemin={0}
+                        aria-valuemax={DURATIONS[play.song]}
+                        aria-valuenow={play.at}
+                        aria-valuetext={`${clock(play.at)} / ${clock(DURATIONS[play.song]!)}`}
+                        className="block h-1 flex-1 overflow-hidden rounded-full bg-canvas-muted/20"
+                      >
+                        <span
+                          className="block h-full bg-canvas-music"
+                          style={{ width: `${(play.at / DURATIONS[play.song]!) * 100}%` }}
+                        />
+                      </span>
+                      {clock(play.at)}
+                    </div>
+                  )}
                 </div>
                 <span className="text-caption text-canvas-muted tabular-nums">{t.taps(taps)}</span>
-                <span
-                  aria-hidden="true"
-                  className="grid size-10 shrink-0 place-items-center rounded-full bg-canvas-music text-canvas-raised"
+                <button
+                  type="button"
+                  aria-label={playingNow ? t.pause : t.play}
+                  disabled={order.length === 0 && !play}
+                  onClick={togglePlay}
+                  className="grid size-10 shrink-0 place-items-center rounded-full bg-canvas-music text-canvas-raised hover:bg-canvas-music/90"
                 >
-                  <svg viewBox="0 0 24 24" className="size-4">
-                    <path d="M8 5.5v13l10.5-6.5Z" fill="currentColor" />
+                  <svg aria-hidden="true" viewBox="0 0 24 24" className="size-4">
+                    {playingNow ? (
+                      <path d="M7 5.5h3.5v13H7ZM13.5 5.5H17v13h-3.5Z" fill="currentColor" />
+                    ) : (
+                      <path d="M8 5.5v13l10.5-6.5Z" fill="currentColor" />
+                    )}
                   </svg>
-                </span>
+                </button>
               </footer>
+              {adding && (
+                <AddSongs
+                  missing={t.songs.map((_, song) => song).filter((song) => !order.includes(song))}
+                  onAdd={add}
+                  onClose={() => {
+                    setAdding(false);
+                    refocus("playlist-add");
+                  }}
+                />
+              )}
             </section>
             <DemoToast toast={toast} />
           </div>
@@ -446,6 +621,85 @@ export function PlaylistOrderGuidePage() {
         relatedSlugs={relatedSlugs}
       />
     </SituationGuide>
+  );
+}
+
+/** Songs not in the playlist yet, each with an add button; the sheet stays open for more. */
+function AddSongs({
+  missing,
+  onAdd,
+  onClose,
+}: {
+  readonly missing: readonly number[];
+  readonly onAdd: (song: number) => void;
+  readonly onClose: () => void;
+}) {
+  const t = useMessages().reorderGuide;
+  const id = useId();
+  const heading = useRef<HTMLHeadingElement>(null);
+  const list = useRef<HTMLUListElement>(null);
+  useEffect(() => heading.current?.focus(), []);
+
+  /** Adds the song and keeps the focus in the sheet, on the next song or the heading. */
+  function addAt(song: number, index: number) {
+    onAdd(song);
+    requestAnimationFrame(() => {
+      const buttons = list.current?.querySelectorAll("button");
+      (buttons?.[Math.min(index, buttons.length - 1)] ?? heading.current)?.focus();
+    });
+  }
+
+  return (
+    <div className="absolute inset-0 z-30 flex flex-col justify-end bg-canvas-ink/30">
+      <div
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby={id}
+        onKeyDown={(event) => {
+          if (event.key === "Escape") onClose();
+        }}
+        className="flex max-h-[75%] flex-col rounded-t-surface bg-canvas-raised shadow-overlay"
+      >
+        <div className="flex min-h-12 items-center justify-between px-4 pt-2">
+          <h3 id={id} ref={heading} tabIndex={-1} className="text-body font-semibold outline-none">
+            {t.addSongs}
+          </h3>
+          <button
+            type="button"
+            onClick={onClose}
+            className="min-h-9 rounded-control px-2 text-body-sm font-medium hover:bg-canvas"
+          >
+            {t.close}
+          </button>
+        </div>
+        {missing.length === 0 ? (
+          <p className="px-4 pt-2 pb-6 text-body-sm text-canvas-muted">{t.allIn}</p>
+        ) : (
+          <ul ref={list} className="min-h-0 overflow-y-auto pb-2">
+            {missing.map((song, index) => (
+              <li key={song} className="flex items-center gap-3 px-4 py-2">
+                <SongInfo song={song} />
+                <button
+                  type="button"
+                  aria-label={t.addSong(t.songs[song]!.title)}
+                  onClick={() => addAt(song, index)}
+                  className="grid size-9 shrink-0 place-items-center rounded-full text-canvas-music hover:bg-canvas"
+                >
+                  <svg aria-hidden="true" viewBox="0 0 20 20" className="size-5">
+                    <path
+                      d="M10 4v12M4 10h12"
+                      stroke="currentColor"
+                      strokeWidth="1.8"
+                      strokeLinecap="round"
+                    />
+                  </svg>
+                </button>
+              </li>
+            ))}
+          </ul>
+        )}
+      </div>
+    </div>
   );
 }
 
@@ -485,6 +739,7 @@ function RowMenu({
   const items = MENU_ITEMS.filter((item) =>
     first ? item !== "top" && item !== "up" : last ? item !== "down" && item !== "bottom" : true,
   );
+  const danger = "text-canvas-danger border-t border-canvas-muted/15";
 
   useEffect(() => {
     ref.current?.querySelector<HTMLButtonElement>("button")?.focus();
@@ -515,7 +770,7 @@ function RowMenu({
           type="button"
           role="menuitem"
           onClick={() => onChoose(item)}
-          className="min-h-10 px-3 text-left text-body-sm hover:bg-canvas focus:bg-canvas focus:outline-none"
+          className={`min-h-10 px-3 text-left text-body-sm hover:bg-canvas focus:bg-canvas focus:outline-none ${item === "remove" ? danger : ""}`}
         >
           {t.menuItems[item]}
         </button>
@@ -524,7 +779,13 @@ function RowMenu({
   );
 }
 
-function SongInfo({ song }: { readonly song: number }) {
+function SongInfo({
+  song,
+  playing = false,
+}: {
+  readonly song: number;
+  readonly playing?: boolean;
+}) {
   const t = useMessages().reorderGuide;
   const { title, artist } = t.songs[song]!;
   return (
@@ -537,7 +798,10 @@ function SongInfo({ song }: { readonly song: number }) {
       </span>
       <div className="min-w-0 flex-1">
         <p className={`truncate text-body-sm ${song === TARGET ? "font-semibold" : ""}`}>{title}</p>
-        <p className="truncate text-caption text-canvas-muted">{artist}</p>
+        <p className="truncate text-caption text-canvas-muted">
+          {playing && <span className="font-medium text-canvas-music">{t.nowPlaying} · </span>}
+          {artist} · <span className="tabular-nums">{clock(DURATIONS[song]!)}</span>
+        </p>
       </div>
     </>
   );
