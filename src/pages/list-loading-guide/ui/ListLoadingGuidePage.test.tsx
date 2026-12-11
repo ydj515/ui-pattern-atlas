@@ -35,7 +35,7 @@ describe("keyboard search guide", () => {
     expect(firstProduct()).toHaveTextContent(
       "저소음 무선 키보드10%정가 71,000원63,900원별점 4.9 · 리뷰 1,818개내일 도착",
     );
-    await user.click(within(firstProduct()).getByRole("button"));
+    await user.click(within(firstProduct()).getAllByRole("button")[0]!);
     expect(screen.getByRole("heading", { level: 2, name: "저소음 무선 키보드" })).toBeVisible();
     await user.click(screen.getByRole("button", { name: /검색 결과로/ }));
     expect(screen.getByRole("button", { name: "2쪽" })).toHaveAttribute("aria-current", "page");
@@ -51,7 +51,7 @@ describe("keyboard search guide", () => {
     expect(within(results()).getAllByRole("listitem")).toHaveLength(24);
     await user.click(screen.getByRole("button", { name: "반품·교환 안내" }));
     expect(await screen.findByText("반품·교환 안내 페이지를 열었어요.")).toBeVisible();
-    await user.click(within(firstProduct()).getByRole("button"));
+    await user.click(within(firstProduct()).getAllByRole("button")[0]!);
     await user.click(screen.getByRole("button", { name: "수량 늘리기" }));
     await user.click(screen.getByRole("button", { name: "장바구니 담기" }));
     expect(await screen.findByText("저소음 무선 키보드 2개를 장바구니에 담았어요.")).toBeVisible();
@@ -71,6 +71,51 @@ describe("keyboard search guide", () => {
     expect(firstProduct()).toHaveTextContent("리뷰 2,");
   });
 
+  it("filters to products that arrive tomorrow and saves one to the wishlist", async () => {
+    const user = await renderGuide();
+    expect(screen.getByText("검색 결과 24개")).toBeVisible();
+    await user.click(screen.getByRole("button", { name: "2쪽" }));
+    await user.click(screen.getByRole("button", { name: "내일 도착만" }));
+    expect(screen.getByRole("button", { name: "내일 도착만" })).toHaveAttribute(
+      "aria-pressed",
+      "true",
+    );
+    expect(screen.getByText("검색 결과 16개")).toBeVisible();
+    expect(screen.getByRole("button", { name: "1쪽" })).toHaveAttribute("aria-current", "page");
+    expect(screen.queryByRole("button", { name: "3쪽" })).not.toBeInTheDocument();
+    await user.click(within(firstProduct()).getAllByRole("button")[0]!);
+    await user.click(screen.getByRole("button", { name: "찜하기" }));
+    expect(screen.getByRole("button", { name: "찜하기" })).toHaveAttribute("aria-pressed", "true");
+    expect(await screen.findByText("찜 목록에 담았어요.")).toBeVisible();
+  });
+
+  it("searches the products, combines quick filters and says when nothing matches", async () => {
+    const user = await renderGuide();
+    const search = screen.getByRole("searchbox", { name: "검색어" });
+    await user.clear(search);
+    await user.type(search, "기계식{Enter}");
+    expect(screen.getByText("검색 결과 8개")).toBeVisible();
+    await user.click(screen.getByRole("button", { name: "할인 중" }));
+    await user.click(screen.getByRole("button", { name: "별점 4.5 이상" }));
+    expect(within(results()).getAllByRole("listitem").length).toBeGreaterThan(0);
+    await user.clear(search);
+    await user.type(search, "마우스패드{Enter}");
+    expect(screen.getByText("‘마우스패드’에 맞는 상품이 없어요")).toBeVisible();
+    await user.click(screen.getByRole("button", { name: "검색어와 필터 지우기" }));
+    expect(search).toHaveValue("키보드");
+    expect(screen.getByText("검색 결과 24개")).toBeVisible();
+  });
+
+  it("saves a product to the wishlist from its card", async () => {
+    const user = await renderGuide();
+    const heart = within(firstProduct()).getByRole("button", { name: "저소음 무선 키보드 찜하기" });
+    await user.click(heart);
+    expect(heart).toHaveAttribute("aria-pressed", "true");
+    expect(await screen.findByText("찜 목록에 담았어요.")).toBeVisible();
+    await user.click(within(firstProduct()).getAllByRole("button")[0]!);
+    expect(screen.getByRole("button", { name: "찜하기" })).toHaveAttribute("aria-pressed", "true");
+  });
+
   it("lays the product cards out as a list, big photos or small photos", async () => {
     const user = await renderGuide();
     expect(screen.getByRole("button", { name: "사진 크게 보기" })).toHaveAttribute(
@@ -82,7 +127,7 @@ describe("keyboard search guide", () => {
     expect(firstProduct()).not.toHaveTextContent("별점");
     await user.click(screen.getByRole("button", { name: "목록으로 보기" }));
     expect(firstProduct()).toHaveTextContent("별점 4.5 · 리뷰 174개내일 도착");
-    await user.click(within(firstProduct()).getByRole("button"));
+    await user.click(within(firstProduct()).getAllByRole("button")[0]!);
     await user.click(screen.getByRole("button", { name: /검색 결과로/ }));
     expect(screen.getByRole("button", { name: "목록으로 보기" })).toHaveAttribute(
       "aria-pressed",

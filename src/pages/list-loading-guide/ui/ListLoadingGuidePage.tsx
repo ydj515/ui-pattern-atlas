@@ -60,6 +60,15 @@ const listPriceOf = (item: number) =>
   Math.round(priceOf(item) / (1 - discountOf(item) / 100) / 100) * 100;
 const arrivesTomorrow = (item: number) => item % 3 !== 0;
 
+/** Quick filters above the results: arriving tomorrow, on sale, rated 4.5 or more. */
+type Filter = "fast" | "sale" | "top";
+const FILTERS: readonly Filter[] = ["fast", "sale", "top"];
+const PASSES: Record<Filter, (item: number) => boolean> = {
+  fast: arrivesTomorrow,
+  sale: (item) => discountOf(item) > 0,
+  top: (item) => Number(ratingOf(item)) >= 4.5,
+};
+
 type Sort = "recommended" | "low" | "reviews";
 const SORTS: readonly Sort[] = ["recommended", "low", "reviews"];
 
@@ -85,22 +94,36 @@ export function ListLoadingGuidePage() {
   const [pick, setPick] = useState<Pick>("compare");
   const [cart, setCart] = useState(0);
   const [quantity, setQuantity] = useState(1);
+  const [filters, setFilters] = useState<readonly Filter[]>([]);
+  // What is typed in the search box, and what the results were last searched for.
+  const [typed, setTyped] = useState(t.query);
+  const [searched, setSearched] = useState(t.query);
+  const [wished, setWished] = useState<readonly number[]>([]);
   const [toast, setToast] = useState<{ readonly id: number; readonly text: string } | null>(null);
   const scroller = useRef<HTMLDivElement>(null);
   // Where the results were scrolled to, and where they were when a product opened.
   const lastTop = useRef(0);
   const savedTop = useRef(0);
 
-  const total = TOTAL[count];
-  const first = method === "pages" ? (page - 1) * BATCH + 1 : 1;
-  const last = method === "pages" ? Math.min(page * BATCH, total) : Math.min(shown, total);
-  // Every product in the chosen order; the method decides how much of it shows.
+  const all = TOTAL[count];
+  // Every product that passes the filter, in the chosen order; the method decides how much shows.
   const order = useMemo(() => {
-    const ids = Array.from({ length: total }, (_, index) => index + 1);
+    // The first search is the one the shopper came with; it finds every product here.
+    const words = searched.trim().toLowerCase();
+    const matches = (item: number) =>
+      words === "" ||
+      searched === t.query ||
+      t.products[(item - 1) % t.products.length]!.toLowerCase().includes(words);
+    const ids = Array.from({ length: all }, (_, index) => index + 1).filter(
+      (item) => matches(item) && filters.every((filter) => PASSES[filter](item)),
+    );
     if (sort === "low") ids.sort((a, b) => priceOf(a) - priceOf(b) || a - b);
     if (sort === "reviews") ids.sort((a, b) => reviewsOf(b) - reviewsOf(a) || a - b);
     return ids;
-  }, [total, sort]);
+  }, [all, sort, filters, searched, t.query, t.products]);
+  const total = order.length;
+  const first = method === "pages" ? (page - 1) * BATCH + 1 : 1;
+  const last = method === "pages" ? Math.min(page * BATCH, total) : Math.min(shown, total);
   const items = order.slice(first - 1, last);
   const footerShown = method !== "infinite" || shown >= total;
   const name = (item: number) => t.products[(item - 1) % t.products.length]!;
@@ -158,6 +181,12 @@ export function ListLoadingGuidePage() {
     setDetail(item);
   }
 
+  function toggleWish(item: number) {
+    const on = !wished.includes(item);
+    setWished(on ? [...wished, item] : wished.filter((other) => other !== item));
+    showToast(on ? t.wishAdded : t.wishRemoved);
+  }
+
   function addToCart(item: number) {
     setCart(cart + quantity);
     showToast(t.added(name(item), quantity));
@@ -182,6 +211,10 @@ export function ListLoadingGuidePage() {
     setView("grid");
     setPick("compare");
     setCart(0);
+    setFilters([]);
+    setTyped(t.query);
+    setSearched(t.query);
+    setWished([]);
     setToast(null);
     restart();
   }
@@ -208,7 +241,7 @@ export function ListLoadingGuidePage() {
         <GuideConditions
           legend={t.conditions}
           summary={[
-            t.summary.results(total),
+            t.summary.results(all),
             rules.footer ? t.summary.footer : t.summary.noFooter,
             rules.revisit ? t.summary.revisit : t.summary.noRevisit,
             t.summary.picks[pick],
@@ -255,17 +288,29 @@ export function ListLoadingGuidePage() {
           <div className="relative flex w-full max-w-4xl flex-col overflow-hidden rounded-surface bg-canvas-raised text-canvas-ink scheme-light">
             <header className="flex flex-wrap items-center gap-x-4 gap-y-2 border-b border-canvas-muted/25 px-4 py-3 md:px-6">
               <p className="text-body-sm font-semibold">{t.shop}</p>
-              <p
+              <form
                 role="search"
-                aria-label={t.search}
+                onSubmit={(event) => {
+                  event.preventDefault();
+                  setSearched(typed);
+                  setDetail(null);
+                  restart();
+                }}
                 className="flex min-h-10 min-w-0 flex-1 items-center gap-2 rounded-control bg-canvas px-3 text-body-sm"
               >
                 <svg aria-hidden="true" viewBox="0 0 16 16" className="size-4 shrink-0">
                   <circle cx="7" cy="7" r="4.5" fill="none" stroke="currentColor" />
                   <path d="m10.5 10.5 3 3" stroke="currentColor" />
                 </svg>
-                {t.query}
-              </p>
+                <input
+                  type="search"
+                  enterKeyHint="search"
+                  aria-label={t.search}
+                  value={typed}
+                  onChange={(event) => setTyped(event.target.value)}
+                  className="min-w-0 flex-1 bg-transparent outline-none"
+                />
+              </form>
               <span
                 role="img"
                 aria-label={t.cartCount(cart)}
@@ -348,13 +393,24 @@ export function ListLoadingGuidePage() {
                       {t.won(priceOf(detail) * quantity)}
                     </span>
                   </div>
-                  <button
-                    type="button"
-                    onClick={() => addToCart(detail)}
-                    className="mt-4 h-12 w-full rounded-control bg-canvas-ink text-body-sm font-medium text-canvas-raised hover:bg-canvas-ink/85"
-                  >
-                    {t.addToCart}
-                  </button>
+                  <div className="mt-4 flex gap-2">
+                    <button
+                      type="button"
+                      aria-label={t.wish}
+                      aria-pressed={wished.includes(detail)}
+                      onClick={() => toggleWish(detail)}
+                      className="grid size-12 shrink-0 place-items-center rounded-control border border-canvas-muted/50 text-canvas-muted hover:bg-canvas aria-pressed:text-canvas-danger"
+                    >
+                      <Heart filled={wished.includes(detail)} />
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => addToCart(detail)}
+                      className="h-12 flex-1 rounded-control bg-canvas-ink text-body-sm font-medium text-canvas-raised hover:bg-canvas-ink/85"
+                    >
+                      {t.addToCart}
+                    </button>
+                  </div>
                 </div>
               </div>
             ) : (
@@ -366,7 +422,31 @@ export function ListLoadingGuidePage() {
                 onScroll={onScroll}
                 className="h-118 overflow-y-auto px-4 focus-visible:outline-2 focus-visible:outline-offset-2 md:h-122 md:px-6"
               >
-                <div className="flex items-center gap-2 py-3 text-caption text-canvas-muted">
+                <div
+                  role="group"
+                  aria-label={t.filterLabel}
+                  className="-mx-4 flex gap-2 overflow-x-auto px-4 pt-3 text-caption md:mx-0 md:px-0"
+                >
+                  {FILTERS.map((filter) => (
+                    <button
+                      key={filter}
+                      type="button"
+                      aria-pressed={filters.includes(filter)}
+                      onClick={() => {
+                        setFilters(
+                          filters.includes(filter)
+                            ? filters.filter((other) => other !== filter)
+                            : [...filters, filter],
+                        );
+                        restart();
+                      }}
+                      className="min-h-8 shrink-0 rounded-full border border-canvas-muted/40 px-3 text-canvas-ink hover:bg-canvas aria-pressed:border-canvas-ink aria-pressed:bg-canvas-ink aria-pressed:text-canvas-raised"
+                    >
+                      {t.filters[filter]}
+                    </button>
+                  ))}
+                </div>
+                <div className="flex items-center gap-2 py-2 text-caption text-canvas-muted">
                   <p>{t.resultCount(total)}</p>
                   <div role="group" aria-label={t.viewLabel} className="ml-auto flex items-center">
                     {VIEWS.map((item) => (
@@ -400,9 +480,29 @@ export function ListLoadingGuidePage() {
                     </select>
                   </label>
                 </div>
+                {total === 0 && (
+                  <div className="grid justify-items-center gap-2 py-12 text-center">
+                    <p className="text-body-sm font-medium text-canvas-ink">
+                      {t.noProducts(searched.trim())}
+                    </p>
+                    <p className="text-caption text-canvas-muted">{t.noProductsHint}</p>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setTyped(t.query);
+                        setSearched(t.query);
+                        setFilters([]);
+                        restart();
+                      }}
+                      className="mt-1 min-h-10 rounded-control border border-canvas-muted/40 px-4 text-body-sm font-medium text-canvas-ink hover:bg-canvas"
+                    >
+                      {t.clearSearch}
+                    </button>
+                  </div>
+                )}
                 <ul className={VIEW_LIST[view]}>
                   {items.map((item) => (
-                    <li key={item}>
+                    <li key={item} className="relative">
                       <button
                         type="button"
                         onClick={() => open(item)}
@@ -431,6 +531,15 @@ export function ListLoadingGuidePage() {
                             </>
                           )}
                         </span>
+                      </button>
+                      <button
+                        type="button"
+                        aria-label={t.wishItem(name(item))}
+                        aria-pressed={wished.includes(item)}
+                        onClick={() => toggleWish(item)}
+                        className={`absolute top-1 grid place-items-center rounded-full text-canvas-muted hover:text-canvas-danger aria-pressed:text-canvas-danger ${view === "list" ? "left-15 size-8 md:left-19" : view === "dense" ? "right-0.5 size-7" : "right-1 size-8"}`}
+                      >
+                        <Heart filled={wished.includes(item)} />
                       </button>
                     </li>
                   ))}
@@ -489,6 +598,20 @@ export function ListLoadingGuidePage() {
         relatedSlugs={relatedSlugs}
       />
     </SituationGuide>
+  );
+}
+
+function Heart({ filled }: { readonly filled: boolean }) {
+  return (
+    <svg aria-hidden="true" viewBox="0 0 20 20" className="size-5">
+      <path
+        d="M10 16.5s-6-3.6-6-8A3.3 3.3 0 0 1 10 6.3a3.3 3.3 0 0 1 6 2.2c0 4.4-6 8-6 8Z"
+        fill={filled ? "currentColor" : "none"}
+        stroke="currentColor"
+        strokeWidth="1.5"
+        strokeLinejoin="round"
+      />
+    </svg>
   );
 }
 

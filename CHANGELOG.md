@@ -85,7 +85,9 @@ version's section below ([`release.yml`](.github/workflows/release.yml)).
   - Shopping for a keyboard: page numbers, load more or infinite scroll over 24 or 300 results,
     with a footer people use and coming back from a product. Results sort by price or reviews, switch between a list, large photos and small photos (the guide suggests one for what shoppers
     go by),
-    show discounts and arrival days, and a product can go into the cart by quantity.
+    show discounts and arrival days, and a product can go into the cart by quantity. Results can
+    be searched by name, narrowed to products arriving tomorrow, on sale or rated 4.5 and up, and
+    say when nothing matches; products can be saved to a wishlist from the card or the product.
 - Product Variant Selector guidance now points to an open list when delivery dates differ by
   size, and allows an enabled buy button that explains what is missing when pressed.
 

@@ -584,6 +584,15 @@ const ko = {
     },
     back: "검색 결과로",
     addToCart: "장바구니 담기",
+    filterLabel: "빠른 필터",
+    filters: { fast: "내일 도착만", sale: "할인 중", top: "별점 4.5 이상" },
+    noProducts: (query: string) => `‘${query}’에 맞는 상품이 없어요`,
+    noProductsHint: "검색어를 바꾸거나 필터를 풀어 보세요.",
+    clearSearch: "검색어와 필터 지우기",
+    wishItem: (name: string) => `${name} 찜하기`,
+    wish: "찜하기",
+    wishAdded: "찜 목록에 담았어요.",
+    wishRemoved: "찜 목록에서 뺐어요.",
     added: (name: string, quantity: number) => `${name} ${quantity}개를 장바구니에 담았어요.`,
     reasons: {
       revisit:
@@ -2499,6 +2508,15 @@ const en: Messages = {
     },
     back: "Back to results",
     addToCart: "Add to cart",
+    filterLabel: "Quick filters",
+    filters: { fast: "Arrives tomorrow", sale: "On sale", top: "Rated 4.5+" },
+    noProducts: (query: string) => `No products match ‘${query}’`,
+    noProductsHint: "Try another search or turn off a filter.",
+    clearSearch: "Clear search and filters",
+    wishItem: (name: string) => `Save ${name} to wishlist`,
+    wish: "Save to wishlist",
+    wishAdded: "Saved to your wishlist.",
+    wishRemoved: "Removed from your wishlist.",
     added: (name: string, quantity: number) => `Added ${quantity} × ${name} to your cart.`,
     reasons: {
       revisit:
