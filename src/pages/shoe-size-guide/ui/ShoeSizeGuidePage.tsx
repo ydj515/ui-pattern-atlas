@@ -14,9 +14,11 @@ import {
   SituationGuide,
 } from "@/widgets/situation-guide/ui/SituationGuide";
 
-import { OrderDone, OrderSheet } from "@/pages/shoe-size-guide/ui/OrderScreens";
+import { CartScreen, OrderDetail } from "@/pages/shoe-size-guide/ui/AfterOrder";
+import { OrderDone, OrderSheet, type Receipt } from "@/pages/shoe-size-guide/ui/OrderScreens";
 import { ProductGallery } from "@/pages/shoe-size-guide/ui/ProductGallery";
 import { SizeDropdown } from "@/pages/shoe-size-guide/ui/SizeDropdown";
+import { SizeGuide } from "@/pages/shoe-size-guide/ui/SizeGuide";
 
 const unitPrice = 89_000;
 const baseLikes = 6_592;
@@ -59,9 +61,21 @@ export function ShoeSizeGuidePage() {
   const [listOpen, setListOpen] = useState(false);
   const [alerts, setAlerts] = useState<ReadonlySet<number>>(new Set());
   const [liked, setLiked] = useState(false);
-  // Buying opens the order sheet, and paying the order page; the cart keeps a count.
-  const [screen, setScreen] = useState<"product" | "order" | "done">("product");
-  const [cart, setCart] = useState(0);
+  // Buying opens the order sheet, and paying the order page, which leads to the order's details;
+  // the header's cart opens the cart, which can be ordered too.
+  const [screen, setScreen] = useState<"product" | "cart" | "order" | "done" | "detail">("product");
+  // What the order sheet is for (the chosen sizes or the cart), what was ordered, and whether
+  // that order was cancelled.
+  const [source, setSource] = useState<"product" | "cart">("product");
+  const [ordered, setOrdered] = useState<readonly Line[]>([]);
+  const [cancelled, setCancelled] = useState(false);
+  const cartButton = useRef<HTMLButtonElement>(null);
+  // Whether the size guide is open over the product, and what was paid on the last order.
+  const [guideOpen, setGuideOpen] = useState(false);
+  const guideButton = useRef<HTMLButtonElement>(null);
+  const [receipt, setReceipt] = useState<Receipt | null>(null);
+  const [cart, setCart] = useState<readonly Line[]>([]);
+  const cartPairs = cart.reduce((sum, line) => sum + line.quantity, 0);
   const [spoken, setSpoken] = useState("");
   const [toast, setToast] = useState<{ readonly id: number; readonly text: string } | null>(null);
   const sizeButtons = useRef<HTMLDivElement>(null);
@@ -115,6 +129,10 @@ export function ShoeSizeGuidePage() {
     setAlerts(next);
     showToast(next.has(size) ? t.restockSet(size) : t.restockOff(size));
   }
+  function closeGuide() {
+    setGuideOpen(false);
+    requestAnimationFrame(() => guideButton.current?.focus());
+  }
   function showToast(text: string) {
     setToast((current) => ({ id: (current?.id ?? 0) + 1, text }));
   }
@@ -126,9 +144,18 @@ export function ShoeSizeGuidePage() {
       return;
     }
     if (kind === "cart") {
-      setCart(cart + pairs);
+      // A size already in the cart adds up, up to what is in stock.
+      const next = [...cart];
+      for (const line of lines) {
+        const at = next.findIndex((item) => item.size === line.size);
+        const quantity = Math.min(stockOf(line.size), (next[at]?.quantity ?? 0) + line.quantity);
+        if (at < 0) next.push({ size: line.size, quantity });
+        else next[at] = { size: line.size, quantity };
+      }
+      setCart(next);
       showToast(t.added(pairs));
     } else {
+      setSource("product");
       setScreen("order");
     }
   }
@@ -161,7 +188,12 @@ export function ShoeSizeGuidePage() {
     setAlerts(new Set());
     setLiked(false);
     setScreen("product");
-    setCart(0);
+    setGuideOpen(false);
+    setReceipt(null);
+    setCart([]);
+    setSource("product");
+    setOrdered([]);
+    setCancelled(false);
     setSpoken("");
     setToast(null);
   }
@@ -213,49 +245,100 @@ export function ShoeSizeGuidePage() {
           onReset={reset}
         />
         <PreviewStage size="guide">
+          {screen === "cart" && (
+            <CartScreen
+              lines={cart.map((line) => ({ ...line, arrival: arrival(line.size) }))}
+              unitPrice={unitPrice}
+              stockOf={stockOf}
+              onQuantity={(size, quantity) =>
+                setCart(cart.map((line) => (line.size === size ? { ...line, quantity } : line)))
+              }
+              onRemove={(size) => setCart(cart.filter((line) => line.size !== size))}
+              onBack={() => {
+                setScreen("product");
+                requestAnimationFrame(() => cartButton.current?.focus());
+              }}
+              onOrder={() => {
+                setSource("cart");
+                setScreen("order");
+              }}
+            />
+          )}
           {screen === "order" && (
             <OrderSheet
-              lines={lines.map((line) => ({ ...line, arrival: arrival(line.size) }))}
+              lines={(source === "cart" ? cart : lines).map((line) => ({
+                ...line,
+                arrival: arrival(line.size),
+              }))}
               unitPrice={unitPrice}
-              onBack={() => setScreen("product")}
-              onPaid={() => setScreen("done")}
+              backLabel={source === "cart" ? t.backToCart : t.backToProduct}
+              onBack={() => setScreen(source)}
+              onPaid={(paid) => {
+                setReceipt(paid);
+                setOrdered(source === "cart" ? cart : lines);
+                setCancelled(false);
+                if (source === "cart") setCart([]);
+                else setLines([]);
+                setScreen("done");
+              }}
             />
           )}
           {screen === "done" && (
             <OrderDone
-              lines={lines.map((line) => ({ ...line, arrival: arrival(line.size) }))}
-              onContinue={() => {
-                setLines([]);
-                setScreen("product");
+              lines={ordered.map((line) => ({ ...line, arrival: arrival(line.size) }))}
+              receipt={receipt}
+              onDetail={() => setScreen("detail")}
+              onContinue={() => setScreen("product")}
+            />
+          )}
+          {screen === "detail" && receipt && (
+            <OrderDetail
+              lines={ordered.map((line) => ({ ...line, arrival: arrival(line.size) }))}
+              receipt={receipt}
+              cancelled={cancelled}
+              onBack={() => {
+                setScreen("done");
+                requestAnimationFrame(() =>
+                  document.getElementById("order-detail-button")?.focus(),
+                );
               }}
+              onCancel={() => setCancelled(true)}
             />
           )}
           <div
             hidden={screen !== "product"}
             className="relative grid w-full max-w-4xl overflow-hidden rounded-surface bg-canvas-raised text-canvas-ink scheme-light md:grid-cols-2"
           >
-            <div className="flex min-h-11 items-center justify-between border-b border-canvas-muted/20 px-4 md:col-span-2 md:px-5">
+            <div
+              inert={guideOpen}
+              className="flex min-h-11 items-center justify-between border-b border-canvas-muted/20 px-4 md:col-span-2 md:px-5"
+            >
               <p className="text-body-sm font-semibold tracking-tight">{t.store}</p>
-              <span
-                role="img"
-                aria-label={t.cartCount(cart)}
-                className="relative grid size-9 place-items-center"
+              <button
+                ref={cartButton}
+                type="button"
+                aria-label={t.cartCount(cartPairs)}
+                onClick={() => setScreen("cart")}
+                className="relative grid size-9 place-items-center rounded-control hover:bg-canvas"
               >
                 <CartIcon />
-                {cart > 0 && (
+                {cartPairs > 0 && (
                   <span
                     aria-hidden="true"
                     className="absolute top-0.5 right-0 grid min-w-4 place-items-center rounded-full bg-canvas-ink px-1 text-micro leading-4 font-semibold text-canvas-raised tabular-nums"
                   >
-                    {cart}
+                    {cartPairs}
                   </span>
                 )}
-              </span>
+              </button>
             </div>
-            <div className="flex items-center justify-center p-3 pb-0 md:p-5 md:pr-0">
+            <div
+              inert={guideOpen}
+              className="flex items-center justify-center p-3 pb-0 md:p-5 md:pr-0"
+            >
               <ProductGallery />
             </div>
-            <div className="p-4 md:min-h-80 md:p-6 lg:p-8">
+            <div inert={guideOpen} className="p-4 md:min-h-80 md:p-6 lg:p-8">
               <header className="border-b border-canvas-muted/25 pb-3 md:pb-5">
                 <h2 className="text-title font-medium">{t.product}</h2>
                 <p className="mt-1 text-body-sm text-canvas-muted">
@@ -270,8 +353,20 @@ export function ShoeSizeGuidePage() {
                   </span>
                 </div>
               </header>
+              <div className="mt-3 flex items-center justify-between gap-2 text-caption">
+                <p className="text-canvas-muted">{t.fitReviews(t.fitShare, t.fitCount)}</p>
+                <button
+                  ref={guideButton}
+                  type="button"
+                  aria-haspopup="dialog"
+                  onClick={() => setGuideOpen(true)}
+                  className="flex min-h-9 items-center gap-1 underline underline-offset-2 hover:text-canvas-muted"
+                >
+                  {t.sizeGuide.open}
+                </button>
+              </div>
               {method === "buttons" ? (
-                <fieldset className="mt-3">
+                <fieldset className="mt-2">
                   <legend className="mb-2 flex w-full justify-between gap-2 text-caption text-canvas-muted">
                     {t.size}
                     <span>{t.fit}</span>
@@ -415,6 +510,19 @@ export function ShoeSizeGuidePage() {
                 {spoken}
               </p>
             </div>
+            {guideOpen && (
+              <SizeGuide
+                sizes={options}
+                chosen={chosen}
+                alerts={alerts}
+                onAlert={toggleAlert}
+                onPick={(size) => {
+                  toggleSize(size);
+                  closeGuide();
+                }}
+                onClose={closeGuide}
+              />
+            )}
             <DemoToast toast={toast} />
           </div>
         </PreviewStage>

@@ -2,6 +2,8 @@ import { useEffect, useRef, useState } from "react";
 
 import { useMessages } from "@/shared/i18n/messages";
 
+import { AddressBook, type Address } from "@/pages/shoe-size-guide/ui/AfterOrder";
+
 type Pay = "card" | "bank" | "easy";
 const PAYS: readonly Pay[] = ["card", "bank", "easy"];
 /** The face colour of each saved card, in the order of their names. */
@@ -17,6 +19,27 @@ export interface SavedCard {
 /** The demo's today, for telling an expired card. */
 const THIS_MONTH = { year: 2026, month: 12 };
 
+/** What the order came to, for the page after paying. */
+export interface Receipt {
+  readonly paid: number;
+  readonly discount: number;
+  readonly request: string;
+  readonly address: Address;
+}
+
+/** Points the shopper holds, and the share of what is paid that comes back as points. */
+const POINTS_HELD = 3_200;
+const POINTS_BACK = 0.01;
+
+/** What a coupon takes off this many won, rounded down to 10 won. */
+function couponDiscount(
+  coupon: { readonly amount?: number; readonly rate?: number; readonly cap?: number },
+  total: number,
+) {
+  const off = coupon.amount ?? Math.min(coupon.cap ?? Infinity, total * (coupon.rate ?? 0));
+  return Math.floor(Math.min(off, total) / 10) * 10;
+}
+
 export interface OrderLine {
   readonly size: number;
   readonly quantity: number;
@@ -30,22 +53,39 @@ export interface OrderLine {
 export function OrderSheet({
   lines,
   unitPrice,
+  backLabel,
   onBack,
   onPaid,
 }: {
   readonly lines: readonly OrderLine[];
   readonly unitPrice: number;
+  readonly backLabel: string;
   readonly onBack: () => void;
-  readonly onPaid: () => void;
+  readonly onPaid: (receipt: Receipt) => void;
 }) {
   const t = useMessages().shoeGuide;
+  const o = t.order;
   const [pay, setPay] = useState<Pay>("card");
-  const [paying, setPaying] = useState(false);
+  // Where to leave the parcel: one of the usual notes, or one typed in.
+  const [request, setRequest] = useState(0);
+  const [note, setNote] = useState("");
+  const [couponIndex, setCouponIndex] = useState(-1);
+  const [pointsText, setPointsText] = useState("");
+  const [agreed, setAgreed] = useState(false);
+  const [tried, setTried] = useState(false);
+  const agreeBox = useRef<HTMLInputElement>(null);
   const [cardIndex, setCardIndex] = useState(0);
   const [installment, setInstallment] = useState(0);
   // Cards added on the add-card screen, after the saved ones, and whether that screen is open.
   const [added, setAdded] = useState<readonly SavedCard[]>([]);
   const [adding, setAdding] = useState(false);
+  // Where it goes: a saved address or one added here, and whether the address screen is open.
+  const [addressIndex, setAddressIndex] = useState(0);
+  const [newAddresses, setNewAddresses] = useState<readonly Address[]>([]);
+  const [choosingAddress, setChoosingAddress] = useState(false);
+  const changeAddress = useRef<HTMLButtonElement>(null);
+  const addresses: readonly Address[] = [...t.addresses, ...newAddresses];
+  const address = addresses[addressIndex]!;
   const cards: readonly SavedCard[] = [...t.cards, ...added];
   const strip = useRef<HTMLDivElement>(null);
   const settle = useRef<ReturnType<typeof setTimeout>>(undefined);
@@ -53,16 +93,37 @@ export function OrderSheet({
   const heading = useRef<HTMLHeadingElement>(null);
   const pairs = lines.reduce((sum, line) => sum + line.quantity, 0);
   const total = unitPrice * pairs;
+  const coupon = o.coupons[couponIndex];
+  const discount = coupon ? couponDiscount(coupon, total) : 0;
+  // Points go no further than what is held and what is left to pay.
+  const pointsLimit = Math.min(POINTS_HELD, total - discount);
+  const points = Math.min(Number(pointsText) || 0, pointsLimit);
+  const payable = total - discount - points;
+  const custom = request === o.requests.length - 1;
+  const requestText = custom ? note.trim() : o.requests[request]!;
   const shipments = new Set(lines.map((line) => line.arrival)).size;
 
   useEffect(() => heading.current?.focus(), []);
   useEffect(() => () => clearTimeout(settle.current), []);
 
+  // What is being paid, fixed when the pay button is pressed; while it is set, the sheet waits.
+  const [paid, setPaid] = useState<Receipt | null>(null);
+  const paying = paid !== null;
   useEffect(() => {
-    if (!paying) return;
-    const timer = setTimeout(onPaid, 900);
+    if (!paid) return;
+    const timer = setTimeout(() => onPaid(paid), 900);
     return () => clearTimeout(timer);
-  }, [paying, onPaid]);
+  }, [paid, onPaid]);
+
+  /** Pays once the order is agreed to; otherwise says so at the box, which takes the focus. */
+  function submit() {
+    setTried(true);
+    if (!agreed) {
+      agreeBox.current?.focus();
+      return;
+    }
+    setPaid({ paid: payable, discount: discount + points, request: requestText, address });
+  }
 
   // Back from adding a card, the strip shows the new card and it takes the focus.
   useEffect(() => {
@@ -74,6 +135,25 @@ export function OrderSheet({
     element.scrollTo?.({ left: tile.offsetLeft + tile.offsetWidth / 2 - element.clientWidth / 2 });
     tile.focus();
   }, [adding, added.length, t.cards.length]);
+
+  if (choosingAddress) {
+    return (
+      <AddressBook
+        addresses={addresses}
+        chosen={addressIndex}
+        onCancel={() => {
+          setChoosingAddress(false);
+          requestAnimationFrame(() => changeAddress.current?.focus());
+        }}
+        onChoose={(index, newAddress) => {
+          if (newAddress) setNewAddresses([...newAddresses, newAddress]);
+          setAddressIndex(index);
+          setChoosingAddress(false);
+          requestAnimationFrame(() => changeAddress.current?.focus());
+        }}
+      />
+    );
+  }
 
   if (adding) {
     return (
@@ -139,7 +219,7 @@ export function OrderSheet({
       <header className="flex min-h-12 shrink-0 items-center gap-1 border-b border-canvas-muted/20 px-2">
         <button
           type="button"
-          aria-label={t.backToProduct}
+          aria-label={backLabel}
           onClick={onBack}
           disabled={paying}
           className="grid size-10 place-items-center rounded-control hover:bg-canvas"
@@ -153,15 +233,60 @@ export function OrderSheet({
       <div className="grid min-h-0 flex-1 overflow-y-auto md:grid-cols-[1fr_18rem]">
         <div className="min-w-0 divide-y divide-canvas-muted/15">
           <section aria-labelledby="ship-to" className="p-4 md:px-6">
-            <div className="flex items-center justify-between">
+            <div className="flex items-center justify-between gap-2">
               <h3 id="ship-to" className="text-body-sm font-semibold">
                 {t.shipTo}
+                <span className="ml-2 text-caption font-normal text-canvas-muted">
+                  {addressIndex === 0 ? t.defaultAddress : address.label}
+                </span>
               </h3>
-              <span className="text-caption text-canvas-muted">{t.defaultAddress}</span>
+              <button
+                ref={changeAddress}
+                type="button"
+                aria-label={t.changeAddressLabel}
+                disabled={paying}
+                onClick={() => setChoosingAddress(true)}
+                className="min-h-9 rounded-control border border-canvas-muted/50 px-3 text-caption font-medium hover:bg-canvas"
+              >
+                {t.changeAddress}
+              </button>
             </div>
-            <p className="mt-2 text-body-sm">{t.address.name}</p>
-            <p className="text-caption text-canvas-muted">{t.address.line}</p>
-            <p className="text-caption text-canvas-muted">{t.address.phone}</p>
+            <p className="mt-2 text-body-sm">{address.name}</p>
+            <p className="text-caption text-canvas-muted">{address.line}</p>
+            <p className="text-caption text-canvas-muted">{address.phone}</p>
+            <label className="mt-3 grid gap-1 text-caption text-canvas-muted">
+              {o.requestLabel}
+              <select
+                value={request}
+                onChange={(event) => setRequest(Number(event.target.value))}
+                className="min-h-10 rounded-control border border-canvas-muted/50 bg-canvas-raised px-2 text-body-sm text-canvas-ink"
+              >
+                {o.requests.map((label, index) => (
+                  <option key={label} value={index}>
+                    {label}
+                  </option>
+                ))}
+              </select>
+            </label>
+            {custom && (
+              <div className="mt-2 grid gap-1 text-caption text-canvas-muted">
+                <label className="grid">
+                  <span className="sr-only">{o.noteLabel}</span>
+                  <textarea
+                    value={note}
+                    maxLength={NOTE_MAX}
+                    rows={2}
+                    placeholder={o.notePlaceholder}
+                    aria-describedby="note-count"
+                    onChange={(event) => setNote(event.target.value)}
+                    className="resize-none rounded-control border border-canvas-muted/50 bg-canvas-raised px-3 py-2 text-body-sm text-canvas-ink"
+                  />
+                </label>
+                <span id="note-count" className="justify-self-end tabular-nums">
+                  {o.noteCount(note.length, NOTE_MAX)}
+                </span>
+              </div>
+            )}
           </section>
           <section aria-labelledby="order-items" className="p-4 md:px-6">
             <h3 id="order-items" className="text-body-sm font-semibold">
@@ -194,6 +319,53 @@ export function OrderSheet({
                 </li>
               ))}
             </ul>
+          </section>
+          <section aria-labelledby="discounts" className="grid gap-3 p-4 md:px-6">
+            <h3 id="discounts" className="text-body-sm font-semibold">
+              {o.discounts}
+            </h3>
+            <label className="grid gap-1 text-caption text-canvas-muted">
+              {o.couponLabel(o.coupons.length)}
+              <select
+                value={couponIndex}
+                onChange={(event) => setCouponIndex(Number(event.target.value))}
+                className="min-h-10 rounded-control border border-canvas-muted/50 bg-canvas-raised px-2 text-body-sm text-canvas-ink"
+              >
+                <option value={-1}>{o.noCoupon}</option>
+                {o.coupons.map((item, index) => (
+                  <option key={item.label} value={index}>
+                    {o.couponOption(item.label, couponDiscount(item, total))}
+                  </option>
+                ))}
+              </select>
+            </label>
+            <div className="grid gap-1">
+              <label htmlFor="order-points" className="text-caption text-canvas-muted">
+                {o.pointsLabel(POINTS_HELD)}
+              </label>
+              <div className="flex gap-2">
+                <input
+                  id="order-points"
+                  inputMode="numeric"
+                  autoComplete="off"
+                  value={pointsText}
+                  aria-describedby="points-note"
+                  onChange={(event) => setPointsText(event.target.value.replace(/\D/g, ""))}
+                  onBlur={() => setPointsText(points ? String(points) : "")}
+                  className="min-h-10 min-w-0 flex-1 rounded-control border border-canvas-muted/50 bg-canvas-raised px-3 text-right text-body-sm tabular-nums"
+                />
+                <button
+                  type="button"
+                  onClick={() => setPointsText(String(pointsLimit))}
+                  className="min-h-10 shrink-0 rounded-control border border-canvas-muted/50 px-3 text-body-sm hover:bg-canvas"
+                >
+                  {o.useAll}
+                </button>
+              </div>
+              <p id="points-note" className="text-caption text-canvas-muted">
+                {Number(pointsText) > pointsLimit ? o.pointsCapped(pointsLimit) : o.pointsNote}
+              </p>
+            </div>
           </section>
           <fieldset className="min-w-0 p-4 md:px-6">
             <legend className="float-left w-full text-body-sm font-semibold">{t.payWith}</legend>
@@ -327,27 +499,61 @@ export function OrderSheet({
               <dt className="text-canvas-muted">{t.itemsPrice}</dt>
               <dd className="tabular-nums">{t.price(total)}</dd>
             </div>
+            {discount > 0 && (
+              <div className="flex justify-between">
+                <dt className="text-canvas-muted">{o.couponOff}</dt>
+                <dd className="text-canvas-danger tabular-nums">{o.minus(discount)}</dd>
+              </div>
+            )}
+            {points > 0 && (
+              <div className="flex justify-between">
+                <dt className="text-canvas-muted">{o.pointsOff}</dt>
+                <dd className="text-canvas-danger tabular-nums">{o.minus(points)}</dd>
+              </div>
+            )}
             <div className="flex justify-between">
               <dt className="text-canvas-muted">{t.shippingFee}</dt>
               <dd>{t.free}</dd>
             </div>
             <div className="mt-1 flex justify-between border-t border-canvas-muted/20 pt-2 font-semibold">
               <dt>{t.payTotal}</dt>
-              <dd className="tabular-nums">{t.price(total)}</dd>
+              <dd className="tabular-nums">{t.price(payable)}</dd>
             </div>
           </dl>
+          <p className="text-caption text-canvas-muted">
+            {o.pointsBack(Math.floor((payable * POINTS_BACK) / 10) * 10)}
+          </p>
           {pay === "card" && (
             <p className="text-caption text-canvas-muted">
               {t.payingWith(card.name, card.last, t.installments[installment]!)}
             </p>
           )}
+          <div className="mt-auto grid gap-1 pt-2">
+            <label className="flex items-start gap-2 text-caption">
+              <input
+                ref={agreeBox}
+                type="checkbox"
+                checked={agreed}
+                aria-invalid={tried && !agreed ? true : undefined}
+                aria-describedby={tried && !agreed ? "agree-error" : undefined}
+                onChange={() => setAgreed(!agreed)}
+                className="mt-0.5 size-4 shrink-0 accent-canvas-ink"
+              />
+              {o.agree}
+            </label>
+            {tried && !agreed && (
+              <p id="agree-error" className="text-caption text-canvas-danger">
+                {o.agreeError}
+              </p>
+            )}
+          </div>
           <button
             type="button"
             disabled={paying}
-            onClick={() => setPaying(true)}
-            className="mt-auto min-h-12 rounded-control bg-canvas-ink px-4 text-body-sm font-semibold text-canvas-raised hover:bg-canvas-ink/85 disabled:opacity-70"
+            onClick={submit}
+            className="min-h-12 rounded-control bg-canvas-ink px-4 text-body-sm font-semibold text-canvas-raised hover:bg-canvas-ink/85 disabled:opacity-70"
           >
-            {paying ? t.paying : t.pay(total)}
+            {paying ? t.paying : t.pay(payable)}
           </button>
           <p role="status" className="sr-only">
             {paying ? t.paying : ""}
@@ -357,6 +563,9 @@ export function OrderSheet({
     </div>
   );
 }
+
+/** The longest delivery note the courier's label takes. */
+const NOTE_MAX = 50;
 
 /** Formats typed digits the way the field shows them. */
 const groupCardNumber = (value: string) =>
@@ -838,12 +1047,17 @@ function CameraIcon() {
 /** The page after paying: the order number, when it arrives, and a way back to the shop. */
 export function OrderDone({
   lines,
+  receipt,
+  onDetail,
   onContinue,
 }: {
   readonly lines: readonly OrderLine[];
+  readonly receipt: Receipt | null;
+  readonly onDetail: () => void;
   readonly onContinue: () => void;
 }) {
   const t = useMessages().shoeGuide;
+  const o = t.order;
   const heading = useRef<HTMLHeadingElement>(null);
   useEffect(() => heading.current?.focus(), []);
   const arrivals = [...new Set(lines.map((line) => line.arrival))];
@@ -872,13 +1086,43 @@ export function OrderDone({
       {arrivals.length > 1 && (
         <p className="mt-2 text-caption text-canvas-muted">{t.splitShipping}</p>
       )}
-      <button
-        type="button"
-        onClick={onContinue}
-        className="mt-6 min-h-12 w-full rounded-control border border-canvas-muted/50 px-4 text-body-sm font-medium hover:bg-canvas"
-      >
-        {t.keepShopping}
-      </button>
+      {receipt && (
+        <dl className="mt-3 grid w-full gap-1 text-left text-body-sm">
+          <div className="flex justify-between gap-3">
+            <dt className="text-canvas-muted">{t.payTotal}</dt>
+            <dd className="font-semibold tabular-nums">{t.price(receipt.paid)}</dd>
+          </div>
+          {receipt.discount > 0 && (
+            <div className="flex justify-between gap-3">
+              <dt className="text-canvas-muted">{o.saved}</dt>
+              <dd className="tabular-nums">{t.price(receipt.discount)}</dd>
+            </div>
+          )}
+          {receipt.request && (
+            <div className="flex justify-between gap-3">
+              <dt className="shrink-0 text-canvas-muted">{o.requestLabel}</dt>
+              <dd className="min-w-0 text-right break-words">{receipt.request}</dd>
+            </div>
+          )}
+        </dl>
+      )}
+      <div className="mt-6 grid w-full grid-cols-2 gap-2">
+        <button
+          id="order-detail-button"
+          type="button"
+          onClick={onDetail}
+          className="min-h-12 rounded-control border border-canvas-muted/50 px-2 text-body-sm font-medium hover:bg-canvas"
+        >
+          {t.viewOrder}
+        </button>
+        <button
+          type="button"
+          onClick={onContinue}
+          className="min-h-12 rounded-control bg-canvas-ink px-2 text-body-sm font-semibold text-canvas-raised hover:bg-canvas-ink/85"
+        >
+          {t.keepShopping}
+        </button>
+      </div>
     </div>
   );
 }

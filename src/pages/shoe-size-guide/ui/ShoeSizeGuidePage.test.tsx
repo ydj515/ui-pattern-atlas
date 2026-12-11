@@ -194,7 +194,7 @@ describe("shoe size guide", () => {
     await user.click(screen.getByRole("button", { name: "255 mm 구매 수량 늘리기" }));
     await user.click(screen.getByRole("button", { name: "장바구니" }));
     expect(screen.getByText("총 3개를 장바구니에 담았어요.")).toBeVisible();
-    expect(screen.getByRole("img", { name: "장바구니 3개" })).toBeVisible();
+    expect(screen.getByRole("button", { name: "장바구니 3개" })).toBeVisible();
 
     await user.click(screen.getByRole("button", { name: "구매하기" }));
     expect(screen.getByRole("heading", { name: "주문서" })).toHaveFocus();
@@ -217,11 +217,42 @@ describe("shoe size guide", () => {
       "true",
     );
     await user.click(screen.getByRole("button", { name: "구매하기" }));
+    // Paying asks for the order to be agreed to first, at the box.
     await user.click(screen.getByRole("button", { name: "267,000원 결제하기" }));
+    expect(screen.getByText("결제하려면 주문 내용 확인에 동의해 주세요.")).toBeVisible();
+    const agree = screen.getByRole("checkbox", { name: /결제에 동의해요/ });
+    expect(agree).toHaveFocus();
+    expect(agree).toHaveAttribute("aria-invalid", "true");
+
+    // The 10% coupon stops at its cap, and points stop at what is held.
+    await user.selectOptions(
+      screen.getByRole("combobox", { name: "쿠폰 (2장 보유)" }),
+      "운동화 10% 쿠폰 (최대 15,000원) · 15,000원 할인",
+    );
+    const points = screen.getByRole("textbox", { name: "적립금 (보유 3,200원)" });
+    await user.type(points, "9999");
+    expect(screen.getByText("최대 3,200원까지 쓸 수 있어요.")).toBeVisible();
+    await user.click(screen.getByRole("button", { name: "모두 사용" }));
+    expect(points).toHaveValue("3200");
+    expect(screen.getByText("-15,000원")).toBeVisible();
+    expect(screen.getByText("-3,200원")).toBeVisible();
+    expect(screen.getByText("결제하면 2,480원이 적립돼요.")).toBeVisible();
+
+    await user.selectOptions(screen.getByRole("combobox", { name: "배송 요청사항" }), "직접 입력");
+    await user.type(
+      screen.getByRole("textbox", { name: "배송 요청사항 직접 입력" }),
+      "3층 왼쪽 문",
+    );
+    expect(screen.getByText("7/50")).toBeVisible();
+    await user.click(agree);
+    await user.click(screen.getByRole("button", { name: "248,800원 결제하기" }));
     expect(screen.getByRole("button", { name: "결제하는 중" })).toBeDisabled();
     expect(
       await screen.findByRole("heading", { name: "주문이 완료됐어요" }, { timeout: 3000 }),
     ).toHaveFocus();
+    expect(screen.getByText("248,800원")).toBeVisible();
+    expect(screen.getByText("18,200원")).toBeVisible();
+    expect(screen.getByText("3층 왼쪽 문")).toBeVisible();
     await user.click(screen.getByRole("button", { name: "쇼핑 계속하기" }));
     expect(screen.getByText("총 0개")).toBeVisible();
 
@@ -229,6 +260,42 @@ describe("shoe size guide", () => {
     await user.click(screen.getByRole("button", { name: "구매하기" }));
     expect(trigger()).toHaveAttribute("aria-expanded", "true");
     expect(sizeRow(240)).toHaveFocus();
+  });
+
+  it("finds a size from the foot length in the size guide and picks it", async () => {
+    const user = renderGuide();
+    expect(await screen.findByText("정사이즈 74% · 후기 312개")).toBeVisible();
+    const open = screen.getByRole("button", { name: "사이즈 가이드" });
+    await user.click(open);
+    const guide = within(screen.getByRole("dialog", { name: "사이즈 가이드" }));
+    expect(guide.getByRole("heading", { name: "사이즈 가이드" })).toHaveFocus();
+    expect(guide.getByRole("rowheader", { name: "250" }).parentElement).toHaveTextContent(
+      "25076.5241–245",
+    );
+
+    const foot = guide.getByRole("textbox", { name: "발 길이 (mm)" });
+    await user.type(foot, "19");
+    await user.click(guide.getByRole("button", { name: "찾기" }));
+    expect(guide.getByText("200~310 사이의 숫자로 적어 주세요.")).toBeVisible();
+    expect(foot).toHaveAttribute("aria-invalid", "true");
+    await user.clear(foot);
+    await user.type(foot, "300");
+    await user.click(guide.getByRole("button", { name: "찾기" }));
+    expect(guide.getByText("이 상품에는 맞는 사이즈가 없어요.")).toBeVisible();
+    await user.clear(foot);
+    await user.type(foot, "246{Enter}");
+    expect(guide.getByText("255 mm를 추천해요.")).toBeVisible();
+    await user.click(guide.getByRole("button", { name: "255 mm 고르기" }));
+    expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "255 3개 남음" })).toHaveAttribute(
+      "aria-pressed",
+      "true",
+    );
+    await waitFor(() => expect(open).toHaveFocus());
+
+    await user.click(open);
+    await user.keyboard("{Escape}");
+    expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
   });
 
   it("adds a new card from the order sheet and pays with it", async () => {
@@ -312,6 +379,89 @@ describe("shoe size guide", () => {
     expect(screen.getByText(/생년월일과 비밀번호는 직접 입력해 주세요/)).toBeVisible();
     await waitFor(() =>
       expect(screen.getByRole("textbox", { name: "생년월일 6자리" })).toHaveFocus(),
+    );
+  });
+
+  it("adds up sizes in the cart, changes and removes them, and orders the cart", async () => {
+    const user = renderGuide();
+    await user.click(await screen.findByRole("button", { name: /^240/ }));
+    await user.click(screen.getByRole("button", { name: "장바구니" }));
+    await user.click(screen.getByRole("button", { name: "장바구니" }));
+    await user.click(screen.getByRole("button", { name: /^245/ }));
+    await user.click(screen.getByRole("button", { name: "장바구니" }));
+    await user.click(screen.getByRole("button", { name: "장바구니 4개" }));
+    expect(screen.getByRole("heading", { name: "장바구니" })).toHaveFocus();
+    expect(screen.getByRole("spinbutton", { name: "240 mm 장바구니 수량" })).toHaveValue("3");
+    await user.click(screen.getByRole("button", { name: "245 mm 빼기" }));
+    await waitFor(() => expect(screen.getByRole("button", { name: "240 mm 빼기" })).toHaveFocus());
+    expect(screen.getAllByText("267,000원")).toHaveLength(2);
+    await user.click(screen.getByRole("button", { name: "3개 주문하기" }));
+    expect(screen.getByRole("heading", { name: "주문 상품 3개" })).toBeVisible();
+    await user.click(screen.getByRole("button", { name: "장바구니로 돌아가기" }));
+    await user.click(screen.getByRole("button", { name: "3개 주문하기" }));
+    await user.click(screen.getByRole("checkbox", { name: /결제에 동의해요/ }));
+    await user.click(screen.getByRole("button", { name: "267,000원 결제하기" }));
+    await screen.findByRole("heading", { name: "주문이 완료됐어요" }, { timeout: 3000 });
+    expect(screen.getByText("아이보리 · 240 mm · 3개")).toBeVisible();
+    await user.click(screen.getByRole("button", { name: "쇼핑 계속하기" }));
+    expect(screen.getByRole("button", { name: "장바구니 0개" })).toBeVisible();
+    // The sizes chosen on the product stay; only the cart was ordered.
+    expect(screen.getByRole("button", { name: "245 2개 남음" })).toHaveAttribute(
+      "aria-pressed",
+      "true",
+    );
+  });
+
+  it("ships to another saved or new address, then cancels the order with a reason", async () => {
+    const user = renderGuide();
+    await user.click(await screen.findByRole("button", { name: /^240/ }));
+    await user.click(screen.getByRole("button", { name: "구매하기" }));
+    await user.click(screen.getByRole("button", { name: "배송지 변경" }));
+    expect(screen.getByRole("heading", { name: "배송지 선택" })).toHaveFocus();
+    await user.click(screen.getByRole("radio", { name: /^회사/ }));
+    await user.click(screen.getByRole("button", { name: "이 주소로 받기" }));
+    expect(screen.getByText("서울 중구 을지로 100, 12층")).toBeVisible();
+    await waitFor(() => expect(screen.getByRole("button", { name: "배송지 변경" })).toHaveFocus());
+
+    await user.click(screen.getByRole("button", { name: "배송지 변경" }));
+    await user.click(screen.getByRole("button", { name: "+ 새 배송지 추가" }));
+    await user.click(screen.getByRole("button", { name: "이 주소로 받기" }));
+    const name = screen.getByRole("textbox", { name: "받는 분" });
+    expect(name).toHaveFocus();
+    expect(name).toHaveAccessibleDescription("받는 분 이름을 적어 주세요.");
+    expect(screen.getByText("주소를 적어 주세요.")).toBeVisible();
+    await user.type(name, "이한강");
+    await user.type(screen.getByRole("textbox", { name: "휴대폰 번호" }), "01098765432");
+    expect(screen.getByRole("textbox", { name: "휴대폰 번호" })).toHaveValue("010-9876-5432");
+    await user.type(screen.getByRole("textbox", { name: "주소" }), "서울 마포구 월드컵로 12");
+    await user.type(screen.getByRole("textbox", { name: "상세 주소" }), "201호");
+    await user.click(screen.getByRole("button", { name: "이 주소로 받기" }));
+    expect(screen.getByText("서울 마포구 월드컵로 12, 201호")).toBeVisible();
+    expect(screen.getByText("새 배송지")).toBeVisible();
+
+    await user.click(screen.getByRole("checkbox", { name: /결제에 동의해요/ }));
+    await user.click(screen.getByRole("button", { name: "89,000원 결제하기" }));
+    await screen.findByRole("heading", { name: "주문이 완료됐어요" }, { timeout: 3000 });
+    await user.click(screen.getByRole("button", { name: "주문 상세 보기" }));
+    expect(screen.getByRole("heading", { name: "주문 상세" })).toHaveFocus();
+    expect(screen.getByText("서울 마포구 월드컵로 12, 201호")).toBeVisible();
+    expect(
+      within(screen.getByRole("list", { name: "주문 상태" })).getByText("결제 완료"),
+    ).toHaveAttribute("aria-current", "step");
+
+    await user.click(screen.getByRole("button", { name: "주문 취소" }));
+    const dialog = within(screen.getByRole("alertdialog", { name: "주문을 취소할까요?" }));
+    expect(dialog.getByRole("button", { name: "취소 안 함" })).toHaveFocus();
+    await user.selectOptions(dialog.getByRole("combobox", { name: "취소 사유" }), "배송이 늦어요");
+    await user.click(dialog.getByRole("button", { name: "주문 취소하기" }));
+    expect(screen.queryByRole("alertdialog")).not.toBeInTheDocument();
+    expect(
+      screen.getByText("89,000원을 결제한 수단으로 돌려 드려요. 카드는 3~5일 걸려요."),
+    ).toBeVisible();
+    expect(screen.queryByRole("button", { name: "주문 취소" })).not.toBeInTheDocument();
+    await user.click(screen.getByRole("button", { name: "주문 완료로 돌아가기" }));
+    await waitFor(() =>
+      expect(screen.getByRole("button", { name: "주문 상세 보기" })).toHaveFocus(),
     );
   });
 

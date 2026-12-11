@@ -13,7 +13,11 @@ version's section below ([`release.yml`](.github/workflows/release.yml)).
     sheet with address, per-size arrival and saved cards to swipe through, with instalments on
     credit cards and a screen to add a new card (scan it with the camera or type it in, and
     agree to the card terms, each opening in full
-    with an Agree button), and an order confirmation follow.
+    with an Agree button), and an order confirmation follow. A size guide charts mm, US and UK sizes
+    and suggests a size from a measured foot length; the order sheet takes a delivery note,
+    coupons and points, totals the discounts, and asks for the order to be agreed to before paying.
+    The address can change to another saved one or a new one, the cart opens to change, remove
+    and order its sizes, and the order's page shows its status and cancels it with a reason.
   - Signing up for a running club: pointing out mistakes while typing, on leaving a field or on
     sign-up, with strict password rules, an email that is already registered and a screen reader
     that reads every error aloud. Signing up opens a welcome screen with the next run to join, an
