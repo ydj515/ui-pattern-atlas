@@ -121,6 +121,21 @@ export function wantedStay(timing: Timing, rules: Rules) {
   return { start: addDays(saturday, rules.minNights ? -1 : 0), end: addDays(saturday, 1) };
 }
 
+/** Rates: one that can be cancelled for free until the day before, one 10% cheaper that cannot. */
+export type Plan = "free" | "nonRefundable";
+export const PLANS: readonly Plan[] = ["free", "nonRefundable"];
+export const NON_REFUNDABLE_OFF = 0.1;
+
+/** The last day a stay can be cancelled for free: the day before check-in. */
+export const freeCancelUntil = (start: Date) => addDays(start, -1);
+
+/** Whether a stay starting then can still be booked at the free-cancellation rate. */
+export const canCancelFree = (start: Date) => freeCancelUntil(start) >= TODAY;
+
+/** What the non-refundable rate takes off, rounded down to 100 won. */
+export const planDiscount = (plan: Plan, charge: number) =>
+  plan === "nonRefundable" ? Math.floor((charge * NON_REFUNDABLE_OFF) / 100) * 100 : 0;
+
 export type ChipKey = "tonight" | "weekend" | "nextWeekend";
 
 /** The one-tap stays near today; a weekend chip grows to two nights under the minimum. */

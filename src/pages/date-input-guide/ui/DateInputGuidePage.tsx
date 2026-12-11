@@ -1,8 +1,12 @@
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useEffect, useId, useRef, useState, type ReactNode } from "react";
 
 import { useLocale } from "@/shared/i18n/locale";
 import { useMessages } from "@/shared/i18n/messages";
 import { DateInput } from "@/shared/ui/patterns/date-input/DateInput";
+import {
+  BookingConfirmation,
+  buildIcs,
+} from "@/shared/ui/patterns/booking-confirmation/BookingConfirmation";
 import { NumberStepper } from "@/shared/ui/patterns/number-stepper/NumberStepper";
 import { PreviewStage } from "@/shared/ui/primitives/PreviewStage";
 import {
@@ -16,10 +20,15 @@ import {
 } from "@/widgets/situation-guide/ui/SituationGuide";
 
 import {
+  PLANS,
   PRICE,
   TIMINGS,
   TODAY,
+  canCancelFree,
   chipOptions,
+  freeCancelUntil,
+  planDiscount,
+  type Plan,
   dayProblem,
   lowestPrice,
   nightPrice,
@@ -77,6 +86,13 @@ export function DateInputGuidePage() {
   const [open, setOpen] = useState(false);
   const [guests, setGuests] = useState(2);
   const [liked, setLiked] = useState(false);
+  const [plan, setPlan] = useState<Plan>("free");
+  // The stay being paid for, then the booking made; each shows in place of the form.
+  const [paying, setPaying] = useState<Stay | null>(null);
+  const [booking, setBooking] = useState<(Stay & { readonly name: string }) | null>(null);
+  const payment = useRef<HTMLDivElement>(null);
+  const confirmation = useRef<HTMLDivElement>(null);
+  const bookButton = useRef<HTMLButtonElement>(null);
   const [spoken, setSpoken] = useState("");
   const [toast, setToast] = useState<{ readonly id: number; readonly text: string } | null>(null);
   const dateArea = useRef<HTMLDivElement>(null);
@@ -103,6 +119,22 @@ export function DateInputGuidePage() {
   const nights = value.start && value.end && !problem ? nightsBetween(value.start, value.end) : 0;
   const roomCharge = nights ? priceOf(value.start!, value.end!) : 0;
   const extra = Math.max(0, guests - 2) * PRICE.extraGuest * nights;
+  // A stay too close for a free cancellation only comes at the non-refundable rate.
+  const freeOk = !value.start || canCancelFree(value.start);
+  const rate: Plan = freeOk ? plan : "nonRefundable";
+  const discount = planDiscount(rate, roomCharge + extra);
+  const payable = roomCharge + extra - discount;
+  const policyOf = (start: Date, chosen: Plan) =>
+    chosen === "free" ? t.freeUntil(dayText(freeCancelUntil(start))) : t.noRefund;
+
+  // The payment and confirmation take the focus on their heading, as the pages they stand for
+  // would.
+  useEffect(() => {
+    const view = booking ? confirmation.current : paying ? payment.current : null;
+    const heading = view?.querySelector("h3");
+    heading?.setAttribute("tabindex", "-1");
+    heading?.focus();
+  }, [booking, paying]);
 
   // A toast stays for a moment; a newer one restarts the wait.
   useEffect(() => {
@@ -187,7 +219,40 @@ export function DateInputGuidePage() {
       showToast(t.problems[problem]);
       return;
     }
-    showToast(t.booked(stayText(value.start, value.end)));
+    setOpen(false);
+    setPaying({ start: value.start, end: value.end, guests, plan: rate, total: payable });
+  }
+
+  function backFromPayment() {
+    setPaying(null);
+    requestAnimationFrame(() => bookButton.current?.focus());
+  }
+
+  /** Back to the room after a booking, with nothing picked, for another stay. */
+  function bookAgain() {
+    setBooking(null);
+    choose(EMPTY);
+    requestAnimationFrame(() => bookButton.current?.focus());
+  }
+
+  /** Hands the stay to the guest's calendar as a file it can open. */
+  function addToCalendar(start: Date, end: Date) {
+    const ymd = (day: Date) => digits(day).replaceAll(".", "");
+    const file = buildIcs({
+      uid: `${ymd(start)}-room@hotel`,
+      title: `${t.hotel} · ${t.room}`,
+      location: t.hotel,
+      start: ymd(start),
+      end: ymd(end),
+    });
+    if (typeof URL.createObjectURL === "function") {
+      const link = document.createElement("a");
+      link.href = URL.createObjectURL(new Blob([file], { type: "text/calendar" }));
+      link.download = "stay.ics";
+      link.click();
+      URL.revokeObjectURL(link.href);
+    }
+    showToast(t.calendarAdded);
   }
 
   function reset() {
@@ -198,6 +263,9 @@ export function DateInputGuidePage() {
     setOpen(false);
     setGuests(2);
     setLiked(false);
+    setPlan("free");
+    setPaying(null);
+    setBooking(null);
     setSpoken("");
     setToast(null);
   }
@@ -391,88 +459,170 @@ export function DateInputGuidePage() {
               </ul>
             </div>
             <div className="relative p-4 md:p-6 lg:p-8">
-              {calendar}
-              <header className="border-b border-canvas-muted/25 pb-3 md:pb-4">
-                <p className="text-caption text-canvas-muted">{t.hotel}</p>
-                <h2 className="text-title font-medium">{t.room}</h2>
-                <p className="mt-0.5 text-body-sm text-canvas-muted">{t.roomFacts}</p>
-                <p className="mt-2 text-headword font-semibold">
-                  {t.from(t.won(lowestPrice(rules)))}
-                </p>
-              </header>
-              <div ref={dateArea} className="relative mt-3">
-                {dates}
-              </div>
-              <div className="mt-3 flex items-center justify-between gap-3">
-                <p className="text-caption font-medium">{t.guests}</p>
-                <div className="[&_button]:size-9 [&_input]:h-9 [&_label]:sr-only [&_label+div]:mt-0">
-                  <NumberStepper
-                    label={t.adults}
-                    min={1}
-                    max={3}
-                    value={guests}
-                    onChange={setGuests}
-                    decreaseLabel={messages.guides.decrease}
-                    increaseLabel={messages.guides.increase}
+              {booking ? (
+                <div ref={confirmation} className="grid gap-3 [&_h3]:outline-none">
+                  <BookingConfirmation
+                    code={`HB-${digits(booking.start).replaceAll(".", "").slice(2)}-0384`}
+                    details={[
+                      { label: t.roomLabel, value: t.room },
+                      { label: t.checkIn, value: `${dayText(booking.start)} 15:00` },
+                      { label: t.checkOut, value: `${dayText(booking.end)} 11:00` },
+                      { label: t.guests, value: t.adultCount(booking.guests) },
+                      { label: t.rate, value: t.plans[booking.plan] },
+                      { label: t.guestName, value: booking.name },
+                      { label: t.paid, value: t.won(booking.total) },
+                    ]}
+                    policy={policyOf(booking.start, booking.plan)}
+                    labels={t.confirmation}
+                    onAddToCalendar={() => addToCalendar(booking.start, booking.end)}
+                  />
+                  <button
+                    type="button"
+                    onClick={bookAgain}
+                    className="min-h-11 rounded-control text-body-sm font-medium hover:bg-canvas"
+                  >
+                    {t.bookAgain}
+                  </button>
+                </div>
+              ) : paying ? (
+                <div ref={payment} className="[&_h3]:outline-none">
+                  <Payment
+                    stay={`${stayText(paying.start, paying.end)} · ${t.adultCount(paying.guests)}`}
+                    plan={`${t.plans[paying.plan]} · ${policyOf(paying.start, paying.plan)}`}
+                    total={t.won(paying.total)}
+                    onBack={backFromPayment}
+                    onPay={(name) => {
+                      setBooking({ ...paying, name });
+                      setPaying(null);
+                    }}
                   />
                 </div>
-              </div>
-              <div
-                role="group"
-                aria-label={t.breakdown}
-                className="mt-3 h-14 border-t border-canvas-muted/25 pt-2 text-caption"
-              >
-                {nights ? (
-                  <dl className="grid grid-cols-[1fr_auto] gap-x-3 gap-y-0.5 tabular-nums">
-                    <dt className="text-canvas-muted">{t.roomCharge(nights)}</dt>
-                    <dd className="text-right">{t.won(roomCharge)}</dd>
-                    {extra > 0 && (
-                      <>
-                        <dt className="text-canvas-muted">{t.extraGuests(guests - 2, nights)}</dt>
-                        <dd className="text-right">{t.won(extra)}</dd>
-                      </>
+              ) : (
+                <>
+                  {calendar}
+                  <header className="border-b border-canvas-muted/25 pb-3 md:pb-4">
+                    <p className="text-caption text-canvas-muted">{t.hotel}</p>
+                    <h2 className="text-title font-medium">{t.room}</h2>
+                    <p className="mt-0.5 text-body-sm text-canvas-muted">{t.roomFacts}</p>
+                    <p className="mt-2 text-headword font-semibold">
+                      {t.from(t.won(lowestPrice(rules)))}
+                    </p>
+                  </header>
+                  <div ref={dateArea} className="relative mt-3">
+                    {dates}
+                  </div>
+                  <div className="mt-3 flex items-center justify-between gap-3">
+                    <p className="text-caption font-medium">{t.guests}</p>
+                    <div className="[&_button]:size-9 [&_input]:h-9 [&_label]:sr-only [&_label+div]:mt-0">
+                      <NumberStepper
+                        label={t.adults}
+                        min={1}
+                        max={3}
+                        value={guests}
+                        onChange={setGuests}
+                        decreaseLabel={messages.guides.decrease}
+                        increaseLabel={messages.guides.increase}
+                      />
+                    </div>
+                  </div>
+                  <div className="mt-2 flex items-center justify-between gap-3">
+                    <p id="rate-label" className="text-caption font-medium">
+                      {t.rate}
+                    </p>
+                    <div
+                      role="radiogroup"
+                      aria-labelledby="rate-label"
+                      className="flex rounded-control bg-canvas p-0.5"
+                    >
+                      {PLANS.map((item) => (
+                        <label
+                          key={item}
+                          className="flex min-h-9 cursor-pointer items-center rounded-control px-2.5 text-caption has-checked:bg-canvas-raised has-checked:font-semibold has-checked:shadow-overlay has-disabled:cursor-not-allowed has-disabled:text-canvas-muted/60"
+                        >
+                          <input
+                            type="radio"
+                            name="hotel-rate"
+                            value={item}
+                            checked={rate === item}
+                            disabled={item === "free" && !freeOk}
+                            onChange={() => setPlan(item)}
+                            className="sr-only"
+                          />
+                          {t.planOptions[item]}
+                        </label>
+                      ))}
+                    </div>
+                  </div>
+                  <div
+                    role="group"
+                    aria-label={t.breakdown}
+                    className="mt-3 h-14 border-t border-canvas-muted/25 pt-2 text-caption"
+                  >
+                    {nights ? (
+                      <dl className="grid grid-cols-[1fr_auto] gap-x-3 gap-y-0.5 tabular-nums">
+                        <dt className="text-canvas-muted">{t.roomCharge(nights)}</dt>
+                        <dd className="text-right">{t.won(roomCharge)}</dd>
+                        {extra > 0 && (
+                          <>
+                            <dt className="text-canvas-muted">
+                              {t.extraGuests(guests - 2, nights)}
+                            </dt>
+                            <dd className="text-right">{t.won(extra)}</dd>
+                          </>
+                        )}
+                        {discount > 0 && (
+                          <>
+                            <dt className="text-canvas-muted">{t.discount}</dt>
+                            <dd className="text-right text-canvas-danger">-{t.won(discount)}</dd>
+                          </>
+                        )}
+                      </dl>
+                    ) : (
+                      <p className="text-canvas-muted">{t.pickDates}</p>
                     )}
-                  </dl>
-                ) : (
-                  <p className="text-canvas-muted">{t.pickDates}</p>
-                )}
-              </div>
-              <div className="flex items-baseline justify-between gap-3">
-                <p className="text-caption text-canvas-muted">{t.total}</p>
-                <p className="text-headword font-semibold tabular-nums" aria-live="polite">
-                  <span className="sr-only">{t.total} </span>
-                  {t.won(roomCharge + extra)}
-                </p>
-              </div>
-              <div className="mt-3 flex gap-2">
-                <button
-                  type="button"
-                  aria-pressed={liked}
-                  aria-label={t.like}
-                  onClick={() => setLiked(!liked)}
-                  className="flex h-12 w-12 shrink-0 flex-col items-center justify-center rounded-control hover:bg-canvas"
-                >
-                  <svg aria-hidden="true" viewBox="0 0 20 20" className="size-5">
-                    <path
-                      d="M10 16.5s-6.5-3.8-6.5-8.3A3.6 3.6 0 0 1 10 6a3.6 3.6 0 0 1 6.5 2.2c0 4.5-6.5 8.3-6.5 8.3Z"
-                      fill={liked ? "currentColor" : "none"}
-                      stroke="currentColor"
-                      strokeWidth="1.5"
-                      strokeLinejoin="round"
-                    />
-                  </svg>
-                  <span className="text-micro tabular-nums">
-                    {t.likes(baseLikes + (liked ? 1 : 0))}
-                  </span>
-                </button>
-                <button
-                  type="button"
-                  onClick={book}
-                  className="h-12 min-w-0 flex-1 rounded-control bg-canvas-ink px-2 text-body-sm font-medium text-canvas-raised hover:bg-canvas-ink/85"
-                >
-                  {t.book}
-                </button>
-              </div>
+                  </div>
+                  <div className="flex items-baseline justify-between gap-3">
+                    <p className="text-caption text-canvas-muted">{t.total}</p>
+                    <p className="text-headword font-semibold tabular-nums" aria-live="polite">
+                      <span className="sr-only">{t.total} </span>
+                      {t.won(payable)}
+                    </p>
+                  </div>
+                  <p className="min-h-5 text-right text-caption text-canvas-muted">
+                    {nights > 0 && `${policyOf(value.start!, rate)} · ${t.taxes}`}
+                  </p>
+                  <div className="mt-3 flex gap-2">
+                    <button
+                      type="button"
+                      aria-pressed={liked}
+                      aria-label={t.like}
+                      onClick={() => setLiked(!liked)}
+                      className="flex h-12 w-12 shrink-0 flex-col items-center justify-center rounded-control hover:bg-canvas"
+                    >
+                      <svg aria-hidden="true" viewBox="0 0 20 20" className="size-5">
+                        <path
+                          d="M10 16.5s-6.5-3.8-6.5-8.3A3.6 3.6 0 0 1 10 6a3.6 3.6 0 0 1 6.5 2.2c0 4.5-6.5 8.3-6.5 8.3Z"
+                          fill={liked ? "currentColor" : "none"}
+                          stroke="currentColor"
+                          strokeWidth="1.5"
+                          strokeLinejoin="round"
+                        />
+                      </svg>
+                      <span className="text-micro tabular-nums">
+                        {t.likes(baseLikes + (liked ? 1 : 0))}
+                      </span>
+                    </button>
+                    <button
+                      ref={bookButton}
+                      type="button"
+                      onClick={book}
+                      className="h-12 min-w-0 flex-1 rounded-control bg-canvas-ink px-2 text-body-sm font-medium text-canvas-raised hover:bg-canvas-ink/85"
+                    >
+                      {t.book}
+                    </button>
+                  </div>
+                </>
+              )}
               <p role="status" className="sr-only">
                 {spoken}
               </p>
@@ -493,6 +643,172 @@ export function DateInputGuidePage() {
         relatedSlugs={relatedSlugs}
       />
     </SituationGuide>
+  );
+}
+
+interface Stay {
+  readonly start: Date;
+  readonly end: Date;
+  readonly guests: number;
+  readonly plan: Plan;
+  readonly total: number;
+}
+
+type PayBy = "card" | "easy" | "bank";
+const PAY_BY: readonly PayBy[] = ["card", "easy", "bank"];
+
+/** Phone numbers as typed, grouped the way Korean numbers are written: 010-1234-5678. */
+function phoneText(value: string) {
+  const digits = value.replace(/\D/g, "").slice(0, 11);
+  if (digits.length < 4) return digits;
+  if (digits.length < 8) return `${digits.slice(0, 3)}-${digits.slice(3)}`;
+  return `${digits.slice(0, 3)}-${digits.slice(3, digits.length - 4)}-${digits.slice(-4)}`;
+}
+
+/** The step before the booking: who is staying, how they pay, and agreeing to the rules. */
+function Payment({
+  stay,
+  plan,
+  total,
+  onBack,
+  onPay,
+}: {
+  readonly stay: string;
+  readonly plan: string;
+  readonly total: string;
+  readonly onBack: () => void;
+  readonly onPay: (name: string) => void;
+}) {
+  const t = useMessages().dateGuide;
+  const id = useId();
+  const [name, setName] = useState("");
+  const [phone, setPhone] = useState("");
+  const [payBy, setPayBy] = useState<PayBy>("card");
+  const [agreed, setAgreed] = useState(false);
+  const [tried, setTried] = useState(false);
+  const nameMissing = name.trim() === "";
+  const phoneWrong = !/^01\d-\d{3,4}-\d{4}$/.test(phone);
+  const form = useRef<HTMLFormElement>(null);
+
+  function pay() {
+    setTried(true);
+    const first = nameMissing ? "name" : phoneWrong ? "phone" : !agreed ? "agree" : null;
+    if (first) {
+      form.current?.querySelector<HTMLInputElement>(`[name="${first}"]`)?.focus();
+      return;
+    }
+    onPay(name.trim());
+  }
+
+  const field =
+    "min-h-11 rounded-control border border-canvas-muted/40 px-3 text-body-sm text-canvas-ink aria-invalid:border-canvas-danger";
+  const error = "text-caption text-canvas-danger empty:hidden";
+  return (
+    <form
+      ref={form}
+      noValidate
+      onSubmit={(event) => {
+        event.preventDefault();
+        pay();
+      }}
+      className="grid gap-3"
+    >
+      <button
+        type="button"
+        onClick={onBack}
+        className="min-h-10 justify-self-start text-body-sm font-medium"
+      >
+        <span aria-hidden="true">← </span>
+        {t.backToDates}
+      </button>
+      <h3 className="text-title font-medium">{t.payTitle}</h3>
+      <div className="grid gap-0.5 rounded-control bg-canvas px-3 py-2.5 text-caption">
+        <p className="text-body-sm font-medium">{t.room}</p>
+        <p className="text-canvas-muted">{stay}</p>
+        <p className="text-canvas-muted">{plan}</p>
+      </div>
+      <div className="grid gap-2 md:grid-cols-2">
+        <label className="grid gap-1 text-caption text-canvas-muted">
+          {t.guestName}
+          <input
+            name="name"
+            value={name}
+            maxLength={20}
+            autoComplete="name"
+            placeholder={t.namePlaceholder}
+            aria-invalid={tried && nameMissing ? true : undefined}
+            aria-describedby={`${id}-name`}
+            onChange={(event) => setName(event.target.value)}
+            className={field}
+          />
+          <span id={`${id}-name`} className={error}>
+            {tried && nameMissing ? t.nameMissing : ""}
+          </span>
+        </label>
+        <label className="grid gap-1 text-caption text-canvas-muted">
+          {t.phone}
+          <input
+            name="phone"
+            type="tel"
+            inputMode="numeric"
+            autoComplete="tel"
+            value={phone}
+            placeholder="010-1234-5678"
+            aria-invalid={tried && phoneWrong ? true : undefined}
+            aria-describedby={`${id}-phone`}
+            onChange={(event) => setPhone(phoneText(event.target.value))}
+            className={`${field} tabular-nums`}
+          />
+          <span id={`${id}-phone`} className={error}>
+            {tried && phoneWrong ? t.phoneWrong : ""}
+          </span>
+        </label>
+      </div>
+      <fieldset>
+        <legend className="mb-1 text-caption text-canvas-muted">{t.payBy}</legend>
+        <div className="grid grid-cols-3 gap-1.5">
+          {PAY_BY.map((item) => (
+            <label
+              key={item}
+              className="grid min-h-11 cursor-pointer place-items-center rounded-control border border-canvas-muted/40 px-1 text-center text-caption has-checked:border-canvas-ink has-checked:font-semibold has-focus-visible:outline-2"
+            >
+              <input
+                type="radio"
+                name="pay-by"
+                value={item}
+                checked={payBy === item}
+                onChange={() => setPayBy(item)}
+                className="sr-only"
+              />
+              {t.payOptions[item]}
+            </label>
+          ))}
+        </div>
+      </fieldset>
+      <label className="flex items-start gap-2 text-caption">
+        <input
+          name="agree"
+          type="checkbox"
+          checked={agreed}
+          aria-invalid={tried && !agreed ? true : undefined}
+          aria-describedby={`${id}-agree`}
+          onChange={(event) => setAgreed(event.target.checked)}
+          className="mt-0.5 size-4 shrink-0"
+        />
+        <span>
+          {t.agree}
+          <span id={`${id}-agree`} className={`block ${error}`}>
+            {tried && !agreed ? t.agreeMissing : ""}
+          </span>
+        </span>
+      </label>
+      <button
+        type="submit"
+        className="h-12 rounded-control bg-canvas-ink px-2 text-body-sm font-medium text-canvas-raised tabular-nums hover:bg-canvas-ink/85"
+      >
+        {t.pay(total)}
+      </button>
+    </form>
   );
 }
 

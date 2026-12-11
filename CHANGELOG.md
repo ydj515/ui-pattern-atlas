@@ -37,7 +37,11 @@ version's section below ([`release.yml`](.github/workflows/release.yml)).
     out, with weekend and holiday-eve prices far above weeknights, sold-out nights and a two-night
     weekend minimum. Every night has its own price, shown under its date in the calendar with the
     month's cheapest in green. The date field reads like a booking app's, such as
-    "12.12(Sat) – 12.13(Sun), 1 night".
+    "12.12(Sat) – 12.13(Sun), 1 night". A free-cancellation or cheaper non-refundable rate
+    (the only one left for tonight) sets the total, and booking opens a confirmation with a
+    booking number, check-in times and the amount paid, which can be added to a calendar. Before
+    that, a payment step takes the guest's name and mobile number, a payment method and agreement
+    to the cancellation rules.
   - Sending money to a friend: picking an amount, add buttons or a keypad for club dues, a share
     of dinner or a month's rent, from a request in a chat to a transfer screen. Sending asks to
     confirm the account, fee and a memo, warns about a mismatched or repeated amount, asks for a

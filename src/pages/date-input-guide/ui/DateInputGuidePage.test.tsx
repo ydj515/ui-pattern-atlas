@@ -1,4 +1,4 @@
-import { render, screen, within } from "@testing-library/react";
+import { render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { createMemoryRouter, RouterProvider } from "react-router";
 import { describe, expect, it } from "vitest";
@@ -30,8 +30,64 @@ describe("date input guide", () => {
     await user.click(method("날짜 칩"));
     await user.click(screen.getByRole("button", { name: /^이번 주말/, pressed: false }));
     expect(total()).toHaveTextContent("157,000원");
+    expect(screen.getByText("12월 11일 (금) 23:59까지 무료 취소 · 세금·봉사료 포함")).toBeVisible();
+
+    // The non-refundable rate takes 10% off the stay.
+    await user.click(screen.getByRole("radio", { name: "환불 불가 -10%" }));
+    expect(screen.getByText("-15,700원")).toBeVisible();
+    expect(total()).toHaveTextContent("141,300원");
+    expect(screen.getByText("취소하면 환불되지 않아요 · 세금·봉사료 포함")).toBeVisible();
+
     await user.click(screen.getByRole("button", { name: "예약하기" }));
-    expect(await screen.findByText(/예약을 시작해요/)).toBeVisible();
+    await waitFor(() =>
+      expect(screen.getByRole("heading", { name: "예약 정보 확인" })).toHaveFocus(),
+    );
+    expect(screen.getByText("환불 불가 요금 (10% 할인) · 취소하면 환불되지 않아요")).toBeVisible();
+    await user.click(screen.getByRole("button", { name: "141,300원 결제하기" }));
+    const name = screen.getByRole("textbox", { name: /예약자/ });
+    expect(name).toHaveFocus();
+    expect(name).toHaveAccessibleDescription("예약자 이름을 적어 주세요.");
+    await user.type(name, "김민지");
+    const phone = screen.getByRole("textbox", { name: /휴대폰 번호/ });
+    await user.type(phone, "01012345678");
+    expect(phone).toHaveValue("010-1234-5678");
+    await user.click(screen.getByRole("radio", { name: "간편결제" }));
+    await user.click(screen.getByRole("button", { name: "141,300원 결제하기" }));
+    expect(screen.getByRole("checkbox", { name: /결제에 동의해요/ })).toHaveFocus();
+    await user.click(screen.getByRole("checkbox", { name: /결제에 동의해요/ }));
+    await user.click(screen.getByRole("button", { name: "141,300원 결제하기" }));
+    const booked = within(screen.getByRole("region", { name: "예약이 확정됐어요" }));
+    expect(booked.getByText("김민지")).toBeVisible();
+    await waitFor(() => expect(booked.getByRole("heading")).toHaveFocus());
+    expect(booked.getByText("HB-261212-0384")).toBeVisible();
+    expect(booked.getByText("12월 12일 (토) 15:00")).toBeVisible();
+    expect(booked.getByText("환불 불가 요금 (10% 할인)")).toBeVisible();
+    expect(booked.getByText("141,300원")).toBeVisible();
+    await user.click(booked.getByRole("button", { name: "캘린더에 추가" }));
+    expect(await screen.findByText("캘린더 파일을 받았어요.")).toBeVisible();
+    await user.click(screen.getByRole("button", { name: "다른 날짜로 예약하기" }));
+    await waitFor(() => expect(screen.getByRole("button", { name: "예약하기" })).toHaveFocus());
+    expect(total()).toHaveTextContent("0원");
+  });
+
+  it("goes back from payment to the dates", async () => {
+    const user = renderGuide();
+    await screen.findByRole("heading", { level: 1 });
+    await user.click(method("날짜 칩"));
+    await user.click(screen.getByRole("button", { name: /^이번 주말/, pressed: false }));
+    await user.click(screen.getByRole("button", { name: "예약하기" }));
+    await user.click(screen.getByRole("button", { name: "날짜 다시 고르기" }));
+    await waitFor(() => expect(screen.getByRole("button", { name: "예약하기" })).toHaveFocus());
+    expect(total()).toHaveTextContent("157,000원");
+  });
+
+  it("only offers the non-refundable rate for tonight", async () => {
+    const user = renderGuide();
+    await user.click(await screen.findByRole("radio", { name: "날짜 칩" }));
+    await user.click(screen.getByRole("button", { name: /^오늘/, pressed: false }));
+    expect(screen.getByRole("radio", { name: "무료 취소" })).toBeDisabled();
+    expect(screen.getByRole("radio", { name: "환불 불가 -10%" })).toBeChecked();
+    expect(screen.getByText("취소하면 환불되지 않아요 · 세금·봉사료 포함")).toBeVisible();
   });
 
   it("picks a stay in the calendar and blocks a check-out past a sold-out night", async () => {
