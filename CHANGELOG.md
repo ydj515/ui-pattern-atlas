@@ -62,7 +62,9 @@ version's section below ([`release.yml`](.github/workflows/release.yml)).
     settings and the shelf say that none will arrive.
   - Starting a budget app: welcome slides, a tour, a setup checklist or empty states, for a
     first-timer, someone who installed it from an ad, someone moving from another app or someone
-    back after an update.
+    back after an update. Spending is logged in a sheet with an amount, place and category, the
+    budget is set or changed in its own sheet (going over shows by how much). Records take a
+    date, open to be changed or deleted, and a deleted record can be put back.
   - Finding a studio to rent: filters that apply on every tap, on an Apply button or with the
     matching count on the button, with slow results and a neighborhood with few listings. Each
     listing opens with its price breakdown, room details, photos to step through and an inquiry

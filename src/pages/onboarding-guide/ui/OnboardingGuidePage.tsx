@@ -1,4 +1,4 @@
-import { useEffect, useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 
 import { useMessages } from "@/shared/i18n/messages";
 import { PreviewStage } from "@/shared/ui/primitives/PreviewStage";
@@ -27,11 +27,28 @@ type Stop = "add" | "budget" | "stats";
 const STOPS: readonly Stop[] = ["add", "budget", "stats"];
 
 const BUDGET = 600_000;
+/** The most digits an amount takes: up to 99,999,999 won. */
+const AMOUNT_DIGITS = 8;
+
+type Category = "food" | "cafe" | "transit" | "living";
+const CATEGORIES: readonly Category[] = ["food", "cafe", "transit", "living"];
 
 interface Entry {
   readonly place: string;
   readonly amount: number;
+  readonly category?: Category;
+  /** The day of December it was spent; records without one are from today. */
+  readonly day?: number;
 }
+
+/** Today in the demo's month, December; records can go back to the first. */
+const TODAY_DAY = 10;
+const DAYS = Array.from({ length: TODAY_DAY }, (_, index) => TODAY_DAY - index);
+/** How long the undo bar stays after a record is deleted. */
+const UNDO_MS = 5000;
+
+/** What the bottom sheet is open for: a new spending record or the month's budget. */
+type Sheet = "record" | "budget";
 
 // Catalog entries for what the demo uses: the welcome slides and their dots, the tour and its
 // pointers, the setup checklist and the empty list.
@@ -46,6 +63,7 @@ const relatedSlugs = [
 
 export function OnboardingGuidePage() {
   const t = useMessages().startGuide;
+  const dayLabel = useDayLabel();
   const [user, setUser] = useState<User>("new");
   const [method, setMethod] = useState<Method>("slides");
   const [records, setRecords] = useState<readonly Entry[]>([]);
@@ -56,6 +74,15 @@ export function OnboardingGuidePage() {
   // Which welcome slide is showing, if any; the slides open with the app.
   const [slide, setSlide] = useState<number | null>(0);
   const [dismissed, setDismissed] = useState(false);
+  const [sheet, setSheet] = useState<Sheet | null>(null);
+  // The record being changed, if the sheet opened from one, and the one last deleted.
+  const [editing, setEditing] = useState<number | null>(null);
+  const [deleted, setDeleted] = useState<{ readonly entry: Entry; readonly index: number } | null>(
+    null,
+  );
+  // Who opened the sheet, so focus goes back there when it closes.
+  const opener = useRef<HTMLElement | null>(null);
+  const addButton = useRef<HTMLButtonElement>(null);
   const [toast, setToast] = useState<{ readonly id: number; readonly text: string } | null>(null);
 
   useEffect(() => {
@@ -63,6 +90,12 @@ export function OnboardingGuidePage() {
     const timer = setTimeout(() => setToast(null), 2600);
     return () => clearTimeout(timer);
   }, [toast]);
+
+  useEffect(() => {
+    if (!deleted) return;
+    const timer = setTimeout(() => setDeleted(null), UNDO_MS);
+    return () => clearTimeout(timer);
+  }, [deleted]);
 
   function showToast(text: string) {
     setToast((current) => ({ id: (current?.id ?? 0) + 1, text }));
@@ -76,6 +109,9 @@ export function OnboardingGuidePage() {
     setStop(nextMethod === "tour" ? 0 : null);
     setSlide(nextMethod === "slides" ? 0 : null);
     setDismissed(false);
+    setSheet(null);
+    setEditing(null);
+    setDeleted(null);
   }
 
   function reset() {
@@ -85,9 +121,55 @@ export function OnboardingGuidePage() {
     restart("new", "slides");
   }
 
-  function addRecord() {
-    const next = t.samples[records.length % t.samples.length]!;
-    setRecords((current) => [next, ...current]);
+  function openSheet(kind: Sheet, from: HTMLElement, index: number | null = null) {
+    opener.current = from;
+    setEditing(index);
+    setSheet(kind);
+  }
+
+  function closeSheet() {
+    setSheet(null);
+    requestAnimationFrame(() => {
+      const back = opener.current;
+      (back?.isConnected && !(back as HTMLButtonElement).disabled
+        ? back
+        : addButton.current
+      )?.focus();
+    });
+  }
+
+  function saveRecord(entry: Entry) {
+    setRecords((current) =>
+      editing === null
+        ? [entry, ...current]
+        : current.map((record, at) => (at === editing ? entry : record)),
+    );
+    if (editing !== null) showToast(t.updated);
+    closeSheet();
+  }
+
+  function deleteRecord() {
+    if (editing === null) return;
+    const entry = records[editing]!;
+    setRecords((current) => current.filter((_, at) => at !== editing));
+    setDeleted({ entry, index: editing });
+    setSheet(null);
+    requestAnimationFrame(() => document.getElementById("budget-undo")?.focus());
+  }
+
+  function undoDelete() {
+    if (!deleted) return;
+    const { entry, index } = deleted;
+    setRecords((current) => [...current.slice(0, index), entry, ...current.slice(index)]);
+    setDeleted(null);
+    requestAnimationFrame(() =>
+      document.querySelector<HTMLButtonElement>(`[data-record="${index}"]`)?.focus(),
+    );
+  }
+
+  function saveBudget(amount: number) {
+    setBudget(amount);
+    closeSheet();
   }
 
   function importRecords() {
@@ -175,8 +257,17 @@ export function OnboardingGuidePage() {
                   <p className="mt-0.5 text-title font-semibold tabular-nums">{t.won(spent)}</p>
                   {budget !== null ? (
                     <>
-                      <p className="mt-2 text-caption text-canvas-muted tabular-nums">
-                        {t.left(t.won(budget), t.won(Math.max(0, budget - spent)))}
+                      <p className="mt-2 flex items-center justify-between gap-2 text-caption text-canvas-muted tabular-nums">
+                        {spent > budget
+                          ? t.over(t.won(budget), t.won(spent - budget))
+                          : t.left(t.won(budget), t.won(budget - spent))}
+                        <button
+                          type="button"
+                          onClick={(event) => openSheet("budget", event.currentTarget)}
+                          className="min-h-8 shrink-0 rounded-control px-2 font-medium text-canvas-ink hover:bg-canvas"
+                        >
+                          {t.editBudget}
+                        </button>
                       </p>
                       <span className="mt-1 block h-1.5 overflow-hidden rounded-full bg-canvas">
                         <span
@@ -190,7 +281,7 @@ export function OnboardingGuidePage() {
                       <p className="text-caption text-canvas-muted">{t.budgetHint}</p>
                       <button
                         type="button"
-                        onClick={() => setBudget(BUDGET)}
+                        onClick={(event) => openSheet("budget", event.currentTarget)}
                         className="min-h-9 shrink-0 rounded-control bg-canvas px-3 text-caption font-medium hover:bg-canvas-muted/20"
                       >
                         {t.tasks.budget}
@@ -235,12 +326,10 @@ export function OnboardingGuidePage() {
                           <button
                             type="button"
                             disabled={done[task]}
-                            onClick={
-                              task === "budget"
-                                ? () => setBudget(BUDGET)
-                                : task === "record"
-                                  ? addRecord
-                                  : turnOnReminder
+                            onClick={(event) =>
+                              task === "reminder"
+                                ? turnOnReminder()
+                                : openSheet(task, event.currentTarget)
                             }
                             className="flex min-h-10 w-full items-center gap-2 text-left text-body-sm disabled:text-canvas-muted"
                           >
@@ -289,9 +378,24 @@ export function OnboardingGuidePage() {
                       className="mt-1 grid divide-y divide-canvas-muted/15"
                     >
                       {records.map((record, index) => (
-                        <li key={index} className="flex justify-between py-2 text-body-sm">
-                          <span>{record.place}</span>
-                          <span className="tabular-nums">-{t.won(record.amount)}</span>
+                        <li key={index}>
+                          <button
+                            type="button"
+                            data-record={index}
+                            aria-label={t.editRecord(record.place, t.won(record.amount))}
+                            onClick={(event) => openSheet("record", event.currentTarget, index)}
+                            className="-mx-2 flex min-h-11 w-[calc(100%+1rem)] items-center gap-2 rounded-control px-2 py-1.5 text-left text-body-sm hover:bg-canvas"
+                          >
+                            <span className="min-w-0 flex-1">
+                              <span className="block truncate">{record.place}</span>
+                              {record.category && (
+                                <span className="block text-caption text-canvas-muted">
+                                  {t.categories[record.category]} · {dayLabel(record.day)}
+                                </span>
+                              )}
+                            </span>
+                            <span className="tabular-nums">-{t.won(record.amount)}</span>
+                          </button>
                         </li>
                       ))}
                     </ul>
@@ -302,7 +406,7 @@ export function OnboardingGuidePage() {
                       <div className="mt-3 grid gap-2">
                         <button
                           type="button"
-                          onClick={addRecord}
+                          onClick={(event) => openSheet("record", event.currentTarget)}
                           className="min-h-10 rounded-control bg-canvas-budget px-3 text-body-sm font-semibold text-canvas-raised hover:bg-canvas-budget/90"
                         >
                           {t.tasks.record}
@@ -333,9 +437,10 @@ export function OnboardingGuidePage() {
                 </Tab>
                 <span className={`grid place-items-center ${lift("add")}`}>
                   <button
+                    ref={addButton}
                     type="button"
                     aria-label={t.add}
-                    onClick={addRecord}
+                    onClick={(event) => openSheet("record", event.currentTarget)}
                     className="grid size-11 place-items-center rounded-full bg-canvas-budget text-canvas-raised hover:bg-canvas-budget/90"
                   >
                     <svg aria-hidden="true" viewBox="0 0 24 24" className="size-5">
@@ -362,6 +467,34 @@ export function OnboardingGuidePage() {
               {touring && (
                 <div aria-hidden="true" className="absolute inset-0 z-20 bg-canvas-ink/45" />
               )}
+              {deleted && (
+                <div className="absolute inset-x-3 bottom-16 z-30 flex items-center gap-2 rounded-control bg-canvas-ink py-1.5 pr-1.5 pl-4 text-body-sm text-canvas-raised shadow-overlay">
+                  <p role="status" className="min-w-0 flex-1 truncate">
+                    {t.removed(deleted.entry.place)}
+                  </p>
+                  <button
+                    id="budget-undo"
+                    type="button"
+                    onClick={undoDelete}
+                    className="min-h-9 shrink-0 rounded-control px-2 font-semibold underline underline-offset-2 hover:bg-canvas-raised/10"
+                  >
+                    {t.undo}
+                  </button>
+                </div>
+              )}
+              {sheet && (
+                <EntrySheet
+                  key={`${sheet}-${editing}`}
+                  kind={sheet}
+                  entry={editing === null ? undefined : records[editing]}
+                  onDelete={deleteRecord}
+                  budget={budget}
+                  sample={t.samples[records.length % t.samples.length]!.place}
+                  onSaveRecord={saveRecord}
+                  onSaveBudget={saveBudget}
+                  onCancel={closeSheet}
+                />
+              )}
             </section>
             <DemoToast toast={toast} />
           </div>
@@ -374,6 +507,180 @@ export function OnboardingGuidePage() {
         relatedSlugs={relatedSlugs}
       />
     </SituationGuide>
+  );
+}
+
+/** "Today", "Yesterday" or the date, for when a record was spent. */
+function useDayLabel() {
+  const t = useMessages().startGuide;
+  return (day = TODAY_DAY) =>
+    day === TODAY_DAY ? t.today : day === TODAY_DAY - 1 ? t.yesterday : t.dateOf(day);
+}
+
+const digitsOf = (value: string) =>
+  value.replace(/\D/g, "").replace(/^0+/, "").slice(0, AMOUNT_DIGITS);
+
+/** A bottom sheet for writing down a spending or setting the month's budget. */
+function EntrySheet({
+  kind,
+  entry,
+  onDelete,
+  budget,
+  sample,
+  onSaveRecord,
+  onSaveBudget,
+  onCancel,
+}: {
+  readonly kind: Sheet;
+  readonly entry?: Entry;
+  readonly onDelete: () => void;
+  readonly budget: number | null;
+  readonly sample: string;
+  readonly onSaveRecord: (entry: Entry) => void;
+  readonly onSaveBudget: (amount: number) => void;
+  readonly onCancel: () => void;
+}) {
+  const t = useMessages().startGuide;
+  const [amount, setAmount] = useState(
+    kind === "budget" ? String(budget ?? BUDGET) : entry ? String(entry.amount) : "",
+  );
+  const [place, setPlace] = useState(entry?.place ?? "");
+  const [category, setCategory] = useState<Category>(entry?.category ?? "food");
+  const [day, setDay] = useState(entry?.day ?? TODAY_DAY);
+  const value = Number(amount);
+  const title = kind === "budget" ? t.budgetTitle : entry ? t.editTitle : t.recordTitle;
+  const dayLabel = useDayLabel();
+
+  function save() {
+    if (value <= 0) return;
+    if (kind === "budget") onSaveBudget(value);
+    else
+      onSaveRecord({
+        place: place.trim() || t.categories[category],
+        amount: value,
+        category,
+        day,
+      });
+  }
+
+  return (
+    <div
+      className="absolute inset-0 z-50 flex flex-col justify-end bg-canvas-ink/30"
+      onClick={(event) => {
+        if (event.target === event.currentTarget) onCancel();
+      }}
+    >
+      <form
+        role="dialog"
+        aria-modal="true"
+        aria-label={title}
+        onSubmit={(event) => {
+          event.preventDefault();
+          save();
+        }}
+        onKeyDown={(event) => {
+          if (event.key === "Escape") onCancel();
+        }}
+        className="grid gap-3 rounded-t-surface bg-canvas-raised p-4 shadow-overlay"
+      >
+        <h3 className="text-body font-semibold">{title}</h3>
+        <label className="grid gap-1 text-caption text-canvas-muted">
+          {kind === "budget" ? t.budgetAmount : t.amount}
+          <span className="relative">
+            <input
+              autoFocus
+              inputMode="numeric"
+              autoComplete="off"
+              value={amount === "" ? "" : value.toLocaleString("en-US")}
+              placeholder="0"
+              onChange={(event) => setAmount(digitsOf(event.target.value))}
+              className="min-h-12 w-full rounded-control border border-canvas-muted/30 px-3 pr-10 text-title font-semibold text-canvas-ink tabular-nums"
+            />
+            <span
+              aria-hidden="true"
+              className="absolute top-1/2 right-3 -translate-y-1/2 text-body-sm text-canvas-muted"
+            >
+              {t.currency}
+            </span>
+          </span>
+        </label>
+        {kind === "record" && (
+          <>
+            <label className="grid gap-1 text-caption text-canvas-muted">
+              {t.place}
+              <input
+                value={place}
+                maxLength={20}
+                placeholder={t.placeHint(sample)}
+                onChange={(event) => setPlace(event.target.value)}
+                className="min-h-11 rounded-control border border-canvas-muted/30 px-3 text-body-sm text-canvas-ink"
+              />
+            </label>
+            <label className="grid gap-1 text-caption text-canvas-muted">
+              {t.date}
+              <select
+                value={day}
+                onChange={(event) => setDay(Number(event.target.value))}
+                className="min-h-11 rounded-control border border-canvas-muted/30 bg-canvas-raised px-2 text-body-sm text-canvas-ink"
+              >
+                {DAYS.map((option) => (
+                  <option key={option} value={option}>
+                    {t.dayOption(option, dayLabel(option))}
+                  </option>
+                ))}
+              </select>
+            </label>
+            <fieldset className="grid gap-1">
+              <legend className="mb-1 text-caption text-canvas-muted">{t.category}</legend>
+              <div className="flex flex-wrap gap-1.5">
+                {CATEGORIES.map((item) => (
+                  <label
+                    key={item}
+                    className="flex min-h-9 cursor-pointer items-center rounded-full border border-canvas-muted/30 px-3 text-caption has-checked:border-canvas-budget has-checked:bg-canvas-budget/10 has-checked:font-semibold has-checked:text-canvas-budget has-focus-visible:outline-2"
+                  >
+                    <input
+                      type="radio"
+                      name="budget-category"
+                      value={item}
+                      checked={category === item}
+                      onChange={() => setCategory(item)}
+                      className="sr-only"
+                    />
+                    {t.categories[item]}
+                  </label>
+                ))}
+              </div>
+            </fieldset>
+          </>
+        )}
+        <div className="grid grid-cols-[1fr_2fr] gap-2">
+          {entry ? (
+            <button
+              type="button"
+              onClick={onDelete}
+              className="min-h-11 rounded-control bg-canvas px-3 text-body-sm font-medium text-canvas-danger hover:bg-canvas-danger/10"
+            >
+              {t.delete}
+            </button>
+          ) : (
+            <button
+              type="button"
+              onClick={onCancel}
+              className="min-h-11 rounded-control bg-canvas px-3 text-body-sm font-medium hover:bg-canvas-muted/20"
+            >
+              {t.cancel}
+            </button>
+          )}
+          <button
+            type="submit"
+            disabled={value <= 0}
+            className="min-h-11 rounded-control bg-canvas-budget px-3 text-body-sm font-semibold text-canvas-raised hover:bg-canvas-budget/90 disabled:bg-canvas-muted/20 disabled:text-canvas-muted"
+          >
+            {t.save}
+          </button>
+        </div>
+      </form>
+    </div>
   );
 }
 

@@ -1,4 +1,4 @@
-import { render, screen, within } from "@testing-library/react";
+import { render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { createMemoryRouter, RouterProvider } from "react-router";
 import { describe, expect, it } from "vitest";
@@ -17,6 +17,7 @@ const choice = () => within(screen.getByRole("region", { name: "이 조건에서
 const method = (name: string) => screen.getByRole("radio", { name });
 const tour = () => within(screen.getByRole("dialog", { name: "둘러보기" }));
 const records = () => screen.queryByRole("list", { name: "기록" });
+const sheet = (name: string) => within(screen.getByRole("dialog", { name }));
 
 describe("onboarding guide", () => {
   it("opens with welcome slides that can be paged through or skipped", async () => {
@@ -73,9 +74,15 @@ describe("onboarding guide", () => {
     expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
     const tasks = within(screen.getByRole("region", { name: "시작하기 0/3" }));
     await user.click(tasks.getByRole("button", { name: "예산 정하기" }));
+    expect(sheet("이번 달 예산").getByRole("textbox", { name: "한 달 예산" })).toHaveValue(
+      "600,000",
+    );
+    await user.click(sheet("이번 달 예산").getByRole("button", { name: "저장" }));
     expect(screen.getByRole("heading", { name: "시작하기 1/3" })).toBeVisible();
     expect(screen.getByText("예산 600,000원 중 600,000원 남음")).toBeVisible();
     await user.click(screen.getByRole("button", { name: "첫 지출 기록하기" }));
+    await user.type(sheet("지출 기록").getByRole("textbox", { name: "쓴 금액" }), "4500");
+    await user.click(sheet("지출 기록").getByRole("button", { name: "저장" }));
     await user.click(screen.getByRole("button", { name: "매일 밤 9시 알림 받기" }));
     expect(await screen.findByText("매일 밤 9시에 알려 드릴게요.")).toBeVisible();
     expect(screen.getByRole("heading", { name: "준비가 끝났어요" })).toBeVisible();
@@ -101,7 +108,72 @@ describe("onboarding guide", () => {
     expect(await screen.findByText("다른 앱 기록 3개를 가져왔어요.")).toBeVisible();
     expect(within(records()!).getAllByRole("listitem")).toHaveLength(3);
     await user.click(screen.getByRole("button", { name: "예산 정하기" }));
+    await user.click(sheet("이번 달 예산").getByRole("button", { name: "저장" }));
     expect(screen.getByText("예산 600,000원 중 569,500원 남음")).toBeVisible();
+  });
+
+  it("logs spending with an amount, place and category, and deletes it", async () => {
+    const user = await renderGuide();
+    await user.click(method("빈 화면 안내"));
+    const add = screen.getByRole("button", { name: "기록 추가" });
+    await user.click(add);
+    const form = sheet("지출 기록");
+    const amount = form.getByRole("textbox", { name: "쓴 금액" });
+    expect(amount).toHaveFocus();
+    expect(form.getByRole("button", { name: "저장" })).toBeDisabled();
+    await user.type(amount, "012a800");
+    expect(amount).toHaveValue("12,800");
+    await user.type(form.getByRole("textbox", { name: "어디에 썼나요" }), "망원시장");
+    await user.click(form.getByRole("radio", { name: "생활" }));
+    await user.keyboard("{Enter}");
+    expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
+    await waitFor(() => expect(add).toHaveFocus());
+    expect(within(records()!).getByText("생활 · 오늘")).toBeVisible();
+    expect(screen.getByText("12,800원")).toBeVisible();
+
+    await user.click(screen.getByRole("button", { name: "예산 정하기" }));
+    const budget = sheet("이번 달 예산").getByRole("textbox", { name: "한 달 예산" });
+    await user.clear(budget);
+    await user.type(budget, "10000");
+    await user.click(sheet("이번 달 예산").getByRole("button", { name: "저장" }));
+    expect(screen.getByText("예산 10,000원에서 2,800원 넘음")).toBeVisible();
+
+    // Pressing the record opens it to change or delete; a delete can be undone.
+    await user.click(screen.getByRole("button", { name: "망원시장 12,800원 기록 고치기" }));
+    const edit = sheet("기록 고치기");
+    expect(edit.getByRole("textbox", { name: "쓴 금액" })).toHaveValue("12,800");
+    await user.selectOptions(edit.getByRole("combobox", { name: "날짜" }), "12월 9일 (어제)");
+    await user.click(edit.getByRole("button", { name: "저장" }));
+    expect(within(records()!).getByText("생활 · 어제")).toBeVisible();
+    expect(await screen.findByText("기록을 고쳤어요.")).toBeVisible();
+
+    await user.click(screen.getByRole("button", { name: "망원시장 12,800원 기록 고치기" }));
+    await user.selectOptions(
+      sheet("기록 고치기").getByRole("combobox", { name: "날짜" }),
+      "12월 3일",
+    );
+    await user.click(sheet("기록 고치기").getByRole("button", { name: "삭제" }));
+    expect(screen.getByText("아직 기록이 없어요")).toBeVisible();
+    expect(screen.getByRole("status")).toHaveTextContent("망원시장 기록을 지웠어요.");
+    await waitFor(() => expect(screen.getByRole("button", { name: "되돌리기" })).toHaveFocus());
+    await user.click(screen.getByRole("button", { name: "되돌리기" }));
+    expect(within(records()!).getByText("생활 · 어제")).toBeVisible();
+    await waitFor(() =>
+      expect(screen.getByRole("button", { name: "망원시장 12,800원 기록 고치기" })).toHaveFocus(),
+    );
+  });
+
+  it("closes the sheet on Escape without saving", async () => {
+    const user = await renderGuide();
+    await user.click(method("빈 화면 안내"));
+    await user.click(screen.getByRole("button", { name: "첫 지출 기록하기" }));
+    await user.type(sheet("지출 기록").getByRole("textbox", { name: "쓴 금액" }), "3000");
+    await user.keyboard("{Escape}");
+    expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
+    expect(screen.getByText("아직 기록이 없어요")).toBeVisible();
+    await waitFor(() =>
+      expect(screen.getByRole("button", { name: "첫 지출 기록하기" })).toHaveFocus(),
+    );
   });
 
   it("opens in English", async () => {
