@@ -1,4 +1,4 @@
-import { render, screen, within } from "@testing-library/react";
+import { render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { createMemoryRouter, RouterProvider } from "react-router";
 import { describe, expect, it } from "vitest";
@@ -19,10 +19,15 @@ const photos = () => within(screen.getByRole("group", { name: "사진" }));
 const mine = () => within(screen.getByRole("list", { name: "판매내역" }));
 const wait = { timeout: 3000 };
 
+const picker = () => within(screen.getByRole("dialog", { name: "사진 선택" }));
+
+/** Picks the first album photos in order and adds them. */
 async function addPhotos(user: ReturnType<typeof userEvent.setup>, count: number) {
-  for (let photo = 0; photo < count; photo += 1) {
-    await user.click(photos().getByRole("button", { name: /사진 추가/ }));
+  await user.click(photos().getByRole("button", { name: /사진 추가/ }));
+  for (let photo = 1; photo <= count; photo += 1) {
+    await user.click(picker().getByRole("button", { name: `앨범 사진 ${photo}` }));
   }
+  await user.click(picker().getByRole("button", { name: /^완료/ }));
 }
 
 describe("photo upload guide", () => {
@@ -84,6 +89,133 @@ describe("photo upload guide", () => {
     expect(await mine().findByText("사진 1장을 올리지 못했어요.", {}, wait)).toBeVisible();
     await user.click(mine().getByRole("button", { name: "다시 시도" }));
     expect(await mine().findByText("판매 중", {}, wait)).toBeVisible();
+  });
+
+  it("removes a photo and makes the next one the cover", async () => {
+    const user = await renderGuide();
+    await addPhotos(user, 3);
+    expect(photos().getByRole("listitem", { name: "사진 1 (대표 사진), 올리기 전" })).toBeVisible();
+    await user.click(photos().getByRole("button", { name: "사진 1 지우기" }));
+    expect(photos().getAllByRole("listitem")).toHaveLength(3);
+    expect(photos().getByRole("listitem", { name: "사진 1 (대표 사진), 올리기 전" })).toBeVisible();
+    await waitFor(() =>
+      expect(photos().getByRole("button", { name: "사진 1 지우기" })).toHaveFocus(),
+    );
+    expect(photos().getByRole("button", { name: /사진 추가/ })).toHaveTextContent("2/5");
+  });
+
+  it("asks for a title and a price before posting, and lists a giveaway as free", async () => {
+    const user = await renderGuide();
+    await addPhotos(user, 1);
+    const title = screen.getByRole("textbox", { name: "제목" });
+    const price = screen.getByRole("textbox", { name: "가격" });
+    expect(price).toHaveValue("25,000");
+    await user.clear(title);
+    await user.clear(price);
+    await user.click(screen.getByRole("button", { name: "등록하기" }));
+    expect(title).toHaveFocus();
+    expect(title).toHaveAccessibleDescription("제목을 적어 주세요.");
+    expect(price).toHaveAccessibleDescription("가격을 적거나 나눔하기를 골라 주세요.");
+    await user.type(title, "캠핑 의자 두 개");
+    await user.type(price, "0012000");
+    expect(price).toHaveValue("12,000");
+    await user.click(screen.getByRole("checkbox", { name: "가격 제안 받기" }));
+    await user.click(screen.getByRole("checkbox", { name: "나눔하기" }));
+    expect(price).toBeDisabled();
+    expect(screen.getByRole("checkbox", { name: "가격 제안 받기" })).not.toBeChecked();
+    await user.type(screen.getByRole("textbox", { name: "설명" }), "성수역 앞");
+    expect(screen.getByText("5/1,000")).toBeVisible();
+    await user.click(screen.getByRole("button", { name: "등록하기" }));
+    expect(await mine().findByText("캠핑 의자 두 개", {}, wait)).toBeVisible();
+    expect(mine().getByText("나눔")).toBeVisible();
+  });
+
+  it("picks photos in order from the album and refuses a video and a sixth photo", async () => {
+    const user = await renderGuide();
+    await addPhotos(user, 2);
+    await user.click(photos().getByRole("button", { name: /사진 추가/ }));
+    expect(picker().getByRole("heading", { name: "사진 선택" })).toHaveFocus();
+    await user.click(picker().getByRole("button", { name: "동영상 0:12" }));
+    expect(picker().getByRole("alert")).toHaveTextContent("동영상은 올릴 수 없어요.");
+    for (const photo of [3, 4, 5]) {
+      await user.click(picker().getByRole("button", { name: `앨범 사진 ${photo}` }));
+    }
+    await user.click(picker().getByRole("button", { name: "앨범 사진 6" }));
+    expect(picker().getByRole("alert")).toHaveTextContent("사진은 5장까지 올릴 수 있어요.");
+    await user.click(picker().getByRole("button", { name: "완료 3" }));
+    expect(photos().getByRole("button", { name: /사진 추가/ })).toHaveTextContent("5/5");
+    expect(photos().getByRole("button", { name: /사진 추가/ })).toBeDisabled();
+  });
+
+  it("adds pictures from the device and says which files it left out", async () => {
+    await renderGuide();
+    const user = userEvent.setup({ applyAccept: false });
+    await user.click(photos().getByRole("button", { name: /사진 추가/ }));
+    const big = new File(["x"], "큰사진.jpg", { type: "image/jpeg" });
+    Object.defineProperty(big, "size", { value: 12 * 1024 * 1024 });
+    await user.upload(picker().getByLabelText("내 기기에서 고르기"), [
+      new File(["x"], "의자.jpg", { type: "image/jpeg" }),
+      new File(["x"], "영수증.pdf", { type: "application/pdf" }),
+      big,
+    ]);
+    expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
+    expect(photos().getByRole("listitem", { name: "사진 1 (대표 사진), 올리기 전" })).toBeVisible();
+    expect(photos().getByRole("alert")).toHaveTextContent(
+      "영수증.pdf은(는) 사진 파일이 아니라 넣지 못했어요.",
+    );
+  });
+
+  it("moves a photo to the cover", async () => {
+    const user = await renderGuide();
+    await addPhotos(user, 3);
+    await user.click(photos().getByRole("button", { name: "사진 3 순서 바꾸기" }));
+    const tools = within(screen.getByRole("toolbar", { name: "사진 3 옮기기" }));
+    expect(tools.getByRole("button", { name: "뒤로" })).toBeDisabled();
+    await user.click(tools.getByRole("button", { name: "앞으로" }));
+    expect(screen.getByText("2번째로 옮겼어요.")).toBeInTheDocument();
+    await user.click(
+      within(screen.getByRole("toolbar", { name: "사진 2 옮기기" })).getByRole("button", {
+        name: "대표 사진으로",
+      }),
+    );
+    expect(screen.getByText("대표 사진으로 옮겼어요.")).toBeInTheDocument();
+    expect(
+      within(screen.getByRole("toolbar", { name: "사진 1 옮기기" })).getByRole("button", {
+        name: "앞으로",
+      }),
+    ).toBeDisabled();
+    await user.click(screen.getByRole("button", { name: "완료" }));
+    expect(screen.queryByRole("toolbar")).not.toBeInTheDocument();
+  });
+
+  it("keeps a draft on closing and brings it back", async () => {
+    const user = await renderGuide();
+    await addPhotos(user, 1);
+    await user.selectOptions(screen.getByRole("combobox", { name: "카테고리" }), "생활/주방");
+    const title = screen.getByRole("textbox", { name: "제목" });
+    await user.clear(title);
+    await user.type(title, "캠핑 의자");
+    await user.click(screen.getByRole("button", { name: "닫기" }));
+    const ask = within(
+      screen.getByRole("alertdialog", { name: "작성 중인 글을 임시 저장할까요?" }),
+    );
+    await user.click(ask.getByRole("button", { name: "임시 저장하고 닫기" }));
+    expect(screen.getByText("임시 저장한 글이 있어요.")).toBeVisible();
+    await user.click(screen.getByRole("button", { name: "이어서 쓰기" }));
+    expect(await screen.findByText("임시 저장한 글을 불러왔어요.")).toBeVisible();
+    expect(screen.getByRole("textbox", { name: "제목" })).toHaveValue("캠핑 의자");
+    expect(screen.getByRole("combobox", { name: "카테고리" })).toHaveValue("kitchen");
+    expect(photos().getAllByRole("listitem")).toHaveLength(2);
+    expect(screen.getByRole("button", { name: "임시저장" })).toBeDisabled();
+    await user.click(screen.getByRole("button", { name: "등록하기" }));
+    expect(await mine().findByText("생활/주방 · 방금 전", {}, wait)).toBeVisible();
+  });
+
+  it("closes an untouched form without asking", async () => {
+    const user = await renderGuide();
+    await user.click(screen.getByRole("button", { name: "닫기" }));
+    expect(screen.queryByRole("alertdialog")).not.toBeInTheDocument();
+    await waitFor(() => expect(screen.getByRole("button", { name: "글쓰기" })).toHaveFocus());
   });
 
   it("opens in English", async () => {

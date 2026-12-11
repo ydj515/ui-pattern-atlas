@@ -48,7 +48,12 @@ version's section below ([`release.yml`](.github/workflows/release.yml)).
     six-digit PIN on a shuffled keypad, keeps to a daily limit, and ends on a done screen with the
     balance left; the chat shows each transfer.
   - Selling a used item: uploading photos on posting, as they are picked or after posting, on a
-    fast, slow or dropping connection.
+    fast, slow or dropping connection. Photos can be removed (the first one is the cover), the
+    title and price are edited and checked before posting, the price formats as typed, and the
+    item can be given away or open to offers; the description counts its characters. Photos are
+    picked in order from an album or from the device (pictures up to 10 MB, no videos), can be
+    moved or made the cover, and the listing takes a category. Closing the form offers to keep a
+    draft, which opens again later.
   - Changing library notification settings: saving on every change, a Save button or asking on
     leaving, with an unreliable network and an email field among the switches. The shelf lists
     borrowed and reserved books with their alerts, and settings preview the notifications.

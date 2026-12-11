@@ -9,6 +9,10 @@ export interface Photo {
   readonly progress: number;
   /** How many times it has started uploading. */
   readonly tries: number;
+  /** Which album picture it shows, when it is not the sample photo with its own id. */
+  readonly picture?: number;
+  /** A picture from the device, as an object URL. */
+  readonly src?: string;
 }
 
 /** How long one photo takes to go up on each connection. */
@@ -17,7 +21,32 @@ export const MAX_PHOTOS = 5;
 /** On the unstable connection the second photo drops halfway through its first try. */
 const DROPPED = { id: 1, at: 0.5 };
 
-export const newPhoto = (id: number): Photo => ({ id, state: "queued", progress: 0, tries: 0 });
+export const newPhoto = (id: number, picture?: number, src?: string): Photo => ({
+  id,
+  state: "queued",
+  progress: 0,
+  tries: 0,
+  ...(picture === undefined ? {} : { picture }),
+  ...(src === undefined ? {} : { src }),
+});
+
+/** The largest picture the listing takes, as marketplaces cap them. */
+export const MAX_BYTES = 10 * 1024 * 1024;
+
+/** Why a picked file cannot go on the listing, if it cannot. */
+export function fileProblem(file: { readonly type: string; readonly size: number }) {
+  if (!file.type.startsWith("image/")) return "type";
+  if (file.size > MAX_BYTES) return "size";
+  return null;
+}
+
+/** The photos with the one at `from` moved to `to`, clamped to the row. */
+export function movePhoto(photos: readonly Photo[], from: number, to: number): Photo[] {
+  const next = [...photos];
+  const [photo] = next.splice(from, 1);
+  if (photo) next.splice(Math.max(0, Math.min(next.length, to)), 0, photo);
+  return next;
+}
 
 /** Starts these photos (all of them when none are named) from the beginning. */
 export function startUploads(photos: readonly Photo[], ids?: readonly number[]): Photo[] {

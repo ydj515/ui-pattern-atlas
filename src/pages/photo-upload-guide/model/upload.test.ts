@@ -4,6 +4,8 @@ import {
   UPLOAD_MS,
   advanceUploads,
   countState,
+  fileProblem,
+  movePhoto,
   newPhoto,
   startUploads,
 } from "@/pages/photo-upload-guide/model/upload";
@@ -30,5 +32,17 @@ describe("photo uploads", () => {
     expect(dropped.map((photo) => photo.state)).toEqual(["done", "failed"]);
     const retried = advanceUploads(startUploads(dropped, [1]), "unstable", UPLOAD_MS.unstable);
     expect(retried.map((photo) => photo.state)).toEqual(["done", "done"]);
+  });
+
+  it("takes pictures up to 10 MB and nothing else", () => {
+    expect(fileProblem({ type: "image/jpeg", size: 2_000_000 })).toBeNull();
+    expect(fileProblem({ type: "application/pdf", size: 1_000 })).toBe("type");
+    expect(fileProblem({ type: "image/png", size: 11 * 1024 * 1024 })).toBe("size");
+  });
+
+  it("moves a photo within the row and keeps it inside", () => {
+    const photos = [newPhoto(0), newPhoto(1), newPhoto(2)];
+    expect(movePhoto(photos, 2, 0).map((photo) => photo.id)).toEqual([2, 0, 1]);
+    expect(movePhoto(photos, 0, 9).map((photo) => photo.id)).toEqual([1, 2, 0]);
   });
 });
