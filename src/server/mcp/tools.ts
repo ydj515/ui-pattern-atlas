@@ -318,6 +318,7 @@ const getPattern: ToolDefinition = {
       comparisons: context.catalog.comparisons
         .filter((comparison) => comparison.patterns.includes(pattern.slug))
         .map((comparison) => ({
+          slug: comparison.slug,
           title: comparison.title[language],
           description: comparison.description[language],
           url: siteUrl(context, language, comparison.path),
@@ -387,7 +388,7 @@ const listComparisons: ToolDefinition = {
   description:
     "Lists pairs of patterns that are easy to confuse (switch vs checkbox, modal vs bottom " +
     "sheet, toast vs snackbar…) with what tells them apart. Use it when two candidates seem " +
-    "interchangeable.",
+    "interchangeable, then read the pair with get_comparison.",
   inputSchema: {
     type: "object",
     properties: {
@@ -423,6 +424,62 @@ const listComparisons: ToolDefinition = {
           url: siteUrl(context, language, comparison.path),
         })),
     );
+  },
+};
+
+const getComparison: ToolDefinition = {
+  name: "get_comparison",
+  title: "Get a look-alike comparison",
+  description:
+    "Returns what two look-alike patterns share, a table of how they differ, and the one " +
+    "question that decides between them with the answer that leads to each. In each row and in " +
+    '"decide", "first" and "second" follow the order of "sides".',
+  inputSchema: {
+    type: "object",
+    properties: {
+      slug: {
+        type: "string",
+        description:
+          'Comparison slug from list_comparisons or get_pattern, e.g. "switch-checkbox".',
+      },
+      language: LANGUAGE_SCHEMA,
+    },
+    required: ["slug"],
+    additionalProperties: false,
+  },
+  run(args, context) {
+    const slug = requireString(args, "slug");
+    const language = readLanguage(args);
+    const comparison = context.catalog.comparisons.find((candidate) => candidate.slug === slug);
+    if (!comparison)
+      return {
+        isError: true,
+        text: `No comparison has the slug "${slug}". Call list_comparisons to see the slugs.`,
+      };
+    const breakdown = comparison.breakdown[language];
+    return json({
+      slug: comparison.slug,
+      group: comparison.group[language],
+      title: comparison.title[language],
+      description: comparison.description[language],
+      url: siteUrl(context, language, comparison.path),
+      sides: comparison.sides.map((side) => {
+        const pattern = side.slug ? findPattern(context.catalog, side.slug) : undefined;
+        return {
+          name: side.name[language],
+          ...(pattern
+            ? { slug: pattern.slug, url: siteUrl(context, language, pattern.path) }
+            : { inCatalog: false }),
+        };
+      }),
+      shared: breakdown.shared,
+      differences: breakdown.differences.map(({ label, first, second }) => ({
+        aspect: label,
+        first,
+        second,
+      })),
+      decide: breakdown.summary,
+    });
   },
 };
 
@@ -462,6 +519,7 @@ export const TOOLS: readonly ToolDefinition[] = [
   getPattern,
   listTopics,
   listComparisons,
+  getComparison,
   getPatternSource,
 ];
 

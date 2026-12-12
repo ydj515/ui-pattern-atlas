@@ -57,6 +57,26 @@ export interface CatalogTopic {
   readonly patterns: readonly string[];
 }
 
+/** One side of a comparison, in the pair's order; `slug` when the pattern is in the catalog. */
+export interface CatalogComparisonSide {
+  readonly name: Bilingual;
+  readonly slug?: string;
+}
+
+/**
+ * What the two sides share, how they differ and the question that decides between them, as on
+ * the comparison page. `first` and `second` follow the order of the comparison's sides.
+ */
+export interface CatalogComparisonBreakdown {
+  readonly shared: readonly string[];
+  readonly differences: readonly {
+    readonly label: string;
+    readonly first: string;
+    readonly second: string;
+  }[];
+  readonly summary: { readonly question: string; readonly first: string; readonly second: string };
+}
+
 /** Two look-alike patterns shown side by side on `/compare/<slug>`. */
 export interface CatalogComparison {
   readonly slug: string;
@@ -66,6 +86,11 @@ export interface CatalogComparison {
   readonly description: Bilingual;
   /** Slugs of the compared patterns that are in the catalog. */
   readonly patterns: readonly string[];
+  readonly sides: readonly CatalogComparisonSide[];
+  readonly breakdown: {
+    readonly ko: CatalogComparisonBreakdown;
+    readonly en: CatalogComparisonBreakdown;
+  };
 }
 
 export interface McpCatalog {

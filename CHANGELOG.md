@@ -5,6 +5,9 @@ version's section below ([`release.yml`](.github/workflows/release.yml)).
 
 ## Unreleased
 
+- MCP: a new `get_comparison` tool returns what two look-alike patterns share, how they differ
+  and the question that decides between them, as on the comparison pages. `get_pattern` now gives
+  each comparison's `slug` ([#42](https://github.com/ydj515/ui-pattern-atlas/issues/42)).
 - MCP: `plan_page` now chooses the page skeleton from the layout patterns before the regions,
   and says how the page changes between a phone and a wide screen. `list_topics` takes a `topic`
   id to read one topic, such as `layout`

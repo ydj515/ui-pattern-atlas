@@ -37,6 +37,13 @@ describe("MCP catalog snapshot", () => {
         comparison.patterns.every((slug) => slugs.has(slug)),
         comparison.slug,
       ).toBe(true);
+      // Two sides, and the breakdown of the comparison page in both languages.
+      expect(comparison.sides, comparison.slug).toHaveLength(2);
+      for (const breakdown of [comparison.breakdown.ko, comparison.breakdown.en]) {
+        expect(breakdown.shared.length, comparison.slug).toBeGreaterThan(0);
+        expect(breakdown.differences.length, comparison.slug).toBeGreaterThan(0);
+        expect(breakdown.summary.question, comparison.slug).not.toBe("");
+      }
     }
   });
 
