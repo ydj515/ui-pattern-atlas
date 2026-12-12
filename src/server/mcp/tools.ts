@@ -77,12 +77,15 @@ function json(value: unknown): ToolResult {
   return { text: JSON.stringify(value, null, 2) };
 }
 
-/** Same folding as the site search: "바텀 시트", "바텀시트" and "Bottom-Sheet" compare equal. */
+/**
+ * Same folding as the site search: "바텀 시트", "바텀시트" and "Bottom-Sheet" compare equal, and
+ * so do "확대·축소" and "확대축소" or "What's New" and "whats new".
+ */
 function normalize(value: string): string {
   return value
     .normalize("NFC")
     .toLowerCase()
-    .replace(/[\s\-_]+/g, "");
+    .replace(/[\s\-_·'’]+/g, "");
 }
 
 /**
@@ -111,6 +114,11 @@ const SCORE = {
   aliasContains: 50,
   /** A word with a Korean particle or ending, e.g. "예약을" for 예약. */
   termInWord: 45,
+  /** Product areas, as in the site search: core patterns of an area rank above supporting ones. */
+  exactPrimaryDomain: 45,
+  primaryDomainContains: 40,
+  exactDomain: 35,
+  domainContains: 30,
   summary: 25,
   whenToUse: 20,
   description: 15,
@@ -120,13 +128,51 @@ const SCORE = {
 /** A name or alias this short would match inside too many unrelated words. */
 const MIN_TERM_IN_WORD_LENGTH = 2;
 
+/** Short Latin words such as "AI", "OTT" or "UI", matched only as whole words. */
+const SHORT_ASCII = /^[a-z0-9]{1,3}$/;
+
+/** Folded text for matching, and the lowercased original for word boundaries. */
+interface SearchField {
+  readonly normalized: string;
+  readonly raw: string;
+}
+
+function toField(value: string): SearchField {
+  return { normalized: normalize(value), raw: value.normalize("NFC").toLowerCase() };
+}
+
+function hasAsciiWord(raw: string, word: string): boolean {
+  let index = raw.indexOf(word);
+  while (index !== -1) {
+    const before = raw.charCodeAt(index - 1);
+    const after = raw.charCodeAt(index + word.length);
+    const isAlphaNum = (code: number) => (code >= 97 && code <= 122) || (code >= 48 && code <= 57);
+    if (!isAlphaNum(before) && !isAlphaNum(after)) return true;
+    index = raw.indexOf(word, index + 1);
+  }
+  return false;
+}
+
+/** Like the site search, "ott" does not match inside "bottom" and "ai" not inside "trail". */
+function fieldContains(field: SearchField, word: string): boolean {
+  return SHORT_ASCII.test(word) ? hasAsciiWord(field.raw, word) : field.normalized.includes(word);
+}
+
+/** A search word with a particle or ending around a term, e.g. "예약을" around 예약. */
+function wordContainsTerm(word: string, field: SearchField): boolean {
+  const term = field.normalized;
+  return term.length >= MIN_TERM_IN_WORD_LENGTH && !SHORT_ASCII.test(term) && word.includes(term);
+}
+
 interface SearchFields {
-  readonly names: readonly string[];
-  readonly aliases: readonly string[];
-  readonly summary: string;
-  readonly whenToUse: string;
-  readonly description: string;
-  readonly meta: readonly string[];
+  readonly names: readonly SearchField[];
+  readonly aliases: readonly SearchField[];
+  readonly primaryDomains: readonly SearchField[];
+  readonly domains: readonly SearchField[];
+  readonly summary: SearchField;
+  readonly whenToUse: SearchField;
+  readonly description: SearchField;
+  readonly meta: readonly SearchField[];
 }
 
 const fieldsCache = new WeakMap<CatalogPattern, SearchFields>();
@@ -135,35 +181,48 @@ function searchFields(pattern: CatalogPattern, catalog: McpCatalog): SearchField
   const cached = fieldsCache.get(pattern);
   if (cached) return cached;
   const topic = catalog.topics.find((candidate) => candidate.id === pattern.topic);
-  const both = (text: Bilingual) => normalize(`${text.ko} ${text.en}`);
+  const both = (text: Bilingual) => toField(`${text.ko} ${text.en}`);
   const fields: SearchFields = {
-    names: [pattern.name.ko, pattern.name.en].map(normalize),
-    aliases: pattern.aliases.map(normalize),
+    names: [pattern.name.ko, pattern.name.en].map(toField),
+    aliases: pattern.aliases.map(toField),
+    primaryDomains: pattern.domains.primary.map(toField),
+    domains: pattern.domains.secondary.map(toField),
     summary: both(pattern.summary),
-    whenToUse: normalize([...pattern.guide.ko.whenToUse, ...pattern.guide.en.whenToUse].join(" ")),
+    whenToUse: toField([...pattern.guide.ko.whenToUse, ...pattern.guide.en.whenToUse].join(" ")),
     description: both(pattern.description),
-    meta: [...pattern.tags, ...(topic ? [topic.name.ko, topic.name.en] : [])].map(normalize),
+    meta: [...pattern.tags, ...(topic ? [topic.name.ko, topic.name.en] : [])].map(toField),
   };
   fieldsCache.set(pattern, fields);
   return fields;
 }
 
 function scoreWord(fields: SearchFields, word: string): number {
-  if (fields.names.includes(word)) return SCORE.exactName;
-  if (fields.names.some((name) => name.startsWith(word))) return SCORE.namePrefix;
-  if (fields.aliases.includes(word)) return SCORE.exactAlias;
-  if (fields.names.some((name) => name.includes(word))) return SCORE.nameContains;
-  if (fields.aliases.some((alias) => alias.includes(word))) return SCORE.aliasContains;
+  const exact = (list: readonly SearchField[]) => list.some((field) => field.normalized === word);
+  const contains = (list: readonly SearchField[]) =>
+    list.some((field) => fieldContains(field, word));
+  const around = (list: readonly SearchField[]) =>
+    list.some((field) => wordContainsTerm(word, field));
+  if (exact(fields.names)) return SCORE.exactName;
   if (
-    [...fields.names, ...fields.aliases].some(
-      (term) => term.length >= MIN_TERM_IN_WORD_LENGTH && word.includes(term),
+    fields.names.some(
+      (name) =>
+        name.normalized.startsWith(word) && (!SHORT_ASCII.test(word) || fieldContains(name, word)),
     )
   )
-    return SCORE.termInWord;
-  if (fields.summary.includes(word)) return SCORE.summary;
-  if (fields.whenToUse.includes(word)) return SCORE.whenToUse;
-  if (fields.description.includes(word)) return SCORE.description;
-  if (fields.meta.some((value) => value.includes(word))) return SCORE.meta;
+    return SCORE.namePrefix;
+  if (exact(fields.aliases)) return SCORE.exactAlias;
+  if (contains(fields.names)) return SCORE.nameContains;
+  if (contains(fields.aliases)) return SCORE.aliasContains;
+  if (around(fields.names) || around(fields.aliases)) return SCORE.termInWord;
+  if (exact(fields.primaryDomains)) return SCORE.exactPrimaryDomain;
+  if (contains(fields.primaryDomains) || around(fields.primaryDomains))
+    return SCORE.primaryDomainContains;
+  if (exact(fields.domains)) return SCORE.exactDomain;
+  if (contains(fields.domains) || around(fields.domains)) return SCORE.domainContains;
+  if (fieldContains(fields.summary, word)) return SCORE.summary;
+  if (fieldContains(fields.whenToUse, word)) return SCORE.whenToUse;
+  if (fieldContains(fields.description, word)) return SCORE.description;
+  if (contains(fields.meta)) return SCORE.meta;
   return 0;
 }
 
@@ -230,8 +289,9 @@ const searchPatterns: ToolDefinition = {
   title: "Search UI patterns",
   description:
     "Finds UI patterns for a screen, a region of a screen or a user task. Accepts keywords or a " +
-    "whole page description in Korean or English, and returns candidates with one-line " +
-    "summaries. Call get_pattern on the likely ones before choosing.",
+    "whole page description in Korean or English, including everyday words and product areas " +
+    '(e.g. "드랍존", "어드민", "e-commerce"), and returns candidates with one-line summaries. ' +
+    "Call get_pattern on the likely ones before choosing.",
   inputSchema: {
     type: "object",
     properties: {

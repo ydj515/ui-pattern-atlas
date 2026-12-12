@@ -10,6 +10,8 @@ import { findPatternByTerm } from "@/entities/pattern/catalog/roadmapLinks";
 import { CATALOG_TEXT_EN } from "@/entities/pattern/i18n/en";
 import englishAliases from "@/entities/pattern/i18n/en/aliases.json";
 import { patternPath, type Pattern, type PatternGuide } from "@/entities/pattern/model/pattern";
+import { SEARCH_ALIASES } from "@/features/search-patterns/model/searchAliases";
+import { patternDomainTerms } from "@/features/search-patterns/model/searchDomains";
 import type {
   CatalogComparison,
   CatalogGuide,
@@ -38,7 +40,16 @@ async function toCatalogPattern(pattern: Pattern): Promise<CatalogPattern> {
   const guideKo = await pattern.loadGuide();
   const loadEnglishGuide = CATALOG_TEXT_EN.guides[pattern.slug];
   const guideEn = loadEnglishGuide ? await loadEnglishGuide() : guideKo;
-  const aliases = [...new Set([...pattern.aliases, ...(englishAliasesBySlug[pattern.slug] ?? [])])];
+  // The same terms the site search uses, so an everyday word or a product area finds the same
+  // patterns over MCP.
+  const aliases = [
+    ...new Set([
+      ...pattern.aliases,
+      ...(englishAliasesBySlug[pattern.slug] ?? []),
+      ...(SEARCH_ALIASES[pattern.slug] ?? []),
+    ]),
+  ];
+  const { primary, secondary } = patternDomainTerms(pattern);
   return {
     slug: pattern.slug,
     kind: pattern.kind ?? "component",
@@ -46,6 +57,7 @@ async function toCatalogPattern(pattern: Pattern): Promise<CatalogPattern> {
     name: { ko: pattern.nameKo, en: pattern.name },
     topic: pattern.category,
     aliases,
+    domains: { primary, secondary },
     tags: pattern.tags,
     summary: { ko: pattern.summary, en: english?.summary ?? pattern.summary },
     description: { ko: pattern.description, en: english?.description ?? pattern.description },

@@ -37,8 +37,13 @@ export interface CatalogPattern {
   readonly name: Bilingual;
   /** Topic id; see `CatalogTopic.id`. */
   readonly topic: string;
-  /** Search terms in both languages. */
+  /** Search terms in both languages, including the site search's everyday words. */
   readonly aliases: readonly string[];
+  /**
+   * Product areas the pattern belongs to ("어드민", "e-commerce"…), as in the site search:
+   * `primary` where it is a core pattern of the area, `secondary` where it supports it.
+   */
+  readonly domains: { readonly primary: readonly string[]; readonly secondary: readonly string[] };
   readonly tags: readonly string[];
   readonly summary: Bilingual;
   readonly description: Bilingual;

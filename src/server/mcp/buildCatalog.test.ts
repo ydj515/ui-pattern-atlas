@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 
 import { PATTERNS } from "@/entities/pattern/catalog";
 import { buildMcpCatalog, buildMcpSources } from "@/server/mcp/buildCatalog";
+import { SEARCH_ALIASES } from "@/features/search-patterns/model/searchAliases";
 import { parseCatalogSources, parseMcpCatalog } from "@/server/mcp/catalogSchema";
 
 const HANGUL = /[가-힣]/;
@@ -45,6 +46,16 @@ describe("MCP catalog snapshot", () => {
         expect(breakdown.summary.question, comparison.slug).not.toBe("");
       }
     }
+  });
+
+  it("searches with the same everyday words and product areas as the site", async () => {
+    const catalog = await buildMcpCatalog();
+    for (const pattern of catalog.patterns) {
+      for (const term of SEARCH_ALIASES[pattern.slug] ?? [])
+        expect(pattern.aliases, pattern.slug).toContain(term);
+    }
+    const dataTable = catalog.patterns.find((pattern) => pattern.slug === "data-table");
+    expect(dataTable?.domains.primary).toContain("어드민");
   });
 
   it("publishes source for component patterns only", async () => {
