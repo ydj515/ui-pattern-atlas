@@ -5,6 +5,9 @@ version's section below ([`release.yml`](.github/workflows/release.yml)).
 
 ## Unreleased
 
+- MCP: `plan_page` is also a tool, so clients without MCP prompts get the same steps and
+  answer format; the server instructions point to it
+  ([#44](https://github.com/ydj515/ui-pattern-atlas/issues/44)).
 - MCP: `search_patterns` now knows the everyday words and product areas the site search uses
   ("드랍존", "바텀쉬트", "어드민", "핀테크"…), matches short Latin words such as "OTT" and "AI" only as
   whole words, and treats "확대·축소" like "확대축소"
