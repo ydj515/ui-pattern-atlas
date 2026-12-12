@@ -1,3 +1,5 @@
+import { GUIDE_RULES } from "@/entities/flow-guide/model/guideRules";
+import { recommend } from "@/entities/flow-guide/model/rules";
 import {
   useEffect,
   useId,
@@ -31,8 +33,8 @@ import {
   type Size,
 } from "@/pages/playlist-order-guide/model/playlist";
 
-type Method = "drag" | "buttons" | "menu";
-const METHODS: readonly Method[] = ["drag", "buttons", "menu"];
+type Method = (typeof GUIDE_RULES.reorderGuide.methods)[number];
+const METHODS = GUIDE_RULES.reorderGuide.methods;
 const SIZES: readonly Size[] = ["short", "long"];
 type MenuItem = "top" | "up" | "down" | "bottom" | "remove";
 const MENU_ITEMS: readonly MenuItem[] = ["top", "up", "down", "bottom", "remove"];
@@ -41,7 +43,7 @@ const UNDO_MS = 5000;
 
 // Catalog entries for what the demo uses: the list with handles, dragging, the handle itself,
 // the row menu and the notice once the song is on top.
-const relatedSlugs = ["sortable-list", "drag-and-drop", "grip", "dropdown-menu", "toast"];
+const relatedSlugs = GUIDE_RULES.reorderGuide.related;
 
 /** Tints for the song covers, so neighbouring rows look different. */
 const COVERS = [
@@ -359,11 +361,11 @@ export function PlaylistOrderGuidePage() {
     setToast(null);
     restart("short");
   }
-
-  const choice: Method = size === "long" ? "menu" : keyboard ? "buttons" : "drag";
-  const reason = size === "long" ? "long" : keyboard ? "keyboard" : "short";
   const icon =
     "grid size-9 shrink-0 place-items-center rounded-full text-canvas-muted hover:bg-canvas hover:text-canvas-ink disabled:text-canvas-muted/30 disabled:hover:bg-transparent";
+
+  const facts = { size, keyboard };
+  const recommendation = recommend(GUIDE_RULES.reorderGuide, facts);
 
   return (
     <SituationGuide entry={t.entry} title={t.title} steps={t.steps}>
@@ -673,8 +675,8 @@ export function PlaylistOrderGuidePage() {
         </PreviewStage>
       </section>
       <GuideChoice
-        choice={t[choice]}
-        reason={t.reasons[reason]}
+        choice={t[recommendation.choose]}
+        reason={t.reasons[recommendation.reason]}
         tradeoffs={METHODS.map((item) => ({ label: t[item], ...t.tradeoffs[item] }))}
         relatedSlugs={relatedSlugs}
       />

@@ -1,3 +1,5 @@
+import { GUIDE_RULES } from "@/entities/flow-guide/model/guideRules";
+import { recommend } from "@/entities/flow-guide/model/rules";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 
 import { useMessages } from "@/shared/i18n/messages";
@@ -12,8 +14,8 @@ import {
   SituationGuide,
 } from "@/widgets/situation-guide/ui/SituationGuide";
 
-type Method = "slides" | "tour" | "checklist" | "empty";
-const METHODS: readonly Method[] = ["slides", "tour", "checklist", "empty"];
+type Method = (typeof GUIDE_RULES.startGuide.methods)[number];
+const METHODS = GUIDE_RULES.startGuide.methods;
 
 /**
  * Who opens the app: a first-timer who knows what it is for, one who installed it from an ad,
@@ -53,14 +55,7 @@ type Sheet = "record" | "budget";
 
 // Catalog entries for what the demo uses: the welcome slides and their dots, the tour and its
 // pointers, the setup checklist and the empty list.
-const relatedSlugs = [
-  "onboarding-carousel",
-  "page-indicator",
-  "product-tour",
-  "coach-mark",
-  "setup-checklist",
-  "empty-state",
-];
+const relatedSlugs = GUIDE_RULES.startGuide.related;
 
 export function OnboardingGuidePage() {
   const t = useMessages().startGuide;
@@ -218,15 +213,6 @@ export function OnboardingGuidePage() {
       )?.focus(),
     );
   }
-
-  const choice: Method =
-    user === "new"
-      ? "checklist"
-      : user === "ad"
-        ? "slides"
-        : user === "switcher"
-          ? "empty"
-          : "tour";
   const tip = (at: Stop, place: string) =>
     touring === at && (
       <TourTip
@@ -239,6 +225,9 @@ export function OnboardingGuidePage() {
     );
   const lift = (at: Stop) =>
     touring === at ? "relative z-30 rounded-control bg-canvas-raised" : "";
+
+  const facts = { user };
+  const recommendation = recommend(GUIDE_RULES.startGuide, facts);
 
   return (
     <SituationGuide entry={t.entry} title={t.title} steps={t.steps}>
@@ -552,8 +541,8 @@ export function OnboardingGuidePage() {
         </PreviewStage>
       </section>
       <GuideChoice
-        choice={t[choice]}
-        reason={t.reasons[user]}
+        choice={t[recommendation.choose]}
+        reason={t.reasons[recommendation.reason]}
         tradeoffs={METHODS.map((item) => ({ label: t[item], ...t.tradeoffs[item] }))}
         relatedSlugs={relatedSlugs}
       />

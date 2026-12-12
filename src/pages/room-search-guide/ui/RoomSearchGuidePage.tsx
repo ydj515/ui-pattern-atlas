@@ -1,3 +1,5 @@
+import { GUIDE_RULES } from "@/entities/flow-guide/model/guideRules";
+import { alsoRecommend, recommend } from "@/entities/flow-guide/model/rules";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 
 import { useMessages } from "@/shared/i18n/messages";
@@ -36,23 +38,15 @@ import {
   type Sort,
 } from "@/pages/room-search-guide/model/listings";
 
-type Method = "instant" | "apply" | "preview";
-const METHODS: readonly Method[] = ["instant", "apply", "preview"];
+type Method = (typeof GUIDE_RULES.roomGuide.methods)[number];
+const METHODS = GUIDE_RULES.roomGuide.methods;
 
 /** How long the list takes to load on the slow search. */
 export const SLOW_LOAD_MS = 900;
 
 // Catalog entries for what the demo uses: the filter panel, its chips and choices, the empty
 // result, the loading placeholders and the listing cards.
-const relatedSlugs = [
-  "search-filters",
-  "filter-chip",
-  "segmented-control",
-  "no-filter-results",
-  "skeleton",
-  "card",
-  "map-marker-clustering",
-];
+const relatedSlugs = GUIDE_RULES.roomGuide.related;
 
 type View = "list" | "map";
 const VIEWS: readonly View[] = ["list", "map"];
@@ -60,8 +54,6 @@ const VIEWS: readonly View[] = ["list", "map"];
 /** What renters look at first, which decides whether to suggest the list or the map. */
 type Pick = "terms" | "place";
 const PICKS: readonly Pick[] = ["terms", "place"];
-const VIEW_FOR: Record<Pick, View> = { terms: "list", place: "map" };
-
 /** Where each neighborhood's stations sit on the map, in % of its width and height. */
 const STATION_SPOTS: Record<Area, readonly { x: number; y: number }[]> = {
   many: [
@@ -426,12 +418,13 @@ export function RoomSearchGuidePage() {
     setNotice("");
     restart();
   }
-
-  const choice: Method = slow ? (few ? "preview" : "apply") : "instant";
-  const reason = slow ? (few ? "slowFew" : "slow") : "plain";
   const unapplied = !sameFilters(draft, applied);
   const pill =
     "min-h-9 rounded-full border px-3 text-body-sm aria-pressed:border-canvas-ink aria-pressed:bg-canvas-ink aria-pressed:text-canvas-raised border-canvas-muted/40 hover:border-canvas-ink";
+
+  const facts = { slow, few, pick };
+  const recommendation = recommend(GUIDE_RULES.roomGuide, facts);
+  const viewChoice = alsoRecommend(GUIDE_RULES.roomGuide, facts);
 
   return (
     <SituationGuide entry={t.entry} title={t.title} steps={t.steps}>
@@ -900,13 +893,15 @@ export function RoomSearchGuidePage() {
         </PreviewStage>
       </section>
       <GuideChoice
-        choice={t[choice]}
-        reason={t.reasons[reason]}
-        also={{
-          label: t.viewLabel,
-          choice: t.views[VIEW_FOR[pick]],
-          reason: t.viewReasons[pick],
-        }}
+        choice={t[recommendation.choose]}
+        reason={t.reasons[recommendation.reason]}
+        also={
+          viewChoice && {
+            label: t.viewLabel,
+            choice: t.views[viewChoice.choose],
+            reason: t.viewReasons[viewChoice.reason],
+          }
+        }
         tradeoffs={METHODS.map((item) => ({ label: t[item], ...t.tradeoffs[item] }))}
         relatedSlugs={relatedSlugs}
       />

@@ -1,3 +1,5 @@
+import { GUIDE_RULES } from "@/entities/flow-guide/model/guideRules";
+import { recommend } from "@/entities/flow-guide/model/rules";
 import { useEffect, useRef, useState } from "react";
 
 import { useMessages } from "@/shared/i18n/messages";
@@ -25,8 +27,8 @@ import {
   type Photo,
 } from "@/pages/photo-upload-guide/model/upload";
 
-type Method = "submit" | "instant" | "background";
-const METHODS: readonly Method[] = ["submit", "instant", "background"];
+type Method = (typeof GUIDE_RULES.uploadGuide.methods)[number];
+const METHODS = GUIDE_RULES.uploadGuide.methods;
 const NETWORKS: readonly Network[] = ["fast", "slow", "unstable"];
 
 /** How often the uploads move on. */
@@ -34,7 +36,7 @@ const TICK_MS = 100;
 
 // Catalog entries for what the demo uses: picking photos, their previews, the queue of uploads
 // and its progress, the notice once it is posted.
-const relatedSlugs = ["file-upload", "attachment-preview", "upload-queue", "progress-bar", "toast"];
+const relatedSlugs = GUIDE_RULES.uploadGuide.related;
 
 /** Where the sale is: still being written, waiting on its photos, or in the list. */
 type Phase = "editing" | "posting" | "posted";
@@ -409,8 +411,6 @@ export function PhotoUploadGuidePage() {
 
   const priceShown = giveaway ? t.giveaway : t.won(Number(priceText));
   const chosenIndex = photos.findIndex((photo) => photo.id === chosen);
-  const choice: Method =
-    network === "fast" ? "submit" : network === "slow" ? "background" : "instant";
   const canPost =
     phase === "editing" && photos.length > 0 && (method !== "instant" || done === photos.length);
   const postLabel =
@@ -421,6 +421,9 @@ export function PhotoUploadGuidePage() {
         : method === "instant" && uploading > 0
           ? t.postWaiting
           : t.post;
+
+  const facts = { network };
+  const recommendation = recommend(GUIDE_RULES.uploadGuide, facts);
 
   return (
     <SituationGuide entry={t.entry} title={t.title} steps={t.steps}>
@@ -871,8 +874,8 @@ export function PhotoUploadGuidePage() {
         </PreviewStage>
       </section>
       <GuideChoice
-        choice={t[choice]}
-        reason={t.reasons[network]}
+        choice={t[recommendation.choose]}
+        reason={t.reasons[recommendation.reason]}
         tradeoffs={METHODS.map((item) => ({ label: t[item], ...t.tradeoffs[item] }))}
         relatedSlugs={relatedSlugs}
       />

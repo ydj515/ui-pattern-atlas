@@ -1,3 +1,5 @@
+import { GUIDE_RULES } from "@/entities/flow-guide/model/guideRules";
+import { recommend } from "@/entities/flow-guide/model/rules";
 import { useEffect, useRef, useState } from "react";
 
 import { useMessages } from "@/shared/i18n/messages";
@@ -13,8 +15,8 @@ import {
   SituationGuide,
 } from "@/widgets/situation-guide/ui/SituationGuide";
 
-type Method = "instant" | "button" | "confirm";
-const METHODS: readonly Method[] = ["instant", "button", "confirm"];
+type Method = (typeof GUIDE_RULES.notifyGuide.methods)[number];
+const METHODS = GUIDE_RULES.notifyGuide.methods;
 
 type Option = "loan" | "arrival" | "news" | "events";
 const OPTIONS: readonly Option[] = ["loan", "arrival", "news", "events"];
@@ -55,14 +57,7 @@ export const SLOW_SAVE_MS = 900;
 
 // Catalog entries for what the demo uses: the settings list, switches, saving states, the
 // question on leaving and the notices.
-const relatedSlugs = [
-  "notification-settings",
-  "switch",
-  "autosave-indicator",
-  "loading-button",
-  "unsaved-changes",
-  "toast",
-];
+const relatedSlugs = GUIDE_RULES.notifyGuide.related;
 
 // Book covers, drawn as coloured blocks with the title's first letter.
 const COVERS = [
@@ -326,13 +321,13 @@ export function NotificationSettingsGuidePage() {
     setPhoneSettings(false);
     failNext.current = false;
   }
-
-  const choice: Method = field ? "confirm" : slow ? "button" : "instant";
-  const reason = field ? "field" : slow ? "slow" : "plain";
   const instant = method === "instant";
   const enabled = OPTIONS.filter((key) => saved[key]);
   const select =
     "min-h-10 rounded-control border border-canvas-muted/50 bg-canvas-raised px-2 text-body-sm";
+
+  const facts = { slow, field };
+  const recommendation = recommend(GUIDE_RULES.notifyGuide, facts);
 
   return (
     <SituationGuide entry={t.entry} title={t.title} steps={t.steps}>
@@ -815,8 +810,8 @@ export function NotificationSettingsGuidePage() {
         </PreviewStage>
       </section>
       <GuideChoice
-        choice={t[choice]}
-        reason={t.reasons[reason]}
+        choice={t[recommendation.choose]}
+        reason={t.reasons[recommendation.reason]}
         tradeoffs={METHODS.map((item) => ({ label: t[item], ...t.tradeoffs[item] }))}
         relatedSlugs={relatedSlugs}
       />

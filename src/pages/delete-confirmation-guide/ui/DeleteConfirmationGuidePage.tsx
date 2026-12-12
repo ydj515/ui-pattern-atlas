@@ -1,3 +1,5 @@
+import { GUIDE_RULES } from "@/entities/flow-guide/model/guideRules";
+import { guideNotes, recommend } from "@/entities/flow-guide/model/rules";
 import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
 
 import { useLocale } from "@/shared/i18n/locale";
@@ -18,8 +20,8 @@ import {
 type Amount = "one" | "all";
 const AMOUNTS: readonly Amount[] = ["one", "all"];
 
-type Method = "none" | "undo" | "dialog";
-const METHODS: readonly Method[] = ["none", "undo", "dialog"];
+type Method = (typeof GUIDE_RULES.deleteGuide.methods)[number];
+const METHODS = GUIDE_RULES.deleteGuide.methods;
 
 interface Rules {
   /** Deleted mail is gone at once instead of waiting in the trash. */
@@ -30,7 +32,7 @@ interface Rules {
 
 // Catalog entries for what the demo uses: the ways to confirm, the trash, picking many mails at
 // once, and the notices.
-const relatedSlugs = ["undo", "confirmation-dialog", "trash", "bulk-actions", "checkbox", "toast"];
+const relatedSlugs = GUIDE_RULES.deleteGuide.related;
 
 type Folder = "inbox" | "promotions" | "starred" | "archive" | "trash";
 const FOLDERS: readonly Folder[] = ["inbox", "promotions", "starred", "archive", "trash"];
@@ -364,6 +366,10 @@ export function DeleteConfirmationGuidePage() {
       <StarIcon on={mail.starred} />
     </button>
   );
+
+  const facts = { amount, ...rules };
+  const recommendation = recommend(GUIDE_RULES.deleteGuide, facts);
+  const notes = guideNotes(GUIDE_RULES.deleteGuide, facts).map((note) => t[note]);
 
   return (
     <SituationGuide entry={t.entry} title={t.title} steps={t.steps}>
@@ -771,9 +777,9 @@ export function DeleteConfirmationGuidePage() {
         </PreviewStage>
       </section>
       <GuideChoice
-        choice={t[starred || rules.noTrash ? "dialog" : "undo"]}
-        reason={t.reasons[starred ? "starred" : rules.noTrash ? "noTrash" : "undo"]}
-        note={amount === "one" ? t.oneNote : undefined}
+        choice={t[recommendation.choose]}
+        reason={t.reasons[recommendation.reason]}
+        note={notes.join(" ") || undefined}
         tradeoffs={METHODS.map((item) => ({ label: t[item], ...t.tradeoffs[item] }))}
         relatedSlugs={relatedSlugs}
       />
