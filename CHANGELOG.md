@@ -89,6 +89,11 @@ version's section below ([`release.yml`](.github/workflows/release.yml)).
     show discounts and arrival days, and a product can go into the cart by quantity. Results can
     be searched by name, narrowed to products arriving tomorrow, on sale or rated 4.5 and up, and
     say when nothing matches; products can be saved to a wishlist from the card or the product.
+
+  Like pattern pages, each guide has a table of contents on the right, links to other flows and
+  a Copy page button; the copied Markdown has the conditions set at that moment and the choice
+  they point to.
+
 - Product Variant Selector guidance now points to an open list when delivery dates differ by
   size, and allows an enabled buy button that explains what is missing when pressed.
 

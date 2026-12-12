@@ -1,16 +1,44 @@
-import type { ReactNode } from "react";
-import { Link } from "react-router";
+import { createContext, useContext, useEffect, useRef, type ReactNode } from "react";
+import { Link, useLocation } from "react-router";
 
 import { findPatternBySlug } from "@/entities/pattern/catalog";
 import { catalogCategoryHref, FLOWS_TAB } from "@/entities/pattern/catalog/roadmap";
 import { patternHeadword, patternPath } from "@/entities/pattern/model/pattern";
 import { CatalogBreadcrumb } from "@/entities/pattern/ui/CatalogBreadcrumb";
+import { buildGuideMarkdown, type GuidePage } from "@/features/copy-page/model/guideMarkdown";
+import { CopyMarkdownButton } from "@/features/copy-page/ui/CopyPageButton";
 import { useLocale } from "@/shared/i18n/locale";
 import { useMessages } from "@/shared/i18n/messages";
+import { BackToTopButton } from "@/shared/ui/BackToTopButton";
+import {
+  InlineLinks,
+  OutlineLinks,
+  PageOutline,
+  SectionAnchor,
+} from "@/shared/ui/page-outline/PageOutline";
 import { Button } from "@/shared/ui/primitives/Button";
 import { textLinkClassName } from "@/shared/ui/primitives/textLink";
 import { ResetDemoButton } from "@/widgets/pattern-detail/ui/PatternPreview";
-import type { GUIDES } from "@/widgets/situation-guide/model/guides";
+import { GUIDES } from "@/widgets/situation-guide/model/guides";
+
+/** What the parts of a guide show right now, for copying the page as text. */
+type GuideState = { -readonly [K in "conditions" | "method" | "choice"]?: GuidePage[K] };
+
+const GuideStateContext = createContext<{ current: GuideState } | null>(null);
+
+/** Hands what a part of the guide shows to the page, after each render. */
+function useGuideState<K extends keyof GuideState>(key: K, value: GuideState[K]) {
+  const stateRef = useContext(GuideStateContext);
+  useEffect(() => {
+    if (stateRef) stateRef.current[key] = value;
+  });
+}
+
+/** Up to three other flows, starting after this one in index order. */
+function otherFlows(pathname: string) {
+  const index = GUIDES.findIndex((guide) => guide.path === pathname);
+  return [...GUIDES.slice(index + 1), ...GUIDES.slice(0, Math.max(index, 0))].slice(0, 3);
+}
 
 /**
  * Parts shared by the user flow guides: one service flow from start to finish as a demo,
@@ -28,21 +56,77 @@ export function SituationGuide({
   readonly steps: readonly string[];
   readonly children: ReactNode;
 }) {
-  const t = useMessages().guides;
+  const messages = useMessages();
+  const t = messages.guides;
+  const { pathname } = useLocation();
+  const heading = useRef<HTMLHeadingElement>(null);
+  const stateRef = useRef<GuideState>({});
+  const others = otherFlows(pathname).map((guide) => ({
+    to: guide.path,
+    label: messages[guide.messages].entry,
+  }));
+  const sections = [
+    { id: "preview", label: messages.detail.preview },
+    { id: "recommendation", label: t.recommendation },
+    { id: "tradeoffs", label: t.tradeoffs },
+    { id: "related", label: t.related },
+  ];
+  /** The page as it is set up at the moment of the click. */
+  function markdown() {
+    return Promise.resolve(
+      buildGuideMarkdown(
+        {
+          title,
+          entry,
+          steps,
+          labels: {
+            series: t.series,
+            steps: t.steps,
+            shown: t.shown,
+            recommendation: t.recommendation,
+            tradeoffs: t.tradeoffs,
+            good: t.good,
+            bad: t.bad,
+            related: t.related,
+          },
+          ...stateRef.current,
+        },
+        window.location.href,
+      ),
+    );
+  }
   return (
-    <article className="mx-auto max-w-page px-4 pt-8 pb-24 sm:px-6">
+    <div className="mx-auto max-w-page px-4 pt-8 pb-24 sm:px-6">
       <title>{`${entry} · UI Pattern Atlas`}</title>
       <CatalogBreadcrumb
         parents={[{ label: t.series, to: catalogCategoryHref(FLOWS_TAB) }]}
         current={entry}
       />
-      <header className="mt-8">
-        <p className="text-caption text-graphite">{entry}</p>
-        <h1 className="mt-2 text-display font-semibold">{title}</h1>
-        <FlowSteps steps={steps} className="mt-3" />
-      </header>
-      {children}
-    </article>
+      <div className="mt-8 grid grid-cols-1 gap-x-16 lg:grid-cols-[minmax(0,1fr)_11rem]">
+        <article className="min-w-0">
+          <header className="flex flex-wrap items-start justify-between gap-x-6 gap-y-4">
+            <div className="min-w-0">
+              <p className="text-caption text-graphite">{entry}</p>
+              <h1 ref={heading} tabIndex={-1} className="mt-2 text-display font-semibold">
+                {title}
+              </h1>
+              <FlowSteps steps={steps} className="mt-3" />
+            </div>
+            <CopyMarkdownButton markdown={markdown} />
+          </header>
+          <GuideStateContext value={stateRef}>
+            <div id="preview" className="scroll-mt-20">
+              {children}
+            </div>
+          </GuideStateContext>
+          <InlineLinks label={t.others} links={others} />
+        </article>
+        <PageOutline sections={sections}>
+          <OutlineLinks label={t.others} links={others} />
+        </PageOutline>
+      </div>
+      <BackToTopButton headingRef={heading} />
+    </div>
   );
 }
 
@@ -113,6 +197,7 @@ export function GuideConditions({
   readonly children: ReactNode;
 }) {
   const t = useMessages().guides;
+  useGuideState("conditions", { legend, summary });
   return (
     <fieldset className="mt-4 rounded-surface border border-rule px-4 pt-3 pb-2 sm:px-5">
       <legend className="float-left w-full text-caption font-medium text-ink">{legend}</legend>
@@ -211,6 +296,11 @@ export function MethodTabs<T extends string>({
   readonly onChange: (value: T) => void;
   readonly onReset: () => void;
 }) {
+  useGuideState("method", {
+    legend,
+    options: options.map((option) => option.label),
+    shown: options.find((option) => option.value === value)?.label ?? "",
+  });
   return (
     <div className="mt-8 mb-4 flex flex-wrap items-end justify-between gap-x-3 border-b border-rule">
       <fieldset className="min-w-0">
@@ -273,10 +363,26 @@ export function GuideChoice({
 }) {
   const t = useMessages().guides;
   const locale = useLocale();
+  const related = relatedSlugs.map((slug) => findPatternBySlug(slug)!);
+  useGuideState("choice", {
+    choice,
+    reason,
+    note,
+    also,
+    tradeoffs,
+    related: related.map((pattern) => ({
+      name: patternHeadword(pattern, locale),
+      path: patternPath(pattern),
+    })),
+  });
   return (
-    <section aria-labelledby="choice-heading" className="mt-10 border-t border-rule pt-6">
+    <section
+      id="recommendation"
+      aria-labelledby="choice-heading"
+      className="mt-10 scroll-mt-20 border-t border-rule pt-6"
+    >
       <h2 id="choice-heading" className="text-title font-medium">
-        {t.recommendation}
+        <SectionAnchor id="recommendation">{t.recommendation}</SectionAnchor>
       </h2>
       <div
         className="mt-5 rounded-surface bg-field px-5 py-4"
@@ -294,7 +400,11 @@ export function GuideChoice({
           </p>
         )}
       </div>
-      <h3 className="mt-8 text-body font-semibold">{t.tradeoffs}</h3>
+      <h3 id="tradeoffs" className="mt-8 scroll-mt-20 text-body font-semibold">
+        <SectionAnchor id="tradeoffs" markClassName="text-body">
+          {t.tradeoffs}
+        </SectionAnchor>
+      </h3>
       <ul
         className={`mt-3 grid gap-x-6 gap-y-5 md:grid-cols-2 ${tradeoffs.length > 2 ? "lg:grid-cols-3" : ""}`}
       >
@@ -311,18 +421,16 @@ export function GuideChoice({
         ))}
       </ul>
       <nav
+        id="related"
         aria-label={t.related}
-        className="mt-5 flex flex-wrap items-baseline gap-x-4 gap-y-2 text-caption"
+        className="mt-5 flex scroll-mt-20 flex-wrap items-baseline gap-x-4 gap-y-2 text-caption"
       >
         <span className="text-graphite">{t.related}</span>
-        {relatedSlugs.map((slug) => {
-          const pattern = findPatternBySlug(slug)!;
-          return (
-            <Link key={slug} to={patternPath(pattern)} className={textLinkClassName}>
-              {patternHeadword(pattern, locale)}
-            </Link>
-          );
-        })}
+        {related.map((pattern) => (
+          <Link key={pattern.slug} to={patternPath(pattern)} className={textLinkClassName}>
+            {patternHeadword(pattern, locale)}
+          </Link>
+        ))}
       </nav>
     </section>
   );

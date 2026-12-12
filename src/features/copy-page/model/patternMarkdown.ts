@@ -25,7 +25,7 @@ function bulletList(items: readonly string[]): string {
 }
 
 /** Canonical page URL: no catalog search query and no section hash. */
-function canonicalUrl(pageUrl: string): string {
+export function canonicalUrl(pageUrl: string): string {
   const page = new URL(pageUrl);
   page.search = "";
   page.hash = "";
