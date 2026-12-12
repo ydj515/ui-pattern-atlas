@@ -48,7 +48,8 @@ claude mcp add --transport http ui-pattern-atlas https://ui-pattern-atlas.pages.
 ```
 
 - Tools: `search_patterns`, `get_pattern`, `list_topics`, `list_comparisons`, `get_pattern_source`
-- Prompt: `plan_page` turns a page description into a layout with a pattern for each region.
+- Prompt: `plan_page` turns a page description into a page skeleton and a pattern for each
+  region, with how the page changes between a phone and a wide screen.
   In Claude Code, type the description after the command:
   `/mcp__ui-pattern-atlas__plan_page A salon booking change page; weekend prices differ`
 
