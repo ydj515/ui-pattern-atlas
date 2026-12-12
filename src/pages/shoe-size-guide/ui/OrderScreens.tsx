@@ -117,8 +117,14 @@ export function OrderSheet({
     return () => clearTimeout(timer);
   }, [paid, onPaid]);
 
+  // If the stock takes away every pair before paying, there is nothing left to pay for.
+  useEffect(() => {
+    if (!paying && lines.length === 0) onBack();
+  }, [paying, lines.length, onBack]);
+
   /** Pays once the order is agreed to; otherwise says so at the box, which takes the focus. */
   function submit() {
+    if (lines.length === 0) return;
     setTried(true);
     if (!agreed) {
       agreeBox.current?.focus();
@@ -551,7 +557,7 @@ export function OrderSheet({
           </div>
           <button
             type="button"
-            disabled={paying}
+            disabled={paying || lines.length === 0}
             onClick={submit}
             className="min-h-12 rounded-control bg-canvas-ink px-4 text-body-sm font-semibold text-canvas-raised hover:bg-canvas-ink/85 disabled:opacity-70"
           >

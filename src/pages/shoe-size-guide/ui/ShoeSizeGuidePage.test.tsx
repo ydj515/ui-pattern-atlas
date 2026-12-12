@@ -422,6 +422,19 @@ describe("shoe size guide", () => {
     expect(screen.getByText("주문할 수 없게 된 사이즈를 뺐어요.")).toBeVisible();
   });
 
+  it("goes back to the empty cart when the stock takes its last pair before paying", async () => {
+    const user = renderGuide();
+    await user.click(await screen.findByRole("button", { name: /^250/ }));
+    await user.click(screen.getByRole("button", { name: "장바구니" }));
+    await user.click(screen.getByRole("button", { name: "장바구니 1개" }));
+    await user.click(screen.getByRole("button", { name: "1개 주문하기" }));
+    await user.click(screen.getByLabelText("250 mm 품절"));
+    expect(screen.getByText("장바구니가 비어 있어요.")).toBeVisible();
+    expect(screen.queryByRole("button", { name: /결제하기$/ })).not.toBeInTheDocument();
+    // The notice shows over the cart, not only on the product screen.
+    expect(screen.getByText("주문할 수 없게 된 사이즈를 뺐어요.")).toBeVisible();
+  });
+
   it("completes the order with the pairs paid for when the stock changes while paying", async () => {
     const user = renderGuide();
     await user.click(await screen.findByRole("button", { name: /^250/ }));

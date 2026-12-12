@@ -141,12 +141,24 @@ export function ListLoadingGuidePage() {
   }, [detail]);
 
   // A batch that fits without scrolling can never be scrolled to its end, so the next one loads
-  // as soon as the list has no overflow, after any render or layout change.
+  // as soon as the list has no overflow: after a render, and when a resize reflows the cards.
+  const fillCheck = useRef<() => void>(() => {});
   useLayoutEffect(() => {
-    const element = scroller.current;
-    if (method !== "infinite" || detail !== null || shown >= total || !element) return;
-    if (element.clientHeight > 0 && element.scrollHeight <= element.clientHeight) load();
+    fillCheck.current = () => {
+      const element = scroller.current;
+      if (method !== "infinite" || detail !== null || shown >= total || !element) return;
+      if (element.clientHeight > 0 && element.scrollHeight <= element.clientHeight) load();
+    };
+    fillCheck.current();
   });
+  useEffect(() => {
+    const element = scroller.current;
+    if (!element || typeof ResizeObserver === "undefined") return;
+    const observer = new ResizeObserver(() => fillCheck.current());
+    observer.observe(element);
+    if (element.firstElementChild) observer.observe(element.firstElementChild);
+    return () => observer.disconnect();
+  }, [detail, method]);
 
   function showToast(text: string) {
     setToast((current) => ({ id: (current?.id ?? 0) + 1, text }));

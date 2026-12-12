@@ -246,44 +246,50 @@ export function ShoeSizeGuidePage() {
           onReset={reset}
         />
         <PreviewStage size="guide">
-          {screen === "cart" && (
-            <CartScreen
-              lines={cart.map((line) => ({ ...line, arrival: arrival(line.size) }))}
-              unitPrice={unitPrice}
-              stockOf={stockOf}
-              onQuantity={(size, quantity) =>
-                setCart(cart.map((line) => (line.size === size ? { ...line, quantity } : line)))
-              }
-              onRemove={(size) => setCart(cart.filter((line) => line.size !== size))}
-              onBack={() => {
-                setScreen("product");
-                requestAnimationFrame(() => cartButton.current?.focus());
-              }}
-              onOrder={() => {
-                setSource("cart");
-                setScreen("order");
-              }}
-            />
-          )}
-          {screen === "order" && (
-            <OrderSheet
-              lines={(source === "cart" ? cart : lines).map((line) => ({
-                ...line,
-                arrival: arrival(line.size),
-              }))}
-              unitPrice={unitPrice}
-              backLabel={source === "cart" ? t.backToCart : t.backToProduct}
-              onBack={() => setScreen(source)}
-              onPaid={(paid) => {
-                setReceipt(paid);
-                // The order is what was paid for, even if the stock changed while paying.
-                setOrdered(paid.lines);
-                setCancelled(false);
-                if (source === "cart") setCart([]);
-                else setLines([]);
-                setScreen("done");
-              }}
-            />
+          {/* The cart and the order sheet carry the toast too, so stock notices show there. */}
+          {(screen === "cart" || screen === "order") && (
+            <div className="relative flex w-full max-w-4xl justify-center self-stretch">
+              {screen === "cart" && (
+                <CartScreen
+                  lines={cart.map((line) => ({ ...line, arrival: arrival(line.size) }))}
+                  unitPrice={unitPrice}
+                  stockOf={stockOf}
+                  onQuantity={(size, quantity) =>
+                    setCart(cart.map((line) => (line.size === size ? { ...line, quantity } : line)))
+                  }
+                  onRemove={(size) => setCart(cart.filter((line) => line.size !== size))}
+                  onBack={() => {
+                    setScreen("product");
+                    requestAnimationFrame(() => cartButton.current?.focus());
+                  }}
+                  onOrder={() => {
+                    setSource("cart");
+                    setScreen("order");
+                  }}
+                />
+              )}
+              {screen === "order" && (
+                <OrderSheet
+                  lines={(source === "cart" ? cart : lines).map((line) => ({
+                    ...line,
+                    arrival: arrival(line.size),
+                  }))}
+                  unitPrice={unitPrice}
+                  backLabel={source === "cart" ? t.backToCart : t.backToProduct}
+                  onBack={() => setScreen(source)}
+                  onPaid={(paid) => {
+                    setReceipt(paid);
+                    // The order is what was paid for, even if the stock changed while paying.
+                    setOrdered(paid.lines);
+                    setCancelled(false);
+                    if (source === "cart") setCart([]);
+                    else setLines([]);
+                    setScreen("done");
+                  }}
+                />
+              )}
+              <DemoToast toast={toast} />
+            </div>
           )}
           {screen === "done" && (
             <OrderDone
@@ -525,7 +531,7 @@ export function ShoeSizeGuidePage() {
                 onClose={closeGuide}
               />
             )}
-            <DemoToast toast={toast} />
+            {screen === "product" && <DemoToast toast={toast} />}
           </div>
         </PreviewStage>
       </section>

@@ -1,4 +1,4 @@
-import { fireEvent, render, screen, within } from "@testing-library/react";
+import { act, fireEvent, render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { createMemoryRouter, RouterProvider } from "react-router";
 import { describe, expect, it, vi } from "vitest";
@@ -172,6 +172,37 @@ describe("keyboard search guide", () => {
     } finally {
       tall.mockRestore();
       short.mockRestore();
+    }
+  });
+
+  it("loads the next batch when a resize leaves the products without overflow", async () => {
+    const resized: (() => void)[] = [];
+    vi.stubGlobal(
+      "ResizeObserver",
+      class {
+        constructor(callback: () => void) {
+          resized.push(callback);
+        }
+        observe() {}
+        disconnect() {}
+      },
+    );
+    try {
+      const user = await renderGuide();
+      await user.click(method("무한 스크롤"));
+      expect(within(results()).getAllByRole("listitem")).toHaveLength(12);
+      // A wider window puts the cards in more columns, so they no longer fill the list.
+      const tall = vi.spyOn(HTMLElement.prototype, "clientHeight", "get").mockReturnValue(800);
+      const short = vi.spyOn(HTMLElement.prototype, "scrollHeight", "get").mockReturnValue(600);
+      try {
+        act(() => resized.forEach((callback) => callback()));
+        expect(within(results()).getAllByRole("listitem")).toHaveLength(24);
+      } finally {
+        tall.mockRestore();
+        short.mockRestore();
+      }
+    } finally {
+      vi.unstubAllGlobals();
     }
   });
 
