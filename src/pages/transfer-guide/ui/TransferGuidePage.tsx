@@ -1,3 +1,5 @@
+import { GUIDE_RULES } from "@/entities/flow-guide/model/guideRules";
+import { guideNotes, recommend } from "@/entities/flow-guide/model/rules";
 import { useEffect, useId, useRef, useState, type RefObject } from "react";
 
 import { useLocale } from "@/shared/i18n/locale";
@@ -13,8 +15,8 @@ import {
   SituationGuide,
 } from "@/widgets/situation-guide/ui/SituationGuide";
 
-type Method = "preset" | "add" | "keypad";
-const METHODS: readonly Method[] = ["preset", "add", "keypad"];
+type Method = (typeof GUIDE_RULES.transferGuide.methods)[number];
+const METHODS = GUIDE_RULES.transferGuide.methods;
 
 type Request = "dues" | "dinner" | "rent";
 const REQUESTS: readonly Request[] = ["dues", "dinner", "rent"];
@@ -41,7 +43,7 @@ interface Sent {
 
 // Catalog entries for what the demo uses: the amount field and its buttons, the keypad, the
 // amount read back in words and the notices.
-const relatedSlugs = ["transfer-amount", "numeric-keypad", "button-group", "helper-text", "toast"];
+const relatedSlugs = GUIDE_RULES.transferGuide.related;
 
 export function TransferGuidePage() {
   const t = useMessages().transferGuide;
@@ -121,11 +123,14 @@ export function TransferGuidePage() {
   const over = amount > balance;
   const limitLeft = DAILY_LIMIT - history.reduce((sum, item) => sum + item.amount, 0);
   const overLimit = !over && amount > limitLeft;
-  const choice: Method = request === "dues" ? "preset" : request === "dinner" ? "keypad" : "add";
   const key =
     "grid min-h-11 place-items-center rounded-control text-title md:min-h-12 font-medium tabular-nums hover:bg-canvas active:bg-canvas";
   const chip =
     "min-h-10 rounded-control bg-canvas text-body-sm font-medium tabular-nums hover:bg-canvas-muted/20 aria-pressed:bg-canvas-bank aria-pressed:text-canvas-raised";
+
+  const facts = { request };
+  const recommendation = recommend(GUIDE_RULES.transferGuide, facts);
+  const notes = guideNotes(GUIDE_RULES.transferGuide, facts).map((note) => t[note]);
 
   return (
     <SituationGuide entry={t.entry} title={t.title} steps={t.steps}>
@@ -355,9 +360,9 @@ export function TransferGuidePage() {
         </PreviewStage>
       </section>
       <GuideChoice
-        choice={t[choice]}
-        reason={t.reasons[request]}
-        note={choice === "keypad" ? undefined : t.note}
+        choice={t[recommendation.choose]}
+        reason={t.reasons[recommendation.reason]}
+        note={notes.join(" ") || undefined}
         tradeoffs={METHODS.map((item) => ({ label: t[item], ...t.tradeoffs[item] }))}
         relatedSlugs={relatedSlugs}
       />

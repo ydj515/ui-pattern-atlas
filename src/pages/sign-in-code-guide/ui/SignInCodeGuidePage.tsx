@@ -1,3 +1,5 @@
+import { GUIDE_RULES } from "@/entities/flow-guide/model/guideRules";
+import { recommend } from "@/entities/flow-guide/model/rules";
 import { useEffect, useRef, useState, type ClipboardEvent, type KeyboardEvent } from "react";
 
 import { useMessages } from "@/shared/i18n/messages";
@@ -12,8 +14,8 @@ import {
   SituationGuide,
 } from "@/widgets/situation-guide/ui/SituationGuide";
 
-type Method = "boxes" | "single" | "link";
-const METHODS: readonly Method[] = ["boxes", "single", "link"];
+type Method = (typeof GUIDE_RULES.codeGuide.methods)[number];
+const METHODS = GUIDE_RULES.codeGuide.methods;
 
 /** Where people sign in: the app on the phone the code goes to, their laptop, a shared PC. */
 type Device = "phone" | "laptop" | "shared";
@@ -60,7 +62,7 @@ const clock = (seconds: number) =>
 
 // Catalog entries for what the demo uses: the code boxes, the code sent by text, the sign-in
 // link by mail, and the notice when the link opens elsewhere.
-const relatedSlugs = ["otp-input", "phone-verification", "magic-link", "text-field", "toast"];
+const relatedSlugs = GUIDE_RULES.codeGuide.related;
 
 export function SignInCodeGuidePage() {
   const t = useMessages().codeGuide;
@@ -194,14 +196,6 @@ export function SignInCodeGuidePage() {
     restart();
   }
 
-  const choice: Method = reader
-    ? "single"
-    : device === "phone"
-      ? "single"
-      : device === "laptop"
-        ? "link"
-        : "boxes";
-  const reason = reader ? "reader" : device;
   // The mail opens on the device people sign in on, except on a shared PC where it stays on the
   // phone. Text messages always come to the phone.
   const inbox = method === "link" ? (device === "shared" ? "phone" : device) : "phone";
@@ -234,6 +228,9 @@ export function SignInCodeGuidePage() {
       )}
     </div>
   );
+
+  const facts = { device, reader };
+  const recommendation = recommend(GUIDE_RULES.codeGuide, facts);
 
   return (
     <SituationGuide entry={t.entry} title={t.title} steps={t.steps}>
@@ -501,8 +498,8 @@ export function SignInCodeGuidePage() {
         </PreviewStage>
       </section>
       <GuideChoice
-        choice={t[choice]}
-        reason={t.reasons[reason]}
+        choice={t[recommendation.choose]}
+        reason={t.reasons[recommendation.reason]}
         tradeoffs={METHODS.map((item) => ({ label: t[item], ...t.tradeoffs[item] }))}
         relatedSlugs={relatedSlugs}
       />

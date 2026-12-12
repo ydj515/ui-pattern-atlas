@@ -1,3 +1,5 @@
+import { GUIDE_RULES } from "@/entities/flow-guide/model/guideRules";
+import { guideNotes, recommend } from "@/entities/flow-guide/model/rules";
 import { useEffect, useRef, useState } from "react";
 
 import { useMessages } from "@/shared/i18n/messages";
@@ -25,23 +27,14 @@ import {
   type Term,
 } from "@/pages/signup-guide/model/signup";
 
-type Method = "typing" | "blur" | "submit";
-const METHODS: readonly Method[] = ["typing", "blur", "submit"];
+type Method = (typeof GUIDE_RULES.signupGuide.methods)[number];
+const METHODS = GUIDE_RULES.signupGuide.methods;
 const RULES: readonly Rule[] = ["simple", "strict"];
 const FIELDS: readonly Field[] = ["email", "password", "confirm", "terms"];
 
 // Catalog entries for what the demo uses: the sign-up form, checking fields, the summary of
 // errors, the password field and its rules, the terms checkbox and the notices.
-const relatedSlugs = [
-  "signup-form",
-  "inline-validation",
-  "error-summary",
-  "password-field",
-  "helper-text",
-  "checkbox",
-  "login-form",
-  "welcome-screen",
-];
+const relatedSlugs = GUIDE_RULES.signupGuide.related;
 
 const NONE: Record<Field, boolean> = {
   email: false,
@@ -219,11 +212,12 @@ export function SignupGuidePage() {
     setScreen("form");
     restart();
   }
-
-  const choice: Method = reader ? "submit" : rule === "strict" ? "typing" : "blur";
-  const reason = reader ? "reader" : rule === "strict" ? "strict" : taken ? "taken" : "plain";
   const input =
     "mt-1 h-11 w-full rounded-control border border-canvas-muted/50 bg-canvas-raised px-3 text-body-sm focus:border-canvas-ink focus:outline-none aria-invalid:border-2 aria-invalid:border-canvas-danger";
+
+  const facts = { rule, taken, reader };
+  const recommendation = recommend(GUIDE_RULES.signupGuide, facts);
+  const notes = guideNotes(GUIDE_RULES.signupGuide, facts).map((note) => t[note]);
 
   return (
     <SituationGuide entry={t.entry} title={t.title} steps={t.steps}>
@@ -612,9 +606,9 @@ export function SignupGuidePage() {
         </PreviewStage>
       </section>
       <GuideChoice
-        choice={t[choice]}
-        reason={t.reasons[reason]}
-        note={rule === "strict" && reader ? t.ruleNote : undefined}
+        choice={t[recommendation.choose]}
+        reason={t.reasons[recommendation.reason]}
+        note={notes.join(" ") || undefined}
         tradeoffs={METHODS.map((item) => ({ label: t[item], ...t.tradeoffs[item] }))}
         relatedSlugs={relatedSlugs}
       />

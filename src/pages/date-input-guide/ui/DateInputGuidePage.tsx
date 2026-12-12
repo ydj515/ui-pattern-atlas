@@ -1,3 +1,5 @@
+import { GUIDE_RULES } from "@/entities/flow-guide/model/guideRules";
+import { guideNotes, recommend } from "@/entities/flow-guide/model/rules";
 import { useEffect, useId, useRef, useState, type ReactNode } from "react";
 
 import { useLocale } from "@/shared/i18n/locale";
@@ -44,22 +46,12 @@ import {
 import { MonthCalendar } from "@/pages/date-input-guide/ui/MonthCalendar";
 import { RoomPicture } from "@/pages/date-input-guide/ui/RoomPicture";
 
-type Method = "calendar" | "chips" | "typed";
-const METHODS: readonly Method[] = ["calendar", "chips", "typed"];
+type Method = (typeof GUIDE_RULES.dateGuide.methods)[number];
+const METHODS = GUIDE_RULES.dateGuide.methods;
 
 // Catalog entries for what the demo uses: picking a stay, the shortcuts and typed dates, the
 // guest count, saving the room, and the notices.
-const relatedSlugs = [
-  "date-range-picker",
-  "calendar",
-  "quick-date-chips",
-  "date-input",
-  "popover",
-  "inline-validation",
-  "number-stepper",
-  "wishlist-bookmark",
-  "toast",
-];
+const relatedSlugs = GUIDE_RULES.dateGuide.related;
 
 const EMPTY: DateRange = { start: null, end: null };
 const baseLikes = 1_284;
@@ -416,6 +408,10 @@ export function DateInputGuidePage() {
     );
   }
 
+  const facts = { timing, ...rules };
+  const recommendation = recommend(GUIDE_RULES.dateGuide, facts);
+  const notes = guideNotes(GUIDE_RULES.dateGuide, facts).map((note) => t[note]);
+
   return (
     <SituationGuide entry={t.entry} title={t.title} steps={t.steps}>
       <section aria-label={t.method} className="mt-8">
@@ -647,13 +643,9 @@ export function DateInputGuidePage() {
         </PreviewStage>
       </section>
       <GuideChoice
-        choice={t[rules.variedPrices || timing === "later" ? "calendar" : "chips"]}
-        reason={t.reasons[rules.variedPrices ? "prices" : timing === "later" ? "later" : "soon"]}
-        note={
-          [rules.soldOut && t.soldOutNote, rules.minNights && t.minNightsNote]
-            .filter(Boolean)
-            .join(" ") || undefined
-        }
+        choice={t[recommendation.choose]}
+        reason={t.reasons[recommendation.reason]}
+        note={notes.join(" ") || undefined}
         tradeoffs={METHODS.map((item) => ({ label: t[item], ...t.tradeoffs[item] }))}
         relatedSlugs={relatedSlugs}
       />

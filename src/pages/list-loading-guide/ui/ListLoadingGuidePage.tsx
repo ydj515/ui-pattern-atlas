@@ -1,3 +1,5 @@
+import { GUIDE_RULES } from "@/entities/flow-guide/model/guideRules";
+import { alsoRecommend, guideNotes, recommend } from "@/entities/flow-guide/model/rules";
 import { useCallback, useEffect, useId, useLayoutEffect, useMemo, useRef, useState } from "react";
 
 import { useMessages } from "@/shared/i18n/messages";
@@ -17,8 +19,8 @@ type Count = "few" | "many";
 const COUNTS: readonly Count[] = ["few", "many"];
 const TOTAL: Record<Count, number> = { few: 24, many: 300 };
 
-type Method = "pages" | "more" | "infinite";
-const METHODS: readonly Method[] = ["pages", "more", "infinite"];
+type Method = (typeof GUIDE_RULES.listGuide.methods)[number];
+const METHODS = GUIDE_RULES.listGuide.methods;
 
 interface Rules {
   /** Shoppers look for the returns link in the footer. */
@@ -34,21 +36,11 @@ const RULES_OFF: Rules = { footer: false, revisit: false };
 
 // Catalog entries for what the demo uses: the three ways to continue, the footer, coming back
 // from a product, and the notices.
-const relatedSlugs = [
-  "pagination",
-  "load-more",
-  "infinite-scroll",
-  "footer",
-  "history-back",
-  "toast",
-  "grid-list-toggle",
-];
+const relatedSlugs = GUIDE_RULES.listGuide.related;
 
 /** What shoppers go by when they pick a keyboard, which decides the card layout to suggest. */
 type Pick = "compare" | "look" | "scan";
 const PICKS: readonly Pick[] = ["compare", "look", "scan"];
-const VIEW_FOR: Record<Pick, View> = { compare: "list", look: "grid", scan: "dense" };
-
 /** A made-up price per product, the same on every visit. */
 const priceOf = (item: number) => 19_900 + ((item * 7) % 20) * 4_000;
 /** A made-up rating from 4.2 to 4.9 and review count per product. */
@@ -256,21 +248,10 @@ export function ListLoadingGuidePage() {
     setToast(null);
     restart();
   }
-
-  const choice: Method = rules.revisit
-    ? "pages"
-    : rules.footer
-      ? "more"
-      : count === "many"
-        ? "infinite"
-        : "more";
-  const reason = rules.revisit
-    ? "revisit"
-    : rules.footer
-      ? "footer"
-      : count === "many"
-        ? "browse"
-        : "few";
+  const facts = { count, ...rules, pick };
+  const recommendation = recommend(GUIDE_RULES.listGuide, facts);
+  const notes = guideNotes(GUIDE_RULES.listGuide, facts).map((note) => t[note]);
+  const viewChoice = alsoRecommend(GUIDE_RULES.listGuide, facts);
 
   return (
     <SituationGuide entry={t.entry} title={t.title} steps={t.steps}>
@@ -635,10 +616,16 @@ export function ListLoadingGuidePage() {
         </PreviewStage>
       </section>
       <GuideChoice
-        choice={t[choice]}
-        reason={t.reasons[reason]}
-        note={rules.revisit ? t.revisitNote : undefined}
-        also={{ label: t.viewLabel, choice: t.views[VIEW_FOR[pick]], reason: t.viewReasons[pick] }}
+        choice={t[recommendation.choose]}
+        reason={t.reasons[recommendation.reason]}
+        note={notes.join(" ") || undefined}
+        also={
+          viewChoice && {
+            label: t.viewLabel,
+            choice: t.views[viewChoice.choose],
+            reason: t.viewReasons[viewChoice.reason],
+          }
+        }
         tradeoffs={METHODS.map((item) => ({ label: t[item], ...t.tradeoffs[item] }))}
         relatedSlugs={relatedSlugs}
       />

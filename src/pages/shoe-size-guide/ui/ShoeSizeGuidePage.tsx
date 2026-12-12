@@ -1,3 +1,5 @@
+import { GUIDE_RULES } from "@/entities/flow-guide/model/guideRules";
+import { guideNotes, recommend } from "@/entities/flow-guide/model/rules";
 import { useEffect, useRef, useState } from "react";
 
 import { useMessages } from "@/shared/i18n/messages";
@@ -30,19 +32,10 @@ const baseLikes = 6_592;
 
 // Catalog entries for what the demo uses: choosing a size, stock and restock alerts, quantity,
 // saving and the cart, and the photo gallery with its zoom and minimap.
-const relatedSlugs = [
-  "product-variant-selector",
-  "select",
-  "low-stock-indicator",
-  "number-stepper",
-  "wishlist-bookmark",
-  "cart",
-  "checkout-summary",
-  "payment-method",
-  "image-gallery",
-  "image-magnifier",
-  "minimap",
-];
+const relatedSlugs = GUIDE_RULES.shoeGuide.related;
+
+/** How many sizes the shoe comes in, one of the guide's conditions. */
+type SizeCount = (typeof GUIDE_RULES.shoeGuide.facts.count)[number];
 
 // Sample inventory for the twelve sizes, from 240 to 295 mm in 5 mm steps.
 const inventory = [12, 2, 8, 3, 10, 6, 1, 15, 4, 7, 3, 5].map((stock, index) => ({
@@ -57,7 +50,7 @@ interface Line {
 
 export function ShoeSizeGuidePage() {
   const t = useMessages().shoeGuide;
-  const [count, setCount] = useState(4);
+  const [count, setCount] = useState<SizeCount>(4);
   const [variedDates, setVariedDates] = useState(false);
   const [soldOut, setSoldOut] = useState(false);
   const [method, setMethod] = useState<"buttons" | "list">("buttons");
@@ -172,8 +165,7 @@ export function ShoeSizeGuidePage() {
       setScreen("order");
     }
   }
-  const preferList = variedDates;
-  function updateAvailability(nextCount: number, nextSoldOut: boolean) {
+  function updateAvailability(nextCount: SizeCount, nextSoldOut: boolean) {
     const available = inventory
       .slice(0, nextCount)
       .filter(({ size }) => !(nextSoldOut && size === 250))
@@ -213,6 +205,10 @@ export function ShoeSizeGuidePage() {
     setGalleryRun((run) => run + 1);
   }
 
+  const facts = { count, variedDates, soldOut };
+  const recommendation = recommend(GUIDE_RULES.shoeGuide, facts);
+  const notes = guideNotes(GUIDE_RULES.shoeGuide, facts).map((note) => t[note]);
+
   return (
     <SituationGuide entry={t.entry} title={t.title} steps={t.steps}>
       <section aria-label={t.method} className="mt-8">
@@ -228,7 +224,10 @@ export function ShoeSizeGuidePage() {
         >
           <SegmentedCondition
             label={t.count}
-            options={[4, 12].map((value) => ({ value, label: t.countLabel(value) }))}
+            options={GUIDE_RULES.shoeGuide.facts.count.map((value) => ({
+              value,
+              label: t.countLabel(value),
+            }))}
             value={count}
             onChange={(value) => updateAvailability(value, soldOut)}
           />
@@ -566,10 +565,10 @@ export function ShoeSizeGuidePage() {
         </PreviewStage>
       </section>
       <GuideChoice
-        choice={preferList ? t.list : t.buttons}
-        reason={variedDates ? t.dateReason : count === 12 ? t.manyReason : t.fewReason}
-        note={soldOut ? t.stockNote : undefined}
-        tradeoffs={(["buttons", "list"] as const).map((item) => ({
+        choice={t[recommendation.choose]}
+        reason={t[recommendation.reason]}
+        note={notes.join(" ") || undefined}
+        tradeoffs={GUIDE_RULES.shoeGuide.methods.map((item) => ({
           label: t[item],
           ...t.tradeoffs[item],
         }))}
