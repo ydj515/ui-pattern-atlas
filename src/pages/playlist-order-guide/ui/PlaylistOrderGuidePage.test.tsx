@@ -1,4 +1,4 @@
-import { act, render, screen, waitFor, within } from "@testing-library/react";
+import { act, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { createMemoryRouter, RouterProvider } from "react-router";
 import { describe, expect, it, vi } from "vitest";
@@ -200,6 +200,30 @@ describe("playlist order guide", () => {
     handle.focus();
     await user.keyboard("{Escape}");
     expect(songs()).not.toContain("한강 산책");
+  });
+
+  it("lifts and drops a song when an assistive technology presses its handle", async () => {
+    await renderGuide();
+    const handle = screen.getByRole("button", { name: "첫눈 오는 날 순서 바꾸기" });
+    fireEvent.click(handle, { detail: 0 });
+    expect(status()).toHaveTextContent("첫눈 오는 날, 들었어요.");
+    fireEvent.click(handle, { detail: 0 });
+    expect(status()).toHaveTextContent(/첫눈 오는 날, \d+번째에 내려놓았어요\./);
+    // A mouse click is the start of a drag, not a lift.
+    fireEvent.click(handle, { detail: 1 });
+    expect(status()).toHaveTextContent(/내려놓았어요/);
+  });
+
+  it("keeps a song brought back with undo while another was lifted", async () => {
+    const user = await renderGuide();
+    await user.click(screen.getByRole("button", { name: "한강 산책 빼기" }));
+    const handle = screen.getByRole("button", { name: "첫눈 오는 날 순서 바꾸기" });
+    handle.focus();
+    await user.keyboard(" ");
+    await user.click(screen.getByRole("button", { name: "되돌리기" }));
+    handle.focus();
+    await user.keyboard("{Escape}");
+    expect(songs()).toContain("한강 산책");
   });
 
   it("clears the success message when the demo starts over", async () => {

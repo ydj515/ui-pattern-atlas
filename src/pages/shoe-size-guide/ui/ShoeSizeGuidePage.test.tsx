@@ -610,6 +610,14 @@ describe("shoe size guide", () => {
     // Enter presses the button like a click: it enlarges the photo again.
     await user.keyboard("{Enter}");
     expect(screen.getByTestId("zoom-minimap")).toBeInTheDocument();
+    await user.keyboard(" ");
+    expect(screen.queryByTestId("zoom-minimap")).toBeNull();
+    // An assistive technology presses it with a click of no pointer.
+    fireEvent.click(photo, { detail: 0 });
+    expect(screen.getByTestId("zoom-minimap")).toBeInTheDocument();
+    // A mouse click after hovering leaves the zoom to the pointer.
+    fireEvent.click(photo, { detail: 1 });
+    expect(screen.getByTestId("zoom-minimap")).toBeInTheDocument();
     // Starting the demo over goes back to the first photo.
     await user.click(screen.getByRole("button", { name: "처음부터" }));
     expect(

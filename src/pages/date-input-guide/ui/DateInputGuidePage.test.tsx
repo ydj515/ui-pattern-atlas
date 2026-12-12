@@ -183,6 +183,12 @@ describe("date input guide", () => {
     await user.type(screen.getByLabelText("체크아웃"), "20280102");
     expect(screen.getByText("2027년 11월 30일 체크인까지만 예약할 수 있어요.")).toBeVisible();
     expect(total()).toHaveTextContent("0원");
+
+    // The calendar opens on the last month that can be booked, not on a month all closed.
+    await user.click(method("달력"));
+    await user.click(screen.getByRole("button", { name: /^체크인 – 체크아웃,/ }));
+    expect(screen.getByRole("dialog", { name: "숙박 날짜 달력" })).toHaveTextContent("2027년 11월");
+    expect(day("2027년 11월 30일 화요일")).toBeEnabled();
   });
 
   it("lets the calendar check out the day after the last bookable night", async () => {

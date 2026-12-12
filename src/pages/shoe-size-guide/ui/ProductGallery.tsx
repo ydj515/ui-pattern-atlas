@@ -1,4 +1,4 @@
-import { useRef, useState, type KeyboardEvent, type PointerEvent } from "react";
+import { useRef, useState, type KeyboardEvent, type MouseEvent, type PointerEvent } from "react";
 
 import { useMessages } from "@/shared/i18n/messages";
 
@@ -80,15 +80,19 @@ export function ProductGallery() {
     }
   }
 
+  /**
+   * Pressing the button without a pointer (Enter, Space or an assistive technology) enlarges the
+   * photo or puts it back. Mouse and touch clicks are left alone: hovering and tapping already
+   * zoom, and their click comes after.
+   */
+  function onClick(event: MouseEvent) {
+    if (event.detail !== 0) return;
+    setPoint(point ? null : { x: 50, y: 50 });
+  }
+
   function onKeyDown(event: KeyboardEvent) {
     if (event.key === "Escape") {
       setPoint(null);
-      return;
-    }
-    // Enter and Space press the button: they enlarge the photo or put it back.
-    if (event.key === "Enter" || event.key === " ") {
-      event.preventDefault();
-      setPoint(point ? null : { x: 50, y: 50 });
       return;
     }
     const move = {
@@ -127,6 +131,7 @@ export function ProductGallery() {
           }}
           onBlur={() => setPoint(null)}
           onKeyDown={onKeyDown}
+          onClick={onClick}
           className={`relative block aspect-3/2 w-full cursor-zoom-in overflow-hidden rounded-control ${point ? "touch-none" : "touch-pan-y"}`}
         >
           <img

@@ -71,20 +71,25 @@ describe("sign-in code guide", () => {
     expect(screen.getByRole("button", { name: "30초 뒤에 다시 받을 수 있어요" })).toBeDisabled();
   });
 
-  it("stops the mail link signing in after ten minutes", async () => {
-    vi.useFakeTimers({ toFake: ["Date"] });
-    try {
-      const user = await renderGuide();
-      await user.click(screen.getByRole("button", { name: "내 노트북" }));
-      await user.click(method("메일 링크"));
-      await act(() => vi.advanceTimersByTimeAsync(601_000));
-      await user.click(screen.getByRole("button", { name: "로그인하기" }));
-      expect(screen.getByText("링크 유효 시간이 지났어요. 링크를 다시 받아 주세요.")).toBeVisible();
-      expect(screen.queryByRole("status")).not.toBeInTheDocument();
-    } finally {
-      vi.useRealTimers();
-    }
-  });
+  it.each(["내 노트북", "회의실 PC"])(
+    "stops the mail link signing in after ten minutes on %s",
+    async (device) => {
+      vi.useFakeTimers({ toFake: ["Date"] });
+      try {
+        const user = await renderGuide();
+        await user.click(screen.getByRole("button", { name: device }));
+        await user.click(method("메일 링크"));
+        await act(() => vi.advanceTimersByTimeAsync(601_000));
+        await user.click(screen.getByRole("button", { name: "로그인하기" }));
+        expect(
+          screen.getByText("링크 유효 시간이 지났어요. 링크를 다시 받아 주세요."),
+        ).toBeVisible();
+        expect(screen.queryByRole("status")).not.toBeInTheDocument();
+      } finally {
+        vi.useRealTimers();
+      }
+    },
+  );
 
   it("stops taking a code after five misses until a new one is sent", async () => {
     vi.useFakeTimers({ shouldAdvanceTime: true });

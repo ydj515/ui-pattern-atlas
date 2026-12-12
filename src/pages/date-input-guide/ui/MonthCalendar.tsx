@@ -45,9 +45,11 @@ export function MonthCalendar({
   const t = useMessages().dateGuide;
   const locale = useLocale();
   const tag = locale === "en" ? "en-US" : "ko-KR";
-  const [month, setMonth] = useState(
-    () => new Date(initialMonth.getFullYear(), initialMonth.getMonth(), 1),
-  );
+  // A date typed outside the booking window opens the nearest month that can be booked.
+  const [month, setMonth] = useState(() => {
+    const first = new Date(initialMonth.getFullYear(), initialMonth.getMonth(), 1);
+    return first < FIRST_MONTH ? FIRST_MONTH : first > LAST_MONTH ? LAST_MONTH : first;
+  });
   const title = new Intl.DateTimeFormat(tag, { year: "numeric", month: "long" }).format(month);
   const dayName = new Intl.DateTimeFormat(tag, {
     year: "numeric",

@@ -160,13 +160,14 @@ export function SignInCodeGuidePage() {
   }
 
   function openLink() {
+    // An expired link signs in nowhere, whichever device opens it.
+    if (link.over()) {
+      showToast(t.linkExpired);
+      return;
+    }
     // The link signs in the browser that opens it: only the device that has the mail.
     if (device === "shared") {
       showToast(t.elsewhere);
-      return;
-    }
-    if (link.over()) {
-      showToast(t.linkExpired);
       return;
     }
     setSignedIn(true);

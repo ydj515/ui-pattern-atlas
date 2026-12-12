@@ -154,6 +154,41 @@ describe("notification settings guide", () => {
     expect(current()).toHaveTextContent("반납일 알림예약한 책 도착");
   });
 
+  it("finishes a save already asked for when the settings are left", async () => {
+    const user = await renderGuide();
+    await user.click(screen.getByLabelText("불안정한 네트워크"));
+    await user.click(method("저장 버튼"));
+    await changeTwo(user);
+    await user.click(screen.getByRole("button", { name: "저장" }));
+    const retry = await screen.findByRole("button", { name: "다시 시도" }, { timeout: 2000 });
+    // The Save button was off while saving, so the retry takes the focus.
+    await waitFor(() => expect(retry).toHaveFocus());
+    await user.click(retry);
+    await user.click(back());
+    expect(await screen.findByText("저장했어요.", {}, { timeout: 2000 })).toBeVisible();
+    expect(current()).toHaveTextContent("예약한 책 도착새로 들어온 책");
+  });
+
+  it("opens again on an email still being saved one by one", async () => {
+    const user = await renderGuide();
+    await user.click(screen.getByLabelText("불안정한 네트워크"));
+    await user.click(screen.getByLabelText("이메일 주소 칸 포함"));
+    await user.click(method("바꾸는 즉시"));
+    // The first save on this network fails; a switch takes it.
+    await user.click(toggle("새로 들어온 책"));
+    const email = () => screen.getByRole("textbox", { name: "알림 받을 이메일" });
+    await user.clear(email());
+    await user.type(email(), "minji@mangwon.kr");
+    await user.tab();
+    await user.click(back());
+    await user.click(screen.getByRole("button", { name: /알림 설정/ }));
+    expect(email()).toHaveValue("minji@mangwon.kr");
+    await user.click(back());
+    await waitFor(() => expect(current()).toHaveTextContent("이메일로 받는 곳: minji@mangwon.kr"), {
+      timeout: 2000,
+    });
+  });
+
   it("offers to try a failed save again", async () => {
     const user = await renderGuide();
     await user.click(screen.getByLabelText("불안정한 네트워크"));
@@ -176,6 +211,8 @@ describe("notification settings guide", () => {
     await user.click(back());
     await user.click(within(screen.getByRole("alertdialog")).getByRole("button", { name: "저장" }));
     expect(email).toHaveAccessibleDescription("이메일 형식이 아니에요. 예: minji@seoul.kr");
+    // The question is gone and the address to fix has the focus.
+    await waitFor(() => expect(email).toHaveFocus());
     await user.type(email, "mangwon.kr");
     await user.click(screen.getByRole("button", { name: "저장" }));
     await user.click(back());
