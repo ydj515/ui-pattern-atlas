@@ -5,6 +5,11 @@ version's section below ([`release.yml`](.github/workflows/release.yml)).
 
 ## Unreleased
 
+- MCP: `plan_page` now chooses the page skeleton from the layout patterns before the regions,
+  and says how the page changes between a phone and a wide screen. `list_topics` takes a `topic`
+  id to read one topic, such as `layout`
+  ([#41](https://github.com/ydj515/ui-pattern-atlas/issues/41)).
+
 ## 1.2.0 - 2026-12-12
 
 Release notes:

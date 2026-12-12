@@ -335,7 +335,8 @@ const listTopics: ToolDefinition = {
   description:
     "Lists catalog topics with their patterns. Situation topics (checkout, booking, onboarding, " +
     "auth, settings, empty and error states…) group the patterns a whole screen of that kind " +
-    "tends to need, which helps lay out a page.",
+    'tends to need, and the "layout" topic holds page skeletons (sidebar layout, split view, ' +
+    "dashboard layout, sticky header, bottom fixed button…), which helps lay out a page.",
   inputSchema: {
     type: "object",
     properties: {
@@ -343,6 +344,10 @@ const listTopics: ToolDefinition = {
         type: "string",
         enum: SECTIONS,
         description: "Only topics of this catalog section. Omit for all.",
+      },
+      topic: {
+        type: "string",
+        description: 'Only the topic with this id, e.g. "layout" for page skeletons.',
       },
       language: LANGUAGE_SCHEMA,
     },
@@ -352,10 +357,16 @@ const listTopics: ToolDefinition = {
     const section = readString(args, "section");
     if (section !== undefined && !SECTIONS.some((candidate) => candidate === section))
       throw new ToolInputError(`"section" must be one of ${SECTIONS.join(", ")}.`);
+    const topicId = readString(args, "topic");
+    if (topicId !== undefined && !context.catalog.topics.some((topic) => topic.id === topicId))
+      throw new ToolInputError(
+        `No topic "${topicId}". Call list_topics without "topic" to see the topic ids.`,
+      );
     const language = readLanguage(args);
     return json(
       context.catalog.topics
         .filter((topic) => section === undefined || topic.section === section)
+        .filter((topic) => topicId === undefined || topic.id === topicId)
         .map((topic) => ({
           id: topic.id,
           section: topic.section,

@@ -407,6 +407,16 @@ describe("MCP tools", () => {
     expect(topics.every((topic) => topic.id !== "overlay")).toBe(true);
   });
 
+  it("lists one topic by its id, such as the page skeletons", async () => {
+    const { text } = await callTool("list_topics", { topic: "layout" });
+    const topics = JSON.parse(text) as { id: string; patterns: { slug: string }[] }[];
+    expect(topics.map((topic) => topic.id)).toEqual(["layout"]);
+    expect(topics[0]?.patterns.length).toBeGreaterThan(10);
+    const unknown = await callTool("list_topics", { topic: "nope" });
+    expect(unknown.isError).toBe(true);
+    expect(unknown.text).toContain('No topic "nope"');
+  });
+
   it("filters comparisons by a word", async () => {
     const { text } = await callTool("list_comparisons", { query: "checkbox" });
     const comparisons = JSON.parse(text) as { title: string }[];
@@ -432,6 +442,11 @@ describe("MCP prompts", () => {
     const text: string = body.result.messages[0].content.text;
     expect(text).toContain("the one the user describes in this conversation");
     expect(text).toContain("search_patterns");
+    // The skeleton comes before the regions, and the answer covers phones and wide screens.
+    expect(text.indexOf('list_topics with topic "layout"')).toBeLessThan(
+      text.indexOf("Split the page into regions"),
+    );
+    expect(text).toContain("Phone and wide screen");
   });
 
   it("quotes a page description when a client sends one", async () => {

@@ -3,8 +3,9 @@ export const PLAN_PAGE_PROMPT = {
   name: "plan_page",
   title: "Plan a page with UI patterns",
   description:
-    "Turns a description of a page into a top-to-bottom layout and picks a UI pattern for each " +
-    "region, with the reason and the rejected alternative.",
+    "Turns a description of a page into a page skeleton and a top-to-bottom list of regions, " +
+    "picks a UI pattern for each with the reason and the rejected alternative, and says how the " +
+    "page changes between a phone and a wide screen.",
   // No arguments: Claude Code (checked with 2.1.332) passes only the first word after the
   // slash command to a prompt argument, so the description is read from the conversation.
   arguments: [],
@@ -25,14 +26,17 @@ export function planPageMessages(page?: string) {
 ${subject}
 
 Steps:
-1. Split the page into regions in the order a user meets them (e.g. header, filters, list, detail, primary action, feedback). Name the job each region does.
-2. If the page as a whole matches a situation (checkout, booking, onboarding, sign-in, settings, empty or error states…), call list_topics with section "situations" and read that topic's patterns first.
-3. For each region, call search_patterns with a few words for its job (language "ko" for a Korean description, "en" otherwise), then get_pattern on the two or three best candidates.
-4. Choose one pattern per region. Reject a candidate when its whenNotToUse matches the page. When two candidates look interchangeable, check list_comparisons.
-5. Do not invent patterns. If nothing in the catalog fits a region, say so and describe plain markup instead.
+1. Choose the page skeleton first. Call list_topics with topic "layout", then get_pattern on the two or three layouts that could fit (for example sidebar layout, split view, dashboard layout, card grid, sticky header or bottom fixed button). Pick one, or a single column when none fits, and decide how it changes between a phone and a wide screen.
+2. Split the page into regions in the order a user meets them (e.g. header, filters, list, detail, primary action, feedback), placed in that skeleton. Name the job each region does.
+3. If the page as a whole matches a situation (checkout, booking, onboarding, sign-in, settings, empty or error states…), call list_topics with section "situations" and read that topic's patterns first.
+4. For each region, call search_patterns with a few words for its job (language "ko" for a Korean description, "en" otherwise), then get_pattern on the two or three best candidates.
+5. Choose one pattern per region. Reject a candidate when its whenNotToUse matches the page. When two candidates look interchangeable, check list_comparisons.
+6. Do not invent patterns. If nothing in the catalog fits a region, say so and describe plain markup instead.
 
 Answer in the language the page description is written in, with:
-- The layout as an ordered list of regions, each with the chosen pattern, one line on why, and the alternative you rejected and why.
+- The skeleton: the chosen layout pattern, one line on why, and the layout you rejected and why.
+- The regions in order, each with the chosen pattern, one line on why, and the alternative you rejected and why.
+- Phone and wide screen: which regions move, collapse or stay fixed on each (for example a sidebar that becomes a drawer, or a split view that becomes a list and then a detail).
 - Accessibility points from the chosen patterns that this page must not miss.
 - Links to each chosen pattern.
 Offer to fetch the code with get_pattern_source for the patterns the user wants to build.`;
