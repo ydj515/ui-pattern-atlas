@@ -89,6 +89,7 @@ export function ListLoadingGuidePage() {
   const [page, setPage] = useState(1);
   const [shown, setShown] = useState(BATCH);
   const [detail, setDetail] = useState<number | null>(null);
+  const detailHeading = useRef<HTMLHeadingElement>(null);
   const [sort, setSort] = useState<Sort>("recommended");
   const [view, setView] = useState<View>("grid");
   const [pick, setPick] = useState<Pick>("compare");
@@ -206,6 +207,8 @@ export function ListLoadingGuidePage() {
     savedTop.current = lastTop.current;
     setQuantity(1);
     setDetail(item);
+    // The pressed card goes away with the list, so the product page takes the focus.
+    requestAnimationFrame(() => detailHeading.current?.focus());
   }
 
   function toggleWish(item: number) {
@@ -221,6 +224,14 @@ export function ListLoadingGuidePage() {
 
   /** Page numbers keep the page and its place; the others start again from the first 12. */
   function back() {
+    const item = detail;
+    // Back on the card that was opened when the list still has it, else on the results.
+    requestAnimationFrame(() =>
+      (
+        scroller.current?.querySelector<HTMLButtonElement>(`[data-product="${item}"]`) ??
+        scroller.current
+      )?.focus({ preventScroll: true }),
+    );
     if (method === "pages") {
       lastTop.current = savedTop.current;
     } else {
@@ -366,7 +377,7 @@ export function ListLoadingGuidePage() {
               </span>
             </header>
             {detail !== null ? (
-              <div className="grid h-118 content-start gap-4 p-4 md:h-122 md:grid-cols-2 md:p-6">
+              <div className="grid h-118 content-start gap-4 overflow-y-auto p-4 md:h-122 md:grid-cols-2 md:p-6">
                 <button
                   type="button"
                   onClick={back}
@@ -377,7 +388,13 @@ export function ListLoadingGuidePage() {
                 </button>
                 <ProductTile item={detail} large />
                 <div>
-                  <h2 className="text-title font-medium">{name(detail)}</h2>
+                  <h2
+                    ref={detailHeading}
+                    tabIndex={-1}
+                    className="text-title font-medium outline-none"
+                  >
+                    {name(detail)}
+                  </h2>
                   <p className="mt-1 text-caption text-canvas-muted">
                     {t.rating(ratingOf(detail), reviewsOf(detail))}
                   </p>
@@ -532,6 +549,7 @@ export function ListLoadingGuidePage() {
                     <li key={item} className="relative">
                       <button
                         type="button"
+                        data-product={item}
                         onClick={() => open(item)}
                         className={`w-full rounded-control text-left hover:opacity-80 ${view === "list" ? "flex items-center gap-3" : ""}`}
                       >

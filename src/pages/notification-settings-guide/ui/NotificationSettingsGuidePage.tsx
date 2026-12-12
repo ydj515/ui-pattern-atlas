@@ -102,8 +102,13 @@ export function NotificationSettingsGuidePage() {
   }, [saved]);
   const timers = useRef<ReturnType<typeof setTimeout>[]>([]);
   const backButton = useRef<HTMLButtonElement>(null);
+  const emailField = useRef<HTMLInputElement>(null);
+  const retryButton = useRef<HTMLButtonElement>(null);
   // Counts the saves of every change; a save left behind by “Don't save” no longer counts.
   const saveRun = useRef(0);
+  // What is on its way to being saved, so coming back shows it rather than the older copy.
+  const savingAll = useRef<Settings | null>(null);
+  const savingEmail = useRef<string | null>(null);
 
   const dirty = KEYS.some((key) => draft[key] !== saved[key]);
 
@@ -181,9 +186,21 @@ export function NotificationSettingsGuidePage() {
     }
     if (draft.email === saved.email) return;
     const email = draft.email;
+    savingEmail.current = email;
     send((ok) => {
+      if (savingEmail.current === email) savingEmail.current = null;
       if (ok) setSaved((current) => ({ ...current, email }));
       else showToast(t.failed);
+    });
+  }
+
+  /** Keeps the focus where it is, unless that control went away or off; then `fallback` takes it. */
+  function keepFocus(fallback: { readonly current: HTMLElement | null }) {
+    requestAnimationFrame(() => {
+      const active = document.activeElement;
+      if (!active || active === document.body || active.matches(":disabled")) {
+        fallback.current?.focus();
+      }
     });
   }
 
@@ -192,22 +209,28 @@ export function NotificationSettingsGuidePage() {
     if (field && !isEmail(draft.email)) {
       setEmailInvalid(true);
       setAsking(false);
+      // The address to fix takes the focus, also from the closed question.
+      focusLater(emailField);
       return;
     }
     const next = draft;
     const run = ++saveRun.current;
+    savingAll.current = next;
     setSaving(true);
     setFailed(false);
     send((ok) => {
       if (run !== saveRun.current) return;
+      savingAll.current = null;
       setSaving(false);
       if (!ok) {
         setFailed(true);
+        keepFocus(retryButton);
         return;
       }
       setSaved(next);
       showToast(t.saved);
-      then?.();
+      if (then) then();
+      else keepFocus(backButton);
     });
   }
 
@@ -219,10 +242,14 @@ export function NotificationSettingsGuidePage() {
     goToShelf();
   }
 
-  function goToShelf() {
-    // Leaving drops a save still on its way, so changes left unsaved stay unsaved.
-    saveRun.current += 1;
-    setSaving(false);
+  /** Goes back to the shelf; a save already asked for goes on unless the changes are discarded. */
+  function goToShelf(discard = false) {
+    if (discard) {
+      // “Don't save” drops a save still on its way, so changes left unsaved stay unsaved.
+      saveRun.current += 1;
+      savingAll.current = null;
+      setSaving(false);
+    }
     setAsking(false);
     setScreen("shelf");
   }
@@ -234,7 +261,12 @@ export function NotificationSettingsGuidePage() {
 
   function openSettings() {
     // Changes saved one by one may still be on their way; they stay as they were left.
-    setDraft(instant ? { ...draft, email: saved.email } : saved);
+    // Changes still being saved come back as they were sent, not as the older saved copy.
+    setDraft(
+      instant
+        ? { ...draft, email: savingEmail.current ?? saved.email }
+        : (savingAll.current ?? saved),
+    );
     setFailed(false);
     setEmailInvalid(false);
     failNext.current = slow;
@@ -245,6 +277,8 @@ export function NotificationSettingsGuidePage() {
   function restart(nextSlow = slow) {
     timers.current.forEach(clearTimeout);
     timers.current = [];
+    savingAll.current = null;
+    savingEmail.current = null;
     setPending([]);
     setSaving(false);
     setFailed(false);
@@ -258,6 +292,8 @@ export function NotificationSettingsGuidePage() {
   function reset() {
     timers.current.forEach(clearTimeout);
     timers.current = [];
+    savingAll.current = null;
+    savingEmail.current = null;
     setSlow(false);
     setField(false);
     setMethod("instant");
@@ -443,6 +479,7 @@ export function NotificationSettingsGuidePage() {
                         <span className="mt-3 flex flex-wrap items-center justify-between gap-2 rounded-control bg-canvas-danger/10 px-3 py-2 text-body-sm font-medium text-canvas-danger">
                           {t.failed}
                           <button
+                            ref={retryButton}
                             type="button"
                             onClick={() => saveAll()}
                             className="min-h-9 underline underline-offset-2"
@@ -628,6 +665,7 @@ export function NotificationSettingsGuidePage() {
                         <label className="block text-body-sm font-medium">
                           {t.email}
                           <input
+                            ref={emailField}
                             type="email"
                             autoComplete="off"
                             value={draft.email}
@@ -686,7 +724,7 @@ export function NotificationSettingsGuidePage() {
                       autoFocus
                       onClick={() => {
                         setAsking(false);
-                        saveAll(goToShelf);
+                        saveAll(() => goToShelf());
                       }}
                       className="min-h-11 rounded-control bg-canvas-ink px-4 text-body-sm font-medium text-canvas-raised hover:bg-canvas-ink/85"
                     >
@@ -695,7 +733,7 @@ export function NotificationSettingsGuidePage() {
                     <div className="grid grid-cols-2 gap-2">
                       <button
                         type="button"
-                        onClick={goToShelf}
+                        onClick={() => goToShelf(true)}
                         className="min-h-11 rounded-control px-4 text-body-sm font-medium hover:bg-canvas"
                       >
                         {t.dialog.discard}

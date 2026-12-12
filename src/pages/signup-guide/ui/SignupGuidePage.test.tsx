@@ -236,6 +236,30 @@ describe("sign-up guide", () => {
     expect(
       within(screen.getByRole("form", { name: "로그인" })).getByLabelText("비밀번호"),
     ).toBeDisabled();
+    expect(screen.getByRole("button", { name: "비밀번호를 잊었어요" })).toHaveFocus();
+  });
+
+  it("forgets the wrong passwords once the right one is entered", async () => {
+    const user = await renderGuide();
+    await user.click(screen.getByLabelText("이미 가입된 이메일"));
+    await user.type(email(), "minji@seoul.kr");
+    await user.tab();
+    const logIn = async (passwords: readonly string[]) => {
+      await user.click(form().getByRole("button", { name: "로그인하기" }));
+      const login = within(screen.getByRole("form", { name: "로그인" }));
+      for (const typed of passwords) {
+        await user.type(login.getByLabelText("비밀번호"), typed);
+        await user.click(login.getByRole("button", { name: "로그인" }));
+      }
+      return login;
+    };
+    await logIn(["seoul1", "seoul2", "seoul3", "seoul4", "hangang77"]);
+    await user.click(screen.getByRole("button", { name: "처음 화면으로" }));
+    await user.type(email(), "minji@seoul.kr");
+    await user.tab();
+    const login = await logIn(["seoul5"]);
+    expect(login.getByText(/4번 더 틀리면/)).toBeVisible();
+    expect(login.getByLabelText("비밀번호")).toBeEnabled();
   });
 
   it("sends a password reset link from the log-in screen", async () => {

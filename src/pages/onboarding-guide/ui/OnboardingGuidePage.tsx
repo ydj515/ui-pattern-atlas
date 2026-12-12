@@ -201,6 +201,20 @@ export function OnboardingGuidePage() {
   }
   const lines = user === "returning" ? t.tourMoved : t.tourFresh;
 
+  /**
+   * Moves the tour on. The tip moves to the next stop, so the focus follows it to its Next
+   * button; after the last stop, or on Skip, it goes to the add button on the home screen.
+   */
+  function moveTour(next: number | null) {
+    setStop(next);
+    requestAnimationFrame(() =>
+      (next === null
+        ? addButton.current
+        : document.querySelector<HTMLButtonElement>("[data-tour-next]")
+      )?.focus(),
+    );
+  }
+
   const choice: Method =
     user === "new"
       ? "checklist"
@@ -215,8 +229,8 @@ export function OnboardingGuidePage() {
         text={lines[at]}
         step={stop!}
         place={place}
-        onNext={() => setStop(stop! + 1 < STOPS.length ? stop! + 1 : null)}
-        onSkip={() => setStop(null)}
+        onNext={() => moveTour(stop! + 1 < STOPS.length ? stop! + 1 : null)}
+        onSkip={() => moveTour(null)}
       />
     );
   const lift = (at: Stop) =>
@@ -779,6 +793,7 @@ function TourTip({
           )}
           <button
             type="button"
+            data-tour-next
             onClick={onNext}
             className="min-h-9 rounded-control bg-canvas-budget px-3 text-caption font-semibold text-canvas-raised hover:bg-canvas-budget/90"
           >

@@ -252,6 +252,8 @@ export function DeleteConfirmationGuidePage() {
   /** Opens a mail to read, which marks it read. */
   function openMail(id: string) {
     setReading(id);
+    // The pressed row goes away with the list, so the mail takes the focus.
+    requestAnimationFrame(() => document.getElementById("mail-subject")?.focus());
     setUnread((current) => new Set([...current].filter((item) => item !== id)));
   }
 
@@ -462,7 +464,14 @@ export function DeleteConfirmationGuidePage() {
                     <button
                       type="button"
                       aria-label={t.backToList}
-                      onClick={() => setReading(null)}
+                      onClick={() => {
+                        const id = reading;
+                        setReading(null);
+                        // Back on the list, the mail that was open takes the focus again.
+                        requestAnimationFrame(() =>
+                          focusBack(document.querySelector<HTMLElement>(`[data-mail="${id}"]`)),
+                        );
+                      }}
                       className="grid size-10 place-items-center rounded-control hover:bg-canvas"
                     >
                       <svg aria-hidden="true" viewBox="0 0 20 20" className="size-5">
@@ -499,7 +508,11 @@ export function DeleteConfirmationGuidePage() {
                     </span>
                   </div>
                   <div className="flex-1 overflow-y-auto p-5">
-                    <h2 id="mail-subject" className="text-title font-medium">
+                    <h2
+                      id="mail-subject"
+                      tabIndex={-1}
+                      className="text-title font-medium outline-none"
+                    >
                       {open.subject}
                     </h2>
                     <p className="mt-3 flex items-center gap-2 text-body-sm">
@@ -847,6 +860,7 @@ function MailLine({
       {unread && <span className="sr-only">{unreadLabel}</span>}
       <button
         type="button"
+        data-mail={mail.id}
         onClick={onOpen}
         className="grid min-w-0 flex-1 gap-x-3 text-left text-body-sm after:absolute after:inset-0 md:grid-cols-[8rem_1fr]"
       >

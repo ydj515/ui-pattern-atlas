@@ -153,7 +153,16 @@ describe("delete confirmation guide", () => {
     expect(promos()).toHaveTextContent("프로모션6");
     await user.click(mailbox().getAllByRole("button", { name: "북촌 서점 새로 들어온 상품" })[0]!);
     expect(promos()).toHaveTextContent("프로모션5");
+    // The pressed row is gone, so the open mail takes the focus, and gives it back after.
+    await waitFor(() =>
+      expect(mailbox().getByRole("heading", { name: "새로 들어온 상품" })).toHaveFocus(),
+    );
     await user.click(mailbox().getByRole("button", { name: "목록으로" }));
+    await waitFor(() =>
+      expect(
+        mailbox().getAllByRole("button", { name: "북촌 서점 새로 들어온 상품" })[0],
+      ).toHaveFocus(),
+    );
     await user.click(mailbox().getByRole("checkbox", { name: "전체 선택" }));
     await user.click(mailbox().getByRole("button", { name: "읽음 표시" }));
     expect(screen.getByText("5통을 읽음으로 표시했어요.")).toBeVisible();

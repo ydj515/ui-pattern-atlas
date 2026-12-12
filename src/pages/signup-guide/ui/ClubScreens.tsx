@@ -244,7 +244,9 @@ export function LogIn({
   const [resetting, setResetting] = useState(false);
   const field = useRef<HTMLInputElement>(null);
   const forgot = useRef<HTMLButtonElement>(null);
-  useEffect(() => field.current?.focus(), []);
+  // Opened while still locked, the password field is off, so the reset link takes the focus.
+  const [lockedOnOpen] = useState(() => tries >= MAX_TRIES);
+  useEffect(() => (lockedOnOpen ? forgot.current : field.current)?.focus(), [lockedOnOpen]);
   if (resetting) {
     return (
       <ResetPassword
@@ -290,6 +292,8 @@ export function LogIn({
           else field.current?.focus();
           return;
         }
+        // A right password wipes the wrong ones before it.
+        account.clear();
         onLoggedIn();
       }}
       className="w-full max-w-md rounded-surface bg-canvas-raised p-6 text-canvas-ink scheme-light md:p-8"

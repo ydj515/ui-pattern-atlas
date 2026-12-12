@@ -1,4 +1,4 @@
-import { act, fireEvent, render, screen, within } from "@testing-library/react";
+import { act, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { createMemoryRouter, RouterProvider } from "react-router";
 import { describe, expect, it, vi } from "vitest";
@@ -36,8 +36,12 @@ describe("keyboard search guide", () => {
       "저소음 무선 키보드10%정가 71,000원63,900원별점 4.9 · 리뷰 1,818개내일 도착",
     );
     await user.click(within(firstProduct()).getAllByRole("button")[0]!);
-    expect(screen.getByRole("heading", { level: 2, name: "저소음 무선 키보드" })).toBeVisible();
+    const heading = screen.getByRole("heading", { level: 2, name: "저소음 무선 키보드" });
+    expect(heading).toBeVisible();
+    // The pressed card is gone, so the product page takes the focus, and gives it back after.
+    await waitFor(() => expect(heading).toHaveFocus());
     await user.click(screen.getByRole("button", { name: /검색 결과로/ }));
+    await waitFor(() => expect(within(firstProduct()).getAllByRole("button")[0]).toHaveFocus());
     expect(screen.getByRole("button", { name: "2쪽" })).toHaveAttribute("aria-current", "page");
     expect(firstProduct()).toHaveTextContent(
       "저소음 무선 키보드10%정가 71,000원63,900원별점 4.9 · 리뷰 1,818개내일 도착",
@@ -59,6 +63,14 @@ describe("keyboard search guide", () => {
     await user.click(screen.getByRole("button", { name: /검색 결과로/ }));
     expect(within(results()).getAllByRole("listitem")).toHaveLength(12);
     expect(screen.getByRole("button", { name: "더 보기 (12/24)" })).toBeVisible();
+
+    // A product past the first 12 is not there after coming back, so the results take the focus.
+    await user.click(screen.getByRole("button", { name: "더 보기 (12/24)" }));
+    await user.click(
+      within(within(results()).getAllByRole("listitem")[12]!).getAllByRole("button")[0]!,
+    );
+    await user.click(screen.getByRole("button", { name: /검색 결과로/ }));
+    await waitFor(() => expect(results()).toHaveFocus());
   });
 
   it("sorts the results and starts them over from the top", async () => {

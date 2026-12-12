@@ -53,9 +53,13 @@ describe("onboarding guide", () => {
     expect(tour().getByText("1/3")).toBeVisible();
     await user.click(tour().getByRole("button", { name: "다음" }));
     expect(tour().getByText("예산을 정하면 남은 돈을 보여 줘요.")).toBeVisible();
-    await user.click(tour().getByRole("button", { name: "다음" }));
-    await user.click(tour().getByRole("button", { name: "시작하기" }));
+    // The focus moves with the tip, so the keyboard carries on from it.
+    await waitFor(() => expect(tour().getByRole("button", { name: "다음" })).toHaveFocus());
+    await user.keyboard("{Enter}");
+    await waitFor(() => expect(tour().getByRole("button", { name: "시작하기" })).toHaveFocus());
+    await user.keyboard("{Enter}");
     expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
+    await waitFor(() => expect(screen.getByRole("button", { name: "기록 추가" })).toHaveFocus());
     expect(screen.getByText("예산 없음")).toBeVisible();
     expect(screen.getByText("기록이 없어요.")).toBeVisible();
     // After the tour, the budget can still be set.
@@ -71,6 +75,7 @@ describe("onboarding guide", () => {
     expect(tour().getByText("기록 추가 버튼이 아래 가운데로 옮겨졌어요.")).toBeVisible();
     await user.click(tour().getByRole("button", { name: "건너뛰기" }));
     expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
+    await waitFor(() => expect(screen.getByRole("button", { name: "기록 추가" })).toHaveFocus());
     expect(within(records()!).getAllByRole("listitem")).toHaveLength(3);
   });
 

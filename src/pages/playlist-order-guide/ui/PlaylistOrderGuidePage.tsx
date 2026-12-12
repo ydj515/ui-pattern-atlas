@@ -181,6 +181,8 @@ export function PlaylistOrderGuidePage() {
     event.currentTarget.setPointerCapture(event.pointerId);
     const row = event.currentTarget.closest("li")!.getBoundingClientRect();
     const view = scrollRef.current!;
+    // A drag ends a keyboard lift, so Escape cannot undo the drag afterwards.
+    settleLift();
     grab.current = event.clientY - row.top;
     setDragTop(row.top - view.getBoundingClientRect().top + view.scrollTop);
     setDragged(song);
@@ -212,23 +214,29 @@ export function PlaylistOrderGuidePage() {
     setDragged(null);
   }
 
+  /**
+   * Pressing a handle without a pointer (Enter, Space or an assistive technology) lifts its song,
+   * or drops the one lifted. A mouse or touch press drags instead.
+   */
+  function liftOrDrop(pressed: number) {
+    const song = lifted && held !== null ? held : pressed;
+    setTaps((current) => current + 1);
+    if (lifted) {
+      setLifted(null);
+      setHeld(null);
+      setMessage(t.dropped(title(song), order.indexOf(song) + 1));
+    } else {
+      setLifted(order);
+      setHeld(song);
+      setMessage(t.lifted(title(song)));
+    }
+  }
+
   function handleKey(event: KeyboardEvent<HTMLButtonElement>, pressed: number) {
     // While a song is lifted, the keys move and drop that song, whichever handle has the focus.
     const song = lifted && held !== null ? held : pressed;
     const index = order.indexOf(song);
-    if (event.key === " " || event.key === "Enter") {
-      event.preventDefault();
-      setTaps((current) => current + 1);
-      if (lifted) {
-        setLifted(null);
-        setHeld(null);
-        setMessage(t.dropped(title(song), index + 1));
-      } else {
-        setLifted(order);
-        setHeld(song);
-        setMessage(t.lifted(title(song)));
-      }
-    } else if (lifted && (event.key === "ArrowUp" || event.key === "ArrowDown")) {
+    if (lifted && (event.key === "ArrowUp" || event.key === "ArrowDown")) {
       event.preventDefault();
       setTaps((current) => current + 1);
       const next = move(song, index + (event.key === "ArrowUp" ? -1 : 1));
@@ -244,6 +252,7 @@ export function PlaylistOrderGuidePage() {
   }
 
   function step(song: number, by: number) {
+    settleLift();
     setTaps((current) => current + 1);
     const next = move(song, order.indexOf(song) + by);
     const index = next.indexOf(song);
@@ -299,6 +308,7 @@ export function PlaylistOrderGuidePage() {
   }
 
   function choose(song: number, item: MenuItem) {
+    settleLift();
     setTaps((current) => current + 1);
     setMenu(null);
     const index = order.indexOf(song);
@@ -316,6 +326,8 @@ export function PlaylistOrderGuidePage() {
     if (!removed || order.includes(removed.song)) return;
     const next = [...order];
     next.splice(removed.index, 0, removed.song);
+    // Any other change to the order ends a keyboard lift; Escape must not take the song back out.
+    settleLift();
     setOrder(next);
     setRemoved(null);
     setMessage(t.restored(title(removed.song)));
@@ -472,6 +484,9 @@ export function PlaylistOrderGuidePage() {
                             onPointerUp={pointerUp}
                             onPointerCancel={pointerUp}
                             onKeyDown={(event) => handleKey(event, song)}
+                            onClick={(event) => {
+                              if (event.detail === 0) liftOrDrop(song);
+                            }}
                             className={`${icon} cursor-grab touch-none active:cursor-grabbing`}
                           >
                             <HandleIcon />
