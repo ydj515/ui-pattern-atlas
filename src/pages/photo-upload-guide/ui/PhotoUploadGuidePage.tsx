@@ -65,6 +65,7 @@ interface Draft {
 
 /** The sale as it was posted; it stays, with its uploads, after the form closes. */
 interface Listing {
+  readonly id: number;
   readonly title: string;
   readonly category: Category;
   readonly price: string;
@@ -96,7 +97,8 @@ export function PhotoUploadGuidePage() {
   // A draft kept for later, whether the form is closed, and the question on closing it.
   const [draft, setDraft] = useState<Draft | null>(null);
   const [closed, setClosed] = useState(false);
-  const [listing, setListing] = useState<Listing | null>(null);
+  // Posted sales, newest first; each keeps its own uploads.
+  const [listings, setListings] = useState<readonly Listing[]>([]);
   const [askingClose, setAskingClose] = useState(false);
   const form = useRef<HTMLDivElement>(null);
   const closeButton = useRef<HTMLButtonElement>(null);
@@ -126,21 +128,23 @@ export function PhotoUploadGuidePage() {
   const failed = countState(photos, "failed");
   const done = countState(photos, "done");
   // Once posted, the form shows the listing's photos; closing the form leaves the listing.
-  const shown = phase === "posted" && listing ? listing.photos : photos;
+  const shown = phase === "posted" && listings[0] ? listings[0].photos : photos;
   // While the picker or the close question is open, everything behind it is out of reach.
   const covered = picking || askingClose;
-  const listed = listing?.photos ?? [];
-  const listedUploading = countState(listed, "uploading");
-  const listedFailed = countState(listed, "failed");
-  const listedDone = countState(listed, "done");
+  const listedUploading = listings.reduce(
+    (sum, listing) => sum + countState(listing.photos, "uploading"),
+    0,
+  );
 
   useEffect(() => {
     if (!uploading && !listedUploading) return;
     const timer = setInterval(() => {
       setPhotos((current) => advanceUploads(current, network, TICK_MS));
-      setListing(
-        (current) =>
-          current && { ...current, photos: advanceUploads(current.photos, network, TICK_MS) },
+      setListings((current) =>
+        current.map((listing) => ({
+          ...listing,
+          photos: advanceUploads(listing.photos, network, TICK_MS),
+        })),
       );
     }, TICK_MS);
     return () => clearInterval(timer);
@@ -161,14 +165,16 @@ export function PhotoUploadGuidePage() {
   const pictureUrls = useRef(new Set<string>());
   useEffect(() => {
     const used = new Set(
-      [...photos, ...(draft?.photos ?? []), ...(listing?.photos ?? [])].map((photo) => photo.src),
+      [...photos, ...(draft?.photos ?? []), ...listings.flatMap((listing) => listing.photos)].map(
+        (photo) => photo.src,
+      ),
     );
     for (const src of pictureUrls.current) {
       if (used.has(src)) continue;
       URL.revokeObjectURL(src);
       pictureUrls.current.delete(src);
     }
-  }, [photos, draft, listing]);
+  }, [photos, draft, listings]);
   useEffect(() => {
     const urls = pictureUrls.current;
     return () => urls.forEach((src) => URL.revokeObjectURL(src));
@@ -178,7 +184,7 @@ export function PhotoUploadGuidePage() {
   useEffect(() => {
     if (phase !== "posting" || photos.length === 0 || done < photos.length) return;
     const timer = setTimeout(() => {
-      setListing(listingOf(photos));
+      addListing(photos);
       setDraft(null);
       setPhase("posted");
       showToast(t.posted);
@@ -269,12 +275,36 @@ export function PhotoUploadGuidePage() {
     setPhotos((current) => startUploads(current, ids));
   }
 
-  function retryListing(ids: readonly number[]) {
-    setListing((current) => current && { ...current, photos: startUploads(current.photos, ids) });
+  /** Starts the failed photos of one posted sale again. */
+  function retryListing(id: number) {
+    setListings((current) =>
+      current.map((listing) =>
+        listing.id === id
+          ? {
+              ...listing,
+              photos: startUploads(
+                listing.photos,
+                listing.photos.filter((photo) => photo.state === "failed").map((photo) => photo.id),
+              ),
+            }
+          : listing,
+      ),
+    );
   }
 
-  function listingOf(from: readonly Photo[]): Listing {
-    return { title: title.trim(), category, price: priceShown, offers, photos: from };
+  /** Posts the form as a new sale above the ones posted before. */
+  function addListing(from: readonly Photo[]) {
+    setListings((current) => [
+      {
+        id: (current[0]?.id ?? 0) + 1,
+        title: title.trim(),
+        category,
+        price: priceShown,
+        offers,
+        photos: from,
+      },
+      ...current,
+    ]);
   }
 
   function post() {
@@ -290,7 +320,7 @@ export function PhotoUploadGuidePage() {
       retry();
       return;
     }
-    setListing(listingOf(method === "background" ? startUploads(photos) : photos));
+    addListing(method === "background" ? startUploads(photos) : photos);
     setDraft(null);
     setPhase("posted");
     showToast(t.posted);
@@ -361,7 +391,7 @@ export function PhotoUploadGuidePage() {
     setDraft(null);
     setClosed(false);
     setAskingClose(false);
-    setListing(null);
+    setListings([]);
   }
 
   function reset() {
@@ -820,56 +850,9 @@ export function PhotoUploadGuidePage() {
                 <span className="ml-5 pb-2 text-canvas-muted">{t.tabSold}</span>
               </p>
               <ul aria-label={t.myItems} className="grid divide-y divide-canvas-muted/15 px-4">
-                {listing && (
-                  <li className="flex gap-3 py-3">
-                    <span className="size-16 shrink-0">
-                      {listed[0] && <PhotoPicture photo={listed[0]} />}
-                    </span>
-                    <div className="min-w-0 flex-1">
-                      <p className="truncate text-body-sm">{listing.title}</p>
-                      <p className="text-caption text-canvas-muted">
-                        {t.categories[listing.category]} · {t.justNow}
-                      </p>
-                      <p className="text-body-sm font-semibold tabular-nums">
-                        {listing.price}
-                        {listing.offers && (
-                          <span className="ml-1.5 text-caption font-normal text-canvas-muted">
-                            {t.offers}
-                          </span>
-                        )}
-                      </p>
-                      {listedUploading > 0 ? (
-                        <div className="mt-1">
-                          <p className="text-caption text-canvas-muted tabular-nums">
-                            {t.progress(listedDone, listed.length)}
-                          </p>
-                          <Bar value={(listedDone + sumProgress(listed)) / listed.length} />
-                        </div>
-                      ) : listedFailed > 0 ? (
-                        <p className="mt-1 text-caption text-canvas-danger">
-                          {t.listingFailed(listedFailed)}{" "}
-                          <button
-                            type="button"
-                            onClick={() =>
-                              retryListing(
-                                listed
-                                  .filter((photo) => photo.state === "failed")
-                                  .map((photo) => photo.id),
-                              )
-                            }
-                            className="min-h-9 font-medium underline underline-offset-2"
-                          >
-                            {t.retryAll}
-                          </button>
-                        </p>
-                      ) : (
-                        <p className="mt-1 text-caption font-medium text-canvas-success">
-                          {t.selling}
-                        </p>
-                      )}
-                    </div>
-                  </li>
-                )}
+                {listings.map((listing) => (
+                  <PostedListing key={listing.id} listing={listing} onRetry={retryListing} />
+                ))}
                 <li className="flex gap-3 py-3">
                   <LampPicture className="size-16 shrink-0" />
                   <div>
@@ -891,6 +874,59 @@ export function PhotoUploadGuidePage() {
         relatedSlugs={relatedSlugs}
       />
     </SituationGuide>
+  );
+}
+
+/** A posted sale in the seller's list, with how its photos are getting on. */
+function PostedListing({
+  listing,
+  onRetry,
+}: {
+  readonly listing: Listing;
+  readonly onRetry: (id: number) => void;
+}) {
+  const t = useMessages().uploadGuide;
+  const listed = listing.photos;
+  const listedUploading = countState(listed, "uploading");
+  const listedFailed = countState(listed, "failed");
+  const listedDone = countState(listed, "done");
+  return (
+    <li className="flex gap-3 py-3">
+      <span className="size-16 shrink-0">{listed[0] && <PhotoPicture photo={listed[0]} />}</span>
+      <div className="min-w-0 flex-1">
+        <p className="truncate text-body-sm">{listing.title}</p>
+        <p className="text-caption text-canvas-muted">
+          {t.categories[listing.category]} · {t.justNow}
+        </p>
+        <p className="text-body-sm font-semibold tabular-nums">
+          {listing.price}
+          {listing.offers && (
+            <span className="ml-1.5 text-caption font-normal text-canvas-muted">{t.offers}</span>
+          )}
+        </p>
+        {listedUploading > 0 ? (
+          <div className="mt-1">
+            <p className="text-caption text-canvas-muted tabular-nums">
+              {t.progress(listedDone, listed.length)}
+            </p>
+            <Bar value={(listedDone + sumProgress(listed)) / listed.length} />
+          </div>
+        ) : listedFailed > 0 ? (
+          <p className="mt-1 text-caption text-canvas-danger">
+            {t.listingFailed(listedFailed)}{" "}
+            <button
+              type="button"
+              onClick={() => onRetry(listing.id)}
+              className="min-h-9 font-medium underline underline-offset-2"
+            >
+              {t.retryAll}
+            </button>
+          </p>
+        ) : (
+          <p className="mt-1 text-caption font-medium text-canvas-success">{t.selling}</p>
+        )}
+      </div>
+    </li>
   );
 }
 

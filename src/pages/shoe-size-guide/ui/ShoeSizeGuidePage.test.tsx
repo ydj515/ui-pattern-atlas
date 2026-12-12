@@ -212,6 +212,7 @@ describe("shoe size guide", () => {
     expect(screen.getByRole("radio", { name: "계좌이체" })).toBeChecked();
     expect(screen.queryByRole("radiogroup", { name: "결제할 카드" })).not.toBeInTheDocument();
     await user.click(screen.getByRole("button", { name: "상품으로 돌아가기" }));
+    await waitFor(() => expect(screen.getByRole("button", { name: "구매하기" })).toHaveFocus());
     expect(screen.getByRole("button", { name: "255 3개 남음" })).toHaveAttribute(
       "aria-pressed",
       "true",
@@ -255,6 +256,7 @@ describe("shoe size guide", () => {
     expect(screen.getByText("3층 왼쪽 문")).toBeVisible();
     await user.click(screen.getByRole("button", { name: "쇼핑 계속하기" }));
     expect(screen.getByText("총 0개")).toBeVisible();
+    await waitFor(() => expect(screen.getByRole("heading", { name: "데일리 러너" })).toHaveFocus());
 
     await user.click(screen.getByRole("radio", { name: "펼침 목록형" }));
     await user.click(screen.getByRole("button", { name: "구매하기" }));
@@ -351,6 +353,10 @@ describe("shoe size guide", () => {
     const user = renderGuide();
     await user.click(await screen.findByRole("button", { name: "240" }));
     await user.click(screen.getByRole("button", { name: "구매하기" }));
+    // Leaving the card form without a card gives the focus back to the add button.
+    await user.click(screen.getByRole("button", { name: "새 카드 등록" }));
+    await user.click(screen.getByRole("button", { name: "주문서로 돌아가기" }));
+    await waitFor(() => expect(screen.getByRole("button", { name: "새 카드 등록" })).toHaveFocus());
     await user.click(screen.getByRole("button", { name: "새 카드 등록" }));
     expect(screen.getByRole("heading", { name: "카드 등록" })).toHaveFocus();
     await user.click(screen.getByRole("button", { name: "등록하기" }));

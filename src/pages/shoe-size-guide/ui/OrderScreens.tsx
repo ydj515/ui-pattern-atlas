@@ -134,9 +134,13 @@ export function OrderSheet({
     setPaid({ paid: payable, discount: discount + points, request: requestText, address, lines });
   }
 
-  // Back from adding a card, the strip shows the new card and it takes the focus.
+  // Back from adding a card, the strip shows the new card and it takes the focus; back without
+  // one, the add button the screen was opened from takes it.
+  const addCardButton = useRef<HTMLButtonElement>(null);
+  const cardJustAdded = useRef(false);
   useEffect(() => {
-    if (adding || added.length === 0) return;
+    if (adding || !cardJustAdded.current) return;
+    cardJustAdded.current = false;
     const element = strip.current;
     const index = t.cards.length + added.length - 1;
     const tile = element?.children[index] as HTMLElement | undefined;
@@ -167,8 +171,12 @@ export function OrderSheet({
   if (adding) {
     return (
       <AddCard
-        onCancel={() => setAdding(false)}
+        onCancel={() => {
+          setAdding(false);
+          requestAnimationFrame(() => addCardButton.current?.focus());
+        }}
         onAdd={(card) => {
+          cardJustAdded.current = true;
           setAdded([...added, card]);
           setCardIndex(cards.length);
           setInstallment(0);
@@ -466,6 +474,7 @@ export function OrderSheet({
                     </button>
                   ))}
                   <button
+                    ref={addCardButton}
                     type="button"
                     onClick={() => setAdding(true)}
                     className="grid h-30 w-48 shrink-0 snap-center place-content-center justify-items-center gap-1 rounded-surface border-2 border-dashed border-canvas-muted/50 text-body-sm text-canvas-muted hover:border-canvas-ink hover:text-canvas-ink"
