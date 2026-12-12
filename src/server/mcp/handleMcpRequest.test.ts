@@ -355,6 +355,28 @@ describe("MCP tools", () => {
     expect(await searchSlugs("upload many files", "en")).toContain("upload-queue");
   });
 
+  it("finds patterns from the everyday words and product areas the site search knows", async () => {
+    expect(await searchSlugs("드랍존")).toContain("file-upload");
+    expect((await searchSlugs("바텀쉬트"))[0]).toBe("bottom-sheet");
+    expect(await searchSlugs("어드민")).toContain("data-table");
+    expect(await searchSlugs("핀테크")).toContain("otp-input");
+    expect((await searchSlugs("확대·축소"))[0]).toBe("zoom-controls");
+  });
+
+  it("matches short Latin words only as whole words", async () => {
+    // "ott" is inside "bottom" and "ai" inside "trail"; neither should match there.
+    const ott = await searchSlugs("OTT");
+    expect(ott).toContain("video-controls");
+    expect(ott).not.toContain("bottom-sheet");
+    const ai = await searchSlugs("AI 챗봇");
+    expect(ai).toContain("chat-interface");
+    expect(ai).not.toContain("image-trail");
+    // A Korean particle after a short Latin word still finds it.
+    expect(await searchSlugs("OTP를 입력")).toContain("otp-input");
+    expect(await searchSlugs("OTT로 보는 영상")).toContain("video-controls");
+    expect(await searchSlugs("bottoms")).not.toContain("video-controls");
+  });
+
   it("keeps concepts out of results unless asked", async () => {
     const components = await searchSlugs("힉의 법칙");
     const kinds = components.map((slug) => catalog.patterns.find((p) => p.slug === slug)?.kind);

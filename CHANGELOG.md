@@ -5,6 +5,10 @@ version's section below ([`release.yml`](.github/workflows/release.yml)).
 
 ## Unreleased
 
+- MCP: `search_patterns` now knows the everyday words and product areas the site search uses
+  ("드랍존", "바텀쉬트", "어드민", "핀테크"…), matches short Latin words such as "OTT" and "AI" only as
+  whole words, and treats "확대·축소" like "확대축소"
+  ([#43](https://github.com/ydj515/ui-pattern-atlas/issues/43)).
 - MCP: a new `get_comparison` tool returns what two look-alike patterns share, how they differ
   and the question that decides between them, as on the comparison pages. `get_pattern` now gives
   each comparison's `slug` ([#42](https://github.com/ydj515/ui-pattern-atlas/issues/42)).
