@@ -78,6 +78,8 @@ export function ShoeSizeGuidePage() {
   const [galleryRun, setGalleryRun] = useState(0);
   const [cancelled, setCancelled] = useState(false);
   const cartButton = useRef<HTMLButtonElement>(null);
+  const buyButton = useRef<HTMLButtonElement>(null);
+  const productHeading = useRef<HTMLHeadingElement>(null);
   // Whether the size guide is open over the product, and what was paid on the last order.
   const [guideOpen, setGuideOpen] = useState(false);
   const guideButton = useRef<HTMLButtonElement>(null);
@@ -288,7 +290,12 @@ export function ShoeSizeGuidePage() {
                   }))}
                   unitPrice={unitPrice}
                   backLabel={source === "cart" ? t.backToCart : t.backToProduct}
-                  onBack={() => setScreen(source)}
+                  onBack={() => {
+                    setScreen(source);
+                    // The cart focuses its own heading; the product page has the Buy button.
+                    if (source === "product")
+                      requestAnimationFrame(() => buyButton.current?.focus());
+                  }}
                   onPaid={(paid) => {
                     setReceipt(paid);
                     // The order is what was paid for, even if the stock changed while paying.
@@ -309,7 +316,10 @@ export function ShoeSizeGuidePage() {
               receipt={receipt}
               cancelled={cancelled}
               onDetail={() => setScreen("detail")}
-              onContinue={() => setScreen("product")}
+              onContinue={() => {
+                setScreen("product");
+                requestAnimationFrame(() => productHeading.current?.focus());
+              }}
             />
           )}
           {screen === "detail" && receipt && (
@@ -361,7 +371,13 @@ export function ShoeSizeGuidePage() {
             </div>
             <div inert={guideOpen} className="p-4 md:min-h-80 md:p-6 lg:p-8">
               <header className="border-b border-canvas-muted/25 pb-3 md:pb-5">
-                <h2 className="text-title font-medium">{t.product}</h2>
+                <h2
+                  ref={productHeading}
+                  tabIndex={-1}
+                  className="text-title font-medium outline-none"
+                >
+                  {t.product}
+                </h2>
                 <p className="mt-1 text-body-sm text-canvas-muted">
                   {t.color} · {t.shipping}
                 </p>
@@ -520,6 +536,7 @@ export function ShoeSizeGuidePage() {
                   {t.cart}
                 </button>
                 <button
+                  ref={buyButton}
                   type="button"
                   onClick={() => order("buy")}
                   className="h-12 min-w-0 flex-1 rounded-control bg-canvas-ink px-2 text-body-sm font-medium text-canvas-raised hover:bg-canvas-ink/85"

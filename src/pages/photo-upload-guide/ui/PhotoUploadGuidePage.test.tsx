@@ -99,6 +99,24 @@ describe("photo upload guide", () => {
     expect(await mine().findByText("판매 중", {}, wait)).toBeVisible();
   });
 
+  it("keeps an earlier sale when another one is posted", async () => {
+    const user = await renderGuide();
+    await user.click(method("등록 후 뒤에서"));
+    await addPhotos(user, 1);
+    await user.click(screen.getByRole("button", { name: "등록하기" }));
+    await user.click(screen.getByRole("button", { name: "닫기" }));
+    await user.click(screen.getByRole("button", { name: "글쓰기" }));
+    const title = screen.getByRole("textbox", { name: "제목" });
+    await user.clear(title);
+    await user.type(title, "철제 책장");
+    await addPhotos(user, 1);
+    await user.click(screen.getByRole("button", { name: "등록하기" }));
+    expect(mine().getByText("철제 책장")).toBeVisible();
+    expect(mine().getByText("원목 접이식 의자")).toBeVisible();
+    // Both sales finish their own uploads.
+    await waitFor(() => expect(mine().getAllByText("판매 중")).toHaveLength(2), wait);
+  });
+
   it("shows a dropped photo in the listings after posting", async () => {
     const user = await renderGuide();
     await user.click(screen.getByRole("button", { name: "자주 끊김" }));
