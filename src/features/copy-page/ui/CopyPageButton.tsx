@@ -61,12 +61,32 @@ export interface CopyPageButtonProps {
   readonly pattern: Pattern;
 }
 
-/**
- * Split button that copies the whole pattern page as Markdown for LLMs. The chevron opens a
- * menu with the same copy action and a plain-text view of the Markdown.
- */
+/** Copies a whole pattern page as Markdown, fetched once per visit. */
 export function CopyPageButton({ pattern }: CopyPageButtonProps) {
   const locale = useLocale();
+  const markdownRef = useRef<Promise<string> | undefined>(undefined);
+
+  /** One fetch per page visit; a failed attempt is dropped so the next click retries. */
+  function markdown(): Promise<string> {
+    if (!markdownRef.current) {
+      const attempt = loadPatternMarkdown(pattern, window.location.href, locale);
+      markdownRef.current = attempt;
+      attempt.catch(() => {
+        if (markdownRef.current === attempt) markdownRef.current = undefined;
+      });
+    }
+    return markdownRef.current;
+  }
+
+  return <CopyMarkdownButton markdown={markdown} />;
+}
+
+/**
+ * Split button that copies a page as Markdown for LLMs. The chevron opens a menu with the same
+ * copy action and a plain-text view of the Markdown. `markdown` runs on each click, so a page
+ * whose content changes can hand over what it shows at that moment.
+ */
+export function CopyMarkdownButton({ markdown }: { readonly markdown: () => Promise<string> }) {
   const messages = useMessages();
   const statusLabel: Record<CopyStatus, string> = {
     idle: messages.copyPage.idle,
@@ -77,7 +97,6 @@ export function CopyPageButton({ pattern }: CopyPageButtonProps) {
   const [status, setStatus] = useState<CopyStatus>("idle");
   const [menuOpen, setMenuOpen] = useState(false);
   const timerRef = useRef<number | undefined>(undefined);
-  const markdownRef = useRef<Promise<string> | undefined>(undefined);
   const rootRef = useRef<HTMLDivElement>(null);
   const triggerRef = useRef<HTMLButtonElement>(null);
   const itemRefs = useRef<(HTMLButtonElement | null)[]>([]);
@@ -96,18 +115,6 @@ export function CopyPageButton({ pattern }: CopyPageButtonProps) {
     document.addEventListener("pointerdown", closeOnOutsidePress);
     return () => document.removeEventListener("pointerdown", closeOnOutsidePress);
   }, [menuOpen]);
-
-  /** One fetch per page visit; a failed attempt is dropped so the next click retries. */
-  function markdown(): Promise<string> {
-    if (!markdownRef.current) {
-      const attempt = loadPatternMarkdown(pattern, window.location.href, locale);
-      markdownRef.current = attempt;
-      attempt.catch(() => {
-        if (markdownRef.current === attempt) markdownRef.current = undefined;
-      });
-    }
-    return markdownRef.current;
-  }
 
   function finish(next: CopyStatus) {
     setStatus(next);

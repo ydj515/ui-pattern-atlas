@@ -4,7 +4,7 @@ import { resolve } from "node:path";
 import { describe, expect, it } from "vitest";
 
 import { SITE_URL } from "@/app/englishIndexHtml";
-import { renderSitemap, sitemapPaths } from "@/app/sitemap";
+import { canonicalUrl, renderSitemap, sitemapPaths } from "@/app/sitemap";
 import { PATTERNS } from "@/entities/pattern/catalog";
 import { COMPARISON_TOPIC, comparisonSlug } from "@/entities/pattern/catalog/roadmap";
 import { patternPath } from "@/entities/pattern/model/pattern";
@@ -22,11 +22,23 @@ describe("sitemap", () => {
         "/",
         "/compare",
         "/roadmap",
+        "/guides/sneaker-checkout",
+        "/guides/hotel-booking",
+        "/guides/send-money",
+        "/guides/promo-mail-cleanup",
+        "/guides/keyboard-search",
+        "/guides/running-club-signup",
+        "/guides/library-notifications",
+        "/guides/studio-search",
+        "/guides/sell-used-item",
+        "/guides/sign-in-code",
+        "/guides/playlist-order",
+        "/guides/budget-app-start",
         ...PATTERNS.map(patternPath),
         ...comparisons.map((entry) => `/compare/${comparisonSlug(entry)}`),
       ]),
     );
-    expect(paths).toHaveLength(3 + PATTERNS.length + comparisons.length);
+    expect(paths).toHaveLength(15 + PATTERNS.length + comparisons.length);
   });
 
   it("renders valid XML with both languages of each page linked to each other", () => {
@@ -46,6 +58,13 @@ describe("sitemap", () => {
       { loc: `${SITE_URL}/patterns/tabs`, alternates: tabsAlternates },
       { loc: `${SITE_URL}/en/patterns/tabs`, alternates: tabsAlternates },
     ]);
+  });
+
+  it("gives an address with a trailing slash the canonical link of its page", () => {
+    expect(canonicalUrl("/guides/send-money/", "ko")).toBe(`${SITE_URL}/guides/send-money`);
+    expect(canonicalUrl("/guides/send-money", "en")).toBe(`${SITE_URL}/en/guides/send-money`);
+    expect(canonicalUrl("/", "en")).toBe(`${SITE_URL}/en/`);
+    expect(canonicalUrl("/guides/nothing/", "ko")).toBeUndefined();
   });
 
   it("is named in robots.txt", () => {

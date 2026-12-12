@@ -4,6 +4,8 @@ import type { PreviewLoader } from "@/entities/pattern/model/pattern";
 import { useMessages } from "@/shared/i18n/messages";
 import { Button } from "@/shared/ui/primitives/Button";
 
+import { PreviewStage } from "@/shared/ui/primitives/PreviewStage";
+
 export type PatternPreviewProps = (
   | { readonly Preview: ComponentType; readonly loadPreview?: never }
   | { readonly loadPreview: PreviewLoader; readonly Preview?: never }
@@ -79,27 +81,28 @@ export function PatternPreview({
   const component = usePreviewComponent(Preview, loadPreview);
 
   return (
-    <div className="relative h-preview rounded-surface bg-canvas">
-      {messages.detail.demoLanguageNote ? (
-        <p className="absolute top-4 left-4 text-caption text-canvas-muted">
-          {messages.detail.demoLanguageNote}
-        </p>
-      ) : null}
-      {outerResetKey === undefined ? (
-        <Button
-          variant="quietOnCanvas"
-          className="absolute top-3 right-3"
-          onClick={() => setResetKey((key) => key + 1)}
-        >
-          {messages.detail.resetDemo}
-        </Button>
-      ) : null}
-      <div
-        aria-busy={component === null}
-        className="grid h-full place-items-center-safe overflow-auto px-4 py-12 sm:px-10"
-      >
-        {component ? createElement(component, { key: resetKey }) : null}
-      </div>
-    </div>
+    <PreviewStage
+      busy={component === null}
+      overlay={
+        <>
+          {messages.detail.demoLanguageNote ? (
+            <p className="absolute top-4 left-4 text-caption text-canvas-muted">
+              {messages.detail.demoLanguageNote}
+            </p>
+          ) : null}
+          {outerResetKey === undefined ? (
+            <Button
+              variant="quietOnCanvas"
+              className="absolute top-3 right-3"
+              onClick={() => setResetKey((key) => key + 1)}
+            >
+              {messages.detail.resetDemo}
+            </Button>
+          ) : null}
+        </>
+      }
+    >
+      {component ? createElement(component, { key: resetKey }) : null}
+    </PreviewStage>
   );
 }

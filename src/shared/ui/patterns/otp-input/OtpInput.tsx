@@ -35,6 +35,11 @@ export function OtpInput({
   }
 
   function handleInput(index: number, typed: string) {
+    // Delete or Cut empties the box: its digit goes, as with Backspace.
+    if (typed === "") {
+      if (digits[index]) commit(value.slice(0, index) + value.slice(index + 1), index);
+      return;
+    }
     const digitsOnly = typed.replace(/\D/g, "");
     if (!digitsOnly) return;
     // Autofill and fast typing can put several digits into one box.

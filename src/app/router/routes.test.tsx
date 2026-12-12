@@ -301,6 +301,28 @@ describe("catalog page", () => {
     },
   );
 
+  it("keeps the side index on the flows tab, listing each flow", () => {
+    renderAt("/?category=flows");
+    const index = within(screen.getByRole("navigation", { name: "흐름 목차" }));
+    const links = index.getAllByRole("link");
+    // Twelve flows, then the full topic index as on the other tabs.
+    expect(links).toHaveLength(13);
+    expect(links[0]).toHaveTextContent("운동화 상세에서 주문까지");
+    expect(links[0]).toHaveAttribute("href", "/guides/sneaker-checkout");
+    expect(links[12]).toHaveTextContent("전체 주제 보기");
+    expect(links[12]).toHaveAttribute("href", "/roadmap");
+  });
+
+  it("keeps the flow index while searching the flows tab", () => {
+    renderAt("/?category=flows&q=%ED%98%B8%ED%85%94");
+    expect(screen.queryByRole("navigation", { name: "주제 목차" })).not.toBeInTheDocument();
+    const index = within(screen.getByRole("navigation", { name: "흐름 목차" }));
+    expect(index.getAllByRole("link").map((link) => link.textContent)).toEqual([
+      "호텔 객실 예약하기",
+      "전체 주제 보기›",
+    ]);
+  });
+
   it("keeps the topic scope of a bookmarked navigation category", () => {
     renderAt("/?category=navigation");
     expect(screen.getByRole("button", { name: "컴포넌트" })).toHaveAttribute(
@@ -316,12 +338,20 @@ describe("catalog page", () => {
   });
 
   // Renders the whole catalog under six tabs; under coverage on CI it takes 3-5 s.
-  it("shows six category controls and switches between their topic groups", async () => {
+  it("shows seven category controls and switches between their topic groups", async () => {
     const router = renderAt("/");
     const categories = within(screen.getByRole("group", { name: "카테고리" }));
     expect(
       categories.getAllByRole("button").map((button) => button.firstChild?.textContent),
-    ).toEqual(["전체", "컴포넌트", "상황별 화면", "UX 심리", "디자인 스타일", "헷갈리는 UI"]);
+    ).toEqual([
+      "전체",
+      "컴포넌트",
+      "상황별 화면",
+      "UX 심리",
+      "디자인 스타일",
+      "헷갈리는 UI",
+      "사용 흐름",
+    ]);
     await userEvent.click(categories.getByRole("button", { name: "컴포넌트" }));
     expect(router.state.location.search).toBe("?category=components");
     expect(

@@ -72,6 +72,7 @@ describe("English pages", () => {
       "UX psychology",
       "Design styles",
       "UI comparisons",
+      "User flows",
     ]);
     expect(screen.getByRole("button", { name: "Laws of UX" })).toBeInTheDocument();
     expect(screen.getByText("Thumbnails and demos show Korean UI copy.")).toBeInTheDocument();

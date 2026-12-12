@@ -7,6 +7,7 @@
   "whenNotToUse": [
     "There is only one option (a radio group or segmented control is enough).",
     "There are dozens of combinations, too many for chips (choose step by step in drop-downs).",
+    "Delivery dates differ by size and people need to compare them before choosing (an open list that shows each date).",
     "Stock is always plentiful, so nothing ever sells out."
   ],
   "alternatives": [
@@ -25,6 +26,6 @@
     "Make colour and size radio groups, each in a fieldset with a legend, and show the colour name in text beside the swatches.",
     "Mark sold-out sizes with the words \"Sold out\", not strikethrough alone, and disable them.",
     "Announce why a choice was released with role=\"status\".",
-    "Disable the buy button without a size and label it with what is needed, such as \"Choose a size\"."
+    "To disable the buy button without a size, change its label to what is needed, such as \"Choose a size\". If it keeps the \"Buy\" label, leave it enabled; on press, say why and move focus to the size choice."
   ]
 }

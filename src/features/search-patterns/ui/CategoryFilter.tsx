@@ -1,3 +1,5 @@
+import { useLayoutEffect, useRef } from "react";
+
 import { CATALOG_TABS } from "@/entities/pattern/catalog/roadmap";
 import { useMessages } from "@/shared/i18n/messages";
 import { Button } from "@/shared/ui/primitives/Button";
@@ -13,8 +15,21 @@ export function CategoryFilter({
   readonly onValueChange: (value: string) => void;
 }) {
   const messages = useMessages();
+  const group = useRef<HTMLDivElement>(null);
+  // On narrow screens the tabs scroll sideways; keep the chosen one in view, as when a page
+  // links straight to the last tab.
+  useLayoutEffect(() => {
+    const row = group.current;
+    const pressed = row?.querySelector<HTMLElement>('[aria-pressed="true"]');
+    if (!row || !pressed) return;
+    const left = pressed.getBoundingClientRect().left - row.getBoundingClientRect().left;
+    const right = left + pressed.offsetWidth;
+    if (left < 0) row.scrollLeft += left;
+    else if (right > row.clientWidth) row.scrollLeft += right - row.clientWidth;
+  }, [value]);
   return (
     <div
+      ref={group}
       role="group"
       aria-label={messages.nav.categories}
       className="flex min-w-0 gap-1 overflow-x-auto p-1 sm:gap-2"

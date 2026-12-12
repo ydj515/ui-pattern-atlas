@@ -97,9 +97,22 @@ export function catalogSectionFor(topic: RoadmapTopic) {
   return CATALOG_SECTIONS.find((section) => section.includes(topic));
 }
 
-export const CATALOG_TABS = [{ id: "all", label: "전체" }, ...CATALOG_SECTIONS] as const;
+/**
+ * The user flow guides get the last tab. They are pages of their own rather than roadmap
+ * topics, so the tab is not a section and no topic falls under it.
+ */
+export const FLOWS_TAB = "flows";
+
+export const CATALOG_TABS = [
+  { id: "all", label: "전체" },
+  ...CATALOG_SECTIONS,
+  { id: FLOWS_TAB, label: "사용 흐름" },
+] as const;
 
 export function resolveCatalogCategory(requested: string | null) {
+  if (requested === FLOWS_TAB) {
+    return { category: FLOWS_TAB, section: undefined, activeTab: FLOWS_TAB };
+  }
   // Old category ids that were split or renamed keep working as links.
   const id =
     requested === "input"

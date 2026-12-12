@@ -38,6 +38,97 @@ export const routes: RouteObject[] = [
       { index: true, element: <CatalogPage /> },
       { path: "patterns/:slug", element: <PatternDetailPage /> },
       { path: "concepts/:slug", element: <PatternDetailPage /> },
+      {
+        path: "guides",
+        lazy: async () => ({
+          Component: (await import("@/pages/guides/ui/GuidesPage")).GuidesPage,
+        }),
+      },
+      {
+        path: "guides/sneaker-checkout",
+        lazy: async () => ({
+          Component: (await import("@/pages/shoe-size-guide/ui/ShoeSizeGuidePage"))
+            .ShoeSizeGuidePage,
+        }),
+      },
+      {
+        path: "guides/hotel-booking",
+        lazy: async () => ({
+          Component: (await import("@/pages/date-input-guide/ui/DateInputGuidePage"))
+            .DateInputGuidePage,
+        }),
+      },
+      {
+        path: "guides/send-money",
+        lazy: async () => ({
+          Component: (await import("@/pages/transfer-guide/ui/TransferGuidePage"))
+            .TransferGuidePage,
+        }),
+      },
+      {
+        path: "guides/promo-mail-cleanup",
+        lazy: async () => ({
+          Component: (
+            await import("@/pages/delete-confirmation-guide/ui/DeleteConfirmationGuidePage")
+          ).DeleteConfirmationGuidePage,
+        }),
+      },
+      {
+        path: "guides/keyboard-search",
+        lazy: async () => ({
+          Component: (await import("@/pages/list-loading-guide/ui/ListLoadingGuidePage"))
+            .ListLoadingGuidePage,
+        }),
+      },
+      {
+        path: "guides/running-club-signup",
+        lazy: async () => ({
+          Component: (await import("@/pages/signup-guide/ui/SignupGuidePage")).SignupGuidePage,
+        }),
+      },
+      {
+        path: "guides/library-notifications",
+        lazy: async () => ({
+          Component: (
+            await import("@/pages/notification-settings-guide/ui/NotificationSettingsGuidePage")
+          ).NotificationSettingsGuidePage,
+        }),
+      },
+      {
+        path: "guides/studio-search",
+        lazy: async () => ({
+          Component: (await import("@/pages/room-search-guide/ui/RoomSearchGuidePage"))
+            .RoomSearchGuidePage,
+        }),
+      },
+      {
+        path: "guides/sell-used-item",
+        lazy: async () => ({
+          Component: (await import("@/pages/photo-upload-guide/ui/PhotoUploadGuidePage"))
+            .PhotoUploadGuidePage,
+        }),
+      },
+      {
+        path: "guides/sign-in-code",
+        lazy: async () => ({
+          Component: (await import("@/pages/sign-in-code-guide/ui/SignInCodeGuidePage"))
+            .SignInCodeGuidePage,
+        }),
+      },
+      {
+        path: "guides/playlist-order",
+        lazy: async () => ({
+          Component: (await import("@/pages/playlist-order-guide/ui/PlaylistOrderGuidePage"))
+            .PlaylistOrderGuidePage,
+        }),
+      },
+      {
+        path: "guides/budget-app-start",
+        lazy: async () => ({
+          Component: (await import("@/pages/onboarding-guide/ui/OnboardingGuidePage"))
+            .OnboardingGuidePage,
+        }),
+      },
       { path: "roadmap", element: <RoadmapPage /> },
       { path: "compare", element: <ComparisonPage /> },
       { path: "compare/:slug", element: <ComparisonPage /> },

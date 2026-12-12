@@ -20,29 +20,37 @@ sun/moon toggle in the header; the choice is stored per browser and applied to `
 paint (inline script in `index.html`). Only colour values change between themes, never class
 names. Use the `dark:` variant only when a role genuinely needs a different utility.
 
-| Token           | Light                   | Dark      | Role                                                              |
-| --------------- | ----------------------- | --------- | ----------------------------------------------------------------- |
-| `paper`         | `#ffffff`               | `#141517` | Page background, text on `ink`                                    |
-| `ink`           | `#1d1f23`               | `#e8e9eb` | Primary text, primary button, focus outline                       |
-| `graphite`      | `#5f6670`               | `#a2a8b1` | Secondary text, meta, inactive navigation (≥ 5.9:1)               |
-| `subtle`        | `#8b919a`               | `#6f757e` | Placeholders and disabled text only                               |
-| `rule`          | `#e3e5e8`               | `#2a2d31` | Dividers and section rules                                        |
-| `rule-strong`   | `#c4c9d0`               | `#43474e` | Input borders, resting link underline                             |
-| `field`         | `#f1f2f4`               | `#1d1f22` | Card thumbnail surfaces, selected tabs                            |
-| `field-hover`   | `#e8eaed`               | `#25282c` | `field` under the pointer                                         |
-| `marker`        | `#ffe45c`               | same      | Highlighter: selected category, search matches, current topic dot |
-| `marker-ink`    | `#1d1f23`               | same      | Text on `marker`                                                  |
-| `positive`      | `#047857`               | `#34d399` | "When to use" marks                                               |
-| `negative`      | `#be123c`               | `#fb7185` | "When not to use" marks                                           |
-| `canvas`        | `#f1f2f4`               | `#dfe2e6` | Live demo stage. Stays light: demos are light-only UIs            |
-| `canvas-raised` | `#ffffff`               | `#f5f6f7` | Hover on `canvas`                                                 |
-| `canvas-ink`    | `#1d1f23`               | same      | Text on `canvas`                                                  |
-| `canvas-muted`  | `#5f6670`               | same      | Secondary text on `canvas`                                        |
-| `scrim`         | `rgb(0 0 0 / .45)`      | same      | Backdrop behind modal UI (search palette)                         |
-| `code-bg`       | `#1e1e1e`               | same      | Code block surface (VS Code Dark+)                                |
-| `code-fg`       | `#d4d4d4`               | same      | Plain code and code toolbar text                                  |
-| `code-muted`    | `#8b8b8b`               | same      | Secondary code toolbar text                                       |
-| `code-rule`     | `rgb(255 255 255 / .1)` | same      | Dividers and borders on `code-bg`                                 |
+| Token            | Light                   | Dark      | Role                                                              |
+| ---------------- | ----------------------- | --------- | ----------------------------------------------------------------- |
+| `paper`          | `#ffffff`               | `#141517` | Page background, text on `ink`                                    |
+| `ink`            | `#1d1f23`               | `#e8e9eb` | Primary text, primary button, focus outline                       |
+| `graphite`       | `#5f6670`               | `#a2a8b1` | Secondary text, meta, inactive navigation (≥ 5.9:1)               |
+| `subtle`         | `#8b919a`               | `#6f757e` | Placeholders and disabled text only                               |
+| `rule`           | `#e3e5e8`               | `#2a2d31` | Dividers and section rules                                        |
+| `rule-strong`    | `#c4c9d0`               | `#43474e` | Input borders, resting link underline                             |
+| `field`          | `#f1f2f4`               | `#1d1f22` | Card thumbnail surfaces, selected tabs                            |
+| `field-hover`    | `#e8eaed`               | `#25282c` | `field` under the pointer                                         |
+| `marker`         | `#ffe45c`               | same      | Highlighter: selected category, search matches, current topic dot |
+| `marker-ink`     | `#1d1f23`               | same      | Text on `marker`                                                  |
+| `positive`       | `#047857`               | `#34d399` | "When to use" marks                                               |
+| `negative`       | `#be123c`               | `#fb7185` | "When not to use" marks                                           |
+| `canvas`         | `#f1f2f4`               | `#dfe2e6` | Live demo stage. Stays light: demos are light-only UIs            |
+| `canvas-raised`  | `#ffffff`               | `#f5f6f7` | Hover on `canvas`                                                 |
+| `canvas-ink`     | `#1d1f23`               | same      | Text on `canvas`                                                  |
+| `canvas-muted`   | `#5f6670`               | same      | Secondary text on `canvas`                                        |
+| `canvas-danger`  | `#c4202b`               | same      | Errors and destructive actions in demo services                   |
+| `canvas-success` | `#157038`               | same      | Met rules and finished steps in demo services                     |
+| `canvas-warning` | `#b54708`               | same      | Low stock and other cautions in demo services                     |
+| `canvas-bank`    | `#2b63e0`               | same      | Brand colour of the bank in the money demo: main button, choices  |
+| `canvas-market`  | `#c4480c`               | same      | Brand colour of the second-hand market demo: main button          |
+| `canvas-office`  | `#0b7a5a`               | same      | Brand colour of the coworking demo: links, focused fields         |
+| `canvas-music`   | `#6b3fd4`               | same      | Brand colour of the music demo: covers, next song                 |
+| `canvas-budget`  | `#0e6f8a`               | same      | Brand colour of the budget app demo: add button, progress         |
+| `scrim`          | `rgb(0 0 0 / .45)`      | same      | Backdrop behind modal UI (search palette)                         |
+| `code-bg`        | `#1e1e1e`               | same      | Code block surface (VS Code Dark+)                                |
+| `code-fg`        | `#d4d4d4`               | same      | Plain code and code toolbar text                                  |
+| `code-muted`     | `#8b8b8b`               | same      | Secondary code toolbar text                                       |
+| `code-rule`      | `rgb(255 255 255 / .1)` | same      | Dividers and borders on `code-bg`                                 |
 
 Syntax colours come from the shiki Dark+ theme and are not tokens. The copy-paste
 components and thumbnails are light-only samples; they keep their own palette in both themes.
@@ -88,7 +96,9 @@ text lines up with the preview and code blocks beside it.
   The previous and next pattern links sit at opposite edges with outward-pointing chevrons.
 - The live demo stage has a fixed height, `h-preview` (24rem), so a demo changing state never
   moves the page. Keep each demo's tallest state within 288px of content; taller content
-  scrolls inside the stage.
+  scrolls inside the stage. User flow guides use the taller `h-preview-guide` (44rem) for a
+  product gallery and its order form. Below `md` (768px) they stack in
+  `h-preview-guide-stacked` (52rem). Switching controls keeps the stage height stable.
 - The catalog grid is 1 / 2 / 3 / 4 columns with `gap-x-6 gap-y-10`. Content is left aligned.
 
 ## Shape and depth

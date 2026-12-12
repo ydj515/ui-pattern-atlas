@@ -38,6 +38,16 @@
   --color-canvas-raised: #ffffff;
   --color-canvas-ink: #1d1f23;
   --color-canvas-muted: #5f6670;
+  /* Status colours of the services drawn on the canvas: errors, done, running low. */
+  --color-canvas-danger: #c4202b;
+  --color-canvas-success: #157038;
+  --color-canvas-warning: #b54708;
+  /* Brand colours of the services drawn on the canvas, for their main buttons and choices. */
+  --color-canvas-bank: #2b63e0;
+  --color-canvas-market: #c4480c;
+  --color-canvas-office: #0b7a5a;
+  --color-canvas-music: #6b3fd4;
+  --color-canvas-budget: #0e6f8a;
 
   /* Type scale: size + line height per role. Large Pretendard sets loose, so titles tighten. */
   --text-display: 2.5rem;
@@ -64,6 +74,8 @@
   /* Fixed live demo stage: demo state changes never move the page. Fits the tallest demo
      (empty state, 256px of content) with 48px padding top and bottom. */
   --spacing-preview: 24rem;
+  --spacing-preview-guide: 44rem;
+  --spacing-preview-guide-stacked: 52rem;
 
   /* Content widths. */
   --container-page: 72rem;
