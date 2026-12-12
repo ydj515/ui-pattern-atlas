@@ -98,10 +98,51 @@ export interface CatalogComparison {
   };
 }
 
+/** A condition a user flow guide varies; `values` is absent for a yes/no condition. */
+export interface CatalogFlowCondition {
+  readonly id: string;
+  readonly label: Bilingual;
+  readonly values?: readonly { readonly id: string; readonly label: Bilingual }[];
+}
+
+/** Conditions that must all hold, by condition and value id; empty means any other case. */
+export type CatalogFlowWhen = readonly { readonly condition: string; readonly value: string }[];
+
+export interface CatalogFlowRule {
+  readonly when: CatalogFlowWhen;
+  readonly choose: Bilingual;
+  readonly reason: Bilingual;
+}
+
+/**
+ * A user flow guide on `/guides/<slug>`: a situation, the conditions that change the answer, the
+ * methods compared and the rules the guide page uses to recommend one, read in order.
+ */
+export interface CatalogFlowGuide {
+  readonly slug: string;
+  readonly path: string;
+  readonly title: Bilingual;
+  readonly entry: Bilingual;
+  readonly steps: { readonly ko: readonly string[]; readonly en: readonly string[] };
+  readonly conditions: readonly CatalogFlowCondition[];
+  readonly methods: readonly {
+    readonly name: Bilingual;
+    readonly good: Bilingual;
+    readonly bad: Bilingual;
+  }[];
+  readonly rules: readonly CatalogFlowRule[];
+  readonly notes: readonly { readonly when: CatalogFlowWhen; readonly text: Bilingual }[];
+  /** A second recommendation, such as how to show the results. */
+  readonly view?: { readonly label: Bilingual; readonly rules: readonly CatalogFlowRule[] };
+  /** Slugs of the patterns the guide links to. */
+  readonly related: readonly string[];
+}
+
 export interface McpCatalog {
   readonly patterns: readonly CatalogPattern[];
   readonly topics: readonly CatalogTopic[];
   readonly comparisons: readonly CatalogComparison[];
+  readonly guides: readonly CatalogFlowGuide[];
 }
 
 export interface CatalogSourceFile {
@@ -129,7 +170,8 @@ export function parseMcpCatalog(value: unknown): McpCatalog {
     !isRecord(value) ||
     !Array.isArray(value["patterns"]) ||
     !Array.isArray(value["topics"]) ||
-    !Array.isArray(value["comparisons"])
+    !Array.isArray(value["comparisons"]) ||
+    !Array.isArray(value["guides"])
   )
     throw new Error("The MCP catalog snapshot has an unexpected shape.");
   return value as unknown as McpCatalog;

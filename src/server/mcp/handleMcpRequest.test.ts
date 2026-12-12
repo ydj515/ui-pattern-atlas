@@ -345,6 +345,8 @@ describe("MCP tools", () => {
       "list_topics",
       "list_comparisons",
       "get_comparison",
+      "list_guides",
+      "get_guide",
       "get_pattern_source",
     ]);
     expect(tools.every((tool) => tool.annotations.readOnlyHint)).toBe(true);
@@ -430,6 +432,51 @@ describe("MCP tools", () => {
     const unknown = await callTool("get_comparison", { slug: "nope" });
     expect(unknown.isError).toBe(true);
     expect(unknown.text).toContain("list_comparisons");
+  });
+
+  it("lists the user flow guides and links a pattern to the guides that use it", async () => {
+    const list = JSON.parse((await callTool("list_guides", {})).text).guides as {
+      slug: string;
+      title: string;
+    }[];
+    expect(list).toHaveLength(12);
+    expect(list.map((guide) => guide.slug)).toContain("promo-mail-cleanup");
+    const pattern = JSON.parse(
+      (await callTool("get_pattern", { slug: "confirmation-dialog" })).text,
+    );
+    expect(pattern.guides).toContainEqual(
+      expect.objectContaining({
+        slug: "promo-mail-cleanup",
+        title: "메일을 지우기 전에 어떻게 확인할까?",
+      }),
+    );
+  });
+
+  it("reads a guide's conditions, methods and rules in order, as the guide page recommends", async () => {
+    const ko = JSON.parse((await callTool("get_guide", { slug: "promo-mail-cleanup" })).text);
+    expect(ko.conditions[0]).toEqual({ name: "지울 메일", options: ["한 통", "광고 30통"] });
+    expect(ko.methods.map((method: { name: string }) => method.name)).toEqual([
+      "바로 삭제",
+      "되돌리기",
+      "확인 창",
+    ]);
+    expect(
+      ko.rules.map((rule: { when: string[]; choose: string }) => [rule.when, rule.choose]),
+    ).toEqual([
+      [["지울 메일: 광고 30통", "별표 메일 섞임"], "확인 창"],
+      [["휴지통 없음"], "확인 창"],
+      [["그 밖의 경우"], "되돌리기"],
+    ]);
+    expect(ko.notes[0].when).toEqual(["지울 메일: 한 통"]);
+    const en = JSON.parse(
+      (await callTool("get_guide", { slug: "keyboard-search", language: "en" })).text,
+    );
+    expect(en.url).toMatch(/\/en\/guides\/keyboard-search$/);
+    expect(en.rules.at(-1).when).toEqual(["any other case"]);
+    expect(en.view.rules.map((rule: { choose: string }) => rule.choose)).toHaveLength(3);
+    const unknown = await callTool("get_guide", { slug: "nope" });
+    expect(unknown.isError).toBe(true);
+    expect(unknown.text).toContain("list_guides");
   });
 
   it("suggests close slugs for an unknown slug and reports bad arguments as tool errors", async () => {
@@ -527,6 +574,15 @@ describe("MCP prompts", () => {
   it("points clients that only read the server instructions to plan_page", async () => {
     const { body } = await send(modernRequest("server/discover"));
     expect(body.result.instructions).toContain("call the plan_page tool");
+  });
+
+  it("checks the user flow guides before choosing a pattern per region", async () => {
+    const { body } = await send(modernRequest("prompts/get", { name: "plan_page" }));
+    const text: string = body.result.messages[0].content.text;
+    expect(text.indexOf("Call list_guides")).toBeGreaterThan(-1);
+    expect(text.indexOf("Call list_guides")).toBeLessThan(
+      text.indexOf("Choose one pattern per region"),
+    );
   });
 
   it("rejects an unknown prompt", async () => {

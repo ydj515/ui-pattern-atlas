@@ -1,6 +1,9 @@
 import type {
   Bilingual,
   CatalogLanguage,
+  CatalogFlowGuide,
+  CatalogFlowRule,
+  CatalogFlowWhen,
   CatalogPattern,
   CatalogSources,
   McpCatalog,
@@ -419,6 +422,13 @@ const getPattern: ToolDefinition = {
           description: comparison.description[language],
           url: siteUrl(context, language, comparison.path),
         })),
+      guides: context.catalog.guides
+        .filter((guide) => guide.related.includes(pattern.slug))
+        .map((guide) => ({
+          slug: guide.slug,
+          title: guide.title[language],
+          url: siteUrl(context, language, guide.path),
+        })),
       sourceFiles: pattern.sourceFiles,
     });
   },
@@ -579,6 +589,137 @@ const getComparison: ToolDefinition = {
   },
 };
 
+const listGuides: ToolDefinition = {
+  name: "list_guides",
+  title: "List user flow guides",
+  description:
+    "Lists the user flow guides: situations such as picking a shoe size, choosing dates, " +
+    "confirming a delete or loading more results, where the right UI depends on a few " +
+    "conditions. Call get_guide on one that matches the page or a region of it.",
+  inputSchema: {
+    type: "object",
+    properties: { language: LANGUAGE_SCHEMA },
+    additionalProperties: false,
+  },
+  run(args, context) {
+    const language = readLanguage(args);
+    return json({
+      guides: context.catalog.guides.map((guide) => ({
+        slug: guide.slug,
+        title: guide.title[language],
+        situation: guide.entry[language],
+        methods: guide.methods.map((method) => method.name[language]),
+        patterns: guide.related,
+        url: siteUrl(context, language, guide.path),
+      })),
+    });
+  },
+};
+
+const NO = { ko: "아니요", en: "no" } as const;
+const OTHERWISE = { ko: "그 밖의 경우", en: "any other case" } as const;
+
+/** Conditions as the guide page names them, e.g. "지울 메일: 광고 30통" or "휴지통 없음". */
+function describeWhen(
+  guide: CatalogFlowGuide,
+  when: CatalogFlowWhen,
+  language: CatalogLanguage,
+): string[] {
+  if (when.length === 0) return [OTHERWISE[language]];
+  return when.map(({ condition, value }) => {
+    const found = guide.conditions.find((candidate) => candidate.id === condition);
+    if (!found) return `${condition}: ${value}`;
+    const label = found.label[language];
+    if (!found.values) return value === "true" ? label : `${label}: ${NO[language]}`;
+    const named = found.values.find((candidate) => candidate.id === value);
+    return `${label}: ${named ? named.label[language] : value}`;
+  });
+}
+
+function describeRules(
+  guide: CatalogFlowGuide,
+  rules: readonly CatalogFlowRule[],
+  language: CatalogLanguage,
+) {
+  return rules.map((rule) => ({
+    when: describeWhen(guide, rule.when, language),
+    choose: rule.choose[language],
+    reason: rule.reason[language],
+  }));
+}
+
+const getGuide: ToolDefinition = {
+  name: "get_guide",
+  title: "Get a user flow guide",
+  description:
+    "Returns a user flow guide: the conditions that change the answer, the methods with what " +
+    "each does well and badly, and the rules the guide recommends from. Rules are read in order: " +
+    "the first whose conditions all match the page applies. Notes apply when their conditions do.",
+  inputSchema: {
+    type: "object",
+    properties: {
+      slug: {
+        type: "string",
+        description: 'Guide slug from list_guides or get_pattern, e.g. "promo-mail-cleanup".',
+      },
+      language: LANGUAGE_SCHEMA,
+    },
+    required: ["slug"],
+    additionalProperties: false,
+  },
+  run(args, context) {
+    const slug = requireString(args, "slug");
+    const language = readLanguage(args);
+    const guide = context.catalog.guides.find((candidate) => candidate.slug === slug);
+    if (!guide)
+      return {
+        isError: true,
+        text: `No user flow guide has the slug "${slug}". Call list_guides to see the slugs.`,
+      };
+    return json({
+      slug: guide.slug,
+      title: guide.title[language],
+      situation: guide.entry[language],
+      steps: guide.steps[language],
+      url: siteUrl(context, language, guide.path),
+      conditions: guide.conditions.map((condition) => ({
+        name: condition.label[language],
+        ...(condition.values
+          ? { options: condition.values.map((value) => value.label[language]) }
+          : { options: [language === "ko" ? "예" : "yes", NO[language]] }),
+      })),
+      methods: guide.methods.map((method) => ({
+        name: method.name[language],
+        good: method.good[language],
+        bad: method.bad[language],
+      })),
+      rules: describeRules(guide, guide.rules, language),
+      notes: guide.notes.map((note) => ({
+        when: describeWhen(guide, note.when, language),
+        note: note.text[language],
+      })),
+      ...(guide.view
+        ? {
+            view: {
+              name: guide.view.label[language],
+              rules: describeRules(guide, guide.view.rules, language),
+            },
+          }
+        : {}),
+      patterns: guide.related.map((patternSlug) => {
+        const pattern = findPattern(context.catalog, patternSlug);
+        return pattern
+          ? {
+              slug: pattern.slug,
+              name: pattern.name[language],
+              url: siteUrl(context, language, pattern.path),
+            }
+          : { slug: patternSlug };
+      }),
+    });
+  },
+};
+
 const getPatternSource: ToolDefinition = {
   name: "get_pattern_source",
   title: "Get a pattern's source code",
@@ -617,6 +758,8 @@ export const TOOLS: readonly ToolDefinition[] = [
   listTopics,
   listComparisons,
   getComparison,
+  listGuides,
+  getGuide,
   getPatternSource,
 ];
 

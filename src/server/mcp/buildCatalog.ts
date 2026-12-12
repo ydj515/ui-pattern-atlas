@@ -1,3 +1,5 @@
+import { GUIDE_RULES } from "@/entities/flow-guide/model/guideRules";
+import type { AnyGuideRules, FactSpace, GuideRule } from "@/entities/flow-guide/model/rules";
 import { PATTERNS } from "@/entities/pattern/catalog";
 import {
   catalogSectionFor,
@@ -12,8 +14,13 @@ import englishAliases from "@/entities/pattern/i18n/en/aliases.json";
 import { patternPath, type Pattern, type PatternGuide } from "@/entities/pattern/model/pattern";
 import { SEARCH_ALIASES } from "@/features/search-patterns/model/searchAliases";
 import { patternDomainTerms } from "@/features/search-patterns/model/searchDomains";
+import { MESSAGES } from "@/shared/i18n/messages";
+import { GUIDES } from "@/widgets/situation-guide/model/guides";
 import type {
+  Bilingual,
   CatalogComparison,
+  CatalogFlowGuide,
+  CatalogFlowRule,
   CatalogGuide,
   CatalogPattern,
   CatalogSources,
@@ -117,7 +124,101 @@ export async function buildMcpCatalog(): Promise<McpCatalog> {
     patterns: await Promise.all(PATTERNS.map(toCatalogPattern)),
     topics: buildTopics(),
     comparisons: buildComparisons(),
+    guides: buildGuides(),
   };
+}
+
+type Copy = Readonly<Record<string, unknown>>;
+
+function requireText(value: unknown, what: string): string {
+  if (typeof value !== "string" || value.length === 0)
+    throw new Error(`A user flow guide has no text for ${what}.`);
+  return value;
+}
+
+function entry(map: unknown, key: string): unknown {
+  return typeof map === "object" && map !== null ? (map as Copy)[key] : undefined;
+}
+
+/** The user flow guides with the rule tables their pages recommend from, in both languages. */
+function buildGuides(): CatalogFlowGuide[] {
+  return GUIDES.map(({ path, messages: key }) => {
+    const spec: AnyGuideRules = GUIDE_RULES[key];
+    const copies = {
+      ko: MESSAGES.ko[key] as unknown as Copy,
+      en: MESSAGES.en[key] as unknown as Copy,
+    };
+    const both = (what: string, read: (copy: Copy) => unknown): Bilingual => ({
+      ko: requireText(read(copies.ko), `${key} ${what}`),
+      en: requireText(read(copies.en), `${key} ${what}`),
+    });
+    const when = (rule: { readonly when: Readonly<Record<string, unknown>> }) =>
+      Object.entries(rule.when).map(([condition, value]) => ({ condition, value: String(value) }));
+    const toRule = (
+      rule: GuideRule<FactSpace, string, string>,
+      choose: (copy: Copy) => unknown,
+      reason: (copy: Copy) => unknown,
+    ): CatalogFlowRule => ({
+      when: when(rule),
+      choose: both(rule.choose, choose),
+      reason: both(rule.reason, reason),
+    });
+    return {
+      slug: path.replace(/^\/guides\//, ""),
+      path,
+      title: both("title", (copy) => copy["title"]),
+      entry: both("entry", (copy) => copy["entry"]),
+      steps: { ko: copies.ko["steps"] as string[], en: copies.en["steps"] as string[] },
+      conditions: Object.entries(spec.conditions).map(([id, { label, values }]) => ({
+        id,
+        label: both(label, (copy) => copy[label]),
+        ...(values === undefined
+          ? {}
+          : {
+              values: (spec.facts[id] ?? []).map((value) => {
+                const name = (copy: Copy) => {
+                  const named = copy[values];
+                  return typeof named === "function"
+                    ? (named as (value: unknown) => unknown)(value)
+                    : entry(named, String(value));
+                };
+                return { id: String(value), label: both(`${id} ${String(value)}`, name) };
+              }),
+            }),
+      })),
+      methods: spec.methods.map((method) => ({
+        name: both(method, (copy) => copy[method]),
+        good: both(`${method} good`, (copy) => entry(entry(copy["tradeoffs"], method), "good")),
+        bad: both(`${method} bad`, (copy) => entry(entry(copy["tradeoffs"], method), "bad")),
+      })),
+      rules: spec.rules.map((rule) =>
+        toRule(
+          rule,
+          (copy) => copy[rule.choose],
+          (copy) => entry(copy["reasons"], rule.reason) ?? copy[rule.reason],
+        ),
+      ),
+      notes: (spec.notes ?? []).map((note) => ({
+        when: when(note),
+        text: both(note.note, (copy) => copy[note.note]),
+      })),
+      ...(spec.also
+        ? {
+            view: {
+              label: both("viewLabel", (copy) => copy["viewLabel"]),
+              rules: spec.also.map((rule) =>
+                toRule(
+                  rule,
+                  (copy) => entry(copy["views"], rule.choose),
+                  (copy) => entry(copy["viewReasons"], rule.reason),
+                ),
+              ),
+            },
+          }
+        : {}),
+      related: spec.related,
+    };
+  });
 }
 
 /** Copy-ready source files of every component pattern; concept entries have none. */

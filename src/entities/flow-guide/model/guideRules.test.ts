@@ -28,6 +28,7 @@ function isText(value: unknown): boolean {
 describe("recommend", () => {
   const spec = defineGuideRules({
     facts: { a: [false, true], b: [false, true] },
+    conditions: { a: { label: "a" }, b: { label: "b" } },
     methods: ["x", "y"],
     rules: [
       { when: { a: true, b: true }, choose: "y", reason: "both" },
@@ -49,6 +50,7 @@ describe("recommend", () => {
   it("fails loudly when no rule matches", () => {
     const partial = defineGuideRules({
       facts: { a: [false, true] },
+      conditions: { a: { label: "a" } },
       methods: ["x"],
       rules: [{ when: { a: true }, choose: "x", reason: "a" }],
       related: [],
@@ -84,6 +86,21 @@ describe("GUIDE_RULES", () => {
         expect(isText(copy[method]), `${locale} ${method}`).toBe(true);
       for (const { reason } of spec.rules)
         expect(isText(reasons[reason] ?? copy[reason]), `${locale} ${reason}`).toBe(true);
+      for (const [fact, { label, values }] of Object.entries(spec.conditions)) {
+        expect(isText(copy[label]), `${locale} ${fact} label`).toBe(true);
+        for (const value of spec.facts[fact] ?? []) {
+          if (values === undefined) {
+            expect(typeof value, `${locale} ${fact} is yes/no`).toBe("boolean");
+            continue;
+          }
+          const named = copy[values];
+          const text =
+            typeof named === "function"
+              ? (named as (value: unknown) => unknown)(value)
+              : (named as Record<string, unknown>)[String(value)];
+          expect(isText(text), `${locale} ${fact} ${String(value)}`).toBe(true);
+        }
+      }
       for (const { note } of spec.notes ?? [])
         expect(isText(copy[note]), `${locale} ${note}`).toBe(true);
       const views = (copy["views"] ?? {}) as Record<string, unknown>;

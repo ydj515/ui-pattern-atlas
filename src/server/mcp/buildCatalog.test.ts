@@ -1,9 +1,12 @@
 import { describe, expect, it } from "vitest";
 
+import { GUIDE_RULES } from "@/entities/flow-guide/model/guideRules";
+import type { AnyGuideRules } from "@/entities/flow-guide/model/rules";
 import { PATTERNS } from "@/entities/pattern/catalog";
 import { buildMcpCatalog, buildMcpSources } from "@/server/mcp/buildCatalog";
 import { SEARCH_ALIASES } from "@/features/search-patterns/model/searchAliases";
 import { parseCatalogSources, parseMcpCatalog } from "@/server/mcp/catalogSchema";
+import { GUIDES } from "@/widgets/situation-guide/model/guides";
 
 const HANGUL = /[가-힣]/;
 
@@ -56,6 +59,26 @@ describe("MCP catalog snapshot", () => {
     }
     const dataTable = catalog.patterns.find((pattern) => pattern.slug === "data-table");
     expect(dataTable?.domains.primary).toContain("어드민");
+  });
+
+  it("publishes every user flow guide with the rule table its page recommends from", async () => {
+    const catalog = await buildMcpCatalog();
+    const slugs = new Set(catalog.patterns.map((pattern) => pattern.slug));
+    expect(catalog.guides.map((guide) => guide.path)).toEqual(GUIDES.map((guide) => guide.path));
+    for (const guide of catalog.guides) {
+      const spec: AnyGuideRules =
+        GUIDE_RULES[GUIDES.find((entry) => entry.path === guide.path)!.messages];
+      expect(guide.rules, guide.slug).toHaveLength(spec.rules.length);
+      expect(guide.methods, guide.slug).toHaveLength(spec.methods.length);
+      expect(
+        guide.related.every((slug) => slugs.has(slug)),
+        guide.slug,
+      ).toBe(true);
+      // The English text is English, not the Korean copy left in place.
+      for (const rule of guide.rules) expect(rule.reason.en, guide.slug).not.toMatch(HANGUL);
+      for (const condition of guide.conditions)
+        expect(condition.label.en, guide.slug).not.toMatch(HANGUL);
+    }
   });
 
   it("publishes source for component patterns only", async () => {
