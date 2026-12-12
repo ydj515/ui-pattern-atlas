@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 
 import { useMessages } from "@/shared/i18n/messages";
+import { keepTabInside } from "@/shared/lib/keyboard";
 import { PreviewStage } from "@/shared/ui/primitives/PreviewStage";
 import { Switch } from "@/shared/ui/patterns/switch/Switch";
 import {
@@ -101,6 +102,8 @@ export function NotificationSettingsGuidePage() {
   }, [saved]);
   const timers = useRef<ReturnType<typeof setTimeout>[]>([]);
   const backButton = useRef<HTMLButtonElement>(null);
+  // Counts the saves of every change; a save left behind by “Don't save” no longer counts.
+  const saveRun = useRef(0);
 
   const dirty = KEYS.some((key) => draft[key] !== saved[key]);
 
@@ -192,9 +195,11 @@ export function NotificationSettingsGuidePage() {
       return;
     }
     const next = draft;
+    const run = ++saveRun.current;
     setSaving(true);
     setFailed(false);
     send((ok) => {
+      if (run !== saveRun.current) return;
       setSaving(false);
       if (!ok) {
         setFailed(true);
@@ -215,12 +220,21 @@ export function NotificationSettingsGuidePage() {
   }
 
   function goToShelf() {
+    // Leaving drops a save still on its way, so changes left unsaved stay unsaved.
+    saveRun.current += 1;
+    setSaving(false);
     setAsking(false);
     setScreen("shelf");
   }
 
+  /** Puts the focus back once the screen behind an overlay can take it again. */
+  function focusLater(control: { readonly current: HTMLElement | null }) {
+    requestAnimationFrame(() => control.current?.focus());
+  }
+
   function openSettings() {
-    setDraft(saved);
+    // Changes saved one by one may still be on their way; they stay as they were left.
+    setDraft(instant ? { ...draft, email: saved.email } : saved);
     setFailed(false);
     setEmailInvalid(false);
     failNext.current = slow;
@@ -309,331 +323,340 @@ export function NotificationSettingsGuidePage() {
         />
         <PreviewStage size="guide">
           <div className="relative flex w-full max-w-md flex-col self-stretch overflow-hidden rounded-surface bg-canvas-raised text-canvas-ink scheme-light">
-            {screen === "shelf" ? (
-              <div className="flex-1 overflow-y-auto p-5">
-                <p className="text-caption text-canvas-muted">{t.library}</p>
-                <h2 className="mt-1 text-title font-medium">{t.shelf}</h2>
-                <p className="mt-1 text-body-sm text-canvas-muted">{t.loans}</p>
-                <section aria-labelledby="notify-loans" className="mt-5">
-                  <h3 id="notify-loans" className="text-caption font-medium text-canvas-muted">
-                    {t.loansHeading}
-                  </h3>
-                  <ul className="mt-2 grid gap-3">
-                    {t.books.map((book, index) => (
-                      <BookRow
-                        key={book.title}
-                        book={book}
-                        tone={COVERS[index]!}
-                        status={t.due}
-                        alert={saved.loan ? t.loanAlert(saved.lead) : null}
-                        off={t.alertOff}
-                      />
-                    ))}
-                  </ul>
-                </section>
-                <section aria-labelledby="notify-reserved" className="mt-5">
-                  <h3 id="notify-reserved" className="text-caption font-medium text-canvas-muted">
-                    {t.reservedHeading}
-                  </h3>
-                  <ul className="mt-2">
-                    <BookRow
-                      book={t.reserved}
-                      tone={COVERS[2]!}
-                      status={t.reservedStatus}
-                      alert={saved.arrival ? t.arrivalAlert : null}
-                      off={t.alertOff}
-                    />
-                  </ul>
-                </section>
-                <section
-                  aria-labelledby="notify-current"
-                  className="mt-5 rounded-control bg-canvas p-4"
-                >
-                  <h3 id="notify-current" className="text-body-sm font-semibold">
-                    {t.current}
-                  </h3>
-                  {!allowed ? (
-                    <p className="mt-2 text-body-sm font-medium text-canvas-danger">{t.phoneOff}</p>
-                  ) : enabled.length === 0 ? (
-                    <p className="mt-2 text-body-sm text-canvas-muted">{t.none}</p>
-                  ) : (
-                    <ul className="mt-2 grid gap-1 text-body-sm">
-                      {enabled.map((key) => (
-                        <li key={key}>{t.options[key].label}</li>
+            <div inert={asking || phoneSettings} className="contents">
+              {screen === "shelf" ? (
+                <div className="flex-1 overflow-y-auto p-5">
+                  <p className="text-caption text-canvas-muted">{t.library}</p>
+                  <h2 className="mt-1 text-title font-medium">{t.shelf}</h2>
+                  <p className="mt-1 text-body-sm text-canvas-muted">{t.loans}</p>
+                  <section aria-labelledby="notify-loans" className="mt-5">
+                    <h3 id="notify-loans" className="text-caption font-medium text-canvas-muted">
+                      {t.loansHeading}
+                    </h3>
+                    <ul className="mt-2 grid gap-3">
+                      {t.books.map((book, index) => (
+                        <BookRow
+                          key={book.title}
+                          book={book}
+                          tone={COVERS[index]!}
+                          status={t.due}
+                          alert={saved.loan ? t.loanAlert(saved.lead) : null}
+                          off={t.alertOff}
+                        />
                       ))}
                     </ul>
-                  )}
-                  {saved.quiet && (
-                    <p className="mt-3 text-caption text-canvas-muted">
-                      {t.quietOn(hour(saved.quietFrom), hour(saved.quietTo))}
-                    </p>
-                  )}
-                  {field && (
-                    <p className="mt-3 text-caption text-canvas-muted">{t.sendTo(saved.email)}</p>
-                  )}
-                </section>
-                <button
-                  type="button"
-                  onClick={openSettings}
-                  className="mt-4 flex min-h-12 w-full items-center justify-between rounded-control border border-canvas-muted/30 px-4 text-body-sm font-medium hover:bg-canvas"
-                >
-                  {t.settingsLink}
-                  <span className="flex items-center gap-2 text-caption font-normal text-canvas-muted">
-                    {t.onCount(enabled.length)}
-                    <span aria-hidden="true" className="text-body-sm">
-                      ›
-                    </span>
-                  </span>
-                </button>
-              </div>
-            ) : (
-              <>
-                <header className="flex min-h-14 items-center gap-1 border-b border-canvas-muted/20 px-2">
-                  <button
-                    ref={backButton}
-                    type="button"
-                    aria-label={t.back}
-                    onClick={leave}
-                    className="grid size-11 place-items-center rounded-control hover:bg-canvas"
-                  >
-                    <svg aria-hidden="true" viewBox="0 0 20 20" className="size-5">
-                      <path
-                        d="M12.5 4.5 7 10l5.5 5.5"
-                        fill="none"
-                        stroke="currentColor"
-                        strokeWidth="1.8"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
+                  </section>
+                  <section aria-labelledby="notify-reserved" className="mt-5">
+                    <h3 id="notify-reserved" className="text-caption font-medium text-canvas-muted">
+                      {t.reservedHeading}
+                    </h3>
+                    <ul className="mt-2">
+                      <BookRow
+                        book={t.reserved}
+                        tone={COVERS[2]!}
+                        status={t.reservedStatus}
+                        alert={saved.arrival ? t.arrivalAlert : null}
+                        off={t.alertOff}
                       />
-                    </svg>
-                  </button>
-                  <h2 className="flex-1 text-body font-semibold">{t.heading}</h2>
-                  {!instant && (
-                    <button
-                      type="button"
-                      onClick={() => saveAll()}
-                      disabled={!dirty || saving}
-                      aria-disabled={saving || undefined}
-                      className="mr-2 min-h-10 rounded-control bg-canvas-ink px-4 text-body-sm font-medium text-canvas-raised hover:bg-canvas-ink/85 disabled:bg-canvas-muted/30 disabled:text-canvas-muted"
-                    >
-                      {saving ? t.saving : t.save}
-                    </button>
-                  )}
-                </header>
-                <div className="flex-1 overflow-y-auto px-5 pb-6">
-                  <p role="status" className="empty:hidden">
-                    {failed && (
-                      <span className="mt-3 flex flex-wrap items-center justify-between gap-2 rounded-control bg-canvas-danger/10 px-3 py-2 text-body-sm font-medium text-canvas-danger">
-                        {t.failed}
-                        <button
-                          type="button"
-                          onClick={() => saveAll()}
-                          className="min-h-9 underline underline-offset-2"
-                        >
-                          {t.retry}
-                        </button>
-                      </span>
-                    )}
-                  </p>
-                  <div
-                    className={`mt-3 flex items-center gap-3 rounded-control px-3 py-2 text-body-sm ${allowed ? "bg-canvas" : "bg-canvas-danger/10 text-canvas-danger"}`}
+                    </ul>
+                  </section>
+                  <section
+                    aria-labelledby="notify-current"
+                    className="mt-5 rounded-control bg-canvas p-4"
                   >
-                    <p className="min-w-0 flex-1">
-                      <span className="block font-medium">
-                        {allowed ? t.phoneAllowed : t.phoneBlocked}
+                    <h3 id="notify-current" className="text-body-sm font-semibold">
+                      {t.current}
+                    </h3>
+                    {!allowed ? (
+                      <p className="mt-2 text-body-sm font-medium text-canvas-danger">
+                        {t.phoneOff}
+                      </p>
+                    ) : enabled.length === 0 ? (
+                      <p className="mt-2 text-body-sm text-canvas-muted">{t.none}</p>
+                    ) : (
+                      <ul className="mt-2 grid gap-1 text-body-sm">
+                        {enabled.map((key) => (
+                          <li key={key}>{t.options[key].label}</li>
+                        ))}
+                      </ul>
+                    )}
+                    {saved.quiet && (
+                      <p className="mt-3 text-caption text-canvas-muted">
+                        {t.quietOn(hour(saved.quietFrom), hour(saved.quietTo))}
+                      </p>
+                    )}
+                    {field && (
+                      <p className="mt-3 text-caption text-canvas-muted">{t.sendTo(saved.email)}</p>
+                    )}
+                  </section>
+                  <button
+                    type="button"
+                    onClick={openSettings}
+                    className="mt-4 flex min-h-12 w-full items-center justify-between rounded-control border border-canvas-muted/30 px-4 text-body-sm font-medium hover:bg-canvas"
+                  >
+                    {t.settingsLink}
+                    <span className="flex items-center gap-2 text-caption font-normal text-canvas-muted">
+                      {t.onCount(enabled.length)}
+                      <span aria-hidden="true" className="text-body-sm">
+                        ›
                       </span>
-                      {!allowed && <span className="block text-caption">{t.phoneOff}</span>}
-                    </p>
+                    </span>
+                  </button>
+                </div>
+              ) : (
+                <>
+                  <header className="flex min-h-14 items-center gap-1 border-b border-canvas-muted/20 px-2">
                     <button
-                      ref={phoneButton}
+                      ref={backButton}
                       type="button"
-                      onClick={() => setPhoneSettings(true)}
-                      className="min-h-9 shrink-0 rounded-control px-2 text-caption font-medium text-canvas-ink underline underline-offset-2"
+                      aria-label={t.back}
+                      onClick={leave}
+                      className="grid size-11 place-items-center rounded-control hover:bg-canvas"
                     >
-                      {t.openPhoneSettings}
+                      <svg aria-hidden="true" viewBox="0 0 20 20" className="size-5">
+                        <path
+                          d="M12.5 4.5 7 10l5.5 5.5"
+                          fill="none"
+                          stroke="currentColor"
+                          strokeWidth="1.8"
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                        />
+                      </svg>
                     </button>
-                  </div>
-                  <ul className="divide-y divide-canvas-muted/20">
-                    {OPTIONS.map((key) => {
-                      const waiting = pending.includes(key);
-                      return (
-                        <li key={key} className="py-4">
-                          <Switch
-                            label={t.options[key].label}
-                            description={waiting ? t.saving : t.options[key].description}
-                            checked={draft[key]}
-                            disabled={waiting || saving}
-                            onCheckedChange={(value) =>
-                              instant
-                                ? toggleInstant(key, value)
-                                : setDraft((current) => ({ ...current, [key]: value }))
-                            }
-                          />
-                          {key === "loan" && draft.loan && (
-                            <label className="mt-3 flex items-center justify-between gap-3 text-body-sm">
-                              {t.leadLabel}
+                    <h2 className="flex-1 text-body font-semibold">{t.heading}</h2>
+                    {!instant && (
+                      <button
+                        type="button"
+                        onClick={() => saveAll()}
+                        disabled={!dirty || saving}
+                        aria-disabled={saving || undefined}
+                        className="mr-2 min-h-10 rounded-control bg-canvas-ink px-4 text-body-sm font-medium text-canvas-raised hover:bg-canvas-ink/85 disabled:bg-canvas-muted/30 disabled:text-canvas-muted"
+                      >
+                        {saving ? t.saving : t.save}
+                      </button>
+                    )}
+                  </header>
+                  <div className="flex-1 overflow-y-auto px-5 pb-6">
+                    <p role="status" className="empty:hidden">
+                      {failed && (
+                        <span className="mt-3 flex flex-wrap items-center justify-between gap-2 rounded-control bg-canvas-danger/10 px-3 py-2 text-body-sm font-medium text-canvas-danger">
+                          {t.failed}
+                          <button
+                            type="button"
+                            onClick={() => saveAll()}
+                            className="min-h-9 underline underline-offset-2"
+                          >
+                            {t.retry}
+                          </button>
+                        </span>
+                      )}
+                    </p>
+                    <div
+                      className={`mt-3 flex items-center gap-3 rounded-control px-3 py-2 text-body-sm ${allowed ? "bg-canvas" : "bg-canvas-danger/10 text-canvas-danger"}`}
+                    >
+                      <p className="min-w-0 flex-1">
+                        <span className="block font-medium">
+                          {allowed ? t.phoneAllowed : t.phoneBlocked}
+                        </span>
+                        {!allowed && <span className="block text-caption">{t.phoneOff}</span>}
+                      </p>
+                      <button
+                        ref={phoneButton}
+                        type="button"
+                        onClick={() => setPhoneSettings(true)}
+                        className="min-h-9 shrink-0 rounded-control px-2 text-caption font-medium text-canvas-ink underline underline-offset-2"
+                      >
+                        {t.openPhoneSettings}
+                      </button>
+                    </div>
+                    <ul className="divide-y divide-canvas-muted/20">
+                      {OPTIONS.map((key) => {
+                        const waiting = pending.includes(key);
+                        return (
+                          <li key={key} className="py-4">
+                            <Switch
+                              label={t.options[key].label}
+                              description={waiting ? t.saving : t.options[key].description}
+                              checked={draft[key]}
+                              disabled={waiting || saving}
+                              onCheckedChange={(value) =>
+                                instant
+                                  ? toggleInstant(key, value)
+                                  : setDraft((current) => ({ ...current, [key]: value }))
+                              }
+                            />
+                            {key === "loan" && draft.loan && (
+                              <label className="mt-3 flex items-center justify-between gap-3 text-body-sm">
+                                {t.leadLabel}
+                                <select
+                                  value={draft.lead}
+                                  disabled={saving}
+                                  onChange={(event) => change("lead", Number(event.target.value))}
+                                  className={select}
+                                >
+                                  {LEADS.map((days) => (
+                                    <option key={days} value={days}>
+                                      {t.leadOption(days)}
+                                    </option>
+                                  ))}
+                                </select>
+                              </label>
+                            )}
+                          </li>
+                        );
+                      })}
+                      <li className="py-4">
+                        <Switch
+                          label={t.quiet}
+                          description={t.quietHint}
+                          checked={draft.quiet}
+                          disabled={saving}
+                          onCheckedChange={(value) => change("quiet", value)}
+                        />
+                        {draft.quiet && (
+                          <div className="mt-3 flex items-center gap-2 text-body-sm">
+                            <label className="flex flex-1 items-center gap-2">
+                              <span className="shrink-0 text-canvas-muted">{t.quietFrom}</span>
                               <select
-                                value={draft.lead}
+                                value={draft.quietFrom}
                                 disabled={saving}
-                                onChange={(event) => change("lead", Number(event.target.value))}
-                                className={select}
+                                onChange={(event) =>
+                                  change("quietFrom", Number(event.target.value))
+                                }
+                                className={`${select} flex-1`}
                               >
-                                {LEADS.map((days) => (
-                                  <option key={days} value={days}>
-                                    {t.leadOption(days)}
+                                {HOURS.map((value) => (
+                                  <option key={value} value={value}>
+                                    {hour(value)}
                                   </option>
                                 ))}
                               </select>
                             </label>
-                          )}
-                        </li>
-                      );
-                    })}
-                    <li className="py-4">
-                      <Switch
-                        label={t.quiet}
-                        description={t.quietHint}
-                        checked={draft.quiet}
-                        disabled={saving}
-                        onCheckedChange={(value) => change("quiet", value)}
-                      />
-                      {draft.quiet && (
-                        <div className="mt-3 flex items-center gap-2 text-body-sm">
-                          <label className="flex flex-1 items-center gap-2">
-                            <span className="shrink-0 text-canvas-muted">{t.quietFrom}</span>
-                            <select
-                              value={draft.quietFrom}
-                              disabled={saving}
-                              onChange={(event) => change("quietFrom", Number(event.target.value))}
-                              className={`${select} flex-1`}
-                            >
-                              {HOURS.map((value) => (
-                                <option key={value} value={value}>
-                                  {hour(value)}
-                                </option>
-                              ))}
-                            </select>
-                          </label>
-                          <label className="flex flex-1 items-center gap-2">
-                            <span className="shrink-0 text-canvas-muted">{t.quietTo}</span>
-                            <select
-                              value={draft.quietTo}
-                              disabled={saving}
-                              onChange={(event) => change("quietTo", Number(event.target.value))}
-                              className={`${select} flex-1`}
-                            >
-                              {HOURS.map((value) => (
-                                <option key={value} value={value}>
-                                  {hour(value)}
-                                </option>
-                              ))}
-                            </select>
-                          </label>
-                        </div>
-                      )}
-                      {draft.quiet && draft.quietFrom === draft.quietTo && (
-                        <p className="mt-2 text-caption font-medium text-canvas-warning">
-                          {t.quietSame}
+                            <label className="flex flex-1 items-center gap-2">
+                              <span className="shrink-0 text-canvas-muted">{t.quietTo}</span>
+                              <select
+                                value={draft.quietTo}
+                                disabled={saving}
+                                onChange={(event) => change("quietTo", Number(event.target.value))}
+                                className={`${select} flex-1`}
+                              >
+                                {HOURS.map((value) => (
+                                  <option key={value} value={value}>
+                                    {hour(value)}
+                                  </option>
+                                ))}
+                              </select>
+                            </label>
+                          </div>
+                        )}
+                        {draft.quiet && draft.quietFrom === draft.quietTo && (
+                          <p className="mt-2 text-caption font-medium text-canvas-warning">
+                            {t.quietSame}
+                          </p>
+                        )}
+                      </li>
+                    </ul>
+                    <section aria-labelledby="notify-preview" className="mb-4">
+                      <h3
+                        id="notify-preview"
+                        className="text-caption font-medium text-canvas-muted"
+                      >
+                        {t.preview}
+                      </h3>
+                      {allowed && draft.quiet && (
+                        <p className="mt-1 text-caption text-canvas-muted">
+                          {t.quietPreview(hour(draft.quietFrom), hour(draft.quietTo))}
                         </p>
                       )}
-                    </li>
-                  </ul>
-                  <section aria-labelledby="notify-preview" className="mb-4">
-                    <h3 id="notify-preview" className="text-caption font-medium text-canvas-muted">
-                      {t.preview}
-                    </h3>
-                    {allowed && draft.quiet && (
-                      <p className="mt-1 text-caption text-canvas-muted">
-                        {t.quietPreview(hour(draft.quietFrom), hour(draft.quietTo))}
-                      </p>
-                    )}
-                    {!allowed && (
-                      <p className="mt-1 text-caption font-medium text-canvas-danger">
-                        {t.previewBlocked}
-                      </p>
-                    )}
-                    {OPTIONS.some((key) => draft[key]) ? (
-                      <ul className="mt-2 grid gap-2">
-                        {OPTIONS.filter((key) => draft[key])
-                          .slice(0, 2)
-                          .map((key) => (
-                            <li
-                              key={key}
-                              className={`flex gap-3 rounded-control bg-canvas p-3 text-body-sm ${allowed ? "" : "opacity-50"}`}
-                            >
-                              <span
-                                aria-hidden="true"
-                                className="grid size-8 shrink-0 place-items-center rounded-control bg-canvas-success text-caption font-semibold text-canvas-raised"
+                      {!allowed && (
+                        <p className="mt-1 text-caption font-medium text-canvas-danger">
+                          {t.previewBlocked}
+                        </p>
+                      )}
+                      {OPTIONS.some((key) => draft[key]) ? (
+                        <ul className="mt-2 grid gap-2">
+                          {OPTIONS.filter((key) => draft[key])
+                            .slice(0, 2)
+                            .map((key) => (
+                              <li
+                                key={key}
+                                className={`flex gap-3 rounded-control bg-canvas p-3 text-body-sm ${allowed ? "" : "opacity-50"}`}
                               >
-                                {t.library.slice(0, 1)}
-                              </span>
-                              <span className="min-w-0 flex-1">
-                                <span className="flex justify-between gap-2 text-caption text-canvas-muted">
-                                  {t.library}
-                                  <span className="flex items-center gap-1">
-                                    {draft.quiet && (
-                                      <svg
-                                        role="img"
-                                        aria-label={t.silent}
-                                        viewBox="0 0 16 16"
-                                        className="size-3.5"
-                                      >
-                                        <path
-                                          d="M8 2.5a3.5 3.5 0 0 0-3.5 3.5v2.5L3 10.5h10l-1.5-2V6A3.5 3.5 0 0 0 8 2.5ZM6.5 12.5a1.5 1.5 0 0 0 3 0M2.5 2.5l11 11"
-                                          fill="none"
-                                          stroke="currentColor"
-                                          strokeWidth="1.2"
-                                          strokeLinejoin="round"
-                                        />
-                                      </svg>
-                                    )}
-                                    {t.now}
+                                <span
+                                  aria-hidden="true"
+                                  className="grid size-8 shrink-0 place-items-center rounded-control bg-canvas-success text-caption font-semibold text-canvas-raised"
+                                >
+                                  {t.library.slice(0, 1)}
+                                </span>
+                                <span className="min-w-0 flex-1">
+                                  <span className="flex justify-between gap-2 text-caption text-canvas-muted">
+                                    {t.library}
+                                    <span className="flex items-center gap-1">
+                                      {draft.quiet && (
+                                        <svg
+                                          role="img"
+                                          aria-label={t.silent}
+                                          viewBox="0 0 16 16"
+                                          className="size-3.5"
+                                        >
+                                          <path
+                                            d="M8 2.5a3.5 3.5 0 0 0-3.5 3.5v2.5L3 10.5h10l-1.5-2V6A3.5 3.5 0 0 0 8 2.5ZM6.5 12.5a1.5 1.5 0 0 0 3 0M2.5 2.5l11 11"
+                                            fill="none"
+                                            stroke="currentColor"
+                                            strokeWidth="1.2"
+                                            strokeLinejoin="round"
+                                          />
+                                        </svg>
+                                      )}
+                                      {t.now}
+                                    </span>
+                                  </span>
+                                  <span className="block">
+                                    {key === "loan" ? t.loanSample(draft.lead) : t.samples[key]}
                                   </span>
                                 </span>
-                                <span className="block">
-                                  {key === "loan" ? t.loanSample(draft.lead) : t.samples[key]}
-                                </span>
-                              </span>
-                            </li>
-                          ))}
-                      </ul>
-                    ) : (
-                      <p className="mt-2 text-body-sm text-canvas-muted">{t.none}</p>
+                              </li>
+                            ))}
+                        </ul>
+                      ) : (
+                        <p className="mt-2 text-body-sm text-canvas-muted">{t.none}</p>
+                      )}
+                    </section>
+                    {field && (
+                      <div className="border-t border-canvas-muted/20 pt-4">
+                        <label className="block text-body-sm font-medium">
+                          {t.email}
+                          <input
+                            type="email"
+                            autoComplete="off"
+                            value={draft.email}
+                            disabled={saving}
+                            aria-invalid={emailInvalid}
+                            aria-describedby="notify-email-error"
+                            onChange={(event) => {
+                              setEmailInvalid(false);
+                              setDraft((current) => ({
+                                ...current,
+                                email: event.target.value.trim(),
+                              }));
+                            }}
+                            onBlur={instant ? saveEmailInstant : undefined}
+                            className="mt-1 h-11 w-full rounded-control border border-canvas-muted/50 bg-canvas-raised px-3 text-body-sm focus:border-canvas-ink focus:outline-none aria-invalid:border-2 aria-invalid:border-canvas-danger"
+                          />
+                        </label>
+                        <p
+                          id="notify-email-error"
+                          className="mt-1 min-h-5 text-caption font-medium text-canvas-danger"
+                        >
+                          {emailInvalid ? t.emailError : ""}
+                        </p>
+                      </div>
                     )}
-                  </section>
-                  {field && (
-                    <div className="border-t border-canvas-muted/20 pt-4">
-                      <label className="block text-body-sm font-medium">
-                        {t.email}
-                        <input
-                          type="email"
-                          autoComplete="off"
-                          value={draft.email}
-                          disabled={saving}
-                          aria-invalid={emailInvalid}
-                          aria-describedby="notify-email-error"
-                          onChange={(event) => {
-                            setEmailInvalid(false);
-                            setDraft((current) => ({
-                              ...current,
-                              email: event.target.value.trim(),
-                            }));
-                          }}
-                          onBlur={instant ? saveEmailInstant : undefined}
-                          className="mt-1 h-11 w-full rounded-control border border-canvas-muted/50 bg-canvas-raised px-3 text-body-sm focus:border-canvas-ink focus:outline-none aria-invalid:border-2 aria-invalid:border-canvas-danger"
-                        />
-                      </label>
-                      <p
-                        id="notify-email-error"
-                        className="mt-1 min-h-5 text-caption font-medium text-canvas-danger"
-                      >
-                        {emailInvalid ? t.emailError : ""}
-                      </p>
-                    </div>
-                  )}
-                </div>
-              </>
-            )}
+                  </div>
+                </>
+              )}
+            </div>
             {asking && (
               <div className="absolute inset-0 z-30 grid place-items-center bg-canvas-ink/30 p-4">
                 <div
@@ -644,8 +667,9 @@ export function NotificationSettingsGuidePage() {
                   onKeyDown={(event) => {
                     if (event.key === "Escape") {
                       setAsking(false);
-                      backButton.current?.focus();
+                      focusLater(backButton);
                     }
+                    keepTabInside(event);
                   }}
                   className="w-full max-w-sm rounded-surface bg-canvas-raised p-5 shadow-overlay"
                 >
@@ -680,7 +704,7 @@ export function NotificationSettingsGuidePage() {
                         type="button"
                         onClick={() => {
                           setAsking(false);
-                          backButton.current?.focus();
+                          focusLater(backButton);
                         }}
                         className="min-h-11 rounded-control px-4 text-body-sm font-medium hover:bg-canvas"
                       >
@@ -700,8 +724,9 @@ export function NotificationSettingsGuidePage() {
                   onKeyDown={(event) => {
                     if (event.key === "Escape") {
                       setPhoneSettings(false);
-                      phoneButton.current?.focus();
+                      focusLater(phoneButton);
                     }
+                    keepTabInside(event);
                   }}
                   className="rounded-t-surface bg-canvas p-5 shadow-overlay"
                 >
@@ -722,7 +747,7 @@ export function NotificationSettingsGuidePage() {
                     onClick={() => {
                       setPhoneSettings(false);
                       showToast(allowed ? t.phoneOnToast : t.phoneOffToast);
-                      requestAnimationFrame(() => phoneButton.current?.focus());
+                      focusLater(phoneButton);
                     }}
                     className="mt-4 min-h-11 w-full rounded-control bg-canvas-ink px-4 text-body-sm font-medium text-canvas-raised hover:bg-canvas-ink/85"
                   >

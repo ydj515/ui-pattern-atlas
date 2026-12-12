@@ -69,9 +69,12 @@ describe("delete confirmation guide", () => {
     expect(screen.queryByRole("alertdialog")).not.toBeInTheDocument();
     expect(target()).toBeChecked();
     expect(target().closest("[inert]")).toBeNull();
+    // Cancelling gives the focus back to Delete; once the mail is gone, it lands on the folder.
+    await waitFor(() => expect(mailbox().getByRole("button", { name: "삭제" })).toHaveFocus());
     await user.click(mailbox().getByRole("button", { name: "삭제" }));
     await user.click(within(screen.getByRole("alertdialog")).getByRole("button", { name: "삭제" }));
     expect(await screen.findByText("1통을 영구 삭제했어요.")).toBeVisible();
+    await waitFor(() => expect(mailbox().getByRole("heading", { name: "프로모션" })).toHaveFocus());
   });
 
   it("points out a starred mail among the promos deleted at once", async () => {
@@ -232,6 +235,31 @@ describe("delete confirmation guide", () => {
     expect(screen.getByText("1통을 영구 삭제했어요.")).toBeVisible();
     expect(mailbox().getByText("휴지통이 비어 있어요.")).toBeVisible();
     expect(mailbox().getByRole("button", { name: "휴지통 비우기" })).toBeDisabled();
+    await waitFor(() => expect(mailbox().getByRole("heading", { name: "휴지통" })).toHaveFocus());
+  });
+
+  it("brings back both mails when the second is deleted inside the first one's undo window", async () => {
+    const user = await renderGuide();
+    await user.click(screen.getByLabelText("휴지통 없음"));
+    const before = mailbox().getAllByRole("listitem").length;
+    await user.click(target());
+    await user.click(mailbox().getByRole("button", { name: "삭제" }));
+    // Another mail from the same sender.
+    await user.click(target());
+    await user.click(mailbox().getByRole("button", { name: "삭제" }));
+    expect(mailbox().getByText("2통을 삭제했어요.")).toBeVisible();
+    await user.click(mailbox().getByRole("button", { name: "되돌리기" }));
+    expect(await screen.findByText("2통을 되살렸어요.")).toBeVisible();
+    expect(mailbox().getAllByRole("listitem")).toHaveLength(before);
+  });
+
+  it("keeps the mailbox when the chosen amount is pressed again", async () => {
+    const user = await renderGuide();
+    const before = mailbox().getAllByRole("listitem").length;
+    await user.click(target());
+    await user.click(mailbox().getByRole("button", { name: "보관" }));
+    await user.click(screen.getByRole("button", { name: "한 통", pressed: true }));
+    expect(mailbox().getAllByRole("listitem")).toHaveLength(before - 1);
   });
 
   it("opens in English", async () => {

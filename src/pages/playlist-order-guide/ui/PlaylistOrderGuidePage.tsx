@@ -9,6 +9,7 @@ import {
 } from "react";
 
 import { useMessages } from "@/shared/i18n/messages";
+import { keepTabInside } from "@/shared/lib/keyboard";
 import { PreviewStage } from "@/shared/ui/primitives/PreviewStage";
 import {
   CheckboxCondition,
@@ -96,8 +97,10 @@ export function PlaylistOrderGuidePage() {
   useEffect(() => {
     latestOrder.current = order;
   }, [order]);
+  // The end of the list stops the player.
+  const playingNow = playing && play !== null;
   useEffect(() => {
-    if (!playing) return;
+    if (!playingNow) return;
     const timer = setInterval(() => {
       setPlay((current) => {
         if (!current) return current;
@@ -108,9 +111,7 @@ export function PlaylistOrderGuidePage() {
       });
     }, 1000);
     return () => clearInterval(timer);
-  }, [playing]);
-  // The end of the list stops the player.
-  const playingNow = playing && play !== null;
+  }, [playingNow]);
   // The song last taken out and where it was, so it can be put back.
   const [removed, setRemoved] = useState<{ readonly song: number; readonly index: number } | null>(
     null,
@@ -131,9 +132,28 @@ export function PlaylistOrderGuidePage() {
 
   useEffect(() => {
     if (!removed) return;
-    const timer = setTimeout(() => setRemoved(null), UNDO_MS);
+    const timer = setTimeout(() => {
+      // Undo is about to go; if it has the focus, the focus moves on to adding songs.
+      if (document.activeElement?.id === "playlist-undo") {
+        setFocus((current) => ({ id: "playlist-add", count: (current?.count ?? 0) + 1 }));
+      }
+      setRemoved(null);
+    }, UNDO_MS);
     return () => clearTimeout(timer);
   }, [removed]);
+
+  // A drag ends wherever the pointer is let go, even when the handle lost hold of it.
+  const dragging = dragged !== null;
+  useEffect(() => {
+    if (!dragging) return;
+    const end = () => setDragged(null);
+    document.addEventListener("pointerup", end);
+    document.addEventListener("pointercancel", end);
+    return () => {
+      document.removeEventListener("pointerup", end);
+      document.removeEventListener("pointercancel", end);
+    };
+  }, [dragging]);
 
   function refocus(id: string) {
     setFocus((current) => ({ id, count: (current?.count ?? 0) + 1 }));
@@ -192,7 +212,9 @@ export function PlaylistOrderGuidePage() {
     setDragged(null);
   }
 
-  function handleKey(event: KeyboardEvent<HTMLButtonElement>, song: number) {
+  function handleKey(event: KeyboardEvent<HTMLButtonElement>, pressed: number) {
+    // While a song is lifted, the keys move and drop that song, whichever handle has the focus.
+    const song = lifted && held !== null ? held : pressed;
     const index = order.indexOf(song);
     if (event.key === " " || event.key === "Enter") {
       event.preventDefault();
@@ -235,10 +257,22 @@ export function PlaylistOrderGuidePage() {
   /** The control that stands for a song in this method, for focus after a removal or undo. */
   const controlOf = (song: number) => `${method === "menu" ? "more" : "remove"}-${song}`;
 
+  /** Ends a keyboard lift where the song is, before another change to the list. */
+  function settleLift() {
+    setLifted(null);
+    setHeld(null);
+  }
+
   function remove(song: number) {
     const index = order.indexOf(song);
     const next = order.filter((other) => other !== song);
+    settleLift();
     setOrder(next);
+    // The song playing goes on to the one after it, or the player stops at the end.
+    if (play?.song === song) {
+      const after = order[index + 1];
+      setPlay(after === undefined ? null : { song: after, at: 0 });
+    }
     setRemoved({ song, index });
     setMessage(t.removed(title(song)));
     const neighbour = next[Math.min(index, next.length - 1)];
@@ -246,6 +280,7 @@ export function PlaylistOrderGuidePage() {
   }
 
   function add(song: number) {
+    settleLift();
     setOrder([...order, song]);
     // Adding the removed song back leaves nothing to undo.
     if (removed?.song === song) setRemoved(null);
@@ -299,6 +334,7 @@ export function PlaylistOrderGuidePage() {
     setHeld(null);
     setMenu(null);
     setMessage("");
+    setToast(null);
     wasOnTop.current = false;
     positions.current.clear();
     if (scrollRef.current) scrollRef.current.scrollTop = 0;
@@ -360,7 +396,7 @@ export function PlaylistOrderGuidePage() {
               aria-labelledby="playlist-name"
               className="relative flex h-[46rem] w-full flex-col overflow-hidden rounded-surface contain-inline-size bg-canvas-raised text-canvas-ink scheme-light md:h-[36rem] md:w-80"
             >
-              <header className="flex min-h-12 items-center gap-2 px-4">
+              <header inert={adding} className="flex min-h-12 items-center gap-2 px-4">
                 <svg aria-hidden="true" viewBox="0 0 24 24" className="-ml-1 size-6">
                   <path
                     d="m14.5 6-6 6 6 6"
@@ -382,6 +418,7 @@ export function PlaylistOrderGuidePage() {
               </header>
               <div
                 ref={scrollRef}
+                inert={adding}
                 className="relative min-h-0 flex-1 overflow-y-auto border-y border-canvas-muted/15"
               >
                 <ol ref={listRef} aria-label={t.playlist} className="py-1">
@@ -501,6 +538,7 @@ export function PlaylistOrderGuidePage() {
                                   setMenu(null);
                                   refocus(`more-${song}`);
                                 }}
+                                onLeave={() => setMenu(null)}
                               />
                             )}
                           </span>
@@ -538,7 +576,10 @@ export function PlaylistOrderGuidePage() {
                 {message}
               </p>
               {removed && (
-                <div className="flex items-center gap-2 border-b border-canvas-muted/15 bg-canvas-ink px-4 py-1.5 text-body-sm text-canvas-raised">
+                <div
+                  inert={adding}
+                  className="flex items-center gap-2 border-b border-canvas-muted/15 bg-canvas-ink px-4 py-1.5 text-body-sm text-canvas-raised"
+                >
                   <span className="min-w-0 flex-1 truncate">{t.removed(title(removed.song))}</span>
                   <button
                     id="playlist-undo"
@@ -550,7 +591,7 @@ export function PlaylistOrderGuidePage() {
                   </button>
                 </div>
               )}
-              <footer className="flex items-center gap-3 px-4 py-3">
+              <footer inert={adding} className="flex items-center gap-3 px-4 py-3">
                 <span
                   aria-hidden="true"
                   className={`grid size-10 shrink-0 place-items-center rounded-control text-caption font-semibold ${COVERS[order[0]! % COVERS.length]}`}
@@ -659,6 +700,7 @@ function AddSongs({
         aria-labelledby={id}
         onKeyDown={(event) => {
           if (event.key === "Escape") onClose();
+          keepTabInside(event);
         }}
         className="flex max-h-[75%] flex-col rounded-t-surface bg-canvas-raised shadow-overlay"
       >
@@ -728,6 +770,7 @@ function RowMenu({
   last,
   onChoose,
   onClose,
+  onLeave,
 }: {
   readonly label: string;
   readonly up: boolean;
@@ -735,11 +778,16 @@ function RowMenu({
   readonly last: boolean;
   readonly onChoose: (item: MenuItem) => void;
   readonly onClose: () => void;
+  /** The focus went on to something outside the menu, as Tab does; the focus stays there. */
+  readonly onLeave: () => void;
 }) {
   const t = useMessages().reorderGuide;
   const ref = useRef<HTMLDivElement>(null);
-  const items = MENU_ITEMS.filter((item) =>
-    first ? item !== "top" && item !== "up" : last ? item !== "down" && item !== "bottom" : true,
+  // With one song both ends apply, and only Remove is left.
+  const items = MENU_ITEMS.filter(
+    (item) =>
+      !(first && (item === "top" || item === "up")) &&
+      !(last && (item === "down" || item === "bottom")),
   );
   const danger = "text-canvas-danger border-t border-canvas-muted/15";
 
@@ -764,6 +812,10 @@ function RowMenu({
       role="menu"
       aria-label={label}
       onKeyDown={key}
+      onBlur={(event) => {
+        const next = event.relatedTarget;
+        if (next instanceof Node && !event.currentTarget.contains(next)) onLeave();
+      }}
       className={`absolute right-0 z-20 grid ${up ? "bottom-full mb-1" : "top-full mt-1"} w-36 rounded-control bg-canvas-raised py-1 shadow-overlay`}
     >
       {items.map((item) => (
@@ -772,7 +824,7 @@ function RowMenu({
           type="button"
           role="menuitem"
           onClick={() => onChoose(item)}
-          className={`min-h-10 px-3 text-left text-body-sm hover:bg-canvas focus:bg-canvas focus:outline-none ${item === "remove" ? danger : ""}`}
+          className={`min-h-10 px-3 text-left text-body-sm hover:bg-canvas focus:bg-canvas focus-visible:-outline-offset-2 ${item === "remove" ? danger : ""}`}
         >
           {t.menuItems[item]}
         </button>

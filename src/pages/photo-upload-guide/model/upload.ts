@@ -33,9 +33,21 @@ export const newPhoto = (id: number, picture?: number, src?: string): Photo => (
 /** The largest picture the listing takes, as marketplaces cap them. */
 export const MAX_BYTES = 10 * 1024 * 1024;
 
+/** The picture formats the listing takes, as the picker says: JPG, PNG and HEIC. */
+const PICTURE_TYPES = ["image/jpeg", "image/png", "image/heic", "image/heif"];
+const PICTURE_NAME = /\.(jpe?g|png|heic|heif)$/i;
+
+/** What the device picker offers; some systems give HEIC files no type, so names count too. */
+export const PICTURE_ACCEPT = [...PICTURE_TYPES, ".jpg", ".jpeg", ".png", ".heic", ".heif"].join();
+
 /** Why a picked file cannot go on the listing, if it cannot. */
-export function fileProblem(file: { readonly type: string; readonly size: number }) {
-  if (!file.type.startsWith("image/")) return "type";
+export function fileProblem(file: {
+  readonly type: string;
+  readonly size: number;
+  readonly name?: string;
+}) {
+  const known = PICTURE_TYPES.includes(file.type);
+  if (!known && !(file.type === "" && PICTURE_NAME.test(file.name ?? ""))) return "type";
   if (file.size > MAX_BYTES) return "size";
   return null;
 }

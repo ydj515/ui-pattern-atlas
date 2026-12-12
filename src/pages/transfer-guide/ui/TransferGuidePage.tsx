@@ -2,6 +2,7 @@ import { useEffect, useId, useRef, useState, type RefObject } from "react";
 
 import { useLocale } from "@/shared/i18n/locale";
 import { useMessages } from "@/shared/i18n/messages";
+import { keepTabInside } from "@/shared/lib/keyboard";
 import { formatKoreanAmount } from "@/shared/ui/patterns/transfer-amount/AmountInput";
 import { PreviewStage } from "@/shared/ui/primitives/PreviewStage";
 import {
@@ -56,6 +57,7 @@ export function TransferGuidePage() {
   const [confirming, setConfirming] = useState(false);
   const [done, setDone] = useState<Sent | null>(null);
   const sendButton = useRef<HTMLButtonElement>(null);
+  const payScreen = useRef<HTMLElement>(null);
   const thread = useRef<HTMLOListElement>(null);
   // A new transfer shows at the bottom of the chat, as a messenger scrolls to it.
   useEffect(() => {
@@ -90,6 +92,10 @@ export function TransferGuidePage() {
     setDone(null);
     setAmount(0);
     setTaps(0);
+    // The send button is off with no amount, so the focus goes to the first amount control.
+    requestAnimationFrame(() =>
+      payScreen.current?.querySelector<HTMLButtonElement>("[role=group] button:enabled")?.focus(),
+    );
   }
 
   function restart() {
@@ -203,6 +209,7 @@ export function TransferGuidePage() {
               </div>
             </section>
             <section
+              ref={payScreen}
               aria-label={t.payScreen}
               className={`relative flex flex-col overflow-hidden rounded-surface bg-canvas-raised px-5 pb-5 text-canvas-ink scheme-light md:h-[36rem] md:w-80 ${confirming ? "max-md:min-h-116" : ""}`}
             >
@@ -390,6 +397,7 @@ function ConfirmSheet({
           aria-labelledby={`${id}-pin`}
           onKeyDown={(event) => {
             if (event.key === "Escape") onCancel();
+            keepTabInside(event);
           }}
           className="mt-auto rounded-t-surface bg-canvas-raised px-5 pt-5 pb-5 shadow-overlay"
         >
@@ -412,6 +420,7 @@ function ConfirmSheet({
         aria-labelledby={`${id}-title`}
         onKeyDown={(event) => {
           if (event.key === "Escape") onCancel();
+          keepTabInside(event);
         }}
         className="mt-auto rounded-t-surface bg-canvas-raised px-5 pt-5 pb-5 shadow-overlay"
       >

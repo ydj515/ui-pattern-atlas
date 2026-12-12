@@ -55,6 +55,8 @@ describe("transfer guide", () => {
     await user.click(screen.getByRole("button", { name: "확인" }));
     expect(screen.getByText("한강은행 통장 잔액 1,254,000원")).toBeVisible();
     expect(amount()).toHaveTextContent("얼마를 보낼까요?");
+    // The focus lands on the first amount to pick, not on the page.
+    await waitFor(() => expect(screen.getByRole("button", { name: "10,000원" })).toHaveFocus());
 
     // The same amount again is asked about before it goes.
     await user.click(screen.getByRole("button", { name: "30,000원" }));
@@ -64,6 +66,11 @@ describe("transfer guide", () => {
         "방금 같은 금액 30,000원을 보냈어요. 한 번 더 보내는 게 맞나요?",
       ),
     ).toBeVisible();
+    // Tab goes round the sheet and never reaches the method tabs behind it.
+    for (let press = 0; press < 6; press += 1) {
+      await user.tab({ shift: true });
+      expect(screen.getByRole("dialog")).toContainElement(document.activeElement as HTMLElement);
+    }
     await user.keyboard("{Escape}");
     expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
     await waitFor(() =>

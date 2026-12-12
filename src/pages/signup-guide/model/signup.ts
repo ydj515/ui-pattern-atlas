@@ -30,8 +30,12 @@ const DOMAIN_TYPOS: Readonly<Record<string, string>> = {
 export function suggestEmail(email: string): string | null {
   const at = email.lastIndexOf("@");
   if (at < 1) return null;
-  const meant = DOMAIN_TYPOS[email.slice(at + 1).toLowerCase()];
-  return meant ? `${email.slice(0, at)}@${meant}` : null;
+  const domain = email.slice(at + 1).toLowerCase();
+  // Only the listed typos: a name such as "constructor" is not one of them.
+  if (!Object.hasOwn(DOMAIN_TYPOS, domain)) return null;
+  const fixed = `${email.slice(0, at)}@${DOMAIN_TYPOS[domain]}`;
+  // A suggestion that is still not an address is no help.
+  return emailProblem(fixed, false) ? null : fixed;
 }
 
 /** Whether the second password matches; nothing to say until there is a first one. */
@@ -49,6 +53,11 @@ export interface PasswordCheck {
 export function emailProblem(email: string, taken: boolean): EmailProblem | null {
   if (email === "") return "emailEmpty";
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) return "emailFormat";
+  // Each part of the domain is letters, digits and inner hyphens, as domain names are.
+  const labels = email.slice(email.lastIndexOf("@") + 1).split(".");
+  if (!labels.every((label) => /^[a-z\d](?:[a-z\d-]*[a-z\d])?$/i.test(label))) {
+    return "emailFormat";
+  }
   if (taken && email.toLowerCase() === TAKEN_EMAIL) return "emailTaken";
   return null;
 }
@@ -58,7 +67,8 @@ export function passwordChecks(password: string): readonly PasswordCheck[] {
   return [
     { key: "letter", met: /[a-z]/i.test(password) },
     { key: "digit", met: /\d/.test(password) },
-    { key: "symbol", met: /[^a-z\d\s]/i.test(password) },
+    // Punctuation and symbols on the keyboard; letters of other scripts are not symbols.
+    { key: "symbol", met: /[!-/:-@[-`{-~]/.test(password) },
   ];
 }
 

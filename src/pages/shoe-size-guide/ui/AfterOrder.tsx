@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 
 import { useMessages } from "@/shared/i18n/messages";
+import { keepTabInside } from "@/shared/lib/keyboard";
 import { NumberStepper } from "@/shared/ui/patterns/number-stepper/NumberStepper";
 
 import type { OrderLine, Receipt } from "@/pages/shoe-size-guide/ui/OrderScreens";
@@ -495,6 +496,7 @@ export function OrderDetail({
           className="absolute inset-0 z-20 grid place-items-center bg-canvas-ink/40 p-4"
           onKeyDown={(event) => {
             if (event.key === "Escape") close();
+            keepTabInside(event);
           }}
         >
           <div

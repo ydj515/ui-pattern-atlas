@@ -160,6 +160,13 @@ describe("sign-up guide", () => {
       "true",
     );
     expect(form().getByText("필수 약관에 모두 동의해 주세요.")).toBeVisible();
+    // The list can still be folded away after the error opened it.
+    await user.click(form().getByRole("button", { name: "약관 하나씩 보기" }));
+    expect(form().getByRole("button", { name: "약관 하나씩 보기" })).toHaveAttribute(
+      "aria-expanded",
+      "false",
+    );
+    await user.click(form().getByRole("button", { name: "약관 하나씩 보기" }));
 
     const view = form().getByRole("button", { name: "[필수] 이용약관 내용" });
     expect(view).toHaveAttribute("aria-expanded", "false");
@@ -222,6 +229,13 @@ describe("sign-up guide", () => {
     await waitFor(() =>
       expect(login.getByRole("button", { name: "비밀번호를 잊었어요" })).toHaveFocus(),
     );
+    // Going back to sign-up and in again does not lift the lock; the focus returns where it was.
+    await user.click(login.getByRole("button", { name: "회원가입으로 돌아가기" }));
+    await waitFor(() => expect(form().getByRole("button", { name: "로그인하기" })).toHaveFocus());
+    await user.click(form().getByRole("button", { name: "로그인하기" }));
+    expect(
+      within(screen.getByRole("form", { name: "로그인" })).getByLabelText("비밀번호"),
+    ).toBeDisabled();
   });
 
   it("sends a password reset link from the log-in screen", async () => {
@@ -251,6 +265,9 @@ describe("sign-up guide", () => {
     await waitFor(() =>
       expect(screen.getByRole("button", { name: "비밀번호를 잊었어요" })).toHaveFocus(),
     );
+    // The wait before another mail goes on while the reset screen is closed.
+    await user.click(screen.getByRole("button", { name: "비밀번호를 잊었어요" }));
+    expect(screen.getByRole("button", { name: /초 뒤에 다시 보낼 수 있어요$/ })).toBeDisabled();
   });
 
   it("shows the password while it is typed when asked", async () => {

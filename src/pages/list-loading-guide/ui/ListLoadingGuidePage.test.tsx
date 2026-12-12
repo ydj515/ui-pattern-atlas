@@ -104,6 +104,9 @@ describe("keyboard search guide", () => {
     await user.click(screen.getByRole("button", { name: "검색어와 필터 지우기" }));
     expect(search).toHaveValue("키보드");
     expect(screen.getByText("검색 결과 24개")).toBeVisible();
+    // Spaces around the first search do not change what it finds.
+    await user.type(search, " {Enter}");
+    expect(screen.getByText("검색 결과 24개")).toBeVisible();
   });
 
   it("saves a product to the wishlist from its card", async () => {

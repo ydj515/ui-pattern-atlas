@@ -25,6 +25,42 @@ function useCooldown() {
   return [left, () => setLeft(RESEND_WAIT)] as const;
 }
 
+/** How long log-in stays locked after too many wrong passwords, as the message says. */
+const LOCK_MS = 10 * 60 * 1000;
+
+/**
+ * The demo account's log-in state, kept by the guide so it outlasts the log-in screen: wrong
+ * tries, a lock that ends after ten minutes, and the wait before another reset mail.
+ */
+export function useDemoAccount() {
+  const [tries, setTries] = useState(0);
+  const [lockedUntil, setLockedUntil] = useState<number | null>(null);
+  const [cooldown, startCooldown] = useCooldown();
+  useEffect(() => {
+    if (lockedUntil === null) return;
+    const timer = setTimeout(
+      () => {
+        setTries(0);
+        setLockedUntil(null);
+      },
+      Math.max(0, lockedUntil - Date.now()),
+    );
+    return () => clearTimeout(timer);
+  }, [lockedUntil]);
+  function miss() {
+    const next = tries + 1;
+    setTries(next);
+    if (next >= MAX_TRIES) setLockedUntil(Date.now() + LOCK_MS);
+  }
+  function clear() {
+    setTries(0);
+    setLockedUntil(null);
+  }
+  return { tries, miss, clear, cooldown, startCooldown };
+}
+
+export type DemoAccount = ReturnType<typeof useDemoAccount>;
+
 /** The club's next run, as the club page and the welcome screen show it. */
 export function NextRun({
   going,
@@ -193,15 +229,17 @@ export function LogIn({
   email,
   onBack,
   onLoggedIn,
+  account,
 }: {
   readonly email: string;
   readonly onBack: () => void;
   readonly onLoggedIn: () => void;
+  readonly account: DemoAccount;
 }) {
   const t = useMessages().signupGuide;
   const [password, setPassword] = useState("");
   const [missing, setMissing] = useState(false);
-  const [tries, setTries] = useState(0);
+  const { tries } = account;
   const [wrong, setWrong] = useState(false);
   const [resetting, setResetting] = useState(false);
   const field = useRef<HTMLInputElement>(null);
@@ -211,6 +249,8 @@ export function LogIn({
     return (
       <ResetPassword
         email={email}
+        cooldown={account.cooldown}
+        onSent={account.startCooldown}
         onBack={() => {
           setResetting(false);
           requestAnimationFrame(() => forgot.current?.focus());
@@ -242,7 +282,7 @@ export function LogIn({
           return;
         }
         if (password !== ACCOUNT_PASSWORD) {
-          setTries(tries + 1);
+          account.miss();
           setWrong(true);
           setMissing(false);
           setPassword("");
@@ -312,16 +352,20 @@ export function LogIn({
 /** Asks for the reset link to go to an email; once it has gone, it can be sent again after a wait. */
 function ResetPassword({
   email: given,
+  cooldown: left,
+  onSent,
   onBack,
 }: {
   readonly email: string;
+  /** Seconds until another mail can go, kept outside so leaving the screen does not end it. */
+  readonly cooldown: number;
+  readonly onSent: () => void;
   readonly onBack: () => void;
 }) {
   const t = useMessages().signupGuide;
   const [email, setEmail] = useState(given);
   const [sentTo, setSentTo] = useState<string | null>(null);
   const [invalid, setInvalid] = useState(false);
-  const [left, startCooldown] = useCooldown();
   const heading = useRef<HTMLHeadingElement>(null);
   const field = useRef<HTMLInputElement>(null);
   useEffect(() => heading.current?.focus(), []);
@@ -339,7 +383,7 @@ function ResetPassword({
           return;
         }
         setSentTo(email);
-        startCooldown();
+        onSent();
       }}
       className="w-full max-w-md rounded-surface bg-canvas-raised p-6 text-canvas-ink scheme-light md:p-8"
     >

@@ -112,7 +112,7 @@ export function ListLoadingGuidePage() {
     const words = searched.trim().toLowerCase();
     const matches = (item: number) =>
       words === "" ||
-      searched === t.query ||
+      words === t.query.trim().toLowerCase() ||
       t.products[(item - 1) % t.products.length]!.toLowerCase().includes(words);
     const ids = Array.from({ length: all }, (_, index) => index + 1).filter(
       (item) => matches(item) && filters.every((filter) => PASSES[filter](item)),

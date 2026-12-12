@@ -95,6 +95,9 @@ export function DeleteConfirmationGuidePage() {
     </>
   );
   const emptyButton = useRef<HTMLButtonElement>(null);
+  // Where the focus goes back to when a confirmation closes, and where it lands when that is gone.
+  const opener = useRef<HTMLElement | null>(null);
+  const folderHeading = useRef<HTMLHeadingElement>(null);
 
   // The starred mail only gets mixed in when the promos go all at once.
   const starred = amount === "all" && rules.starred;
@@ -187,11 +190,23 @@ export function DeleteConfirmationGuidePage() {
 
   // The undo window closing moves the mails to the trash for good.
   const expire = useCallback(() => {
-    setPending((current) => {
-      if (current && !rules.noTrash) setTrash((list) => [...current.ids, ...list]);
-      return null;
+    if (!pending) return;
+    if (!rules.noTrash) setTrash((list) => [...pending.ids, ...list]);
+    setPending(null);
+  }, [pending, rules.noTrash]);
+
+  /** Gives the focus back to what opened a confirmation, or to the folder when that is gone. */
+  function focusBack(control: HTMLElement | null) {
+    requestAnimationFrame(() => {
+      const usable = control?.isConnected && !control.matches(":disabled");
+      (usable ? control : folderHeading.current)?.focus();
     });
-  }, [rules.noTrash]);
+  }
+
+  function closeConfirm() {
+    setConfirmIds(null);
+    focusBack(opener.current);
+  }
 
   function deleteChosen() {
     deleteIds(chosen.map((mail) => mail.id));
@@ -200,6 +215,7 @@ export function DeleteConfirmationGuidePage() {
   /** Deletes these mails the way the chosen method does, from the list or an open mail. */
   function deleteIds(ids: string[]) {
     if (method === "dialog") {
+      opener.current = document.activeElement as HTMLElement | null;
       setConfirmIds(ids);
       return;
     }
@@ -208,9 +224,9 @@ export function DeleteConfirmationGuidePage() {
       remove(ids, true);
       return;
     }
-    if (pending) expire();
+    // A deletion inside another's undo window joins it, so Undo brings back both.
     remove(ids, false);
-    setPending({ key: (pending?.key ?? 0) + 1, ids });
+    setPending({ key: (pending?.key ?? 0) + 1, ids: [...ids, ...(pending?.ids ?? [])] });
   }
 
   function undo() {
@@ -279,7 +295,7 @@ export function DeleteConfirmationGuidePage() {
 
   function closeEmpty() {
     setAskEmpty(false);
-    requestAnimationFrame(() => emptyButton.current?.focus());
+    focusBack(emptyButton.current);
   }
 
   function reset() {
@@ -364,6 +380,7 @@ export function DeleteConfirmationGuidePage() {
             options={AMOUNTS.map((item) => ({ value: item, label: t.amounts[item] }))}
             value={amount}
             onChange={(next) => {
+              if (next === amount) return;
               setAmount(next);
               restart();
             }}
@@ -582,7 +599,9 @@ export function DeleteConfirmationGuidePage() {
                       {t.delete}
                     </button>
                   </div>
-                  <h2 className="sr-only">{t.folders.promotions}</h2>
+                  <h2 ref={folderHeading} tabIndex={-1} className="sr-only">
+                    {t.folders.promotions}
+                  </h2>
                   <ul className="h-85 overflow-y-auto md:h-95">
                     {shown.map((mail) => (
                       <li
@@ -615,7 +634,9 @@ export function DeleteConfirmationGuidePage() {
               ) : (
                 <>
                   <div className="flex min-h-14 items-center border-b border-canvas-muted/25 px-4">
-                    <h2 className="text-body-sm font-semibold">{t.folders[folder]}</h2>
+                    <h2 ref={folderHeading} tabIndex={-1} className="text-body-sm font-semibold">
+                      {t.folders[folder]}
+                    </h2>
                     {folder === "trash" && (
                       <>
                         <span className="ml-auto text-caption text-canvas-muted max-sm:hidden">
@@ -708,11 +729,11 @@ export function DeleteConfirmationGuidePage() {
                 }
                 cancel={t.confirm.cancel}
                 confirm={t.confirm.delete}
-                onCancel={() => setConfirmIds(null)}
+                onCancel={closeConfirm}
                 onConfirm={() => {
                   remove([...confirmIds], true);
-                  setConfirmIds(null);
                   setReading(null);
+                  closeConfirm();
                 }}
               />
             )}

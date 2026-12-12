@@ -26,7 +26,7 @@ export interface Rules {
  * Why a day or a stay cannot be booked, or null when it can. "through" is a check-out day past
  * a sold-out night.
  */
-export type Problem = "past" | "order" | "full" | "through" | "minNights" | null;
+export type Problem = "past" | "order" | "far" | "full" | "through" | "minNights" | null;
 
 export const date = (year: number, month: number, day: number) => new Date(year, month - 1, day);
 
@@ -92,10 +92,15 @@ export function nightsOf(start: Date, end: Date) {
   );
 }
 
+/** The last night that can be booked, the end of the last month shown; check-out may be the day after. */
+export const LAST_NIGHT = new Date(LAST_MONTH.getFullYear(), LAST_MONTH.getMonth() + 1, 0);
+
 /** Why this stay cannot be booked, or null. */
 export function stayProblem(start: Date, end: Date, rules: Rules): Problem {
   if (start < TODAY) return "past";
   if (end <= start) return "order";
+  // Checked before counting the nights, so a typed stay years ahead is not walked night by night.
+  if (start > LAST_NIGHT || end > addDays(LAST_NIGHT, 1)) return "far";
   if (nightsOf(start, end).some((night) => isFull(night, rules))) return "full";
   if (rules.minNights && weekendNight(start) && nightsBetween(start, end) < 2) return "minNights";
   return null;
@@ -112,6 +117,7 @@ export function dayProblem(day: Date, value: DateRange, rules: Rules): Problem {
     const why = stayProblem(value.start, day, rules);
     return why === "full" ? "through" : why;
   }
+  if (day > LAST_NIGHT) return "far";
   return isFull(day, rules) ? "full" : null;
 }
 

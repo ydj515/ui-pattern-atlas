@@ -1,6 +1,7 @@
 import { useEffect, useId, useRef, useState } from "react";
 
 import { useMessages } from "@/shared/i18n/messages";
+import { keepTabInside } from "@/shared/lib/keyboard";
 
 /** US and UK sizes for a length in mm, as sneaker size charts list them. */
 export const usSize = (mm: number) => (mm - 180) / 10;
@@ -16,7 +17,8 @@ const LONGEST_FOOT = 310;
  * longer than every size on offer.
  */
 export function sizeForFoot(foot: number, sizes: readonly number[]) {
-  return sizes.find((size) => size >= foot + ROOM) ?? null;
+  // The same fit as the chart: a size fits feet from 9 mm to 5 mm shorter than it.
+  return sizes.find((size) => size >= foot + ROOM && foot >= size - 9) ?? null;
 }
 
 /**
@@ -63,6 +65,7 @@ export function SizeGuide({
       aria-labelledby={`${id}-title`}
       onKeyDown={(event) => {
         if (event.key === "Escape") onClose();
+        keepTabInside(event);
       }}
       className="absolute inset-0 z-30 flex flex-col bg-canvas-raised"
     >

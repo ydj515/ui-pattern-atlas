@@ -170,6 +170,89 @@ describe("playlist order guide", () => {
     }
   });
 
+  it("moves on to the next song when the one playing is taken out", async () => {
+    const user = await renderGuide();
+    await user.click(screen.getByRole("button", { name: "재생" }));
+    await user.click(screen.getByRole("button", { name: "늦은 버스 빼기" }));
+    const rows = within(screen.getByRole("list", { name: "퇴근길" })).getAllByRole("listitem");
+    expect(rows[0]).toHaveTextContent("한강 산책");
+    expect(rows[0]).toHaveTextContent("재생 중");
+  });
+
+  it("keeps moving the lifted song when another handle has the focus", async () => {
+    const user = await renderGuide();
+    screen.getByRole("button", { name: "첫눈 오는 날 순서 바꾸기" }).focus();
+    await user.keyboard(" ");
+    screen.getByRole("button", { name: "늦은 버스 순서 바꾸기" }).focus();
+    await user.keyboard("{ArrowUp}");
+    expect(songs()[0]).toBe("늦은 버스");
+    expect(songs()[3]).toBe("첫눈 오는 날");
+    await user.keyboard(" ");
+    expect(status()).toHaveTextContent("첫눈 오는 날");
+  });
+
+  it("does not bring back a song taken out while another was lifted", async () => {
+    const user = await renderGuide();
+    const handle = screen.getByRole("button", { name: "첫눈 오는 날 순서 바꾸기" });
+    handle.focus();
+    await user.keyboard(" ");
+    await user.click(screen.getByRole("button", { name: "한강 산책 빼기" }));
+    handle.focus();
+    await user.keyboard("{Escape}");
+    expect(songs()).not.toContain("한강 산책");
+  });
+
+  it("clears the success message when the demo starts over", async () => {
+    const user = await renderGuide();
+    await user.click(method("더보기 메뉴"));
+    await user.click(screen.getByRole("button", { name: "첫눈 오는 날 더보기" }));
+    await user.click(screen.getByRole("menuitem", { name: "맨 위로" }));
+    expect(await screen.findByText("첫눈 오는 날이 맨 위로 올라갔어요.")).toBeVisible();
+    await user.click(screen.getByRole("button", { name: "20곡" }));
+    expect(screen.queryByText("첫눈 오는 날이 맨 위로 올라갔어요.")).not.toBeInTheDocument();
+  });
+
+  it("offers only Remove for the last song left, and closes the menu when Tab leaves it", async () => {
+    const user = await renderGuide();
+    await user.click(method("더보기 메뉴"));
+    for (const name of ["늦은 버스", "한강 산책", "창문 너머", "여름 골목", "첫눈 오는 날"]) {
+      await user.click(screen.getByRole("button", { name: `${name} 더보기` }));
+      await user.click(screen.getByRole("menuitem", { name: "재생목록에서 빼기" }));
+    }
+    await user.click(screen.getByRole("button", { name: "새벽 네 시 더보기" }));
+    expect(screen.getAllByRole("menuitem").map((item) => item.textContent)).toEqual([
+      "재생목록에서 빼기",
+    ]);
+    await user.tab();
+    expect(screen.queryByRole("menu")).not.toBeInTheDocument();
+  });
+
+  it("keeps Tab inside the add sheet", async () => {
+    const user = await renderGuide();
+    await user.click(screen.getByRole("button", { name: "곡 추가" }));
+    const sheet = screen.getByRole("dialog", { name: "곡 추가" });
+    expect(screen.getByRole("button", { name: "재생" }).closest("[inert]")).not.toBeNull();
+    await user.tab({ shift: true });
+    expect(sheet).toContainElement(document.activeElement as HTMLElement);
+    within(sheet).getAllByRole("button").at(-1)!.focus();
+    await user.tab();
+    expect(sheet).toContainElement(document.activeElement as HTMLElement);
+  });
+
+  it("moves the focus to adding songs when a focused undo runs out", async () => {
+    vi.useFakeTimers({ shouldAdvanceTime: true });
+    try {
+      const user = await renderGuide();
+      await user.click(screen.getByRole("button", { name: "한강 산책 빼기" }));
+      screen.getByRole("button", { name: "되돌리기" }).focus();
+      await act(() => vi.advanceTimersByTimeAsync(5_000));
+      expect(screen.queryByRole("button", { name: "되돌리기" })).not.toBeInTheDocument();
+      expect(screen.getByRole("button", { name: "곡 추가" })).toHaveFocus();
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
   it("opens in English", async () => {
     const router = createMemoryRouter(routes, { initialEntries: ["/guides/playlist-order"] });
     render(

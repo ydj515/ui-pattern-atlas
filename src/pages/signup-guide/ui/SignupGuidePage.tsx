@@ -11,7 +11,7 @@ import {
   SituationGuide,
 } from "@/widgets/situation-guide/ui/SituationGuide";
 
-import { LogIn, NextRun, Welcome } from "@/pages/signup-guide/ui/ClubScreens";
+import { LogIn, NextRun, Welcome, useDemoAccount } from "@/pages/signup-guide/ui/ClubScreens";
 import {
   confirmProblem,
   emailProblem,
@@ -76,6 +76,7 @@ export function SignupGuidePage() {
   const [openTerm, setOpenTerm] = useState<Term | null>(null);
   // The terms one by one fold under "agree to all", as on a phone sign-up.
   const [termsOpen, setTermsOpen] = useState(false);
+  const account = useDemoAccount();
   const agreed = REQUIRED_TERMS.every((term) => terms[term]);
   const allAgreed = TERMS.every((term) => terms[term]);
   const someAgreed = TERMS.some((term) => terms[term]);
@@ -119,8 +120,8 @@ export function SignupGuidePage() {
     FIELDS.map((field) => [field, shows(field) ? problems[field] : null]),
   ) as Record<Field, string | null>;
   const errors = FIELDS.filter((field) => problems[field]);
-  // A missing required term opens the list, so people see which one is left.
-  const listOpen = termsOpen || !!visible.terms;
+  // A missing required term opens the list on submit; the disclosure closes it again.
+  const listOpen = termsOpen;
 
   function describePassword() {
     const problem = passwordProblem(password, rule);
@@ -166,6 +167,8 @@ export function SignupGuidePage() {
 
   function submit() {
     setSubmitted(true);
+    // A missing required term opens the list, so people see which one is left.
+    if (problems.terms) setTermsOpen(true);
     if (errors.length === 0) {
       setScreen("welcome");
       return;
@@ -200,6 +203,7 @@ export function SignupGuidePage() {
     setTermsOpen(false);
     setShowPassword(false);
     setScreen("form");
+    account.clear();
     restart();
   }
 
@@ -282,7 +286,17 @@ export function SignupGuidePage() {
           {screen === "login" && (
             <LogIn
               email={email}
-              onBack={() => setScreen("form")}
+              account={account}
+              onBack={() => {
+                setScreen("form");
+                // Back where log-in was chosen, or at the email when that button is gone.
+                requestAnimationFrame(() =>
+                  (
+                    document.getElementById("signup-login") ??
+                    form.current?.querySelector<HTMLInputElement>('[name="email"]')
+                  )?.focus(),
+                );
+              }}
               onLoggedIn={() => setScreen("back")}
             />
           )}
@@ -367,6 +381,7 @@ export function SignupGuidePage() {
                 {visible.email}
                 {visible.email === t.errors.emailTaken && (
                   <button
+                    id="signup-login"
                     type="button"
                     onClick={() => setScreen("login")}
                     className="text-canvas-ink underline underline-offset-2"

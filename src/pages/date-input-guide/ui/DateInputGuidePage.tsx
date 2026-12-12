@@ -165,6 +165,19 @@ export function DateInputGuidePage() {
     };
   }, [open]);
 
+  // The calendar sits before its opener, so the focus moves into it: to the chosen day, else the
+  // first day that can be pressed, else its close button.
+  useEffect(() => {
+    if (!open) return;
+    const view = popover.current;
+    const target =
+      view?.querySelector<HTMLElement>("table button[aria-pressed=true]:enabled") ??
+      view?.querySelector<HTMLElement>("table button:enabled") ??
+      view?.querySelector<HTMLElement>("button");
+    // The calendar is already in view beside its field; moving the focus does not scroll the page.
+    target?.focus({ preventScroll: true });
+  }, [open]);
+
   function showToast(text: string) {
     setToast((current) => ({ id: (current?.id ?? 0) + 1, text }));
   }
@@ -186,6 +199,8 @@ export function DateInputGuidePage() {
       choose(EMPTY);
       showToast(t.cleared);
     }
+    // Rules change prices and what can be booked, so a payment in progress goes back to the room.
+    if (paying) backFromPayment();
     setRules(nextRules);
   }
 

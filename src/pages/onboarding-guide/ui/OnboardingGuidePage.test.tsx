@@ -33,8 +33,11 @@ describe("onboarding guide", () => {
     await user.click(slides().getByRole("button", { name: "다음" }));
     expect(slides().getByRole("heading", { name: "한 달을 한눈에 돌아봐요" })).toBeVisible();
     expect(slides().queryByRole("button", { name: "건너뛰기" })).not.toBeInTheDocument();
+    // The home screen under the slides is out of reach until they close, then takes the focus.
+    expect(screen.getByRole("button", { name: "기록 추가" }).closest("[inert]")).not.toBeNull();
     await user.click(slides().getByRole("button", { name: "시작하기" }));
     expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
+    await waitFor(() => expect(screen.getByRole("button", { name: "기록 추가" })).toHaveFocus());
     expect(screen.getByText("기록이 없어요.")).toBeVisible();
 
     await user.click(screen.getByRole("button", { name: "광고 보고 설치" }));
@@ -55,6 +58,9 @@ describe("onboarding guide", () => {
     expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
     expect(screen.getByText("예산 없음")).toBeVisible();
     expect(screen.getByText("기록이 없어요.")).toBeVisible();
+    // After the tour, the budget can still be set.
+    await user.click(screen.getByRole("button", { name: "예산 정하기" }));
+    expect(sheet("이번 달 예산").getByRole("textbox", { name: "한 달 예산" })).toHaveFocus();
   });
 
   it("points out what moved for someone back after an update", async () => {
@@ -168,6 +174,11 @@ describe("onboarding guide", () => {
     await user.click(method("빈 화면 안내"));
     await user.click(screen.getByRole("button", { name: "첫 지출 기록하기" }));
     await user.type(sheet("지출 기록").getByRole("textbox", { name: "쓴 금액" }), "3000");
+    // Shift+Tab from the first field goes to the end of the sheet, not to the screen behind it.
+    await user.tab({ shift: true });
+    expect(screen.getByRole("dialog", { name: "지출 기록" })).toContainElement(
+      document.activeElement as HTMLElement,
+    );
     await user.keyboard("{Escape}");
     expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
     expect(screen.getByText("아직 기록이 없어요")).toBeVisible();

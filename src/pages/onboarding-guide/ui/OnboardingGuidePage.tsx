@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
 
 import { useMessages } from "@/shared/i18n/messages";
+import { keepTabInside } from "@/shared/lib/keyboard";
 import { PreviewStage } from "@/shared/ui/primitives/PreviewStage";
 import {
   DemoToast,
@@ -190,6 +191,14 @@ export function OnboardingGuidePage() {
   const finished = TASKS.filter((task) => done[task]).length;
   const spent = records.reduce((sum, record) => sum + record.amount, 0);
   const touring = stop === null ? null : STOPS[stop]!;
+  // The welcome slides and the sheet cover the home screen; what they cover is out of reach.
+  const covered = slide !== null || sheet !== null;
+
+  /** Closes the welcome slides and gives the focus to the home screen they covered. */
+  function closeSlides() {
+    setSlide(null);
+    requestAnimationFrame(() => addButton.current?.focus());
+  }
   const lines = user === "returning" ? t.tourMoved : t.tourFresh;
 
   const choice: Method =
@@ -245,13 +254,19 @@ export function OnboardingGuidePage() {
               aria-labelledby="budget-month"
               className="relative flex h-[44rem] w-full flex-col overflow-hidden rounded-surface bg-canvas-muted/10 text-canvas-ink ring-1 ring-canvas-muted/15 scheme-light md:h-[36rem] md:w-80"
             >
-              <header className="flex min-h-12 items-baseline justify-between px-4 pt-3">
+              <header
+                inert={covered}
+                className="flex min-h-12 items-baseline justify-between px-4 pt-3"
+              >
                 <h2 id="budget-month" className="text-title font-semibold">
                   {t.month}
                 </h2>
                 <span className="text-caption text-canvas-muted">{t.app}</span>
               </header>
-              <div className="flex min-h-0 flex-1 flex-col gap-3 overflow-y-auto px-4 pb-4">
+              <div
+                inert={covered}
+                className="flex min-h-0 flex-1 flex-col gap-3 overflow-y-auto px-4 pb-4"
+              >
                 <div className={`rounded-surface bg-canvas-raised p-4 ${lift("budget")}`}>
                   <p className="text-caption text-canvas-muted">{t.spent}</p>
                   <p className="mt-0.5 text-title font-semibold tabular-nums">{t.won(spent)}</p>
@@ -287,8 +302,20 @@ export function OnboardingGuidePage() {
                         {t.tasks.budget}
                       </button>
                     </div>
-                  ) : (
+                  ) : method === "checklist" ? (
                     <p className="mt-2 text-caption text-canvas-muted">{t.noBudget}</p>
+                  ) : (
+                    // Past the slides or the tour, the budget can still be set from here.
+                    <p className="mt-2 flex items-center justify-between gap-2 text-caption text-canvas-muted">
+                      {t.noBudget}
+                      <button
+                        type="button"
+                        onClick={(event) => openSheet("budget", event.currentTarget)}
+                        className="min-h-8 shrink-0 rounded-control px-2 font-medium text-canvas-ink hover:bg-canvas"
+                      >
+                        {t.tasks.budget}
+                      </button>
+                    </p>
                   )}
                   {tip("budget", "top-full left-0 mt-2")}
                 </div>
@@ -428,6 +455,7 @@ export function OnboardingGuidePage() {
                 </section>
               </div>
               <nav
+                inert={covered}
                 aria-label={t.tabsLabel}
                 className="grid grid-cols-5 items-center border-t border-canvas-muted/15 bg-canvas-raised px-2 py-1.5 text-caption text-canvas-muted"
               >
@@ -460,15 +488,20 @@ export function OnboardingGuidePage() {
               {slide !== null && (
                 <WelcomeSlides
                   index={slide}
-                  onNext={() => setSlide(slide + 1 < t.slideItems.length ? slide + 1 : null)}
-                  onSkip={() => setSlide(null)}
+                  onNext={() =>
+                    slide + 1 < t.slideItems.length ? setSlide(slide + 1) : closeSlides()
+                  }
+                  onSkip={closeSlides}
                 />
               )}
               {touring && (
                 <div aria-hidden="true" className="absolute inset-0 z-20 bg-canvas-ink/45" />
               )}
               {deleted && (
-                <div className="absolute inset-x-3 bottom-16 z-30 flex items-center gap-2 rounded-control bg-canvas-ink py-1.5 pr-1.5 pl-4 text-body-sm text-canvas-raised shadow-overlay">
+                <div
+                  inert={covered}
+                  className="absolute inset-x-3 bottom-16 z-30 flex items-center gap-2 rounded-control bg-canvas-ink py-1.5 pr-1.5 pl-4 text-body-sm text-canvas-raised shadow-overlay"
+                >
                   <p role="status" className="min-w-0 flex-1 truncate">
                     {t.removed(deleted.entry.place)}
                   </p>
@@ -580,6 +613,7 @@ function EntrySheet({
         }}
         onKeyDown={(event) => {
           if (event.key === "Escape") onCancel();
+          keepTabInside(event);
         }}
         className="grid gap-3 rounded-t-surface bg-canvas-raised p-4 shadow-overlay"
       >

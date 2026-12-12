@@ -28,19 +28,31 @@ const CODES: readonly string[] = [CODE, "730516", "159284", "604371", "281947"];
 const VALID_FOR = 180;
 const MAX_TRIES = 5;
 const RESEND_WAIT = 30;
+/** Seconds the mail's sign-in link works for, as the mail says. */
+const LINK_VALID_FOR = 600;
 
 type Problem = "wrong" | "old" | "expired" | "locked" | "resent";
 
-/** A countdown in seconds that runs while it is above zero. */
-function useCountdown(start = 0) {
-  const [left, setLeft] = useState(start);
-  const running = left > 0;
+/**
+ * A deadline this many seconds away, and the whole seconds left to it. Setting it again starts a
+ * new deadline from that moment; `over` tells from the clock, not the display, whether it passed.
+ */
+function useDeadline(seconds = 0) {
+  const [until, setUntil] = useState(() => Date.now() + seconds * 1000);
+  const [now, setNow] = useState(() => Date.now());
+  const running = until > now;
   useEffect(() => {
     if (!running) return;
-    const timer = setInterval(() => setLeft((current) => Math.max(0, current - 1)), 1000);
+    const timer = setInterval(() => setNow(Date.now()), 250);
     return () => clearInterval(timer);
   }, [running]);
-  return [left, setLeft] as const;
+  const left = Math.max(0, Math.ceil((until - now) / 1000));
+  function start(next: number) {
+    const at = Date.now();
+    setNow(at);
+    setUntil(at + next * 1000);
+  }
+  return { left, start, over: () => Date.now() >= until } as const;
 }
 
 const clock = (seconds: number) =>
@@ -61,8 +73,11 @@ export function SignInCodeGuidePage() {
   const [problem, setProblem] = useState<Problem | null>(null);
   const [misses, setMisses] = useState(0);
   // The first code goes out as the screen opens.
-  const [validLeft, setValidLeft] = useCountdown(VALID_FOR);
-  const [waitLeft, setWaitLeft] = useCountdown();
+  const valid = useDeadline(VALID_FOR);
+  const wait = useDeadline();
+  const link = useDeadline(LINK_VALID_FOR);
+  const validLeft = valid.left;
+  const waitLeft = wait.left;
   const [keep, setKeep] = useState(false);
   const screenHeading = useRef<HTMLHeadingElement>(null);
   const thread = useRef<HTMLDivElement>(null);
@@ -102,7 +117,7 @@ export function SignInCodeGuidePage() {
     setCode(clean);
     setProblem(null);
     if (clean.length < LENGTH) return;
-    if (validLeft === 0) return fail("expired", t.expired);
+    if (valid.over()) return fail("expired", t.expired);
     if (clean === current) {
       setSignedIn(true);
       speak(t.signedIn);
@@ -121,18 +136,25 @@ export function SignInCodeGuidePage() {
     setCode("");
     setMisses(0);
     setProblem("resent");
-    setValidLeft(VALID_FOR);
-    setWaitLeft(RESEND_WAIT);
+    valid.start(VALID_FOR);
+    wait.start(RESEND_WAIT);
     speak(t.resent);
   }
 
   function resendMail() {
-    setWaitLeft(RESEND_WAIT);
+    wait.start(RESEND_WAIT);
+    link.start(LINK_VALID_FOR);
     showToast(t.mailResent);
   }
 
+  /** Signs out; the codes already sent today stay sent, so the daily limit holds. */
   function logOut() {
-    restart();
+    setCode("");
+    setProblem(null);
+    setMisses(0);
+    setKeep(false);
+    setSignedIn(false);
+    setSpoken([]);
     showToast(t.loggedOut);
     requestAnimationFrame(() => screenHeading.current?.focus());
   }
@@ -143,6 +165,10 @@ export function SignInCodeGuidePage() {
       showToast(t.elsewhere);
       return;
     }
+    if (link.over()) {
+      showToast(t.linkExpired);
+      return;
+    }
     setSignedIn(true);
   }
 
@@ -151,8 +177,9 @@ export function SignInCodeGuidePage() {
     setProblem(null);
     setMisses(0);
     setSends(1);
-    setValidLeft(VALID_FOR);
-    setWaitLeft(0);
+    valid.start(VALID_FOR);
+    wait.start(0);
+    link.start(LINK_VALID_FOR);
     setKeep(false);
     setSignedIn(false);
     setSpoken([]);
@@ -178,7 +205,9 @@ export function SignInCodeGuidePage() {
   // phone. Text messages always come to the phone.
   const inbox = method === "link" ? (device === "shared" ? "phone" : device) : "phone";
   const browser = device !== "phone";
-  const autofill = method === "single" && device === "phone" && !signedIn;
+  // The keyboard offers the code only while it can still sign in.
+  const autofill =
+    method === "single" && device === "phone" && !signedIn && !locked && validLeft > 0;
   const place = inbox === device ? t.here[device] : t.myPhone;
   const app = t.apps[method === "link" ? "mail" : "messages"];
   // Staying signed in, which a shared PC should not.
@@ -377,7 +406,7 @@ export function SignInCodeGuidePage() {
                         />
                       ) : (
                         <input
-                          aria-label={t.codeLabel}
+                          aria-label={t.codeDigits(LENGTH)}
                           aria-describedby="code-error"
                           aria-invalid={wrong || undefined}
                           disabled={locked}
@@ -504,10 +533,21 @@ function CodeBoxes({
   }
 
   function type(index: number, typed: string) {
-    const added = typed.replace(/\D/g, "");
+    let added = typed.replace(/\D/g, "");
     if (!added) return;
-    const next = (value.slice(0, index) + added).slice(0, LENGTH);
-    commit(next, index + added.length);
+    const old = digits[index];
+    // A box that kept its digit holds the old one and the new one; only the new one counts.
+    if (old && added.length === 2 && added.includes(old)) {
+      added = added.startsWith(old) ? added.slice(1) : added.slice(0, 1);
+    }
+    // No empty box is skipped: a digit typed past the end goes in the first empty one.
+    const at = Math.min(index, value.length);
+    if (old && added.length === 1) {
+      commit(value.slice(0, at) + added + value.slice(at + 1), at + 1);
+      return;
+    }
+    const next = (value.slice(0, at) + added + value.slice(at + added.length)).slice(0, LENGTH);
+    commit(next, at + added.length);
   }
 
   function key(index: number, event: KeyboardEvent<HTMLInputElement>) {

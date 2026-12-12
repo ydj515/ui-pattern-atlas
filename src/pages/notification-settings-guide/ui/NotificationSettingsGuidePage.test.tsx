@@ -1,4 +1,4 @@
-import { render, screen, within } from "@testing-library/react";
+import { render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { createMemoryRouter, RouterProvider } from "react-router";
 import { describe, expect, it } from "vitest";
@@ -67,8 +67,15 @@ describe("notification settings guide", () => {
     await changeTwo(user);
     await user.click(back());
     const dialog = screen.getByRole("alertdialog", { name: "바꾼 내용을 저장할까요?" });
+    // Tab goes round the dialog; the settings behind it are out of reach.
+    expect(within(dialog).getByRole("button", { name: "저장" })).toHaveFocus();
+    await user.tab({ shift: true });
+    expect(within(dialog).getByRole("button", { name: "계속 편집" })).toHaveFocus();
+    await user.tab();
+    expect(within(dialog).getByRole("button", { name: "저장" })).toHaveFocus();
+    expect(back().closest("[inert]")).not.toBeNull();
     await user.click(within(dialog).getByRole("button", { name: "계속 편집" }));
-    expect(back()).toHaveFocus();
+    await waitFor(() => expect(back()).toHaveFocus());
     await user.click(back());
     await user.click(within(screen.getByRole("alertdialog")).getByRole("button", { name: "저장" }));
     expect(current()).toHaveTextContent("예약한 책 도착새로 들어온 책");
@@ -110,6 +117,41 @@ describe("notification settings guide", () => {
     expect(
       within(screen.getByRole("region", { name: "빌린 책" })).getAllByText("7일 전 알림"),
     ).toHaveLength(2);
+  });
+
+  it("keeps switches saved one by one when the settings are left and opened again", async () => {
+    const user = await renderGuide();
+    await user.click(screen.getByLabelText("불안정한 네트워크"));
+    await user.click(method("바꾸는 즉시"));
+    await changeTwo(user);
+    await user.click(back());
+    await user.click(screen.getByRole("button", { name: /알림 설정/ }));
+    expect(
+      await screen.findByText(
+        "반납일 알림 저장에 실패해 원래대로 돌렸어요.",
+        {},
+        { timeout: 2000 },
+      ),
+    ).toBeVisible();
+    await waitFor(() => expect(toggle("새로 들어온 책")).toBeEnabled());
+    expect(toggle("새로 들어온 책")).toBeChecked();
+    expect(toggle("반납일 알림")).toBeChecked();
+  });
+
+  it("drops a save still on its way when the changes are not saved on leaving", async () => {
+    const user = await renderGuide();
+    await user.click(screen.getByLabelText("불안정한 네트워크"));
+    await user.click(method("나갈 때 확인"));
+    await changeTwo(user);
+    await user.click(screen.getByRole("button", { name: "저장" }));
+    await user.click(await screen.findByRole("button", { name: "다시 시도" }, { timeout: 2000 }));
+    await user.click(back());
+    await user.click(
+      within(screen.getByRole("alertdialog")).getByRole("button", { name: "저장 안 함" }),
+    );
+    await new Promise((resolve) => setTimeout(resolve, 1000));
+    expect(screen.queryByText("저장했어요.")).not.toBeInTheDocument();
+    expect(current()).toHaveTextContent("반납일 알림예약한 책 도착");
   });
 
   it("offers to try a failed save again", async () => {

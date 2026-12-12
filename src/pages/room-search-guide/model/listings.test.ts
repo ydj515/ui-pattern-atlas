@@ -5,6 +5,7 @@ import {
   type Listing,
   monthlyCost,
   NO_FILTERS,
+  sameFilters,
   sortListings,
 } from "@/pages/room-search-guide/model/listings";
 
@@ -58,5 +59,14 @@ describe("sortListings", () => {
     expect(inOrder(sortListings(listings, "area"), (listing) => -listing.area, monthlyCost)).toBe(
       true,
     );
+  });
+});
+
+describe("sameFilters", () => {
+  it("ignores counting the fee in while there is no rent cap", () => {
+    expect(sameFilters({ ...NO_FILTERS, withFee: true }, NO_FILTERS)).toBe(true);
+    expect(
+      sameFilters({ ...NO_FILTERS, rent: 50, withFee: true }, { ...NO_FILTERS, rent: 50 }),
+    ).toBe(false);
   });
 });

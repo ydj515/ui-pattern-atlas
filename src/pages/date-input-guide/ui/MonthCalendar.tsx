@@ -90,7 +90,8 @@ export function MonthCalendar({
         <button
           type="button"
           aria-label={t.nextMonth}
-          disabled={month >= LAST_MONTH}
+          // The month after the last can still hold the check-out after the last night.
+          disabled={month > LAST_MONTH || (month >= LAST_MONTH && !(value.start && !value.end))}
           onClick={() => move(1)}
           className={arrow}
         >

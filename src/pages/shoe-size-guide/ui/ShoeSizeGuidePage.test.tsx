@@ -294,8 +294,57 @@ describe("shoe size guide", () => {
     await waitFor(() => expect(open).toHaveFocus());
 
     await user.click(open);
+    // Tab stays inside the guide.
+    await user.tab({ shift: true });
+    expect(screen.getByRole("dialog", { name: "사이즈 가이드" })).toContainElement(
+      document.activeElement as HTMLElement,
+    );
+    // A 230 mm foot is shorter than the chart says the smallest size fits.
+    const again = within(screen.getByRole("dialog", { name: "사이즈 가이드" }));
+    await user.type(again.getByRole("textbox", { name: "발 길이 (mm)" }), "230{Enter}");
+    expect(again.getByText("이 상품에는 맞는 사이즈가 없어요.")).toBeVisible();
     await user.keyboard("{Escape}");
     expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
+  });
+
+  it("says when the cart already holds all the stock of a size", async () => {
+    const user = renderGuide();
+    await user.click(await screen.findByRole("button", { name: "245 2개 남음" }));
+    await user.click(screen.getByRole("button", { name: "장바구니" }));
+    await user.click(screen.getByRole("button", { name: "장바구니" }));
+    expect(screen.getByRole("button", { name: "장바구니 2개" })).toBeVisible();
+    await user.click(screen.getByRole("button", { name: "장바구니" }));
+    expect(screen.getByText("남은 재고만큼 이미 장바구니에 담겨 있어요.")).toBeVisible();
+  });
+
+  it("keeps the arrival agreed to at checkout and shows a cancelled order as cancelled", async () => {
+    const user = renderGuide();
+    await user.click(await screen.findByRole("button", { name: "245 2개 남음" }));
+    await user.click(screen.getByRole("button", { name: "구매하기" }));
+    await user.click(screen.getByRole("checkbox", { name: /결제에 동의해요/ }));
+    await user.click(screen.getByRole("button", { name: "89,000원 결제하기" }));
+    await screen.findByRole("heading", { name: "주문이 완료됐어요" }, { timeout: 3000 });
+    await user.click(screen.getByLabelText("사이즈별 도착일 다름"));
+    expect(screen.getByText("내일 도착")).toBeVisible();
+    await user.click(screen.getByRole("button", { name: "주문 상세 보기" }));
+    await user.click(screen.getByRole("button", { name: "주문 취소" }));
+    await user.click(
+      within(screen.getByRole("alertdialog")).getByRole("button", { name: "주문 취소하기" }),
+    );
+    await user.click(screen.getByRole("button", { name: "주문 완료로 돌아가기" }));
+    expect(screen.getByRole("heading", { name: "주문을 취소했어요" })).toBeVisible();
+    expect(screen.queryByText("내일 도착")).not.toBeInTheDocument();
+  });
+
+  it("puts the focus on the chosen size, not a restock alert, when the list opens", async () => {
+    const user = renderGuide();
+    await user.click(await screen.findByRole("checkbox", { name: "250 mm 품절" }));
+    await user.click(screen.getByRole("radio", { name: "펼침 목록형" }));
+    await user.click(trigger());
+    await user.click(screen.getByRole("button", { name: "250 재입고 알림" }));
+    await user.click(sizeRow(255));
+    await user.click(trigger());
+    expect(sizeRow(255)).toHaveFocus();
   });
 
   it("adds a new card from the order sheet and pays with it", async () => {
@@ -552,6 +601,16 @@ describe("shoe size guide", () => {
     expect(screen.getByTestId("zoom-minimap")).toBeInTheDocument();
     await user.keyboard("{Escape}");
     expect(screen.queryByTestId("zoom-minimap")).toBeNull();
+    // Enter presses the button like a click: it enlarges the photo again.
+    await user.keyboard("{Enter}");
+    expect(screen.getByTestId("zoom-minimap")).toBeInTheDocument();
+    // Starting the demo over goes back to the first photo.
+    await user.click(screen.getByRole("button", { name: "처음부터" }));
+    expect(
+      within(screen.getByRole("region", { name: "상품 사진" })).getByRole("button", {
+        name: "바깥쪽 측면 사진 확대",
+      }),
+    ).toBeVisible();
   });
 
   it("turns photos with the previous and next buttons and with a sideways swipe", async () => {

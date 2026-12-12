@@ -53,8 +53,17 @@ describe("photo upload guide", () => {
     expect(await screen.findByRole("alert", {}, wait)).toHaveTextContent(
       "사진 1장을 올리지 못해 등록하지 못했어요.",
     );
+    // Only the dropped photo goes up again; the one already up still counts.
     await user.click(screen.getByRole("button", { name: "다시 시도" }));
+    expect(screen.getByRole("status")).toHaveTextContent("사진 올리는 중 1/2");
     expect(await screen.findByText("판매 글을 올렸어요.", {}, wait)).toBeVisible();
+  });
+
+  it("keeps the form when the chosen connection is pressed again", async () => {
+    const user = await renderGuide();
+    await addPhotos(user, 1);
+    await user.click(screen.getByRole("button", { name: "빠름", pressed: true }));
+    expect(photos().getAllByRole("listitem")).toHaveLength(2);
   });
 
   it("retries a dropped photo in place when photos go up as they are picked", async () => {
@@ -175,7 +184,7 @@ describe("photo upload guide", () => {
     expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
     expect(photos().getByRole("listitem", { name: "사진 1 (대표 사진), 올리기 전" })).toBeVisible();
     expect(photos().getByRole("alert")).toHaveTextContent(
-      "영수증.pdf은(는) 사진 파일이 아니라 넣지 못했어요.",
+      "영수증.pdf은(는) JPG·PNG·HEIC 파일이 아니라 넣지 못했어요. 큰사진.jpg은(는) 10MB가 넘어 넣지 못했어요.",
     );
   });
 
@@ -223,6 +232,29 @@ describe("photo upload guide", () => {
     expect(screen.getByRole("button", { name: "임시저장" })).toBeDisabled();
     await user.click(screen.getByRole("button", { name: "등록하기" }));
     expect(await mine().findByText("생활/주방 · 방금 전", {}, wait)).toBeVisible();
+    // The draft went out with the sale, so it is not offered again.
+    await user.click(screen.getByRole("button", { name: "닫기" }));
+    expect(screen.queryByText("임시 저장한 글이 있어요.")).not.toBeInTheDocument();
+  });
+
+  it("lets go of a device photo once nothing shows it", async () => {
+    const created = vi.spyOn(URL, "createObjectURL").mockReturnValue("blob:chair");
+    const revoked = vi.spyOn(URL, "revokeObjectURL").mockImplementation(() => {});
+    try {
+      await renderGuide();
+      const user = userEvent.setup({ applyAccept: false });
+      await user.click(photos().getByRole("button", { name: /사진 추가/ }));
+      await user.upload(picker().getByLabelText("내 기기에서 고르기"), [
+        new File(["x"], "의자.jpg", { type: "image/jpeg" }),
+      ]);
+      expect(revoked).not.toHaveBeenCalled();
+      await user.click(screen.getByRole("button", { name: "닫기" }));
+      await user.click(screen.getByRole("button", { name: "저장 안 함" }));
+      expect(revoked).toHaveBeenCalledWith("blob:chair");
+    } finally {
+      created.mockRestore();
+      revoked.mockRestore();
+    }
   });
 
   it("keeps a device photo a saved draft still holds after it is removed", async () => {

@@ -14,6 +14,7 @@ import {
 
 import {
   MAX_PHOTOS,
+  PICTURE_ACCEPT,
   advanceUploads,
   countState,
   fileProblem,
@@ -155,11 +156,30 @@ export function PhotoUploadGuidePage() {
     setToast((current) => ({ id: (current?.id ?? 0) + 1, text }));
   }
 
+  // Device pictures are shown through addresses made for them; an address is let go once no
+  // photo in the form, the saved draft or the posted sale uses it, and all of them on leaving.
+  const pictureUrls = useRef(new Set<string>());
+  useEffect(() => {
+    const used = new Set(
+      [...photos, ...(draft?.photos ?? []), ...(listing?.photos ?? [])].map((photo) => photo.src),
+    );
+    for (const src of pictureUrls.current) {
+      if (used.has(src)) continue;
+      URL.revokeObjectURL(src);
+      pictureUrls.current.delete(src);
+    }
+  }, [photos, draft, listing]);
+  useEffect(() => {
+    const urls = pictureUrls.current;
+    return () => urls.forEach((src) => URL.revokeObjectURL(src));
+  }, []);
+
   // Posting with "submit" waits for every photo; once they are all up, the sale is posted.
   useEffect(() => {
     if (phase !== "posting" || photos.length === 0 || done < photos.length) return;
     const timer = setTimeout(() => {
       setListing(listingOf(photos));
+      setDraft(null);
       setPhase("posted");
       showToast(t.posted);
     });
@@ -186,14 +206,24 @@ export function PhotoUploadGuidePage() {
   function addFiles(files: readonly File[]) {
     const room = MAX_PHOTOS - photos.length;
     const good = files.filter((file) => fileProblem(file) === null);
-    const bad = files.find((file) => fileProblem(file) !== null);
+    // Every reason a file was left out is said, once each.
+    const notPicture = files.find((file) => fileProblem(file) === "type");
+    const tooBig = files.find((file) => fileProblem(file) === "size");
     const problems = [
-      bad && (fileProblem(bad) === "type" ? t.notImage(bad.name) : t.tooBig(bad.name)),
+      notPicture && t.notImage(notPicture.name),
+      tooBig && t.tooBig(tooBig.name),
       good.length > room && t.tooMany(MAX_PHOTOS),
     ].filter(Boolean);
     setPhotoError(problems.join(" "));
-    const url = typeof URL.createObjectURL === "function" ? URL.createObjectURL : null;
-    addPhotos(good.slice(0, room).map((file) => (url ? { src: url(file) } : {})));
+    const canShow = typeof URL.createObjectURL === "function";
+    addPhotos(
+      good.slice(0, room).map((file) => {
+        if (!canShow) return {};
+        const src = URL.createObjectURL(file);
+        pictureUrls.current.add(src);
+        return { src };
+      }),
+    );
   }
 
   function closePicker() {
@@ -226,12 +256,6 @@ export function PhotoUploadGuidePage() {
 
   /** Takes a photo out, stopping its upload; the next one becomes the cover if it was first. */
   function removePhoto(id: number, index: number) {
-    const gone = photos.find((photo) => photo.id === id);
-    // A saved draft keeps the same photo, so its address stays until no draft holds it either.
-    const kept = draft?.photos.some((photo) => photo.src === gone?.src);
-    if (gone?.src && !kept && typeof URL.revokeObjectURL === "function") {
-      URL.revokeObjectURL(gone.src);
-    }
     if (chosen === id) setChosen(null);
     setPhotos((current) => current.filter((photo) => photo.id !== id));
     requestAnimationFrame(() => {
@@ -267,6 +291,7 @@ export function PhotoUploadGuidePage() {
       return;
     }
     setListing(listingOf(method === "background" ? startUploads(photos) : photos));
+    setDraft(null);
     setPhase("posted");
     showToast(t.posted);
   }
@@ -377,6 +402,7 @@ export function PhotoUploadGuidePage() {
             options={NETWORKS.map((value) => ({ value, label: t.networkOptions[value] }))}
             value={network}
             onChange={(value) => {
+              if (value === network) return;
               setNetwork(value);
               restart();
             }}
@@ -745,7 +771,7 @@ export function PhotoUploadGuidePage() {
               )}
               {phase === "posting" && (
                 <div className="absolute inset-0 z-10 grid place-content-center gap-3 bg-canvas-raised/90 px-8 text-center">
-                  {uploading > 0 ? (
+                  {uploading > 0 || failed === 0 ? (
                     <>
                       <p role="status" className="text-body-sm font-medium tabular-nums">
                         {t.progress(done, photos.length)}
@@ -759,7 +785,13 @@ export function PhotoUploadGuidePage() {
                       </p>
                       <button
                         type="button"
-                        onClick={() => retry()}
+                        onClick={() =>
+                          retry(
+                            photos
+                              .filter((photo) => photo.state === "failed")
+                              .map((photo) => photo.id),
+                          )
+                        }
                         className="mx-auto min-h-11 rounded-control bg-canvas-market px-4 text-body-sm font-semibold text-canvas-raised hover:bg-canvas-market/90"
                       >
                         {t.retryAll}
@@ -1007,7 +1039,7 @@ function PhotoPicker({
         <label className="flex min-h-11 cursor-pointer items-center justify-center gap-2 rounded-control border border-canvas-muted/30 text-body-sm font-medium hover:bg-canvas has-focus-visible:outline-2">
           <input
             type="file"
-            accept="image/*"
+            accept={PICTURE_ACCEPT}
             multiple
             onChange={(event) => onFiles(Array.from(event.target.files ?? []))}
             className="sr-only"

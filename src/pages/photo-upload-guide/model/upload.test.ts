@@ -38,6 +38,9 @@ describe("photo uploads", () => {
     expect(fileProblem({ type: "image/jpeg", size: 2_000_000 })).toBeNull();
     expect(fileProblem({ type: "application/pdf", size: 1_000 })).toBe("type");
     expect(fileProblem({ type: "image/png", size: 11 * 1024 * 1024 })).toBe("size");
+    // Only the formats the picker names: a GIF is left out, a HEIC with no type gets in.
+    expect(fileProblem({ type: "image/gif", size: 1_000 })).toBe("type");
+    expect(fileProblem({ type: "", size: 1_000, name: "IMG_0001.HEIC" })).toBeNull();
   });
 
   it("moves a photo within the row and keeps it inside", () => {

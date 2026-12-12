@@ -37,11 +37,15 @@ it("keeps every size tile in place as stock changes", async () => {
       const size250 = buttons.find((button) => button.textContent?.startsWith("250"))!;
       flushSync(() => size250.click());
       const boxes = () => buttons.map((button) => button.getBoundingClientRect().toJSON());
+      const stockButton = (label: string) =>
+        Array.from(host.querySelectorAll("button")).find((button) => button.textContent === label)!;
+      // Each size count starts from the low-stock view, so the switch below really changes it.
+      flushSync(() => stockButton("3 or fewer").click());
       const available = boxes();
-      const allStock = Array.from(host.querySelectorAll("button")).find(
-        (button) => button.textContent === "All quantities",
-      )!;
+      const allStock = stockButton("All quantities");
+      expect(allStock).toHaveAttribute("aria-pressed", "false");
       flushSync(() => allStock.click());
+      expect(allStock).toHaveAttribute("aria-pressed", "true");
       expect(boxes()).toEqual(available);
       flushSync(() => soldOut.click());
       expect(size250.disabled).toBe(true);

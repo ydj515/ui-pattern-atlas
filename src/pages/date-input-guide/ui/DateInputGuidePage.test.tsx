@@ -157,6 +157,51 @@ describe("date input guide", () => {
     );
   });
 
+  it("moves the focus into the calendar when it opens", async () => {
+    const user = renderGuide();
+    await user.click(await screen.findByRole("button", { name: /^체크인 – 체크아웃,/ }));
+    const calendar = screen.getByRole("dialog", { name: "숙박 날짜 달력" });
+    expect(calendar).toContainElement(document.activeElement as HTMLElement);
+    expect(document.activeElement).toBeEnabled();
+  });
+
+  it("goes back to the room when a rule changes during payment", async () => {
+    const user = renderGuide();
+    await user.click(await screen.findByRole("radio", { name: "날짜 칩" }));
+    await user.click(screen.getByRole("button", { name: /^이번 주말/, pressed: false }));
+    await user.click(screen.getByRole("button", { name: "예약하기" }));
+    expect(screen.getByRole("heading", { name: "예약 정보 확인" })).toBeVisible();
+    await user.click(screen.getByLabelText("주말·연휴 요금 차이 큼"));
+    expect(screen.queryByRole("heading", { name: "예약 정보 확인" })).not.toBeInTheDocument();
+    expect(total()).toHaveTextContent("187,000원");
+  });
+
+  it("does not book a typed stay past the booking window", async () => {
+    const user = renderGuide();
+    await user.click(await screen.findByRole("radio", { name: "직접 입력" }));
+    await user.type(screen.getByLabelText("체크인"), "20280101");
+    await user.type(screen.getByLabelText("체크아웃"), "20280102");
+    expect(screen.getByText("2027년 11월 30일 체크인까지만 예약할 수 있어요.")).toBeVisible();
+    expect(total()).toHaveTextContent("0원");
+  });
+
+  it("lets the calendar check out the day after the last bookable night", async () => {
+    const user = renderGuide();
+    await user.click(await screen.findByRole("button", { name: /^체크인 – 체크아웃,/ }));
+    for (let month = 0; month < 11; month += 1) {
+      await user.click(screen.getByRole("button", { name: "다음 달" }));
+    }
+    await user.click(day("2027년 11월 30일 화요일"));
+    await user.click(screen.getByRole("button", { name: "다음 달" }));
+    await user.click(day("2027년 12월 1일 수요일"));
+    expect(screen.getByRole("button", { name: /^체크인 – 체크아웃,/ })).toHaveTextContent(
+      "11.30(화) – 12.1(수), 1박",
+    );
+    // December holds only that check-out; its nights cannot start a stay.
+    await user.click(screen.getByRole("button", { name: /^체크인 – 체크아웃,/ }));
+    expect(screen.getByRole("button", { name: "다음 달" })).toBeDisabled();
+  });
+
   it("recommends the calendar for a trip three months out", async () => {
     const user = renderGuide();
     const summary = await screen.findByRole("list", { name: "조건 요약" });

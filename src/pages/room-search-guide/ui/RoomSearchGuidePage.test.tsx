@@ -1,4 +1,4 @@
-import { render, screen, waitFor, within } from "@testing-library/react";
+import { fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { createMemoryRouter, RouterProvider } from "react-router";
 import { describe, expect, it } from "vitest";
@@ -346,6 +346,36 @@ describe("room search guide", () => {
     for (const heart of within(results()).getAllByRole("button", { name: / 찜하기$/ })) {
       expect(heart).toHaveAttribute("aria-pressed", "false");
     }
+  });
+
+  it("keeps Tab inside the inquiry", async () => {
+    const user = await renderGuide();
+    await user.click(within(results()).getAllByRole("button", { name: "월세 500/38" })[0]!);
+    await user.click(screen.getByRole("button", { name: "문의하기" }));
+    const sheet = screen.getByRole("dialog", { name: "중개사에게 문의" });
+    expect(screen.getByRole("button", { name: "문의하기" }).closest("[inert]")).not.toBeNull();
+    await user.tab({ shift: true });
+    expect(sheet).toContainElement(document.activeElement as HTMLElement);
+    within(sheet).getAllByRole("button").at(-1)!.focus();
+    await user.tab();
+    expect(sheet).toContainElement(document.activeElement as HTMLElement);
+  });
+
+  it("scrolls the map sheet with the wheel instead of zooming the map", async () => {
+    const user = await renderGuide();
+    await user.click(within(results()).getByRole("button", { name: "지도" }));
+    for (let step = 0; step < 3; step++) {
+      await user.click(screen.getByRole("button", { name: "지도 확대" }));
+    }
+    const marker = within(screen.getByRole("list", { name: "지도의 매물" })).getAllByRole(
+      "button",
+    )[0]!;
+    await user.click(marker);
+    const sheet = screen.getByRole("region", { name: /^이 근처 매물 \d+개$/ });
+    fireEvent.wheel(sheet, { deltaY: 100 });
+    expect(sheet).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "지도 축소" })).toBeEnabled();
+    expect(screen.getByRole("button", { name: "지도 확대" })).toBeDisabled();
   });
 
   it("closes the map sheet with Escape and gives the focus back to its marker", async () => {

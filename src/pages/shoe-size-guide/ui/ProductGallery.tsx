@@ -85,6 +85,12 @@ export function ProductGallery() {
       setPoint(null);
       return;
     }
+    // Enter and Space press the button: they enlarge the photo or put it back.
+    if (event.key === "Enter" || event.key === " ") {
+      event.preventDefault();
+      setPoint(point ? null : { x: 50, y: 50 });
+      return;
+    }
     const move = {
       ArrowLeft: [-STEP, 0],
       ArrowRight: [STEP, 0],

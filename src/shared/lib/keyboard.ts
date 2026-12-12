@@ -40,10 +40,17 @@ export function keepTabInside(event: {
     return;
   }
   const active = document.activeElement;
-  if (event.shiftKey && (active === first || !event.currentTarget.contains(active))) {
+  // Something focused that Tab skips, such as a heading, counts by where it sits.
+  const before = (control: HTMLElement) =>
+    active !== null &&
+    Boolean(active.compareDocumentPosition(control) & Node.DOCUMENT_POSITION_FOLLOWING);
+  if (
+    event.shiftKey &&
+    (active === first || !event.currentTarget.contains(active) || before(first))
+  ) {
     event.preventDefault();
     last.focus();
-  } else if (!event.shiftKey && active === last) {
+  } else if (!event.shiftKey && !before(last)) {
     event.preventDefault();
     first.focus();
   }

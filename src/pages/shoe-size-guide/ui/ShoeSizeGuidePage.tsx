@@ -15,7 +15,12 @@ import {
 } from "@/widgets/situation-guide/ui/SituationGuide";
 
 import { CartScreen, OrderDetail } from "@/pages/shoe-size-guide/ui/AfterOrder";
-import { OrderDone, OrderSheet, type Receipt } from "@/pages/shoe-size-guide/ui/OrderScreens";
+import {
+  OrderDone,
+  OrderSheet,
+  type OrderLine,
+  type Receipt,
+} from "@/pages/shoe-size-guide/ui/OrderScreens";
 import { ProductGallery } from "@/pages/shoe-size-guide/ui/ProductGallery";
 import { SizeDropdown } from "@/pages/shoe-size-guide/ui/SizeDropdown";
 import { SizeGuide } from "@/pages/shoe-size-guide/ui/SizeGuide";
@@ -67,7 +72,10 @@ export function ShoeSizeGuidePage() {
   // What the order sheet is for (the chosen sizes or the cart), what was ordered, and whether
   // that order was cancelled.
   const [source, setSource] = useState<"product" | "cart">("product");
-  const [ordered, setOrdered] = useState<readonly Line[]>([]);
+  // What was paid for, with the arrival agreed to at checkout.
+  const [ordered, setOrdered] = useState<readonly OrderLine[]>([]);
+  // Starts the photo gallery over when the demo resets.
+  const [galleryRun, setGalleryRun] = useState(0);
   const [cancelled, setCancelled] = useState(false);
   const cartButton = useRef<HTMLButtonElement>(null);
   // Whether the size guide is open over the product, and what was paid on the last order.
@@ -153,7 +161,10 @@ export function ShoeSizeGuidePage() {
         else next[at] = { size: line.size, quantity };
       }
       setCart(next);
-      showToast(t.added(pairs));
+      // Only what fit under the stock counts; a full cart says so.
+      const total = (list: readonly Line[]) => list.reduce((sum, line) => sum + line.quantity, 0);
+      const more = total(next) - total(cart);
+      showToast(more > 0 ? t.added(more) : t.cartAtStock);
     } else {
       setSource("product");
       setScreen("order");
@@ -197,6 +208,7 @@ export function ShoeSizeGuidePage() {
     setCancelled(false);
     setSpoken("");
     setToast(null);
+    setGalleryRun((run) => run + 1);
   }
 
   return (
@@ -293,15 +305,16 @@ export function ShoeSizeGuidePage() {
           )}
           {screen === "done" && (
             <OrderDone
-              lines={ordered.map((line) => ({ ...line, arrival: arrival(line.size) }))}
+              lines={ordered}
               receipt={receipt}
+              cancelled={cancelled}
               onDetail={() => setScreen("detail")}
               onContinue={() => setScreen("product")}
             />
           )}
           {screen === "detail" && receipt && (
             <OrderDetail
-              lines={ordered.map((line) => ({ ...line, arrival: arrival(line.size) }))}
+              lines={ordered}
               receipt={receipt}
               cancelled={cancelled}
               onBack={() => {
@@ -344,7 +357,7 @@ export function ShoeSizeGuidePage() {
               inert={guideOpen}
               className="flex items-center justify-center p-3 pb-0 md:p-5 md:pr-0"
             >
-              <ProductGallery />
+              <ProductGallery key={galleryRun} />
             </div>
             <div inert={guideOpen} className="p-4 md:min-h-80 md:p-6 lg:p-8">
               <header className="border-b border-canvas-muted/25 pb-3 md:pb-5">

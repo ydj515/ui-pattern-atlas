@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
 
 import { useMessages } from "@/shared/i18n/messages";
+import { keepTabInside } from "@/shared/lib/keyboard";
 import { PreviewStage } from "@/shared/ui/primitives/PreviewStage";
 import {
   CheckboxCondition,
@@ -1053,13 +1054,16 @@ function RoomMap({
 
   // The wheel zooms the map instead of scrolling the page, so it needs a listener that can stop
   // the page from scrolling.
+  // When the wheel last zoomed, kept across renders so a zoom waits 250 ms for the next.
+  const lastWheel = useRef(0);
   useEffect(() => {
     const element = frame.current!;
-    let last = 0;
     function onWheel(event: WheelEvent) {
+      // Over the open sheet the wheel scrolls its list, as it would anywhere else.
+      if ((event.target as Element).closest("[data-map-sheet]")) return;
       event.preventDefault();
-      if (event.timeStamp - last < 250) return;
-      last = event.timeStamp;
+      if (event.timeStamp - lastWheel.current < 250) return;
+      lastWheel.current = event.timeStamp;
       zoomBy(event.deltaY < 0 ? 1 : -1, toFrame(event.clientX, event.clientY));
     }
     element.addEventListener("wheel", onWheel, { passive: false });
@@ -1340,7 +1344,7 @@ function RoomMap({
               closeSheet();
             }
           }}
-          className="absolute inset-x-2 bottom-2 max-h-48 cursor-auto overflow-y-auto rounded-control bg-canvas-raised p-2 shadow-md"
+          className="absolute inset-x-2 bottom-2 z-20 max-h-48 cursor-auto overflow-y-auto rounded-control bg-canvas-raised p-2 shadow-md"
         >
           <div className="flex items-center justify-between px-1">
             <p className="text-caption font-medium">{t.mapSheet(open.members.length)}</p>
@@ -1491,7 +1495,10 @@ function RoomDetail({
   ];
   return (
     <div className="relative flex w-full max-w-4xl flex-col self-stretch overflow-hidden rounded-surface bg-canvas-raised text-canvas-ink scheme-light">
-      <header className="flex min-h-12 items-center gap-1 border-b border-canvas-muted/20 px-2">
+      <header
+        inert={asking}
+        className="flex min-h-12 items-center gap-1 border-b border-canvas-muted/20 px-2"
+      >
         <button
           type="button"
           aria-label={t.backToList}
@@ -1504,7 +1511,7 @@ function RoomDetail({
         </button>
         <span className="text-body-sm text-canvas-muted">{t.kinds[listing.kind]}</span>
       </header>
-      <div className="grid min-h-0 flex-1 overflow-y-auto md:grid-cols-[1fr_1fr]">
+      <div inert={asking} className="grid min-h-0 flex-1 overflow-y-auto md:grid-cols-[1fr_1fr]">
         <RoomPhotos kind={listing.kind} />
         <div className="p-4 md:p-6">
           <h2 ref={heading} tabIndex={-1} className="text-title font-semibold outline-none">
@@ -1547,7 +1554,7 @@ function RoomDetail({
           </dl>
         </div>
       </div>
-      <div className="border-t border-canvas-muted/20 p-3">
+      <div inert={asking} className="border-t border-canvas-muted/20 p-3">
         <p role="status" className="mb-2 text-caption text-canvas-success empty:hidden">
           {asked ? t.inquiryDone : ""}
         </p>
@@ -1827,6 +1834,7 @@ function InquirySheet({
     >
       <form
         ref={form}
+        onKeyDown={keepTabInside}
         role="dialog"
         aria-modal="true"
         aria-labelledby="inquiry-title"

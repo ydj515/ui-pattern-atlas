@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 
 import { useMessages } from "@/shared/i18n/messages";
+import { keepTabInside } from "@/shared/lib/keyboard";
 
 import { AddressBook, type Address } from "@/pages/shoe-size-guide/ui/AfterOrder";
 
@@ -447,7 +448,7 @@ export function OrderSheet({
                       aria-label={`${item.name} ${t.cardEnding(item.last)}`}
                       tabIndex={index === cardIndex ? 0 : -1}
                       onClick={() => pickCard(index)}
-                      className={`flex h-30 w-48 shrink-0 snap-center flex-col justify-between rounded-surface p-3 text-left text-canvas-raised transition-opacity ${CARD_FACES[index]} aria-[checked=false]:opacity-45 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-canvas-ink`}
+                      className={`flex h-30 w-48 shrink-0 snap-center flex-col justify-between rounded-surface p-3 text-left text-canvas-raised transition-opacity ${CARD_FACES[index % CARD_FACES.length]} aria-[checked=false]:opacity-45 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-canvas-ink`}
                     >
                       <span className="flex items-start justify-between gap-2 text-caption font-semibold">
                         {item.name}
@@ -740,7 +741,11 @@ function AddCard({
             >
               <span className="block h-6 w-8 rounded-control bg-canvas-raised/35" />
               <span className="text-body tracking-widest tabular-nums">
-                {digits.padEnd(16, "•").match(/.{4}/g)!.join(" ")}
+                {/* Only the last four digits show, as card apps do. */}
+                {(digits.slice(0, 12).replace(/\d/g, "•") + digits.slice(12))
+                  .padEnd(16, "•")
+                  .match(/.{4}/g)!
+                  .join(" ")}
               </span>
               <span className="flex justify-between text-caption tabular-nums">
                 <span>{t.newName}</span>
@@ -772,13 +777,8 @@ function AddCard({
                     id={`card-${field.key}`}
                     type={"secret" in field ? "password" : "text"}
                     inputMode="numeric"
-                    autoComplete={
-                      field.key === "number"
-                        ? "cc-number"
-                        : field.key === "expiry"
-                          ? "cc-exp"
-                          : "off"
-                    }
+                    // A demo form: the browser is not asked to fill in a real card.
+                    autoComplete="off"
                     placeholder={field.hint}
                     maxLength={field.max}
                     value={values[field.key]}
@@ -907,6 +907,7 @@ function TermsScreen({
       aria-labelledby="terms-title"
       onKeyDown={(event) => {
         if (event.key === "Escape") onClose(false);
+        keepTabInside(event);
       }}
       className="absolute inset-0 z-30 flex flex-col bg-canvas-raised"
     >
@@ -994,6 +995,7 @@ function CardScanner({
       aria-labelledby="scan-title"
       onKeyDown={(event) => {
         if (event.key === "Escape") done.current(null);
+        keepTabInside(event);
       }}
       className="absolute inset-0 z-30 flex flex-col items-center bg-canvas-ink px-6 py-4 text-canvas-raised"
     >
@@ -1056,11 +1058,13 @@ function CameraIcon() {
 export function OrderDone({
   lines,
   receipt,
+  cancelled = false,
   onDetail,
   onContinue,
 }: {
   readonly lines: readonly OrderLine[];
   readonly receipt: Receipt | null;
+  readonly cancelled?: boolean;
   readonly onDetail: () => void;
   readonly onContinue: () => void;
 }) {
@@ -1073,25 +1077,27 @@ export function OrderDone({
     <div className="flex w-full max-w-md flex-col items-center rounded-surface bg-canvas-raised px-6 py-10 text-center text-canvas-ink scheme-light">
       <span
         aria-hidden="true"
-        className="grid size-12 place-items-center rounded-full bg-canvas-success text-canvas-raised"
+        className={`grid size-12 place-items-center rounded-full text-canvas-raised ${cancelled ? "bg-canvas-muted" : "bg-canvas-success"}`}
       >
         <svg viewBox="0 0 20 20" className="size-6">
           <path d="m5 10.5 3.2 3L15 7" fill="none" stroke="currentColor" strokeWidth="2" />
         </svg>
       </span>
       <h2 ref={heading} tabIndex={-1} className="mt-4 text-title font-semibold outline-none">
-        {t.ordered}
+        {cancelled ? t.orderCancelled : t.ordered}
       </h2>
       <p className="mt-1 text-body-sm text-canvas-muted">{t.orderNumber}</p>
       <ul className="mt-5 grid w-full gap-1 rounded-control bg-canvas p-3 text-left text-body-sm">
         {lines.map((line) => (
           <li key={line.size} className="flex justify-between gap-3">
             <span>{t.lineSummary(line.size, line.quantity)}</span>
-            <span className="text-canvas-success">{line.arrival}</span>
+            <span className={cancelled ? "text-canvas-muted" : "text-canvas-success"}>
+              {cancelled ? t.cancelled : line.arrival}
+            </span>
           </li>
         ))}
       </ul>
-      {arrivals.length > 1 && (
+      {!cancelled && arrivals.length > 1 && (
         <p className="mt-2 text-caption text-canvas-muted">{t.splitShipping}</p>
       )}
       {receipt && (

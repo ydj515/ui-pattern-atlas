@@ -43,7 +43,10 @@ export function SizeDropdown({
   useEffect(() => {
     if (!open) return;
     const rows = panel.current?.querySelectorAll<HTMLButtonElement>("button");
-    const current = panel.current?.querySelector<HTMLButtonElement>('[aria-pressed="true"]');
+    // The chosen size, not a restock alert that is on.
+    const current = panel.current?.querySelector<HTMLButtonElement>(
+      '[data-size-pick][aria-pressed="true"]',
+    );
     (current ?? rows?.[0])?.focus();
   }, [open]);
 
@@ -138,6 +141,7 @@ export function SizeDropdown({
             <li key={size} className="border-b border-canvas-muted/15 last:border-0">
               <button
                 type="button"
+                data-size-pick
                 aria-pressed={chosen.has(size)}
                 onClick={() => {
                   onPick(size);

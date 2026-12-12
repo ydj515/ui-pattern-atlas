@@ -67,6 +67,8 @@ export const filterCount = (filters: Filters) =>
 export const filtersKey = (filters: Filters) =>
   JSON.stringify({
     ...filters,
+    // Without a rent cap there is no fee to count in, so the choice does not change the search.
+    withFee: filters.withFee && filters.rent !== null,
     kinds: filters.kinds.toSorted(),
     features: filters.features.toSorted(),
   });
