@@ -9,8 +9,8 @@ importers:
   .:
     dependencies:
       '@fontsource/noto-serif-kr':
-        specifier: 5.3.1
-        version: 5.3.1
+        specifier: 5.3.2
+        version: 5.3.2
       '@shikijs/langs':
         specifier: 4.6.1
         version: 4.6.1
@@ -426,8 +426,8 @@ packages:
       '@noble/hashes':
         optional: true
 
-  '@fontsource/noto-serif-kr@5.3.1':
-    resolution: {integrity: sha512-xtsAgK4S4MjPllHRSAFaMiB7xnFb8Nlhx47uPaD/qvyTP5WgRICNawZmwGzLVshCyA/QmydSVzA9kWF8otycpQ==}
+  '@fontsource/noto-serif-kr@5.3.2':
+    resolution: {integrity: sha512-Pn8CYcIFEA6LWzTlCobFuG2S50Ok4zVigM33DGl8Eo9FRSQQLaXRlj0DvjJyLkMOrsPshJr9VRn2Msa05iZYig==}
 
   '@humanfs/core@0.19.2':
     resolution: {integrity: sha512-UhXNm+CFMWcbChXywFwkmhqjs3PRCmcSa/hfBgLIb7oQ5HNb1wS0icWsGtSAUNgefHeI+eBrA8I1fxmbHsGdvA==}
@@ -2751,7 +2751,7 @@ snapshots:
 
   '@exodus/bytes@1.16.0': {}
 
-  '@fontsource/noto-serif-kr@5.3.1': {}
+  '@fontsource/noto-serif-kr@5.3.2': {}
 
   '@humanfs/core@0.19.2':
     dependencies:
