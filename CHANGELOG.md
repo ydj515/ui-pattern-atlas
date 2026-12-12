@@ -5,6 +5,10 @@ version's section below ([`release.yml`](.github/workflows/release.yml)).
 
 ## Unreleased
 
+- MCP: new `list_guides` and `get_guide` tools give the user flow guides with their conditions,
+  methods and the rules the guide pages recommend from; `get_pattern` lists the guides that use a
+  pattern, and `plan_page` checks them before choosing patterns
+  ([#51](https://github.com/ydj515/ui-pattern-atlas/issues/51)).
 - MCP: `plan_page` is also a tool, so clients without MCP prompts get the same steps and
   answer format; the server instructions point to it
   ([#44](https://github.com/ydj515/ui-pattern-atlas/issues/44)).

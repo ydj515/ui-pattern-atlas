@@ -48,7 +48,7 @@ claude mcp add --transport http ui-pattern-atlas https://ui-pattern-atlas.pages.
 ```
 
 - Tools: `plan_page`, `search_patterns`, `get_pattern`, `list_topics`, `list_comparisons`,
-  `get_comparison`, `get_pattern_source`
+  `get_comparison`, `list_guides`, `get_guide`, `get_pattern_source`
 - Prompt: `plan_page` turns a page description into a page skeleton and a pattern for each
   region, with how the page changes between a phone and a wide screen.
   In Claude Code, type the description after the command:

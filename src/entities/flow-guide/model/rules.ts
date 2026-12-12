@@ -12,6 +12,16 @@ export type FactSpace = Readonly<Record<string, readonly FactValue[]>>;
 /** One value for every condition. */
 export type FactsOf<S extends FactSpace> = { readonly [K in keyof S]: S[K][number] };
 
+/**
+ * Where a condition's text lives in the guide's copy: `label` names the condition, and `values`
+ * names a map or a function that names each value. A condition without `values` is a yes/no
+ * checkbox.
+ */
+export interface ConditionCopy {
+  readonly label: string;
+  readonly values?: string;
+}
+
 /** Picks `choose` for `reason` when every condition in `when` holds; an empty `when` always does. */
 export interface GuideRule<S extends FactSpace, C extends string, R extends string> {
   readonly when: Partial<FactsOf<S>>;
@@ -34,6 +44,8 @@ export interface GuideRules<
   AR extends string,
 > {
   readonly facts: S;
+  /** The copy keys that name each condition and its values, for text outside the page. */
+  readonly conditions: { readonly [K in keyof S]: ConditionCopy };
   /** The methods the guide compares, in the order of its tabs. */
   readonly methods: readonly C[];
   /** Read in order; the first rule whose conditions all hold is the recommendation. */

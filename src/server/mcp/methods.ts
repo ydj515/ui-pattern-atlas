@@ -29,7 +29,8 @@ export const INSTRUCTIONS =
   "notes and copy-ready React + Tailwind code. To plan a page or screen, call the plan_page " +
   "tool (or use the plan_page prompt) first and follow the steps and answer format it returns. " +
   "For a single region: search_patterns, get_pattern on the candidates, get_comparison when " +
-  "two look alike, get_pattern_source for the chosen ones.";
+  "two look alike, get_guide when a user flow guide covers the situation, get_pattern_source " +
+  "for the chosen ones.";
 
 export const ERROR = {
   parse: -32700,

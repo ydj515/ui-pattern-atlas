@@ -8,6 +8,11 @@ import { defineGuideRules } from "@/entities/flow-guide/model/rules";
 export const GUIDE_RULES = {
   shoeGuide: defineGuideRules({
     facts: { count: [4, 12], variedDates: [false, true], soldOut: [false, true] },
+    conditions: {
+      count: { label: "count", values: "countLabel" },
+      variedDates: { label: "delivery" },
+      soldOut: { label: "stock" },
+    },
     methods: ["buttons", "list"],
     rules: [
       { when: { variedDates: true }, choose: "list", reason: "dateReason" },
@@ -31,6 +36,11 @@ export const GUIDE_RULES = {
   }),
   signupGuide: defineGuideRules({
     facts: { rule: ["simple", "strict"], taken: [false, true], reader: [false, true] },
+    conditions: {
+      rule: { label: "rules", values: "ruleOptions" },
+      taken: { label: "taken" },
+      reader: { label: "reader" },
+    },
     methods: ["typing", "blur", "submit"],
     rules: [
       { when: { reader: true }, choose: "submit", reason: "reader" },
@@ -52,6 +62,7 @@ export const GUIDE_RULES = {
   }),
   codeGuide: defineGuideRules({
     facts: { device: ["phone", "laptop", "shared"], reader: [false, true] },
+    conditions: { device: { label: "device", values: "devices" }, reader: { label: "reader" } },
     methods: ["boxes", "single", "link"],
     rules: [
       { when: { reader: true }, choose: "single", reason: "reader" },
@@ -67,6 +78,12 @@ export const GUIDE_RULES = {
       variedPrices: [false, true],
       soldOut: [false, true],
       minNights: [false, true],
+    },
+    conditions: {
+      timing: { label: "timing", values: "timings" },
+      variedPrices: { label: "variedPrices" },
+      soldOut: { label: "soldOut" },
+      minNights: { label: "minNights" },
     },
     methods: ["calendar", "chips", "typed"],
     rules: [
@@ -92,6 +109,7 @@ export const GUIDE_RULES = {
   }),
   transferGuide: defineGuideRules({
     facts: { request: ["dues", "dinner", "rent"] },
+    conditions: { request: { label: "amount", values: "amountOptions" } },
     methods: ["preset", "add", "keypad"],
     rules: [
       { when: { request: "dues" }, choose: "preset", reason: "dues" },
@@ -106,6 +124,7 @@ export const GUIDE_RULES = {
   }),
   uploadGuide: defineGuideRules({
     facts: { network: ["fast", "slow", "unstable"] },
+    conditions: { network: { label: "network", values: "networkOptions" } },
     methods: ["submit", "instant", "background"],
     rules: [
       { when: { network: "fast" }, choose: "submit", reason: "fast" },
@@ -116,6 +135,7 @@ export const GUIDE_RULES = {
   }),
   notifyGuide: defineGuideRules({
     facts: { slow: [false, true], field: [false, true] },
+    conditions: { slow: { label: "slow" }, field: { label: "field" } },
     methods: ["instant", "button", "confirm"],
     rules: [
       { when: { field: true }, choose: "confirm", reason: "field" },
@@ -133,6 +153,7 @@ export const GUIDE_RULES = {
   }),
   startGuide: defineGuideRules({
     facts: { user: ["new", "ad", "switcher", "returning"] },
+    conditions: { user: { label: "user", values: "users" } },
     methods: ["slides", "tour", "checklist", "empty"],
     rules: [
       { when: { user: "new" }, choose: "checklist", reason: "new" },
@@ -151,6 +172,11 @@ export const GUIDE_RULES = {
   }),
   roomGuide: defineGuideRules({
     facts: { slow: [false, true], few: [false, true], pick: ["terms", "place"] },
+    conditions: {
+      slow: { label: "slow" },
+      few: { label: "few" },
+      pick: { label: "pick", values: "picks" },
+    },
     methods: ["instant", "apply", "preview"],
     rules: [
       { when: { slow: true, few: true }, choose: "preview", reason: "slowFew" },
@@ -173,6 +199,7 @@ export const GUIDE_RULES = {
   }),
   reorderGuide: defineGuideRules({
     facts: { size: ["short", "long"], keyboard: [false, true] },
+    conditions: { size: { label: "size", values: "sizes" }, keyboard: { label: "keyboard" } },
     methods: ["drag", "buttons", "menu"],
     rules: [
       { when: { size: "long" }, choose: "menu", reason: "long" },
@@ -183,6 +210,11 @@ export const GUIDE_RULES = {
   }),
   deleteGuide: defineGuideRules({
     facts: { amount: ["one", "all"], noTrash: [false, true], starred: [false, true] },
+    conditions: {
+      amount: { label: "amount", values: "amounts" },
+      noTrash: { label: "noTrash" },
+      starred: { label: "starred" },
+    },
     methods: ["none", "undo", "dialog"],
     rules: [
       // A starred mail is only swept in when all the promos are selected.
@@ -199,6 +231,12 @@ export const GUIDE_RULES = {
       footer: [false, true],
       revisit: [false, true],
       pick: ["compare", "look", "scan"],
+    },
+    conditions: {
+      count: { label: "results", values: "counts" },
+      footer: { label: "footer" },
+      revisit: { label: "revisit" },
+      pick: { label: "pick", values: "picks" },
     },
     methods: ["pages", "more", "infinite"],
     rules: [

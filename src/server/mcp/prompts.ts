@@ -30,9 +30,10 @@ Steps:
 1. Choose the page skeleton first. Call list_topics with topic "layout", then get_pattern on the two or three layouts that could fit (for example sidebar layout, split view, dashboard layout, card grid, sticky header or bottom fixed button). Pick one, or a single column when none fits, and decide how it changes between a phone and a wide screen.
 2. Split the page into regions in the order a user meets them (e.g. header, filters, list, detail, primary action, feedback), placed in that skeleton. Name the job each region does.
 3. If the page as a whole matches a situation (checkout, booking, onboarding, sign-in, settings, empty or error states…), call list_topics with section "situations" and read that topic's patterns first.
-4. For each region, call search_patterns with a few words for its job (language "ko" for a Korean description, "en" otherwise), then get_pattern on the two or three best candidates.
-5. Choose one pattern per region. Reject a candidate when its whenNotToUse matches the page. When two candidates look interchangeable, find the pair with list_comparisons and read it with get_comparison: its deciding question settles which one this page needs.
-6. Do not invent patterns. If nothing in the catalog fits a region, say so and describe plain markup instead.
+4. Call list_guides. When the page or a region matches a guide's situation (picking a size, choosing dates, confirming a delete, loading more results…), call get_guide, decide which of its conditions this page has, and take the method of the first rule they match as that region's starting point, with the guide's notes.
+5. For each region, call search_patterns with a few words for its job (language "ko" for a Korean description, "en" otherwise), then get_pattern on the two or three best candidates.
+6. Choose one pattern per region. Reject a candidate when its whenNotToUse matches the page. When two candidates look interchangeable, find the pair with list_comparisons and read it with get_comparison: its deciding question settles which one this page needs.
+7. Do not invent patterns. If nothing in the catalog fits a region, say so and describe plain markup instead.
 
 Answer in the language the page description is written in, with:
 - The skeleton: the chosen layout pattern, one line on why, and the layout you rejected and why.
