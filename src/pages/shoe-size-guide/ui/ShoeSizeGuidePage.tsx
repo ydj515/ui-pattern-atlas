@@ -166,10 +166,11 @@ export function ShoeSizeGuidePage() {
       .filter(({ size }) => !(nextSoldOut && size === 250))
       .map(({ size }) => size);
     const kept = lines.filter((line) => available.includes(line.size));
-    if (kept.length < lines.length) {
-      setLines(kept);
-      showToast(t.cleared);
-    }
+    // The cart follows too, so a size that is gone can't be paid for from it.
+    const keptCart = cart.filter((line) => available.includes(line.size));
+    if (kept.length < lines.length) setLines(kept);
+    if (keptCart.length < cart.length) setCart(keptCart);
+    if (kept.length < lines.length || keptCart.length < cart.length) showToast(t.cleared);
     setCount(nextCount);
     setSoldOut(nextSoldOut);
   }

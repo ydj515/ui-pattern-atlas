@@ -1,7 +1,7 @@
 import { fireEvent, render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { createMemoryRouter, RouterProvider } from "react-router";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 
 import { routes } from "@/app/router/routes";
 import { LocaleProvider } from "@/shared/i18n/locale";
@@ -159,6 +159,20 @@ describe("keyboard search guide", () => {
     fireEvent.scroll(results());
     expect(within(results()).getAllByRole("listitem")).toHaveLength(24);
     expect(screen.getByRole("button", { name: "고객센터" })).toBeVisible();
+  });
+
+  it("loads the next batch when the products fit without scrolling", async () => {
+    const user = await renderGuide();
+    // Pretend a tall list region that the first products do not fill.
+    const tall = vi.spyOn(HTMLElement.prototype, "clientHeight", "get").mockReturnValue(800);
+    const short = vi.spyOn(HTMLElement.prototype, "scrollHeight", "get").mockReturnValue(600);
+    try {
+      await user.click(method("무한 스크롤"));
+      expect(within(results()).getAllByRole("listitem")).toHaveLength(24);
+    } finally {
+      tall.mockRestore();
+      short.mockRestore();
+    }
   });
 
   it("recommends a method from the result count, the footer and coming back", async () => {

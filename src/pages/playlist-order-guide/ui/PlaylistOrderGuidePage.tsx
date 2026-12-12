@@ -247,6 +247,8 @@ export function PlaylistOrderGuidePage() {
 
   function add(song: number) {
     setOrder([...order, song]);
+    // Adding the removed song back leaves nothing to undo.
+    if (removed?.song === song) setRemoved(null);
     setMessage(t.added(title(song)));
   }
 
@@ -276,7 +278,7 @@ export function PlaylistOrderGuidePage() {
   }
 
   function undo() {
-    if (!removed) return;
+    if (!removed || order.includes(removed.song)) return;
     const next = [...order];
     next.splice(removed.index, 0, removed.song);
     setOrder(next);

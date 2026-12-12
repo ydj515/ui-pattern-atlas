@@ -387,7 +387,8 @@ export function RoomSearchGuidePage() {
     setNotice(t.cleared);
   }
 
-  const alertKey = filtersKey(applied);
+  // An alert is for these filters in this neighbourhood; the other neighbourhood keeps its own.
+  const alertKey = `${area}:${filtersKey(applied)}`;
   const alerted = alerts.has(alertKey);
   function toggleAlert() {
     const next = new Set(alerts);

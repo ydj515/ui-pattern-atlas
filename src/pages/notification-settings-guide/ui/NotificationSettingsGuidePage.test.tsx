@@ -91,6 +91,27 @@ describe("notification settings guide", () => {
     expect(toggle("반납일 알림")).toBeChecked();
   });
 
+  it("keeps the newer reminder when an older instant save fails", async () => {
+    const user = await renderGuide();
+    await user.click(screen.getByLabelText("불안정한 네트워크"));
+    const lead = () => screen.getByRole("combobox", { name: "반납 며칠 전에 알릴까요" });
+    await user.selectOptions(lead(), "1일 전");
+    await user.selectOptions(lead(), "7일 전");
+    expect(
+      await screen.findByText(
+        "저장하지 못했어요. 네트워크를 확인해 주세요.",
+        {},
+        { timeout: 2000 },
+      ),
+    ).toBeVisible();
+    await new Promise((resolve) => setTimeout(resolve, 1000));
+    expect(lead()).toHaveDisplayValue("7일 전");
+    await user.click(back());
+    expect(
+      within(screen.getByRole("region", { name: "빌린 책" })).getAllByText("7일 전 알림"),
+    ).toHaveLength(2);
+  });
+
   it("offers to try a failed save again", async () => {
     const user = await renderGuide();
     await user.click(screen.getByLabelText("불안정한 네트워크"));

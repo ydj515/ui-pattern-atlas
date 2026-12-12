@@ -1,7 +1,7 @@
 import { render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { createMemoryRouter, RouterProvider } from "react-router";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 
 import { routes } from "@/app/router/routes";
 import { LocaleProvider } from "@/shared/i18n/locale";
@@ -209,6 +209,25 @@ describe("photo upload guide", () => {
     expect(screen.getByRole("button", { name: "임시저장" })).toBeDisabled();
     await user.click(screen.getByRole("button", { name: "등록하기" }));
     expect(await mine().findByText("생활/주방 · 방금 전", {}, wait)).toBeVisible();
+  });
+
+  it("keeps a device photo a saved draft still holds after it is removed", async () => {
+    const created = vi.spyOn(URL, "createObjectURL").mockReturnValue("blob:chair");
+    const revoked = vi.spyOn(URL, "revokeObjectURL").mockImplementation(() => {});
+    try {
+      await renderGuide();
+      const user = userEvent.setup({ applyAccept: false });
+      await user.click(photos().getByRole("button", { name: /사진 추가/ }));
+      await user.upload(picker().getByLabelText("내 기기에서 고르기"), [
+        new File(["x"], "의자.jpg", { type: "image/jpeg" }),
+      ]);
+      await user.click(screen.getByRole("button", { name: "임시저장" }));
+      await user.click(photos().getByRole("button", { name: "사진 1 지우기" }));
+      expect(revoked).not.toHaveBeenCalledWith("blob:chair");
+    } finally {
+      created.mockRestore();
+      revoked.mockRestore();
+    }
   });
 
   it("closes an untouched form without asking", async () => {

@@ -195,7 +195,11 @@ export function PhotoUploadGuidePage() {
   /** Takes a photo out, stopping its upload; the next one becomes the cover if it was first. */
   function removePhoto(id: number, index: number) {
     const gone = photos.find((photo) => photo.id === id);
-    if (gone?.src && typeof URL.revokeObjectURL === "function") URL.revokeObjectURL(gone.src);
+    // A saved draft keeps the same photo, so its address stays until no draft holds it either.
+    const kept = draft?.photos.some((photo) => photo.src === gone?.src);
+    if (gone?.src && !kept && typeof URL.revokeObjectURL === "function") {
+      URL.revokeObjectURL(gone.src);
+    }
     if (chosen === id) setChosen(null);
     setPhotos((current) => current.filter((photo) => photo.id !== id));
     requestAnimationFrame(() => {

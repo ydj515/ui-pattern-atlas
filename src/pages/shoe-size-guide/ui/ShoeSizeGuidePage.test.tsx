@@ -412,6 +412,16 @@ describe("shoe size guide", () => {
     );
   });
 
+  it("takes a size out of the cart when it sells out", async () => {
+    const user = renderGuide();
+    await user.click(await screen.findByRole("button", { name: /^250/ }));
+    await user.click(screen.getByRole("button", { name: "장바구니" }));
+    expect(screen.getByRole("button", { name: "장바구니 1개" })).toBeVisible();
+    await user.click(screen.getByLabelText("250 mm 품절"));
+    expect(screen.getByRole("button", { name: "장바구니 0개" })).toBeVisible();
+    expect(screen.getByText("주문할 수 없게 된 사이즈를 뺐어요.")).toBeVisible();
+  });
+
   it("ships to another saved or new address, then cancels the order with a reason", async () => {
     const user = renderGuide();
     await user.click(await screen.findByRole("button", { name: /^240/ }));

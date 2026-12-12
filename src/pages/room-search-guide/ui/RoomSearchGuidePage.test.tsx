@@ -94,6 +94,20 @@ describe("room search guide", () => {
     expect(alert()).toHaveAttribute("aria-pressed", "true");
   });
 
+  it("keeps an alert to its own neighborhood", async () => {
+    const user = await renderGuide();
+    await user.click(filters().getByRole("button", { name: "오픈형" }));
+    const alert = () => within(results()).getByRole("button", { name: "이 조건 알림 받기" });
+    await user.click(alert());
+    // The other neighborhood starts over; the same filter there is a new alert.
+    await user.click(screen.getByRole("checkbox", { name: "매물이 적은 동네" }));
+    await user.click(filters().getByRole("button", { name: "오픈형" }));
+    expect(alert()).toHaveAttribute("aria-pressed", "false");
+    await user.click(screen.getByRole("checkbox", { name: "매물이 적은 동네" }));
+    await user.click(filters().getByRole("button", { name: "오픈형" }));
+    expect(alert()).toHaveAttribute("aria-pressed", "true");
+  });
+
   it("clears every condition from an empty result", async () => {
     const user = await renderGuide();
     for (const name of ["300만 원 이하", "40만 원 이하", "25㎡ 이상", "반려동물"]) {

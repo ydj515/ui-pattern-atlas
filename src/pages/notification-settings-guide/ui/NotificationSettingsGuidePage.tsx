@@ -93,6 +93,12 @@ export function NotificationSettingsGuidePage() {
   const [toast, setToast] = useState<{ readonly id: number; readonly text: string } | null>(null);
   // On the unreliable network the first save of each visit fails.
   const failNext = useRef(false);
+  // The newest change to each setting, and what the server last saved, for failed saves.
+  const latest = useRef<Partial<Record<string, number>>>({});
+  const savedNow = useRef(saved);
+  useEffect(() => {
+    savedNow.current = saved;
+  }, [saved]);
   const timers = useRef<ReturnType<typeof setTimeout>[]>([]);
   const backButton = useRef<HTMLButtonElement>(null);
 
@@ -140,14 +146,18 @@ export function NotificationSettingsGuidePage() {
     key: K,
     value: Settings[K],
   ) {
-    const before = draft[key];
+    const request = (latest.current[key] ?? 0) + 1;
+    latest.current[key] = request;
     setDraft((current) => ({ ...current, [key]: value }));
     send((ok) => {
       if (ok) {
         setSaved((current) => ({ ...current, [key]: value }));
       } else {
-        setDraft((current) => ({ ...current, [key]: before }));
         showToast(t.failed);
+        // A newer change to the same setting wins; only the newest failure puts the saved value back.
+        if (latest.current[key] === request) {
+          setDraft((current) => ({ ...current, [key]: savedNow.current[key] }));
+        }
       }
     });
   }

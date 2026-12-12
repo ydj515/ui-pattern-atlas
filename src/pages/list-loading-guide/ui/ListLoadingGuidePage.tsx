@@ -140,6 +140,14 @@ export function ListLoadingGuidePage() {
     if (detail === null && scroller.current) scroller.current.scrollTop = lastTop.current;
   }, [detail]);
 
+  // A batch that fits without scrolling can never be scrolled to its end, so the next one loads
+  // as soon as the list has no overflow, after any render or layout change.
+  useLayoutEffect(() => {
+    const element = scroller.current;
+    if (method !== "infinite" || detail !== null || shown >= total || !element) return;
+    if (element.clientHeight > 0 && element.scrollHeight <= element.clientHeight) load();
+  });
+
   function showToast(text: string) {
     setToast((current) => ({ id: (current?.id ?? 0) + 1, text }));
   }

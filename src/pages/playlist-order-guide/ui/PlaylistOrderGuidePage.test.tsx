@@ -101,6 +101,17 @@ describe("playlist order guide", () => {
     expect(screen.queryByRole("button", { name: "되돌리기" })).not.toBeInTheDocument();
   });
 
+  it("drops the undo once the removed song is added back", async () => {
+    const user = await renderGuide();
+    await user.click(screen.getByRole("button", { name: "한강 산책 빼기" }));
+    await user.click(screen.getByRole("button", { name: "곡 추가" }));
+    const sheet = within(screen.getByRole("dialog", { name: "곡 추가" }));
+    await user.click(sheet.getByRole("button", { name: "한강 산책 추가" }));
+    await user.keyboard("{Escape}");
+    expect(screen.queryByRole("button", { name: "되돌리기" })).not.toBeInTheDocument();
+    expect(songs().filter((song) => song === "한강 산책")).toHaveLength(1);
+  });
+
   it("plays the song on top", async () => {
     const user = await renderGuide();
     await user.click(screen.getByRole("button", { name: "재생" }));
