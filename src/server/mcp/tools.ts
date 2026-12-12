@@ -158,10 +158,14 @@ function fieldContains(field: SearchField, word: string): boolean {
   return SHORT_ASCII.test(word) ? hasAsciiWord(field.raw, word) : field.normalized.includes(word);
 }
 
-/** A search word with a particle or ending around a term, e.g. "예약을" around 예약. */
+/**
+ * A search word with a particle or ending around a term, e.g. "예약을" around 예약. A short Latin
+ * term must stand as a whole word inside it: "otp를" finds OTP, but "bottom" does not find OTT.
+ */
 function wordContainsTerm(word: string, field: SearchField): boolean {
   const term = field.normalized;
-  return term.length >= MIN_TERM_IN_WORD_LENGTH && !SHORT_ASCII.test(term) && word.includes(term);
+  if (term.length < MIN_TERM_IN_WORD_LENGTH) return false;
+  return SHORT_ASCII.test(term) ? hasAsciiWord(word, term) : word.includes(term);
 }
 
 interface SearchFields {

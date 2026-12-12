@@ -371,6 +371,10 @@ describe("MCP tools", () => {
     const ai = await searchSlugs("AI 챗봇");
     expect(ai).toContain("chat-interface");
     expect(ai).not.toContain("image-trail");
+    // A Korean particle after a short Latin word still finds it.
+    expect(await searchSlugs("OTP를 입력")).toContain("otp-input");
+    expect(await searchSlugs("OTT로 보는 영상")).toContain("video-controls");
+    expect(await searchSlugs("bottoms")).not.toContain("video-controls");
   });
 
   it("keeps concepts out of results unless asked", async () => {
