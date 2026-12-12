@@ -207,7 +207,12 @@ describe("keyboard search guide", () => {
       "프로모션 메일 정리하기",
       "키보드 검색해서 고르기",
     ]) {
-      expect(screen.getByRole("link", { name: new RegExp(`^${name}`) })).toBeVisible();
+      // The side index lists the flows too; the cards have their own list.
+      expect(
+        within(screen.getByRole("list", { name: "사용 흐름" })).getByRole("link", {
+          name: new RegExp(`^${name}`),
+        }),
+      ).toBeVisible();
     }
   });
 });

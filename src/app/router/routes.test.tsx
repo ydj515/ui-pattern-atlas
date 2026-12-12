@@ -301,6 +301,18 @@ describe("catalog page", () => {
     },
   );
 
+  it("keeps the side index on the flows tab, listing each flow", () => {
+    renderAt("/?category=flows");
+    const index = within(screen.getByRole("navigation", { name: "흐름 목차" }));
+    const links = index.getAllByRole("link");
+    // Twelve flows, then the full topic index as on the other tabs.
+    expect(links).toHaveLength(13);
+    expect(links[0]).toHaveTextContent("운동화 상세에서 주문까지");
+    expect(links[0]).toHaveAttribute("href", "/guides/sneaker-checkout");
+    expect(links[12]).toHaveTextContent("전체 주제 보기");
+    expect(links[12]).toHaveAttribute("href", "/roadmap");
+  });
+
   it("keeps the topic scope of a bookmarked navigation category", () => {
     renderAt("/?category=navigation");
     expect(screen.getByRole("button", { name: "컴포넌트" })).toHaveAttribute(

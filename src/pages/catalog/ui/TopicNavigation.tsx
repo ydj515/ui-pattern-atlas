@@ -8,7 +8,8 @@ import { navLinkClassName } from "@/shared/ui/primitives/textLink";
 export interface TopicLink {
   readonly id: string;
   readonly name: string;
-  readonly count: number;
+  /** Left out for entries that hold no patterns, such as the user flows. */
+  readonly count?: number;
   readonly href?: string;
 }
 
@@ -25,10 +26,15 @@ export function TopicIndex({
   topics,
   overview,
   current,
+  label,
+  total,
 }: {
   readonly topics: readonly TopicLink[];
   readonly overview?: TopicLink;
   readonly current: string | null;
+  /** The index's name and total, when it lists something other than topics. */
+  readonly label?: string;
+  readonly total?: string;
 }) {
   const messages = useMessages();
   const location = useLocation();
@@ -45,11 +51,11 @@ export function TopicIndex({
     }
   }, [current]);
   return (
-    <nav aria-label={messages.catalog.topicIndex} className="sticky top-6">
+    <nav aria-label={label ?? messages.catalog.topicIndex} className="sticky top-6">
       <p className="flex items-baseline justify-between px-3 text-caption text-graphite">
-        {messages.catalog.topicIndex}
+        {label ?? messages.catalog.topicIndex}
         <span className="text-micro tabular-nums">
-          {messages.catalog.topicTotal(topics.length)}
+          {total ?? messages.catalog.topicTotal(topics.length)}
         </span>
       </p>
       <ul
@@ -74,7 +80,11 @@ export function TopicIndex({
                 className="hidden size-1.5 shrink-0 rounded-full bg-marker group-aria-[current=location]/topic:block"
               />
               <span className="min-w-0 flex-1 truncate">{topic.name}</span>
-              <span className="text-micro font-normal text-subtle tabular-nums">{topic.count}</span>
+              {topic.count === undefined ? null : (
+                <span className="text-micro font-normal text-subtle tabular-nums">
+                  {topic.count}
+                </span>
+              )}
             </Link>
           </li>
         ))}
@@ -113,7 +123,7 @@ export function TopicPicker({
       <p aria-hidden="true" className="flex min-w-0 items-baseline gap-2">
         <span className="truncate text-body-sm font-semibold">{active.name}</span>
         <span className="text-micro text-graphite tabular-nums">
-          {messages.catalog.topicCount(active.count, false)}
+          {messages.catalog.topicCount(active.count ?? 0, false)}
         </span>
       </p>
       <label className="relative inline-flex min-h-10 shrink-0 items-center gap-1 text-caption text-graphite has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-ink">
@@ -136,7 +146,7 @@ export function TopicPicker({
         >
           {choices.map((topic) => (
             <option key={topic.id} value={topic.id}>
-              {`${topic.name} (${topic.count})`}
+              {topic.count === undefined ? topic.name : `${topic.name} (${topic.count})`}
             </option>
           ))}
           <option value={ROADMAP_OPTION}>{messages.nav.allTopics}</option>

@@ -181,7 +181,8 @@ describe("date input guide", () => {
     expect(screen.queryByRole("link", { name: /^호텔 객실 예약하기/ })).toBeNull();
     await user.click(tabs.getByRole("button", { name: "사용 흐름" }));
     expect(screen.getByRole("heading", { level: 2, name: "사용 흐름" })).toBeVisible();
-    expect(screen.getByRole("link", { name: /^호텔 객실 예약하기/ })).toHaveAttribute(
+    const cards = within(screen.getByRole("list", { name: "사용 흐름" }));
+    expect(cards.getByRole("link", { name: /^호텔 객실 예약하기/ })).toHaveAttribute(
       "href",
       "/guides/hotel-booking",
     );
@@ -189,11 +190,12 @@ describe("date input guide", () => {
 
   it("opens the flows tab from the old index address and filters it by a search", async () => {
     const user = renderGuide("/guides");
-    expect(await screen.findByRole("link", { name: /^호텔 객실 예약하기/ })).toHaveAttribute(
+    const cards = within(await screen.findByRole("list", { name: "사용 흐름" }));
+    expect(cards.getByRole("link", { name: /^호텔 객실 예약하기/ })).toHaveAttribute(
       "href",
       "/guides/hotel-booking",
     );
-    expect(screen.getByRole("link", { name: /^운동화 상세에서 주문까지/ })).toHaveAttribute(
+    expect(cards.getByRole("link", { name: /^운동화 상세에서 주문까지/ })).toHaveAttribute(
       "href",
       "/guides/sneaker-checkout",
     );

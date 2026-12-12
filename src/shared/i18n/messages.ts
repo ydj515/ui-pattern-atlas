@@ -1806,6 +1806,7 @@ const ko = {
     showAll: "전체 패턴 보기",
     comparisonIndex: "비교 가이드 목차",
     topicIndex: "주제 목차",
+    flowIndex: "흐름 목차",
     topicTotal: (value: number) => `${value}개`,
     chooseTopic: "주제 선택",
     /** Count beside a topic heading; comparison topics count guides rather than patterns. */
@@ -3757,6 +3758,7 @@ const en: Messages = {
     showAll: "Show all patterns",
     comparisonIndex: "Comparison index",
     topicIndex: "Topics",
+    flowIndex: "Flows",
     topicTotal: (value: number) => count(value, "topic", "topics"),
     chooseTopic: "Choose a topic",
     topicCount: (value: number, comparisons: boolean) =>

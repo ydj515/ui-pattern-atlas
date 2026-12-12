@@ -416,10 +416,28 @@ export function CatalogPage() {
         </div>
       </section>
 
-      <div className={showTopics ? "lg:grid lg:grid-cols-[13rem_minmax(0,1fr)] lg:gap-x-10" : ""}>
+      <div
+        className={
+          showTopics || onFlows ? "lg:grid lg:grid-cols-[13rem_minmax(0,1fr)] lg:gap-x-10" : ""
+        }
+      >
         {showTopics ? (
           <aside className="hidden lg:block">
             <TopicIndex topics={topicLinks} overview={overview} current={currentTopicId} />
+          </aside>
+        ) : onFlows ? (
+          // The flows tab has no topics; its index lists the flows, each opening its guide.
+          <aside className="hidden lg:block">
+            <TopicIndex
+              topics={flows.map((guide) => ({
+                id: guide.path,
+                name: messages[guide.messages].entry,
+                href: guide.path,
+              }))}
+              current={null}
+              label={messages.catalog.flowIndex}
+              total={messages.guides.count(flows.length)}
+            />
           </aside>
         ) : null}
 
