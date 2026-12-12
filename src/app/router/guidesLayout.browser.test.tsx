@@ -53,6 +53,10 @@ it.each(PAGES)(
       const checkboxes = () =>
         Array.from(host.querySelectorAll<HTMLInputElement>('fieldset input[type="checkbox"]'));
       const methods = Array.from(host.querySelectorAll<HTMLInputElement>('input[type="radio"]'));
+      // A selected tab turns bold; it must not grow, or the tab row can wrap in another font.
+      const tabWidths = () =>
+        methods.map((method) => method.nextElementSibling!.getBoundingClientRect().width);
+      const widths = tabWidths();
       expect(segments.length).toBeGreaterThan(1);
       for (const segment of segments) {
         click(segment);
@@ -62,6 +66,9 @@ it.each(PAGES)(
             click(method);
             const where = `${segment.textContent} · ${on ? "all on" : "all off"} · ${method.value}`;
             expect(stage.getBoundingClientRect().top, where).toBe(top);
+            tabWidths().forEach((width, index) =>
+              expect(Math.abs(width - widths[index]!), `${where} · tab ${index}`).toBeLessThan(0.5),
+            );
             const padding = parseFloat(getComputedStyle(inner).paddingTop);
             expect(card.getBoundingClientRect().height + 2 * padding, where).toBeLessThanOrEqual(
               inner.clientHeight + 0.5,

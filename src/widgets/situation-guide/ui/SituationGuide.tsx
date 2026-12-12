@@ -226,8 +226,13 @@ export function MethodTabs<T extends string>({
                 onChange={() => onChange(option.value)}
                 className="peer sr-only"
               />
-              <span className="-mb-px inline-flex min-h-11 items-center border-b-2 border-transparent text-body-sm whitespace-nowrap text-graphite hover:text-ink peer-checked:border-ink peer-checked:font-semibold peer-checked:text-ink peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2">
+              {/* An invisible bold copy of the label holds the selected width, so choosing a tab never
+                  widens the row and wraps it onto a second line. */}
+              <span className="-mb-px inline-flex min-h-11 flex-col justify-center border-b-2 border-transparent text-body-sm whitespace-nowrap text-graphite hover:text-ink peer-checked:border-ink peer-checked:font-semibold peer-checked:text-ink peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2">
                 {option.label}
+                <span aria-hidden="true" className="invisible h-0 overflow-hidden font-semibold">
+                  {option.label}
+                </span>
               </span>
             </label>
           ))}

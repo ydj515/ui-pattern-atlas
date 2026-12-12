@@ -22,10 +22,17 @@ it("keeps the booking page in place and the calendar inside it as conditions cha
       ),
     );
     const click = (element: HTMLElement) => flushSync(() => element.click());
+    // Method tabs carry a hidden bold copy of their label; it is not part of the name.
+    const labelText = (label: HTMLLabelElement) => {
+      const copy = label.cloneNode(true) as HTMLElement;
+      copy.querySelectorAll("[aria-hidden]").forEach((node) => node.remove());
+      return copy.textContent;
+    };
     const byLabel = (text: string) =>
-      Array.from(host.querySelectorAll<HTMLInputElement>("input")).find(
-        (input) => input.labels?.[0]?.textContent === text,
-      )!;
+      Array.from(host.querySelectorAll<HTMLInputElement>("input")).find((input) => {
+        const label = input.labels?.[0];
+        return label !== undefined && labelText(label) === text;
+      })!;
     const stage = host.querySelector<HTMLElement>(".h-preview-guide-stacked")!;
     const inner = stage.firstElementChild as HTMLElement;
     const card = inner.firstElementChild as HTMLElement;
