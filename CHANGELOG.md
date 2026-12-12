@@ -3,26 +3,32 @@
 Notable changes in each release. Pushing a version tag creates its GitHub release from that
 version's section below ([`release.yml`](.github/workflows/release.yml)).
 
-## Unreleased
+## 1.3.0 - 2026-12-12
 
-- MCP: new `list_guides` and `get_guide` tools give the user flow guides with their conditions,
-  methods and the rules the guide pages recommend from; `get_pattern` lists the guides that use a
-  pattern, and `plan_page` checks them before choosing patterns
+Release notes:
+[English](https://github.com/ydj515/ui-pattern-atlas/blob/v1.3.0/docs/release-notes-v1.3.md) ·
+[한국어](https://github.com/ydj515/ui-pattern-atlas/blob/v1.3.0/docs/release-notes-v1.3.ko.md)
+
+### Added
+
+- MCP: `get_comparison` returns what two look-alike patterns share, how they differ and the
+  question that decides between them, as on the comparison pages
+  ([#42](https://github.com/ydj515/ui-pattern-atlas/issues/42)).
+- MCP: `list_guides` and `get_guide` give the user flow guides with their conditions, methods
+  and the rules the guide pages recommend from
   ([#51](https://github.com/ydj515/ui-pattern-atlas/issues/51)).
-- MCP: `plan_page` is also a tool, so clients without MCP prompts get the same steps and
-  answer format; the server instructions point to it
-  ([#44](https://github.com/ydj515/ui-pattern-atlas/issues/44)).
-- MCP: `search_patterns` now knows the everyday words and product areas the site search uses
-  ("드랍존", "바텀쉬트", "어드민", "핀테크"…), matches short Latin words such as "OTT" and "AI" only as
-  whole words, and treats "확대·축소" like "확대축소"
-  ([#43](https://github.com/ydj515/ui-pattern-atlas/issues/43)).
-- MCP: a new `get_comparison` tool returns what two look-alike patterns share, how they differ
-  and the question that decides between them, as on the comparison pages. `get_pattern` now gives
-  each comparison's `slug` ([#42](https://github.com/ydj515/ui-pattern-atlas/issues/42)).
-- MCP: `plan_page` now chooses the page skeleton from the layout patterns before the regions,
-  and says how the page changes between a phone and a wide screen. `list_topics` takes a `topic`
-  id to read one topic, such as `layout`
-  ([#41](https://github.com/ydj515/ui-pattern-atlas/issues/41)).
+- MCP: `plan_page` is also a tool, so clients without MCP prompts get the same steps and answer
+  format ([#44](https://github.com/ydj515/ui-pattern-atlas/issues/44)).
+
+### Changed
+
+- MCP: `plan_page` chooses the page skeleton from the layout patterns before the regions, checks
+  the user flow guides, and says how the page changes between a phone and a wide screen.
+  `list_topics` takes a `topic` id, and `get_pattern` lists the comparisons and guides that
+  cover a pattern with their slugs ([#41](https://github.com/ydj515/ui-pattern-atlas/issues/41)).
+- MCP: `search_patterns` knows the everyday words and product areas the site search uses
+  ("드랍존", "바텀쉬트", "어드민", "핀테크"…) and matches short Latin words such as "OTT" and "AI" only
+  as whole words ([#43](https://github.com/ydj515/ui-pattern-atlas/issues/43)).
 
 ## 1.2.0 - 2026-12-12
 
