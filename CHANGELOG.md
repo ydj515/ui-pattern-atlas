@@ -5,6 +5,8 @@ version's section below ([`release.yml`](.github/workflows/release.yml)).
 
 ## Unreleased
 
+## 1.2.0 - 2026-12-12
+
 - Add user flow guides under a new User flows tab in the catalog (`/guides` opens it), with the
   flows listed in the side index like the topics on other tabs. Each one walks through a service flow from start to finish, lets you change the conditions,
   switches the UI for its key step, and recommends one with what each option gives and costs:
