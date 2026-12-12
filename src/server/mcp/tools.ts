@@ -5,6 +5,7 @@ import type {
   CatalogSources,
   McpCatalog,
 } from "@/server/mcp/catalogSchema";
+import { planPageText } from "@/server/mcp/prompts";
 
 export interface ToolContext {
   readonly catalog: McpCatalog;
@@ -41,6 +42,8 @@ const LANGUAGE_SCHEMA = {
 const DEFAULT_SEARCH_LIMIT = 8;
 const MAX_SEARCH_LIMIT = 20;
 const MAX_QUERY_LENGTH = 500;
+/** A page description with its regions and constraints, longer than a search query. */
+const MAX_PAGE_LENGTH = 4000;
 
 function readString(args: ToolArguments, key: string): string | undefined {
   const value = args[key];
@@ -287,6 +290,35 @@ function patternCard(context: ToolContext, pattern: CatalogPattern, language: Ca
     url: siteUrl(context, language, pattern.path),
   };
 }
+
+/** The plan_page prompt as a tool, for clients that do not support MCP prompts. */
+const planPage: ToolDefinition = {
+  name: "plan_page",
+  title: "Plan a page with UI patterns",
+  description:
+    "Call this first when asked to design or plan a page or screen. Returns the steps to choose " +
+    "a page skeleton and a UI pattern for each region with these tools, and the format of the " +
+    "answer. Follow them. Same text as the plan_page prompt.",
+  inputSchema: {
+    type: "object",
+    properties: {
+      page: {
+        type: "string",
+        description:
+          "The page as the user described it: what it is for, who uses it, what it shows and " +
+          'lets people do, e.g. "미용실 예약 변경 화면, 주말은 요금이 다름".',
+      },
+    },
+    required: ["page"],
+    additionalProperties: false,
+  },
+  run(args) {
+    const page = requireString(args, "page");
+    if (page.length > MAX_PAGE_LENGTH)
+      throw new ToolInputError(`"page" must be at most ${MAX_PAGE_LENGTH} characters.`);
+    return { text: planPageText(page) };
+  },
+};
 
 const searchPatterns: ToolDefinition = {
   name: "search_patterns",
@@ -579,6 +611,7 @@ const getPatternSource: ToolDefinition = {
 };
 
 export const TOOLS: readonly ToolDefinition[] = [
+  planPage,
   searchPatterns,
   getPattern,
   listTopics,

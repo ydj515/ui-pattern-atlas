@@ -12,10 +12,11 @@ export const PLAN_PAGE_PROMPT = {
 } as const;
 
 /**
- * The planning steps. A client that sends a `page` value gets it quoted; otherwise the
- * description is whatever the user writes with or after the command.
+ * The planning steps and the answer format, shared by the plan_page prompt and the plan_page
+ * tool so clients without prompt support get the same text. A `page` value is quoted;
+ * otherwise the description is whatever the user writes with or after the command.
  */
-export function planPageMessages(page?: string) {
+export function planPageText(page?: string): string {
   const subject = page
     ? `Page:\n${page}`
     : "Page: the one the user describes in this conversation, including any text they typed " +
@@ -40,5 +41,9 @@ Answer in the language the page description is written in, with:
 - Accessibility points from the chosen patterns that this page must not miss.
 - Links to each chosen pattern.
 Offer to fetch the code with get_pattern_source for the patterns the user wants to build.`;
-  return [{ role: "user", content: { type: "text", text } }] as const;
+  return text;
+}
+
+export function planPageMessages(page?: string) {
+  return [{ role: "user", content: { type: "text", text: planPageText(page) } }] as const;
 }

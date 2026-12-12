@@ -47,12 +47,13 @@ your assistant can lay it out with patterns from the catalog, then fetch their c
 claude mcp add --transport http ui-pattern-atlas https://ui-pattern-atlas.pages.dev/mcp
 ```
 
-- Tools: `search_patterns`, `get_pattern`, `list_topics`, `list_comparisons`, `get_comparison`,
-  `get_pattern_source`
+- Tools: `plan_page`, `search_patterns`, `get_pattern`, `list_topics`, `list_comparisons`,
+  `get_comparison`, `get_pattern_source`
 - Prompt: `plan_page` turns a page description into a page skeleton and a pattern for each
   region, with how the page changes between a phone and a wide screen.
   In Claude Code, type the description after the command:
   `/mcp__ui-pattern-atlas__plan_page A salon booking change page; weekend prices differ`
+  Clients without MCP prompts get the same steps from the `plan_page` tool.
 
 ## Running locally
 

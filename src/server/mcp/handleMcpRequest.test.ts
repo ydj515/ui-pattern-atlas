@@ -339,6 +339,7 @@ describe("MCP tools", () => {
     const { body } = await send(modernRequest("tools/list"));
     const tools = body.result.tools as { name: string; annotations: { readOnlyHint: boolean } }[];
     expect(tools.map((tool) => tool.name)).toEqual([
+      "plan_page",
       "search_patterns",
       "get_pattern",
       "list_topics",
@@ -506,6 +507,26 @@ describe("MCP prompts", () => {
       }),
     );
     expect(body.result.messages[0].content.text).toContain("Page:\n미용실 예약 변경 화면");
+  });
+
+  it("gives the same steps as a tool for clients without prompt support", async () => {
+    const page = "미용실 예약 변경 화면, 주말은 요금이 다름";
+    const prompt = await send(
+      modernRequest("prompts/get", { name: "plan_page", arguments: { page } }),
+    );
+    const tool = await callTool("plan_page", { page });
+    expect(tool.isError).toBeFalsy();
+    expect(tool.text).toBe(prompt.body.result.messages[0].content.text);
+    expect(tool.text).toContain(`Page:\n${page}`);
+    const missing = await callTool("plan_page", {});
+    expect(missing.isError).toBe(true);
+    const tooLong = await callTool("plan_page", { page: "x".repeat(4001) });
+    expect(tooLong.isError).toBe(true);
+  });
+
+  it("points clients that only read the server instructions to plan_page", async () => {
+    const { body } = await send(modernRequest("server/discover"));
+    expect(body.result.instructions).toContain("call the plan_page tool");
   });
 
   it("rejects an unknown prompt", async () => {
