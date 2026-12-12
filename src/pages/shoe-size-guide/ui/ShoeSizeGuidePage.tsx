@@ -276,7 +276,8 @@ export function ShoeSizeGuidePage() {
               onBack={() => setScreen(source)}
               onPaid={(paid) => {
                 setReceipt(paid);
-                setOrdered(source === "cart" ? cart : lines);
+                // The order is what was paid for, even if the stock changed while paying.
+                setOrdered(paid.lines);
                 setCancelled(false);
                 if (source === "cart") setCart([]);
                 else setLines([]);

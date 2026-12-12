@@ -80,6 +80,16 @@ describe("photo upload guide", () => {
     expect(mine().getByText("사진 올리는 중 0/1")).toBeVisible();
   });
 
+  it("keeps the posted sale and its uploads after the form closes", async () => {
+    const user = await renderGuide();
+    await user.click(method("등록 후 뒤에서"));
+    await addPhotos(user, 1);
+    await user.click(screen.getByRole("button", { name: "등록하기" }));
+    await user.click(screen.getByRole("button", { name: "닫기" }));
+    expect(mine().getByText("원목 접이식 의자")).toBeVisible();
+    expect(await mine().findByText("판매 중", {}, wait)).toBeVisible();
+  });
+
   it("shows a dropped photo in the listings after posting", async () => {
     const user = await renderGuide();
     await user.click(screen.getByRole("button", { name: "자주 끊김" }));
@@ -151,6 +161,10 @@ describe("photo upload guide", () => {
     await renderGuide();
     const user = userEvent.setup({ applyAccept: false });
     await user.click(photos().getByRole("button", { name: /사진 추가/ }));
+    // The form behind the picker is out of reach while it is open.
+    expect(
+      screen.getByRole("button", { name: "사진을 넣어 주세요" }).closest("[inert]"),
+    ).not.toBeNull();
     const big = new File(["x"], "큰사진.jpg", { type: "image/jpeg" });
     Object.defineProperty(big, "size", { value: 12 * 1024 * 1024 });
     await user.upload(picker().getByLabelText("내 기기에서 고르기"), [

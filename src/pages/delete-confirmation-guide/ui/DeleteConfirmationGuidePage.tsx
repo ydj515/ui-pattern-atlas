@@ -97,6 +97,8 @@ export function DeleteConfirmationGuidePage() {
 
   // The starred mail only gets mixed in when the promos go all at once.
   const starred = amount === "all" && rules.starred;
+  // While a confirmation is open, the mailbox behind it is out of reach.
+  const asking = confirmIds !== null || askEmpty;
   const day = new Intl.DateTimeFormat(tag, { month: "short", day: "numeric" });
   const promos: Mail[] = Array.from({ length: PROMOS }, (_, index) => ({
     id: `m${index}`,
@@ -395,6 +397,7 @@ export function DeleteConfirmationGuidePage() {
             className="relative grid w-full max-w-4xl overflow-hidden rounded-surface bg-canvas-raised text-canvas-ink scheme-light md:grid-cols-[11rem_1fr]"
           >
             <nav
+              inert={asking}
               aria-label={t.mailbox}
               className="border-b border-canvas-muted/25 p-2 text-body-sm md:border-r md:border-b-0 md:p-4"
             >
@@ -416,7 +419,7 @@ export function DeleteConfirmationGuidePage() {
                 ))}
               </ul>
             </nav>
-            <div className="min-w-0">
+            <div inert={asking} className="min-w-0">
               <search className="border-b border-canvas-muted/25 px-4 py-2">
                 <input
                   type="search"
@@ -673,7 +676,10 @@ export function DeleteConfirmationGuidePage() {
               )}
             </div>
             {pending && (
-              <div className="absolute inset-x-0 bottom-4 z-20 flex justify-center px-4">
+              <div
+                inert={asking}
+                className="absolute inset-x-0 bottom-4 z-20 flex justify-center px-4"
+              >
                 <UndoBar
                   key={pending.key}
                   message={t.undoMessage(pending.ids.length)}

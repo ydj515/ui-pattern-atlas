@@ -378,7 +378,8 @@ export function CatalogPage() {
   const currentTopicId = isBrowsing
     ? (currentTopic?.slice(topicSectionId("").length) ?? null)
     : category;
-  const showTopics = overview !== undefined || topicLinks.length > 0;
+  // The flows tab has no topics, even while searching; it keeps its own flow index.
+  const showTopics = !onFlows && (overview !== undefined || topicLinks.length > 0);
 
   return (
     <div className="mx-auto max-w-page px-4 pb-24 sm:px-6">

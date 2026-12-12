@@ -25,6 +25,8 @@ export interface Receipt {
   readonly discount: number;
   readonly request: string;
   readonly address: Address;
+  /** The pairs paid for, as they stood when the pay button was pressed. */
+  readonly lines: readonly OrderLine[];
 }
 
 /** Points the shopper holds, and the share of what is paid that comes back as points. */
@@ -122,7 +124,7 @@ export function OrderSheet({
       agreeBox.current?.focus();
       return;
     }
-    setPaid({ paid: payable, discount: discount + points, request: requestText, address });
+    setPaid({ paid: payable, discount: discount + points, request: requestText, address, lines });
   }
 
   // Back from adding a card, the strip shows the new card and it takes the focus.

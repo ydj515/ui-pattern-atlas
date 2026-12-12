@@ -61,6 +61,15 @@ interface Draft {
   readonly photos: readonly Photo[];
 }
 
+/** The sale as it was posted; it stays, with its uploads, after the form closes. */
+interface Listing {
+  readonly title: string;
+  readonly category: Category;
+  readonly price: string;
+  readonly offers: boolean;
+  readonly photos: readonly Photo[];
+}
+
 export function PhotoUploadGuidePage() {
   const t = useMessages().uploadGuide;
   const [network, setNetwork] = useState<Network>("fast");
@@ -85,6 +94,7 @@ export function PhotoUploadGuidePage() {
   // A draft kept for later, whether the form is closed, and the question on closing it.
   const [draft, setDraft] = useState<Draft | null>(null);
   const [closed, setClosed] = useState(false);
+  const [listing, setListing] = useState<Listing | null>(null);
   const [askingClose, setAskingClose] = useState(false);
   const form = useRef<HTMLDivElement>(null);
   const closeButton = useRef<HTMLButtonElement>(null);
@@ -113,15 +123,26 @@ export function PhotoUploadGuidePage() {
   const uploading = countState(photos, "uploading");
   const failed = countState(photos, "failed");
   const done = countState(photos, "done");
+  // Once posted, the form shows the listing's photos; closing the form leaves the listing.
+  const shown = phase === "posted" && listing ? listing.photos : photos;
+  // While the picker or the close question is open, everything behind it is out of reach.
+  const covered = picking || askingClose;
+  const listed = listing?.photos ?? [];
+  const listedUploading = countState(listed, "uploading");
+  const listedFailed = countState(listed, "failed");
+  const listedDone = countState(listed, "done");
 
   useEffect(() => {
-    if (!uploading) return;
-    const timer = setInterval(
-      () => setPhotos((current) => advanceUploads(current, network, TICK_MS)),
-      TICK_MS,
-    );
+    if (!uploading && !listedUploading) return;
+    const timer = setInterval(() => {
+      setPhotos((current) => advanceUploads(current, network, TICK_MS));
+      setListing(
+        (current) =>
+          current && { ...current, photos: advanceUploads(current.photos, network, TICK_MS) },
+      );
+    }, TICK_MS);
     return () => clearInterval(timer);
-  }, [uploading, network]);
+  }, [uploading, listedUploading, network]);
 
   useEffect(() => {
     if (!toast) return;
@@ -137,11 +158,12 @@ export function PhotoUploadGuidePage() {
   useEffect(() => {
     if (phase !== "posting" || photos.length === 0 || done < photos.length) return;
     const timer = setTimeout(() => {
+      setListing(listingOf(photos));
       setPhase("posted");
       showToast(t.posted);
     });
     return () => clearTimeout(timer);
-  }, [phase, done, photos.length, t.posted]);
+  });
 
   /** Adds the picked photos in the order picked; "instant" starts each one at once. */
   function addPhotos(picked: readonly { readonly picture?: number; readonly src?: string }[]) {
@@ -213,6 +235,14 @@ export function PhotoUploadGuidePage() {
     setPhotos((current) => startUploads(current, ids));
   }
 
+  function retryListing(ids: readonly number[]) {
+    setListing((current) => current && { ...current, photos: startUploads(current.photos, ids) });
+  }
+
+  function listingOf(from: readonly Photo[]): Listing {
+    return { title: title.trim(), category, price: priceShown, offers, photos: from };
+  }
+
   function post() {
     setTried(true);
     if (titleMissing || priceMissing) {
@@ -226,7 +256,7 @@ export function PhotoUploadGuidePage() {
       retry();
       return;
     }
-    if (method === "background") retry();
+    setListing(listingOf(method === "background" ? startUploads(photos) : photos));
     setPhase("posted");
     showToast(t.posted);
   }
@@ -296,6 +326,7 @@ export function PhotoUploadGuidePage() {
     setDraft(null);
     setClosed(false);
     setAskingClose(false);
+    setListing(null);
   }
 
   function reset() {
@@ -315,7 +346,6 @@ export function PhotoUploadGuidePage() {
   const chosenIndex = photos.findIndex((photo) => photo.id === chosen);
   const choice: Method =
     network === "fast" ? "submit" : network === "slow" ? "background" : "instant";
-  const failedIds = photos.filter((photo) => photo.state === "failed").map((photo) => photo.id);
   const canPost =
     phase === "editing" && photos.length > 0 && (method !== "instant" || done === photos.length);
   const postLabel =
@@ -359,7 +389,10 @@ export function PhotoUploadGuidePage() {
               aria-labelledby="upload-sell"
               className="relative flex flex-col overflow-hidden rounded-surface bg-canvas-raised text-canvas-ink scheme-light md:h-[36rem] md:w-80"
             >
-              <header className="flex min-h-12 items-center gap-1 border-b border-canvas-muted/15 px-2">
+              <header
+                inert={covered}
+                className="flex min-h-12 items-center gap-1 border-b border-canvas-muted/15 px-2"
+              >
                 {!closed && (
                   <button
                     ref={closeButton}
@@ -390,7 +423,10 @@ export function PhotoUploadGuidePage() {
                 )}
               </header>
               {closed ? (
-                <div className="grid flex-1 content-center justify-items-center gap-2 px-6 py-12 text-center">
+                <div
+                  inert={covered}
+                  className="grid flex-1 content-center justify-items-center gap-2 px-6 py-12 text-center"
+                >
                   <p className="text-body-sm font-medium">{t.closedTitle}</p>
                   <p className="text-caption text-canvas-muted">
                     {draft ? t.draftWaiting : t.closedBody}
@@ -408,6 +444,7 @@ export function PhotoUploadGuidePage() {
                 <>
                   <div
                     ref={form}
+                    inert={covered}
                     className="flex flex-1 flex-col gap-3 overflow-y-auto p-4 max-md:max-h-96"
                   >
                     <div role="group" aria-label={t.photos}>
@@ -438,7 +475,7 @@ export function PhotoUploadGuidePage() {
                             </span>
                           </button>
                         </li>
-                        {photos.map((photo, index) => (
+                        {shown.map((photo, index) => (
                           <PhotoTile
                             key={photo.id}
                             photo={photo}
@@ -628,7 +665,7 @@ export function PhotoUploadGuidePage() {
                       </p>
                     </div>
                   </div>
-                  <div className="border-t border-canvas-muted/15 p-4 md:mt-auto">
+                  <div inert={covered} className="border-t border-canvas-muted/15 p-4 md:mt-auto">
                     <button
                       type="button"
                       onClick={post}
@@ -728,6 +765,7 @@ export function PhotoUploadGuidePage() {
               )}
             </section>
             <section
+              inert={covered}
               aria-labelledby="upload-mine"
               className="flex flex-col overflow-hidden rounded-surface bg-canvas-raised text-canvas-ink scheme-light md:h-[36rem] md:w-72"
             >
@@ -745,37 +783,43 @@ export function PhotoUploadGuidePage() {
                 <span className="ml-5 pb-2 text-canvas-muted">{t.tabSold}</span>
               </p>
               <ul aria-label={t.myItems} className="grid divide-y divide-canvas-muted/15 px-4">
-                {phase === "posted" && (
+                {listing && (
                   <li className="flex gap-3 py-3">
                     <span className="size-16 shrink-0">
-                      {photos[0] && <PhotoPicture photo={photos[0]} />}
+                      {listed[0] && <PhotoPicture photo={listed[0]} />}
                     </span>
                     <div className="min-w-0 flex-1">
-                      <p className="truncate text-body-sm">{title.trim()}</p>
+                      <p className="truncate text-body-sm">{listing.title}</p>
                       <p className="text-caption text-canvas-muted">
-                        {t.categories[category]} · {t.justNow}
+                        {t.categories[listing.category]} · {t.justNow}
                       </p>
                       <p className="text-body-sm font-semibold tabular-nums">
-                        {priceShown}
-                        {offers && (
+                        {listing.price}
+                        {listing.offers && (
                           <span className="ml-1.5 text-caption font-normal text-canvas-muted">
                             {t.offers}
                           </span>
                         )}
                       </p>
-                      {uploading > 0 ? (
+                      {listedUploading > 0 ? (
                         <div className="mt-1">
                           <p className="text-caption text-canvas-muted tabular-nums">
-                            {t.progress(done, photos.length)}
+                            {t.progress(listedDone, listed.length)}
                           </p>
-                          <Bar value={(done + sumProgress(photos)) / photos.length} />
+                          <Bar value={(listedDone + sumProgress(listed)) / listed.length} />
                         </div>
-                      ) : failed > 0 ? (
+                      ) : listedFailed > 0 ? (
                         <p className="mt-1 text-caption text-canvas-danger">
-                          {t.listingFailed(failed)}{" "}
+                          {t.listingFailed(listedFailed)}{" "}
                           <button
                             type="button"
-                            onClick={() => retry(failedIds)}
+                            onClick={() =>
+                              retryListing(
+                                listed
+                                  .filter((photo) => photo.state === "failed")
+                                  .map((photo) => photo.id),
+                              )
+                            }
                             className="min-h-9 font-medium underline underline-offset-2"
                           >
                             {t.retryAll}

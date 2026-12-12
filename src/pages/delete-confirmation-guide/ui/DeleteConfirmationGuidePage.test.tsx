@@ -58,9 +58,12 @@ describe("delete confirmation guide", () => {
     const dialog = screen.getByRole("alertdialog", { name: "메일 1통을 삭제할까요?" });
     expect(dialog).toHaveAccessibleDescription("삭제하면 되살릴 수 없어요.");
     expect(within(dialog).getByRole("button", { name: "취소" })).toHaveFocus();
+    // The mailbox behind the dialog is out of reach until it closes.
+    expect(target().closest("[inert]")).not.toBeNull();
     await user.click(within(dialog).getByRole("button", { name: "취소" }));
     expect(screen.queryByRole("alertdialog")).not.toBeInTheDocument();
     expect(target()).toBeChecked();
+    expect(target().closest("[inert]")).toBeNull();
     await user.click(mailbox().getByRole("button", { name: "삭제" }));
     await user.click(within(screen.getByRole("alertdialog")).getByRole("button", { name: "삭제" }));
     expect(await screen.findByText("1통을 영구 삭제했어요.")).toBeVisible();

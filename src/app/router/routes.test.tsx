@@ -313,6 +313,16 @@ describe("catalog page", () => {
     expect(links[12]).toHaveAttribute("href", "/roadmap");
   });
 
+  it("keeps the flow index while searching the flows tab", () => {
+    renderAt("/?category=flows&q=%ED%98%B8%ED%85%94");
+    expect(screen.queryByRole("navigation", { name: "주제 목차" })).not.toBeInTheDocument();
+    const index = within(screen.getByRole("navigation", { name: "흐름 목차" }));
+    expect(index.getAllByRole("link").map((link) => link.textContent)).toEqual([
+      "호텔 객실 예약하기",
+      "전체 주제 보기›",
+    ]);
+  });
+
   it("keeps the topic scope of a bookmarked navigation category", () => {
     renderAt("/?category=navigation");
     expect(screen.getByRole("button", { name: "컴포넌트" })).toHaveAttribute(

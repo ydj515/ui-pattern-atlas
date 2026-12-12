@@ -422,6 +422,17 @@ describe("shoe size guide", () => {
     expect(screen.getByText("주문할 수 없게 된 사이즈를 뺐어요.")).toBeVisible();
   });
 
+  it("completes the order with the pairs paid for when the stock changes while paying", async () => {
+    const user = renderGuide();
+    await user.click(await screen.findByRole("button", { name: /^250/ }));
+    await user.click(screen.getByRole("button", { name: "구매하기" }));
+    await user.click(screen.getByRole("checkbox", { name: /결제에 동의해요/ }));
+    await user.click(screen.getByRole("button", { name: "89,000원 결제하기" }));
+    await user.click(screen.getByLabelText("250 mm 품절"));
+    await screen.findByRole("heading", { name: "주문이 완료됐어요" }, { timeout: 3000 });
+    expect(screen.getByText("아이보리 · 250 mm · 1개")).toBeVisible();
+  });
+
   it("ships to another saved or new address, then cancels the order with a reason", async () => {
     const user = renderGuide();
     await user.click(await screen.findByRole("button", { name: /^240/ }));
