@@ -343,6 +343,7 @@ describe("MCP tools", () => {
       "get_pattern",
       "list_topics",
       "list_comparisons",
+      "get_comparison",
       "get_pattern_source",
     ]);
     expect(tools.every((tool) => tool.annotations.readOnlyHint)).toBe(true);
@@ -378,8 +379,34 @@ describe("MCP tools", () => {
 
   it("links a pattern to its look-alike comparisons", async () => {
     const { text } = await callTool("get_pattern", { slug: "modal-dialog" });
-    const titles = (JSON.parse(text).comparisons as { title: string }[]).map((c) => c.title);
-    expect(titles).toContain("모달 / 바텀시트");
+    const comparisons = JSON.parse(text).comparisons as { slug: string; title: string }[];
+    expect(comparisons.map((c) => c.title)).toContain("모달 / 바텀시트");
+    expect(comparisons.every((c) => c.slug.length > 0)).toBe(true);
+  });
+
+  it("reads a comparison with what the two share, how they differ and how to decide", async () => {
+    const ko = JSON.parse((await callTool("get_comparison", { slug: "switch-checkbox" })).text);
+    expect(ko.sides.map((side: { name: string }) => side.name)).toEqual(["토글", "체크박스"]);
+    expect(ko.sides[0].url).toMatch(/\/patterns\//);
+    expect(ko.shared).toContain("켜고 끄는 두 가지 상태를 나타냅니다.");
+    expect(ko.differences[0]).toEqual({
+      aspect: "반영 시점",
+      first: "누르는 즉시",
+      second: "저장이나 제출 버튼을 누를 때",
+    });
+    expect(ko.decide).toEqual({
+      question: "누르는 즉시 반영되나요?",
+      first: "바로 반영되면",
+      second: "저장할 때 반영되면",
+    });
+    const en = JSON.parse(
+      (await callTool("get_comparison", { slug: "switch-checkbox", language: "en" })).text,
+    );
+    expect(en.sides.map((side: { name: string }) => side.name)).toEqual(["Switch", "Checkbox"]);
+    expect(en.differences[0].aspect).toBe("Takes effect");
+    const unknown = await callTool("get_comparison", { slug: "nope" });
+    expect(unknown.isError).toBe(true);
+    expect(unknown.text).toContain("list_comparisons");
   });
 
   it("suggests close slugs for an unknown slug and reports bad arguments as tool errors", async () => {

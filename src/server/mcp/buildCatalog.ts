@@ -5,6 +5,7 @@ import {
   comparisonSlug,
   ROADMAP_PATTERN_TOPICS,
 } from "@/entities/pattern/catalog/roadmap";
+import { COMPARISON_BREAKDOWNS } from "@/entities/pattern/catalog/comparisons/comparisonBreakdowns";
 import { findPatternByTerm } from "@/entities/pattern/catalog/roadmapLinks";
 import { CATALOG_TEXT_EN } from "@/entities/pattern/i18n/en";
 import englishAliases from "@/entities/pattern/i18n/en/aliases.json";
@@ -69,15 +70,22 @@ function buildTopics(): CatalogTopic[] {
 }
 
 function buildComparisons(): CatalogComparison[] {
-  const { groups, descriptions } = CATALOG_TEXT_EN.comparisons;
+  const { groups, descriptions, breakdowns } = CATALOG_TEXT_EN.comparisons;
   return (COMPARISON_TOPIC?.entries ?? [])
     .filter((entry) => entry.priority === "완료")
     .map((entry) => {
       const slug = comparisonSlug(entry);
-      const patterns = entry.name
-        .split(" / ")
-        .map((term) => findPatternByTerm(term)?.slug)
-        .filter((patternSlug) => patternSlug !== undefined);
+      const breakdown = COMPARISON_BREAKDOWNS[slug];
+      if (!breakdown) throw new Error(`The comparison "${slug}" has no breakdown.`);
+      const namesKo = entry.nameKo.split(" / ");
+      const sides = entry.name.split(" / ").map((term, index) => {
+        const patternSlug = findPatternByTerm(term)?.slug;
+        return {
+          name: { ko: namesKo[index] ?? term, en: term },
+          ...(patternSlug ? { slug: patternSlug } : {}),
+        };
+      });
+      const patterns = sides.flatMap((side) => (side.slug ? [side.slug] : []));
       return {
         slug,
         path: `/compare/${slug}`,
@@ -85,6 +93,8 @@ function buildComparisons(): CatalogComparison[] {
         title: { ko: entry.nameKo, en: entry.name },
         description: { ko: entry.description, en: descriptions[entry.name] ?? entry.description },
         patterns: [...new Set(patterns)],
+        sides,
+        breakdown: { ko: breakdown, en: breakdowns[slug] ?? breakdown },
       };
     });
 }

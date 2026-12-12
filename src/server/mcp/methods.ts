@@ -28,7 +28,8 @@ export const INSTRUCTIONS =
   "Catalog of UI patterns with when to use them, when not to, alternatives, accessibility " +
   "notes and copy-ready React + Tailwind code. To plan a page, use the plan_page prompt or: " +
   "search_patterns for each region of the page, get_pattern on the candidates, " +
-  "list_comparisons when two look alike, get_pattern_source for the chosen ones.";
+  "list_comparisons and get_comparison when two look alike, get_pattern_source for the chosen " +
+  "ones.";
 
 export const ERROR = {
   parse: -32700,

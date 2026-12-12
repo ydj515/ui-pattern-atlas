@@ -47,7 +47,8 @@ UI Pattern Atlas는 React, TypeScript, Tailwind CSS로 만든 오픈소스 UI·U
 claude mcp add --transport http ui-pattern-atlas https://ui-pattern-atlas.pages.dev/mcp
 ```
 
-- 도구: `search_patterns`, `get_pattern`, `list_topics`, `list_comparisons`, `get_pattern_source`
+- 도구: `search_patterns`, `get_pattern`, `list_topics`, `list_comparisons`, `get_comparison`,
+  `get_pattern_source`
 - 프롬프트: `plan_page`는 페이지 설명을 받아 페이지 골격과 영역마다 고른 패턴, 휴대폰과 넓은
   화면에서 달라지는 배치를 정리해 줍니다.
   Claude Code에서는 명령 뒤에 설명을 이어서 적습니다:
