@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 
 import { useMessages } from "@/shared/i18n/messages";
+import { keepTabInside } from "@/shared/lib/keyboard";
 import { PreviewStage } from "@/shared/ui/primitives/PreviewStage";
 import {
   DemoToast,
@@ -200,8 +201,17 @@ export function PhotoUploadGuidePage() {
     // Only when the picker has not opened again in the meantime.
     requestAnimationFrame(() => {
       if (document.getElementById("upload-picker-title")) return;
-      form.current?.querySelector<HTMLButtonElement>("[data-add]")?.focus();
+      // With every photo slot taken the add button is off, so the first photo takes the focus.
+      const add = form.current?.querySelector<HTMLButtonElement>("[data-add]");
+      const next = add && !add.disabled ? add : form.current?.querySelector("[data-remove]");
+      (next instanceof HTMLElement ? next : closeButton.current)?.focus();
     });
+  }
+
+  /** Keeps writing; the focus goes back to the close button once the form is in reach again. */
+  function stayInForm() {
+    setAskingClose(false);
+    requestAnimationFrame(() => closeButton.current?.focus());
   }
 
   /** Moves the chosen photo; the first place makes it the cover. */
@@ -693,10 +703,8 @@ export function PhotoUploadGuidePage() {
                     aria-labelledby="upload-close-title"
                     aria-describedby="upload-close-body"
                     onKeyDown={(event) => {
-                      if (event.key === "Escape") {
-                        setAskingClose(false);
-                        closeButton.current?.focus();
-                      }
+                      if (event.key === "Escape") stayInForm();
+                      keepTabInside(event);
                     }}
                     className="w-full rounded-surface bg-canvas-raised p-5 shadow-overlay"
                   >
@@ -725,10 +733,7 @@ export function PhotoUploadGuidePage() {
                         </button>
                         <button
                           type="button"
-                          onClick={() => {
-                            setAskingClose(false);
-                            closeButton.current?.focus();
-                          }}
+                          onClick={stayInForm}
                           className="min-h-11 rounded-control px-3 text-body-sm font-medium hover:bg-canvas"
                         >
                           {t.closeStay}
@@ -926,6 +931,7 @@ function PhotoPicker({
       aria-labelledby="upload-picker-title"
       onKeyDown={(event) => {
         if (event.key === "Escape") onCancel();
+        keepTabInside(event);
       }}
       className="absolute inset-0 z-20 flex flex-col bg-canvas-raised"
     >

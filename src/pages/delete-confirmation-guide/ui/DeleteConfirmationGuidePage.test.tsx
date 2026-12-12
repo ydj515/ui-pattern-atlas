@@ -58,6 +58,11 @@ describe("delete confirmation guide", () => {
     const dialog = screen.getByRole("alertdialog", { name: "메일 1통을 삭제할까요?" });
     expect(dialog).toHaveAccessibleDescription("삭제하면 되살릴 수 없어요.");
     expect(within(dialog).getByRole("button", { name: "취소" })).toHaveFocus();
+    // Tab and Shift+Tab go round the two buttons and never leave the dialog.
+    await user.tab({ shift: true });
+    expect(within(dialog).getByRole("button", { name: "삭제" })).toHaveFocus();
+    await user.tab();
+    expect(within(dialog).getByRole("button", { name: "취소" })).toHaveFocus();
     // The mailbox behind the dialog is out of reach until it closes.
     expect(target().closest("[inert]")).not.toBeNull();
     await user.click(within(dialog).getByRole("button", { name: "취소" }));
@@ -212,6 +217,10 @@ describe("delete confirmation guide", () => {
     await user.click(empty);
     const dialog = screen.getByRole("alertdialog", { name: "휴지통을 비울까요?" });
     expect(dialog).toHaveAccessibleDescription("메일 1통을 영구 삭제해요. 되살릴 수 없어요.");
+    expect(within(dialog).getByRole("button", { name: "취소" })).toHaveFocus();
+    await user.tab({ shift: true });
+    expect(within(dialog).getByRole("button", { name: "비우기" })).toHaveFocus();
+    await user.tab();
     expect(within(dialog).getByRole("button", { name: "취소" })).toHaveFocus();
     await user.keyboard("{Escape}");
     expect(screen.queryByRole("alertdialog")).not.toBeInTheDocument();

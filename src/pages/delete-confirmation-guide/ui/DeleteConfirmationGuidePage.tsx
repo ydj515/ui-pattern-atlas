@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef, useState, type ReactNode } from "react"
 
 import { useLocale } from "@/shared/i18n/locale";
 import { useMessages } from "@/shared/i18n/messages";
+import { keepTabInside } from "@/shared/lib/keyboard";
 import { UndoBar } from "@/shared/ui/patterns/undo/UndoBar";
 import { PreviewStage } from "@/shared/ui/primitives/PreviewStage";
 import {
@@ -773,6 +774,7 @@ function ConfirmDialog({
         aria-describedby={`${id}-body`}
         onKeyDown={(event) => {
           if (event.key === "Escape") onCancel();
+          keepTabInside(event);
         }}
         className="w-full max-w-sm rounded-surface bg-canvas-raised p-5 shadow-overlay"
       >

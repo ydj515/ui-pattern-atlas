@@ -15,3 +15,36 @@ export function isCommandK(event: KeyboardEvent): boolean {
 export function commandKLabel(): string {
   return /Mac|iPhone|iPad/.test(navigator.userAgent) ? "⌘K" : "Ctrl K";
 }
+
+const FOCUSABLE =
+  'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
+
+/**
+ * Keeps Tab and Shift+Tab inside a modal dialog: from its last control Tab goes back to the
+ * first, and from the first Shift+Tab goes to the last. Call it from the dialog's keydown.
+ */
+export function keepTabInside(event: {
+  readonly key: string;
+  readonly shiftKey: boolean;
+  readonly currentTarget: HTMLElement;
+  preventDefault(): void;
+}): void {
+  if (event.key !== "Tab") return;
+  const controls = Array.from(event.currentTarget.querySelectorAll<HTMLElement>(FOCUSABLE)).filter(
+    (control) => !control.closest("[inert], [hidden]"),
+  );
+  const first = controls[0];
+  const last = controls.at(-1);
+  if (!first || !last) {
+    event.preventDefault();
+    return;
+  }
+  const active = document.activeElement;
+  if (event.shiftKey && (active === first || !event.currentTarget.contains(active))) {
+    event.preventDefault();
+    last.focus();
+  } else if (!event.shiftKey && active === last) {
+    event.preventDefault();
+    first.focus();
+  }
+}

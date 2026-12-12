@@ -176,14 +176,14 @@ describe("keyboard search guide", () => {
   });
 
   it("loads the next batch when a resize leaves the products without overflow", async () => {
-    const resized: (() => void)[] = [];
+    const watched = new Map<Element, () => void>();
     vi.stubGlobal(
       "ResizeObserver",
       class {
-        constructor(callback: () => void) {
-          resized.push(callback);
+        constructor(private readonly callback: () => void) {}
+        observe(target: Element) {
+          watched.set(target, this.callback);
         }
-        observe() {}
         disconnect() {}
       },
     );
@@ -195,7 +195,10 @@ describe("keyboard search guide", () => {
       const tall = vi.spyOn(HTMLElement.prototype, "clientHeight", "get").mockReturnValue(800);
       const short = vi.spyOn(HTMLElement.prototype, "scrollHeight", "get").mockReturnValue(600);
       try {
-        act(() => resized.forEach((callback) => callback()));
+        // Only the product list changes size; it is watched itself.
+        const list = within(results()).getAllByRole("listitem")[0]!.parentElement!;
+        expect(watched.has(list)).toBe(true);
+        act(() => watched.get(list)!());
         expect(within(results()).getAllByRole("listitem")).toHaveLength(24);
       } finally {
         tall.mockRestore();

@@ -244,6 +244,42 @@ describe("photo upload guide", () => {
     }
   });
 
+  it("keeps Tab inside the close question and gives the focus back on staying", async () => {
+    const user = await renderGuide();
+    await user.type(screen.getByRole("textbox", { name: "제목" }), "!");
+    await user.click(screen.getByRole("button", { name: "닫기" }));
+    const ask = within(
+      screen.getByRole("alertdialog", { name: "작성 중인 글을 임시 저장할까요?" }),
+    );
+    expect(ask.getByRole("button", { name: "임시 저장하고 닫기" })).toHaveFocus();
+    await user.tab({ shift: true });
+    expect(ask.getByRole("button", { name: "계속 쓰기" })).toHaveFocus();
+    await user.tab();
+    expect(ask.getByRole("button", { name: "임시 저장하고 닫기" })).toHaveFocus();
+    await user.click(ask.getByRole("button", { name: "계속 쓰기" }));
+    await waitFor(() => expect(screen.getByRole("button", { name: "닫기" })).toHaveFocus());
+  });
+
+  it("keeps Tab inside the picker and focuses a photo when every slot is taken", async () => {
+    const user = await renderGuide();
+    await user.click(photos().getByRole("button", { name: /사진 추가/ }));
+    const close = picker().getByRole("button", { name: "사진 선택 닫기" });
+    await user.tab({ shift: true });
+    expect(close).toHaveFocus();
+    await user.tab({ shift: true });
+    expect(screen.getByRole("dialog", { name: "사진 선택" })).toContainElement(
+      document.activeElement as HTMLElement,
+    );
+    expect(close).not.toHaveFocus();
+    await user.tab();
+    expect(close).toHaveFocus();
+    await user.keyboard("{Escape}");
+    await addPhotos(user, 5);
+    await waitFor(() =>
+      expect(photos().getByRole("button", { name: "사진 1 지우기" })).toHaveFocus(),
+    );
+  });
+
   it("closes an untouched form without asking", async () => {
     const user = await renderGuide();
     await user.click(screen.getByRole("button", { name: "닫기" }));

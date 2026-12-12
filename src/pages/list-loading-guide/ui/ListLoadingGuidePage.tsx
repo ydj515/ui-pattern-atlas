@@ -1,4 +1,4 @@
-import { useEffect, useId, useLayoutEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useId, useLayoutEffect, useMemo, useRef, useState } from "react";
 
 import { useMessages } from "@/shared/i18n/messages";
 import { Pagination } from "@/shared/ui/patterns/pagination/Pagination";
@@ -156,9 +156,16 @@ export function ListLoadingGuidePage() {
     if (!element || typeof ResizeObserver === "undefined") return;
     const observer = new ResizeObserver(() => fillCheck.current());
     observer.observe(element);
-    if (element.firstElementChild) observer.observe(element.firstElementChild);
     return () => observer.disconnect();
   }, [detail, method]);
+  // The product list reflows on its own when the column count changes, so it is watched too,
+  // each time it mounts.
+  const watchList = useCallback((list: HTMLUListElement | null) => {
+    if (!list || typeof ResizeObserver === "undefined") return;
+    const observer = new ResizeObserver(() => fillCheck.current());
+    observer.observe(list);
+    return () => observer.disconnect();
+  }, []);
 
   function showToast(text: string) {
     setToast((current) => ({ id: (current?.id ?? 0) + 1, text }));
@@ -520,7 +527,7 @@ export function ListLoadingGuidePage() {
                     </button>
                   </div>
                 )}
-                <ul className={VIEW_LIST[view]}>
+                <ul ref={watchList} className={VIEW_LIST[view]}>
                   {items.map((item) => (
                     <li key={item} className="relative">
                       <button
