@@ -849,7 +849,10 @@ export function PhotoUploadGuidePage() {
                 <span className="border-b-2 border-canvas-ink pb-2">{t.tabSelling}</span>
                 <span className="ml-5 pb-2 text-canvas-muted">{t.tabSold}</span>
               </p>
-              <ul aria-label={t.myItems} className="grid divide-y divide-canvas-muted/15 px-4">
+              <ul
+                aria-label={t.myItems}
+                className="grid min-h-0 flex-1 content-start divide-y divide-canvas-muted/15 overflow-y-auto px-4"
+              >
                 {listings.map((listing) => (
                   <PostedListing key={listing.id} listing={listing} onRetry={retryListing} />
                 ))}

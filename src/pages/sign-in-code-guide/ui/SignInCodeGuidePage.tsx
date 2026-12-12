@@ -534,6 +534,11 @@ function CodeBoxes({
   }
 
   function type(index: number, typed: string) {
+    // Delete or Cut empties the box: its digit goes, as with Backspace.
+    if (typed === "") {
+      if (digits[index]) commit(value.slice(0, index) + value.slice(index + 1), index);
+      return;
+    }
     let added = typed.replace(/\D/g, "");
     if (!added) return;
     const old = digits[index];

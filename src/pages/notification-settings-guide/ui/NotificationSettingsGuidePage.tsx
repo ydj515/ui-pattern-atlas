@@ -100,6 +100,10 @@ export function NotificationSettingsGuidePage() {
   useEffect(() => {
     savedNow.current = saved;
   }, [saved]);
+  const screenNow = useRef(screen);
+  useEffect(() => {
+    screenNow.current = screen;
+  }, [screen]);
   const timers = useRef<ReturnType<typeof setTimeout>[]>([]);
   const backButton = useRef<HTMLButtonElement>(null);
   const emailField = useRef<HTMLInputElement>(null);
@@ -108,6 +112,8 @@ export function NotificationSettingsGuidePage() {
   const saveRun = useRef(0);
   // What is on its way to being saved, so coming back shows it rather than the older copy.
   const savingAll = useRef<Settings | null>(null);
+  // A save that failed after the settings were left, kept with its Retry for coming back.
+  const failedAll = useRef<Settings | null>(null);
   const savingEmail = useRef<string | null>(null);
 
   const dirty = KEYS.some((key) => draft[key] !== saved[key]);
@@ -215,6 +221,7 @@ export function NotificationSettingsGuidePage() {
     }
     const next = draft;
     const run = ++saveRun.current;
+    failedAll.current = null;
     savingAll.current = next;
     setSaving(true);
     setFailed(false);
@@ -223,10 +230,14 @@ export function NotificationSettingsGuidePage() {
       savingAll.current = null;
       setSaving(false);
       if (!ok) {
+        failedAll.current = next;
         setFailed(true);
-        keepFocus(retryButton);
+        // Away from the settings the failure shows as a notice; coming back keeps the changes.
+        if (screenNow.current === "settings") keepFocus(retryButton);
+        else showToast(t.failed);
         return;
       }
+      failedAll.current = null;
       setSaved(next);
       showToast(t.saved);
       if (then) then();
@@ -248,6 +259,7 @@ export function NotificationSettingsGuidePage() {
       // “Don't save” drops a save still on its way, so changes left unsaved stay unsaved.
       saveRun.current += 1;
       savingAll.current = null;
+      failedAll.current = null;
       setSaving(false);
     }
     setAsking(false);
@@ -265,11 +277,13 @@ export function NotificationSettingsGuidePage() {
     setDraft(
       instant
         ? { ...draft, email: savingEmail.current ?? saved.email }
-        : (savingAll.current ?? saved),
+        : (savingAll.current ?? failedAll.current ?? saved),
     );
-    setFailed(false);
+    const retrying = !instant && failedAll.current !== null;
+    setFailed(retrying);
     setEmailInvalid(false);
-    failNext.current = slow;
+    // A visit fails its first save on a bad network, unless it came back to retry one that did.
+    failNext.current = slow && !retrying;
     setScreen("settings");
   }
 
@@ -278,6 +292,7 @@ export function NotificationSettingsGuidePage() {
     timers.current.forEach(clearTimeout);
     timers.current = [];
     savingAll.current = null;
+    failedAll.current = null;
     savingEmail.current = null;
     setPending([]);
     setSaving(false);
@@ -293,6 +308,7 @@ export function NotificationSettingsGuidePage() {
     timers.current.forEach(clearTimeout);
     timers.current = [];
     savingAll.current = null;
+    failedAll.current = null;
     savingEmail.current = null;
     setSlow(false);
     setField(false);

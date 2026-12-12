@@ -169,6 +169,29 @@ describe("notification settings guide", () => {
     expect(current()).toHaveTextContent("예약한 책 도착새로 들어온 책");
   });
 
+  it("keeps a save that failed after the settings were left, with its retry", async () => {
+    const user = await renderGuide();
+    await user.click(screen.getByLabelText("불안정한 네트워크"));
+    await user.click(method("저장 버튼"));
+    await changeTwo(user);
+    await user.click(screen.getByRole("button", { name: "저장" }));
+    await user.click(back());
+    expect(
+      await screen.findByText(
+        "저장하지 못했어요. 네트워크를 확인해 주세요.",
+        {},
+        { timeout: 2000 },
+      ),
+    ).toBeVisible();
+    await user.click(screen.getByRole("button", { name: /알림 설정/ }));
+    expect(toggle("반납일 알림")).not.toBeChecked();
+    expect(toggle("새로 들어온 책")).toBeChecked();
+    await user.click(screen.getByRole("button", { name: "다시 시도" }));
+    expect(await screen.findByText("저장했어요.", {}, { timeout: 2000 })).toBeVisible();
+    await user.click(back());
+    expect(current()).toHaveTextContent("예약한 책 도착새로 들어온 책");
+  });
+
   it("opens again on an email still being saved one by one", async () => {
     const user = await renderGuide();
     await user.click(screen.getByLabelText("불안정한 네트워크"));

@@ -92,6 +92,12 @@ describe("OtpInput", () => {
     expect(screen.getByRole("textbox", { name: "인증번호 3/6자리" })).toHaveFocus();
     await user.keyboard("{Backspace}");
     expect(screen.getByRole("textbox", { name: "인증번호 2/6자리" })).toHaveValue("");
+    // Delete on a selected digit empties its box too.
+    await user.click(first);
+    await user.keyboard("{Delete}");
+    expect(first).toHaveValue("");
+    expect(first).toHaveFocus();
+    await user.keyboard("1");
 
     fireEvent.paste(first, { clipboardData: { getData: () => "123-456" } });
     expect(screen.getByRole("status")).toHaveTextContent("인증됐어요");

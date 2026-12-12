@@ -96,6 +96,7 @@ version's section below ([`release.yml`](.github/workflows/release.yml)).
 
 - Product Variant Selector guidance now points to an open list when delivery dates differ by
   size, and allows an enabled buy button that explains what is missing when pressed.
+- OTP Input: Delete or Cut on a box now removes its digit; before, the digit came back.
 
 ## 1.1.0 - 2026-12-08
 

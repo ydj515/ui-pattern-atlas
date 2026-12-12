@@ -94,7 +94,11 @@ export function OnboardingGuidePage() {
 
   useEffect(() => {
     if (!deleted) return;
-    const timer = setTimeout(() => setDeleted(null), UNDO_MS);
+    const timer = setTimeout(() => {
+      // Undo is about to go; if it has the focus, the focus moves on to adding a record.
+      if (document.activeElement?.id === "budget-undo") addButton.current?.focus();
+      setDeleted(null);
+    }, UNDO_MS);
     return () => clearTimeout(timer);
   }, [deleted]);
 

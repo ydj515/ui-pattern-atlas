@@ -172,7 +172,17 @@ describe("onboarding guide", () => {
     await waitFor(() =>
       expect(screen.getByRole("button", { name: "망원시장 12,800원 기록 고치기" })).toHaveFocus(),
     );
-  });
+
+    // Left alone, Undo goes after five seconds and hands the focus to adding a record.
+    await user.click(screen.getByRole("button", { name: "망원시장 12,800원 기록 고치기" }));
+    await user.click(sheet("기록 고치기").getByRole("button", { name: "삭제" }));
+    await waitFor(() => expect(screen.getByRole("button", { name: "되돌리기" })).toHaveFocus());
+    await waitFor(
+      () => expect(screen.queryByRole("button", { name: "되돌리기" })).not.toBeInTheDocument(),
+      { timeout: 6000 },
+    );
+    expect(screen.getByRole("button", { name: "기록 추가" })).toHaveFocus();
+  }, 15_000);
 
   it("closes the sheet on Escape without saving", async () => {
     const user = await renderGuide();

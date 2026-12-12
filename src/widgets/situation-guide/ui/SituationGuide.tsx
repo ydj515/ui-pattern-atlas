@@ -36,7 +36,9 @@ function useGuideState<K extends keyof GuideState>(key: K, value: GuideState[K])
 
 /** Up to three other flows, starting after this one in index order. */
 function otherFlows(pathname: string) {
-  const index = GUIDES.findIndex((guide) => guide.path === pathname);
+  // The router also matches the address with a trailing slash.
+  const path = pathname.replace(/\/+$/, "");
+  const index = GUIDES.findIndex((guide) => guide.path === path);
   return [...GUIDES.slice(index + 1), ...GUIDES.slice(0, Math.max(index, 0))].slice(0, 3);
 }
 

@@ -30,7 +30,9 @@ let knownPaths: ReadonlySet<string> | undefined;
  */
 export function canonicalUrl(pathname: string, locale: Locale): string | undefined {
   knownPaths ??= new Set(sitemapPaths());
-  return knownPaths.has(pathname) ? pageUrl(pathname, locale) : undefined;
+  // The router also opens a page with a trailing slash; its canonical address has none.
+  const path = pathname.length > 1 ? pathname.replace(/\/+$/, "") || "/" : pathname;
+  return knownPaths.has(path) ? pageUrl(path, locale) : undefined;
 }
 
 function pageUrl(path: string, locale: Locale): string {

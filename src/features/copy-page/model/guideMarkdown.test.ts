@@ -43,6 +43,12 @@ describe("buildGuideMarkdown", () => {
     expect(markdown).toContain("- [Tabs](https://atlas.test/en/patterns/tabs)");
   });
 
+  it("links the patterns the same from an address with a trailing slash", () => {
+    const markdown = buildGuideMarkdown(page, "https://atlas.test/en/guides/send-money/");
+    expect(markdown).toContain("Source: https://atlas.test/en/guides/send-money\n");
+    expect(markdown).toContain("- [Tabs](https://atlas.test/en/patterns/tabs)");
+  });
+
   it("links Korean pages to the patterns at the site root", () => {
     expect(buildGuideMarkdown(page, "https://atlas.test/guides/send-money")).toContain(
       "- [Tabs](https://atlas.test/patterns/tabs)",

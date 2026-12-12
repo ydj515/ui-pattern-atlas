@@ -47,6 +47,16 @@ describe("user flow guide page", () => {
     ).toEqual(["중고 물건 팔기", "알림 설정 바꾸기", "가계부 앱 처음 쓰기"]);
   });
 
+  it("leaves the current flow out of the other flows at an address with a trailing slash", async () => {
+    await renderGuide("/guides/send-money/");
+    const others = screen.getAllByRole("navigation", { name: "다른 사용 흐름" })[0]!;
+    expect(
+      within(others)
+        .getAllByRole("link")
+        .map((link) => link.textContent),
+    ).toEqual(["중고 물건 팔기", "알림 설정 바꾸기", "가계부 앱 처음 쓰기"]);
+  });
+
   it("copies the page as Markdown with the conditions set at that moment", async () => {
     const writeText = vi.fn<(text: string) => Promise<void>>(() => Promise.resolve());
     const user = await renderGuide("/guides/send-money");

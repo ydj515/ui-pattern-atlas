@@ -50,6 +50,23 @@ describe("sign-in code guide", () => {
     );
   });
 
+  it("empties a box with Delete or Cut", async () => {
+    const user = await renderGuide();
+    await user.click(box(1));
+    await user.keyboard("48");
+    await user.click(box(1));
+    await user.keyboard("{Delete}");
+    expect(box(1)).toHaveValue("8");
+    expect(box(2)).toHaveValue("");
+    (box(1) as HTMLInputElement).select();
+    await user.cut();
+    expect(box(1)).toHaveValue("");
+    expect(box(1)).toHaveFocus();
+    // Letters still do not go in.
+    await user.keyboard("a");
+    expect(box(1)).toHaveValue("");
+  });
+
   it("puts a digit typed past the end in the first empty box", async () => {
     const user = await renderGuide();
     await user.click(box(1));

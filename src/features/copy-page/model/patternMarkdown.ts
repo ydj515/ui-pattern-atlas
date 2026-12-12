@@ -24,11 +24,15 @@ function bulletList(items: readonly string[]): string {
   return items.map((item) => `- ${item}`).join("\n");
 }
 
-/** Canonical page URL: no catalog search query and no section hash. */
+/**
+ * Canonical page URL: no catalog search query, no section hash and no trailing slash, so
+ * addresses resolved next to it land beside the page and not under it.
+ */
 export function canonicalUrl(pageUrl: string): string {
   const page = new URL(pageUrl);
   page.search = "";
   page.hash = "";
+  if (page.pathname.length > 1) page.pathname = page.pathname.replace(/\/+$/, "") || "/";
   return page.toString();
 }
 
