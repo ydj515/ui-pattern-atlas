@@ -3,7 +3,11 @@
 Notable changes in each release. Pushing a version tag creates its GitHub release from that
 version's section below ([`release.yml`](.github/workflows/release.yml)).
 
-## Unreleased
+## 1.4.0 - 2026-12-18
+
+Release notes:
+[English](https://github.com/ydj515/ui-pattern-atlas/blob/v1.4.0/docs/release-notes-v1.4.md) ·
+[한국어](https://github.com/ydj515/ui-pattern-atlas/blob/v1.4.0/docs/release-notes-v1.4.ko.md)
 
 ### Added
 
@@ -45,6 +49,7 @@ version's section below ([`release.yml`](.github/workflows/release.yml)).
   new aliases. When no word names a pattern, an alias or a product area, the answer adds a
   `hint` asking for the region or task. On a 38-query evaluation set the top-three hit rate rose
   from 28 to 37 ([#57](https://github.com/ydj515/ui-pattern-atlas/issues/57)).
+- MCP: the server reports the site's release as its version (1.4.0) instead of 0.1.0.
 
 ## 1.3.0 - 2026-12-12
 
