@@ -48,9 +48,12 @@ UI Pattern Atlas는 React, TypeScript, Tailwind CSS로 만든 오픈소스 UI·U
 claude mcp add --transport http ui-pattern-atlas https://ui-pattern-atlas.pages.dev/mcp
 ```
 
-- 도구: `plan_page`, `audit_page`, `search_patterns`, `get_pattern`, `list_topics`,
-  `list_comparisons`, `get_comparison`, `list_guides`, `get_guide`, `get_pattern_source`,
-  `review_implementation`
+- 도구: `plan_page`, `audit_page`, `search_patterns`, `recommend_patterns`, `get_pattern`,
+  `list_topics`, `list_comparisons`, `get_comparison`, `list_guides`, `get_guide`,
+  `get_pattern_source`, `review_implementation`
+- 사용자가 패턴이 아니라 문제를 말하면("선택지가 너무 많아서 어디부터 봐야 할지 모르겠어")
+  `recommend_patterns`가 컴포넌트와 UX 개념 후보를 적용·제외 조건, 선택을 가르는 사용 흐름 가이드
+  규칙과 비교, 판정 규칙과 함께 돌려줍니다. 채택은 AI 도구가 판단하고 서버는 근거만 모읍니다.
 - 구현을 마친 뒤 `review_implementation`에 적용한 패턴 slug를 넘기면 패턴별 가이드와 패턴 사이의
   상호작용에서 나온 점검 항목을 받습니다. 변경 전후 같은 조건에서 항목마다 통과, 실패, 확인 불가를
   판정합니다. 예를 들어 `{ "slugs": ["sticky-action-bar", "text-field"] }`에는 화면 키보드가
