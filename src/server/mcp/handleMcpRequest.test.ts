@@ -349,6 +349,7 @@ describe("MCP tools", () => {
       "list_guides",
       "get_guide",
       "get_pattern_source",
+      "review_implementation",
     ]);
     expect(tools.every((tool) => tool.annotations.readOnlyHint)).toBe(true);
   });
@@ -795,5 +796,129 @@ describe("audit_page", () => {
     const { body } = await send(modernRequest("server/discover"));
     expect(body.result.instructions).toContain("plan a new page");
     expect(body.result.instructions).toContain("improve a page that already exists");
+  });
+});
+
+describe("review_implementation", () => {
+  interface Check {
+    id: string;
+    patterns: string[];
+    from: string;
+    check: string;
+  }
+
+  async function review(args: Record<string, unknown>) {
+    const result = await callTool("review_implementation", args);
+    expect(result.isError, result.text).toBe(false);
+    return JSON.parse(result.text) as {
+      context?: string;
+      patterns: { slug: string; url: string; scope?: string }[];
+      steps: string;
+      checks: Check[];
+    };
+  }
+
+  it("turns a sticky action bar's guide into checks for the end of the page, the safe area, the keyboard and the reading order", async () => {
+    const { checks, patterns } = await review({ slug: "sticky-action-bar" });
+    expect(patterns.map((pattern) => pattern.slug)).toEqual(["sticky-action-bar"]);
+    const text = checks.map((check) => check.check).join("\n");
+    for (const item of [
+      "마지막 내용이 가려지지",
+      "safe-area-inset-bottom",
+      "키보드가 올라올 때",
+      "읽는 순서",
+    ])
+      expect(text).toContain(item);
+    expect(new Set(checks.map((check) => check.from))).toEqual(
+      new Set(["whenToUse", "whenNotToUse", "accessibility"]),
+    );
+    expect(new Set(checks.map((check) => check.id)).size).toBe(checks.length);
+  });
+
+  it("allows a modal to cover the page on purpose, but not a fixed bar to hide a field", async () => {
+    const { checks } = await review({ slugs: ["modal-dialog", "card-grid"] });
+    const overlap = checks.find((check) => check.id === "together/overlap")?.check ?? "";
+    expect(overlap).toContain("content people still need to see or use");
+    expect(overlap).toContain("A modal, sheet or drawer meant to take over the screen may cover");
+    expect(overlap).toContain("covered content is inert and focus stays inside");
+  });
+
+  it("treats a pattern's uses as alternatives, so one that applies is enough", async () => {
+    const { checks, steps } = await review({ slug: "modal-dialog" });
+    const fit = checks.filter((check) => check.from === "whenToUse");
+    expect(fit).toHaveLength(1);
+    expect(fit[0]?.id).toBe("modal-dialog/fit");
+    expect(fit[0]?.check).toContain("at least one of these uses applies");
+    const guide = catalog.patterns.find((pattern) => pattern.slug === "modal-dialog")?.guide.ko;
+    for (const use of guide?.whenToUse ?? []) expect(fit[0]?.check).toContain(use);
+    for (const avoid of checks.filter((check) => check.from === "whenNotToUse"))
+      expect(avoid.check).toContain("If it does not occur on this screen, this check passes");
+    expect(steps).toContain("A check about a case that does not occur on this screen passes");
+  });
+
+  it("checks that a bottom bar does not cover a field once the keyboard opens", async () => {
+    const { checks } = await review({ slugs: ["sticky-action-bar", "text-field"] });
+    const together = checks.filter((check) => check.from === "together");
+    expect(together.find((check) => check.id === "together/overlap")?.check).toContain(
+      "keyboard open",
+    );
+    const keyboard = together.find(
+      (check) => check.patterns[0] === "sticky-action-bar" && check.check.includes("키보드"),
+    );
+    expect(keyboard?.patterns).toEqual(["sticky-action-bar", "text-field"]);
+    expect(keyboard?.check).toContain("텍스트 필드");
+  });
+
+  it("asks for evidence and does not pass the keyboard from a screenshot or claim gains without a before", async () => {
+    const { steps } = await review({ slug: "sticky-action-bar" });
+    expect(steps).toContain("A screenshot shows no keyboard behaviour");
+    expect(steps).toContain("pass, fail or not confirmed");
+    expect(steps).toContain("do not say it improved");
+    expect(steps).toContain("steps that reproduce it, the smallest fix");
+  });
+
+  it("answers in English and quotes the screen", async () => {
+    const result = await review({
+      slugs: ["sticky-action-bar"],
+      context: "contact form on phones",
+      language: "en",
+    });
+    expect(result.context).toBe("contact form on phones");
+    expect(result.patterns[0]?.url).toBe(`${ORIGIN}/en/patterns/sticky-action-bar`);
+    expect(result.checks.map((check) => check.check).join(" ")).not.toMatch(/[가-힣]/);
+  });
+
+  it("scopes a concept to its guidance, since it has no source", async () => {
+    const { patterns } = await review({ slug: "hicks-law" });
+    expect(patterns[0]?.scope).toContain("No copy-ready source");
+    const component = await review({ slug: "text-field" });
+    expect(component.patterns[0]).not.toHaveProperty("scope");
+  });
+
+  it("reports unknown slugs and bad arguments as tool errors", async () => {
+    const unknown = await callTool("review_implementation", { slugs: ["text-field", "reschedul"] });
+    expect(unknown.isError).toBe(true);
+    expect(unknown.text).toContain("reschedule");
+    for (const args of [
+      {},
+      { slugs: [] },
+      { slugs: "text-field" },
+      { slugs: ["a", "b", "c", "d", "e", "f"] },
+      { slugs: [3] },
+      { slug: "text-field", slugs: ["toast"] },
+      { slug: "text-field", context: "x".repeat(501) },
+      { slug: "text-field", language: "jp" },
+    ]) {
+      const bad = await callTool("review_implementation", args);
+      expect(bad.isError, JSON.stringify(args)).toBe(true);
+    }
+  });
+
+  it("is what audit_page and the server instructions point to after a fix", async () => {
+    expect(await callTool("audit_page", { page: "x" })).toMatchObject({
+      text: expect.stringContaining("review_implementation with those slugs"),
+    });
+    const { body } = await send(modernRequest("server/discover"));
+    expect(body.result.instructions).toContain("review_implementation");
   });
 });

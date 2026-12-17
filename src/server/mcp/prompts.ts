@@ -144,7 +144,7 @@ ${areas.map((id) => `   - ${AUDIT_FOCUS[id]}`).join("\n")}
 ${answerLanguage}, with:
 - Main task, and the evidence you had: which widths and states you saw in a browser, which screenshots or source you read.
 - Keep: what works and what the user asked to keep.
-- Problems from most to least serious. P0 blocks the main task, P1 slows it down or misleads, P2 is polish. For each: where it is, what you observed and its source, the impact on the main task, the minimal fix with the pattern slugs it uses and their links, and a check: the screen width, state and steps to repeat with the expected result, so the same check can be run before and after the change.
+- Problems from most to least serious. P0 blocks the main task, P1 slows it down or misleads, P2 is polish. For each: where it is, what you observed and its source, the impact on the main task, the minimal fix with the pattern slugs it uses and their links, and a check: the screen width, state and steps to repeat with the expected result, so the same check can be run before and after the change. After a fix is built, review_implementation with those slugs gives the checks for each pattern and for the patterns together.
 - Not confirmed: what you could not check and what would confirm it.
 Offer to fetch code with get_pattern_source for the component patterns the user wants to apply. Concept entries (UX laws, psychology, visual styles) have no source; cite them as reasons only.`;
   return text;
@@ -153,3 +153,20 @@ Offer to fetch code with get_pattern_source for the component patterns the user 
 export function auditPageMessages(request: AuditRequest = {}) {
   return [{ role: "user", content: { type: "text", text: auditPageText(request) } }] as const;
 }
+
+/**
+ * How to run the review_implementation checks: the conditions to hold fixed, what source can and
+ * cannot show, and the verdicts. The checks themselves come with the tool result.
+ */
+export const REVIEW_STEPS = `Review how these patterns were applied, check by check.
+
+${EVIDENCE_RULES}
+
+Steps:
+1. Fix the conditions and keep them for before and after: the same screen widths (about 375 px and 1280 px unless the page is phone-only or desktop-only), the same data and the same starting state. Write them down.
+2. Decide what each check needs. Source shows markup, attributes, labels and roles, document order and styles such as safe-area padding. Running the page in a browser is needed for anything that happens over time: the on-screen keyboard opening, focus moving, scrolling to the end, the state after a tap, timing and motion. A screenshot shows one state at one width.
+3. Run each check and give it one verdict: pass, fail or not confirmed, with the evidence and its source. A check about a case that does not occur on this screen passes; say that it does not apply. A check that needs the running page is not confirmed from source or a screenshot alone.
+4. For each fail, give the steps that reproduce it, the smallest fix, and how to check the fix again under the same conditions.
+5. If you have the page from before the change under the same conditions, compare the two. Otherwise report only the state after the change and do not say it improved.
+
+Answer with the conditions you used, then every check with its id, verdict, evidence and source, then the fixes for the failures, then what was not confirmed and what would confirm it.`;

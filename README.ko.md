@@ -49,7 +49,12 @@ claude mcp add --transport http ui-pattern-atlas https://ui-pattern-atlas.pages.
 ```
 
 - 도구: `plan_page`, `audit_page`, `search_patterns`, `get_pattern`, `list_topics`,
-  `list_comparisons`, `get_comparison`, `list_guides`, `get_guide`, `get_pattern_source`
+  `list_comparisons`, `get_comparison`, `list_guides`, `get_guide`, `get_pattern_source`,
+  `review_implementation`
+- 구현을 마친 뒤 `review_implementation`에 적용한 패턴 slug를 넘기면 패턴별 가이드와 패턴 사이의
+  상호작용에서 나온 점검 항목을 받습니다. 변경 전후 같은 조건에서 항목마다 통과, 실패, 확인 불가를
+  판정합니다. 예를 들어 `{ "slugs": ["sticky-action-bar", "text-field"] }`에는 화면 키보드가
+  열렸을 때 하단 고정 버튼이 입력창을 가리지 않는지 확인하는 항목이 들어갑니다.
 - 프롬프트(프롬프트를 지원하지 않는 클라이언트는 같은 이름의 도구로 같은 절차를 받습니다):
   - `plan_page`는 페이지 설명을 받아 페이지 골격과 영역마다 고른 패턴, 휴대폰과 넓은 화면에서
     달라지는 배치를 정리해 줍니다. Claude Code에서는 명령 뒤에 설명을 이어서 적습니다:

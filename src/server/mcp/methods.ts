@@ -37,7 +37,8 @@ export const INSTRUCTIONS =
   "To improve a page that already exists, call the audit_page tool (or prompt) first instead. " +
   "For a single region: search_patterns, get_pattern on the candidates, get_comparison when " +
   "two look alike, get_guide when a user flow guide covers the situation, get_pattern_source " +
-  "for the chosen ones.";
+  "for the chosen ones. After building with them, review_implementation gives the checks to " +
+  "verify the result.";
 
 export const ERROR = {
   parse: -32700,

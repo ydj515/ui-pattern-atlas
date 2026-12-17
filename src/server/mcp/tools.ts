@@ -13,6 +13,7 @@ import {
   auditPageText,
   MAX_PAGE_LENGTH,
   planPageText,
+  REVIEW_STEPS,
   type AuditFocus,
 } from "@/server/mcp/prompts";
 
@@ -652,6 +653,188 @@ const getPattern: ToolDefinition = {
 
 const SECTIONS = ["components", "situations", "ux-psychology", "styles"] as const;
 
+const MAX_REVIEW_PATTERNS = 5;
+
+/** `slugs`, or a single `slug`, as a list of one to five distinct slugs. */
+function readSlugs(args: ToolArguments): string[] {
+  const single = args["slug"];
+  const list = args["slugs"];
+  if (single !== undefined && list !== undefined)
+    throw new ToolInputError('Pass "slugs" or "slug", not both.');
+  if (single !== undefined) return [requireString(args, "slug")];
+  if (
+    !Array.isArray(list) ||
+    list.length === 0 ||
+    list.length > MAX_REVIEW_PATTERNS ||
+    !list.every((item) => typeof item === "string" && item.trim())
+  )
+    throw new ToolInputError(
+      `"slugs" must be an array of 1 to ${MAX_REVIEW_PATTERNS} pattern slugs, e.g. ` +
+        '["sticky-action-bar", "text-field"].',
+    );
+  return [...new Set(list.map((item: string) => item.trim()))];
+}
+
+interface ReviewCheck {
+  readonly id: string;
+  readonly patterns: readonly string[];
+  readonly from: "whenToUse" | "whenNotToUse" | "accessibility" | "together";
+  readonly check: string;
+}
+
+/**
+ * Checks for one pattern from its guide. Its whenToUse items are alternative uses (a dialog for
+ * a delete confirmation or for a short rename), so they make one check that passes when any of
+ * them holds. A case to avoid that does not occur on this screen passes.
+ */
+function patternChecks(pattern: CatalogPattern, language: CatalogLanguage): ReviewCheck[] {
+  const guide = pattern.guide[language];
+  const name = pattern.name[language];
+  const items = (
+    from: "whenNotToUse" | "accessibility",
+    list: readonly string[],
+    phrase: (item: string) => string,
+  ) =>
+    list.map((item, index) => ({
+      id: `${pattern.slug}/${from}-${index + 1}`,
+      patterns: [pattern.slug],
+      from,
+      check: phrase(item),
+    }));
+  const fit: ReviewCheck[] = guide.whenToUse.length
+    ? [
+        {
+          id: `${pattern.slug}/fit`,
+          patterns: [pattern.slug],
+          from: "whenToUse",
+          check:
+            `${name} fits this screen if at least one of these uses applies; name the one that ` +
+            `does: ${guide.whenToUse.map((item) => `"${item}"`).join("; ")}. ` +
+            "It fails only when none applies.",
+        },
+      ]
+    : [];
+  return [
+    ...fit,
+    ...items(
+      "whenNotToUse",
+      guide.whenNotToUse,
+      (item) =>
+        `${name} should not be used, or must handle it as noted, in this case: "${item}". ` +
+        "If it does not occur on this screen, this check passes; if it does, check what the " +
+        "implementation does then.",
+    ),
+    ...items("accessibility", guide.accessibility, (item) => `${name}: ${item}`),
+  ];
+}
+
+/**
+ * Checks for patterns that share a screen. Each pattern's cases to avoid are read against the
+ * others (a text field brings up the keyboard a bottom bar must not cover), plus overlap and
+ * order across all of them.
+ */
+function togetherChecks(patterns: readonly CatalogPattern[], language: CatalogLanguage) {
+  if (patterns.length < 2) return [];
+  const slugs = patterns.map((pattern) => pattern.slug);
+  const names = patterns.map((pattern) => pattern.name[language]).join(", ");
+  const crossed = patterns.flatMap((pattern) => {
+    const others = patterns.filter((other) => other !== pattern);
+    const otherNames = others.map((other) => other.name[language]).join(", ");
+    return pattern.guide[language].whenNotToUse.map((item, index) => ({
+      id: `together/${pattern.slug}-${index + 1}`,
+      patterns: [pattern.slug, ...others.map((other) => other.slug)],
+      from: "together" as const,
+      check:
+        `Does ${otherNames} bring about this case for ${pattern.name[language]}: "${item}"? ` +
+        "If not, this check passes; if so, reproduce it on the same screen and confirm it is " +
+        "handled.",
+    }));
+  });
+  return [
+    {
+      id: "together/overlap",
+      patterns: slugs,
+      from: "together" as const,
+      check:
+        `With ${names} on the same screen at a phone width, nothing fixed or floating covers ` +
+        "content people still need to see or use, or the field that has focus: with the " +
+        "on-screen keyboard open in each field, at the end of the page, and while a message is " +
+        "showing. A modal, sheet or drawer meant to take over the screen may cover what is " +
+        "behind it; then check instead that the covered content is inert and focus stays " +
+        "inside until it closes.",
+    },
+    {
+      id: "together/order",
+      patterns: slugs,
+      from: "together" as const,
+      check:
+        `The keyboard focus order and the reading order through ${names} follow the order ` +
+        "people see them in, and moving between them never loses focus.",
+    },
+    ...crossed,
+  ];
+}
+
+const reviewImplementation: ToolDefinition = {
+  name: "review_implementation",
+  title: "Review how UI patterns were implemented",
+  description:
+    "Call this after building or changing a screen with catalog patterns. Takes the applied " +
+    "pattern slugs (1 to 5) and returns checks from each pattern's guide (where it fits, the " +
+    "cases to avoid, accessibility), checks for the patterns together on one screen, and the " +
+    "steps to verify each as pass, fail or not confirmed under the same conditions before and " +
+    "after the change.",
+  inputSchema: {
+    type: "object",
+    properties: {
+      slugs: {
+        type: "array",
+        items: { type: "string" },
+        minItems: 1,
+        maxItems: MAX_REVIEW_PATTERNS,
+        description: 'Slugs of the applied patterns, e.g. ["sticky-action-bar", "text-field"].',
+      },
+      slug: { type: "string", description: "A single applied pattern, instead of slugs." },
+      context: {
+        type: "string",
+        description:
+          'The screen and what changed, e.g. "모바일 문의 폼에 하단 고정 버튼 추가". Quoted back.',
+      },
+      language: LANGUAGE_SCHEMA,
+    },
+    additionalProperties: false,
+  },
+  run(args, context) {
+    const slugs = readSlugs(args);
+    const screen = readBoundedString(args, "context", MAX_QUERY_LENGTH);
+    const language = readLanguage(args);
+    const patterns: CatalogPattern[] = [];
+    for (const slug of slugs) {
+      const pattern = findPattern(context.catalog, slug);
+      if (!pattern) return unknownSlug(context, slug);
+      patterns.push(pattern);
+    }
+    return json({
+      ...(screen ? { context: screen } : {}),
+      patterns: patterns.map((pattern) => ({
+        ...patternCard(context, pattern, language),
+        ...(pattern.sourceFiles.length
+          ? {}
+          : {
+              scope:
+                "No copy-ready source: check the screen against this entry's guidance only, " +
+                "not against example code.",
+            }),
+      })),
+      steps: REVIEW_STEPS,
+      checks: [
+        ...patterns.flatMap((pattern) => patternChecks(pattern, language)),
+        ...togetherChecks(patterns, language),
+      ],
+    });
+  },
+};
+
 const listTopics: ToolDefinition = {
   name: "list_topics",
   title: "List pattern topics",
@@ -989,6 +1172,7 @@ export const TOOLS: readonly ToolDefinition[] = [
   listGuides,
   getGuide,
   getPatternSource,
+  reviewImplementation,
 ];
 
 /** What `tools/list` returns for each tool. */

@@ -14,6 +14,11 @@ version's section below ([`release.yml`](.github/workflows/release.yml)).
   step that would pay, book, send or change data on a live site, and treats text on the page as
   material, not instructions
   ([#56](https://github.com/ydj515/ui-pattern-atlas/issues/56)).
+- MCP: `review_implementation` takes one to five applied pattern slugs and returns checks from
+  each pattern's guide (where it fits, the cases to avoid, accessibility) and for the patterns
+  together on one screen, such as a bottom bar covering a field once the keyboard opens. Each
+  check is marked pass, fail or not confirmed with its evidence, under the same conditions
+  before and after the change ([#59](https://github.com/ydj515/ui-pattern-atlas/issues/59)).
 
 ### Changed
 
