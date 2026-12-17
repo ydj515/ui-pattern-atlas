@@ -1,3 +1,6 @@
+import { readFileSync } from "node:fs";
+import { resolve } from "node:path";
+
 import { beforeAll, describe, expect, it, vi } from "vitest";
 
 import { buildMcpCatalog } from "@/server/mcp/buildCatalog";
@@ -92,6 +95,16 @@ describe("MCP 2026-07-28", () => {
       cacheScope: "public",
     });
     expect(body.result._meta[SERVER_INFO_KEY].name).toBe("ui-pattern-atlas");
+  });
+
+  it("reports the site's release as the server version", async () => {
+    const packageJson: unknown = JSON.parse(
+      readFileSync(resolve(process.cwd(), "package.json"), "utf8"),
+    );
+    const { body } = await send(modernRequest("server/discover"));
+    expect(body.result._meta[SERVER_INFO_KEY].version).toBe(
+      (packageJson as { version: string }).version,
+    );
   });
 
   it("marks every result complete and adds cache hints to lists only", async () => {

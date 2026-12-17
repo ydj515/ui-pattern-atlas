@@ -137,5 +137,6 @@ component in `src/shared/ui/patterns/<slug>/`.
 - `CHANGELOG.md` is the source of each GitHub release: pushing a `v<version>` tag publishes that
   version's section (`.github/workflows/release.yml`). Write it in English, and add a line under
   `## Unreleased` for any change people see or use. When releasing, rename that section to
-  `## <version> - <date>` and bump `package.json#version` with it;
-  `scripts/release-notes.test.ts` fails when that version has no section.
+  `## <version> - <date>` and bump `package.json#version` and `SERVER_INFO.version` in
+  `src/server/mcp/methods.ts` with it; `scripts/release-notes.test.ts` fails when that version
+  has no section, and `handleMcpRequest.test.ts` when the two versions differ.
