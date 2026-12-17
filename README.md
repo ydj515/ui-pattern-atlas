@@ -49,9 +49,13 @@ catalog.
 claude mcp add --transport http ui-pattern-atlas https://ui-pattern-atlas.pages.dev/mcp
 ```
 
-- Tools: `plan_page`, `audit_page`, `search_patterns`, `get_pattern`, `list_topics`,
-  `list_comparisons`, `get_comparison`, `list_guides`, `get_guide`, `get_pattern_source`,
-  `review_implementation`
+- Tools: `plan_page`, `audit_page`, `search_patterns`, `recommend_patterns`, `get_pattern`,
+  `list_topics`, `list_comparisons`, `get_comparison`, `list_guides`, `get_guide`,
+  `get_pattern_source`, `review_implementation`
+- When the user describes a problem rather than a pattern ("too many options confuse users"),
+  `recommend_patterns` returns components and UX concepts with when to use and avoid each, the
+  user flow guide rules and comparisons that decide between them, and the rules for choosing.
+  The assistant decides; the server only gathers the evidence.
 - After building, `review_implementation` takes the applied pattern slugs and returns checks
   from each pattern's guide and for the patterns together, to mark as pass, fail or not
   confirmed under the same conditions before and after the change. For example,

@@ -19,6 +19,12 @@ version's section below ([`release.yml`](.github/workflows/release.yml)).
   together on one screen, such as a bottom bar covering a field once the keyboard opens. Each
   check is marked pass, fail or not confirmed with its evidence, under the same conditions
   before and after the change ([#59](https://github.com/ydj515/ui-pattern-atlas/issues/59)).
+- MCP: `recommend_patterns` takes a problem in the user's words, with optional context and
+  constraints, and returns components and UX concepts together. Each candidate comes with why
+  it matched, when to use and avoid it, its alternatives and whether it has copy-ready code,
+  along with the user flow guide rules and comparisons that decide between them, questions to
+  ask when the choice is open, and the rules for choosing. The server does not judge fit
+  ([#58](https://github.com/ydj515/ui-pattern-atlas/issues/58)).
 
 ### Changed
 

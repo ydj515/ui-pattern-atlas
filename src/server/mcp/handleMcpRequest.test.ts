@@ -342,6 +342,7 @@ describe("MCP tools", () => {
       "plan_page",
       "audit_page",
       "search_patterns",
+      "recommend_patterns",
       "get_pattern",
       "list_topics",
       "list_comparisons",
@@ -920,5 +921,139 @@ describe("review_implementation", () => {
     });
     const { body } = await send(modernRequest("server/discover"));
     expect(body.result.instructions).toContain("review_implementation");
+  });
+});
+
+describe("recommend_patterns", () => {
+  interface Candidate {
+    slug: string;
+    kind: string;
+    copyReady: boolean;
+    url: string;
+    matched: string[];
+    whenToUse: string[];
+    whenNotToUse: string[];
+    alternatives: { slug?: string; url?: string; inCatalog?: false }[];
+  }
+
+  interface Recommendation {
+    problem: string;
+    context?: string;
+    constraints?: string;
+    candidates: Candidate[];
+    guides: { slug: string; rules: { when: string[]; choose: string }[]; url: string }[];
+    comparisons: { slug: string; patterns: string[]; decide: { question: string } }[];
+    questions: string[];
+    rules: string[];
+    note?: string;
+    hint?: string;
+  }
+
+  async function recommend(args: Record<string, unknown>) {
+    const result = await callTool("recommend_patterns", args);
+    expect(result.isError, result.text).toBe(false);
+    return JSON.parse(result.text) as Recommendation;
+  }
+
+  it("finds the UX law behind too many choices without offering it as code", async () => {
+    const { candidates } = await recommend({
+      problem: "선택지가 너무 많아서 어디부터 봐야 할지 모르겠어",
+    });
+    const hicks = candidates.find((candidate) => candidate.slug === "hicks-law");
+    expect(hicks).toMatchObject({ kind: "concept", copyReady: false });
+    expect(hicks?.matched).toContain("선택지가");
+    for (const candidate of candidates)
+      expect(candidate.copyReady).toBe(candidate.kind === "component");
+  });
+
+  it("gives a sticky action bar's keyboard case as a condition to check, and the rules to apply it", async () => {
+    const { candidates, rules, comparisons } = await recommend({
+      problem: "키보드가 열리면 하단 고정 버튼이 입력창을 가려",
+      context: "모바일 문의 폼",
+    });
+    const sticky = candidates.find((candidate) => candidate.slug === "sticky-action-bar");
+    expect(sticky?.whenNotToUse).toContain("폼 입력 중 키보드가 올라올 때(가리지 않게 숨기기)");
+    expect(sticky?.alternatives.length).toBeGreaterThan(0);
+    expect(rules.join(" ")).toContain("drop the candidate and look at its alternatives");
+    expect(rules.join(" ")).toContain("follow the first of its rules");
+    expect(comparisons.every((comparison) => comparison.decide.question.length > 0)).toBe(true);
+  });
+
+  it("returns guide rules and the questions that decide between candidates", async () => {
+    const result = await recommend({ problem: "광고 메일 여러 통을 지우기 전에 확인" });
+    const guide = result.guides.find((candidate) => candidate.slug === "promo-mail-cleanup");
+    expect(guide?.rules.at(-1)?.when).toEqual(["그 밖의 경우"]);
+    expect(result.questions.some((question) => question.startsWith("지울 메일?"))).toBe(true);
+  });
+
+  it("leaves the verdict to the client and quotes the context and constraints back", async () => {
+    // The context matches whenNotToUse, but the server still lists the candidate with the rule.
+    const result = await recommend({
+      problem: "하단 고정 버튼",
+      context: "폼 입력 중 키보드가 올라오는 화면",
+      constraints: "브랜드 색상 유지",
+    });
+    expect(result).toMatchObject({
+      context: "폼 입력 중 키보드가 올라오는 화면",
+      constraints: "브랜드 색상 유지",
+    });
+    expect(result.candidates[0]?.slug).toBe("sticky-action-bar");
+    expect(result.rules[1]).toContain("whenNotToUse");
+  });
+
+  it("links only to real catalog entries", async () => {
+    const slugs = new Set(catalog.patterns.map((pattern) => pattern.slug));
+    const guideSlugs = new Set(catalog.guides.map((guide) => guide.slug));
+    for (const problem of ["선택지가 너무 많아", "키보드가 버튼을 가려", "삭제 실수"]) {
+      const result = await recommend({ problem });
+      for (const candidate of result.candidates) {
+        expect(slugs).toContain(candidate.slug);
+        expect(candidate.url).toBe(
+          `${ORIGIN}${catalog.patterns.find((p) => p.slug === candidate.slug)?.path}`,
+        );
+        for (const alternative of candidate.alternatives)
+          if (alternative.slug) expect(slugs).toContain(alternative.slug);
+      }
+      for (const guide of result.guides) expect(guideSlugs).toContain(guide.slug);
+    }
+  });
+
+  it("works in English and says so when nothing matches", async () => {
+    const english = await recommend({
+      problem: "too many options confuse users",
+      language: "en",
+    });
+    expect(english.candidates.map((candidate) => candidate.slug)).toContain("choice-overload");
+    expect(english.candidates[0]?.url).toMatch(/^https:\/\/atlas\.example\/en\//);
+    const none = await recommend({ problem: "qwzx" });
+    expect(none.candidates).toEqual([]);
+    expect(none.note).toContain("No catalog pattern matched");
+  });
+
+  it("reports bad arguments as tool errors", async () => {
+    for (const args of [
+      {},
+      { problem: "  " },
+      { problem: "x".repeat(501) },
+      { problem: "x", constraints: "y".repeat(501) },
+      { problem: "x", limit: 0 },
+      { problem: "x", language: "jp" },
+    ]) {
+      const bad = await callTool("recommend_patterns", args);
+      expect(bad.isError, JSON.stringify(args)).toBe(true);
+    }
+  });
+
+  it("tells search_patterns and recommend_patterns apart", async () => {
+    const { body } = await send(modernRequest("tools/list"));
+    const tools = body.result.tools as { name: string; description: string }[];
+    expect(tools.find((tool) => tool.name === "search_patterns")?.description).toContain(
+      "use recommend_patterns",
+    );
+    expect(tools.find((tool) => tool.name === "recommend_patterns")?.description).toContain(
+      "use search_patterns instead",
+    );
+    const discover = await send(modernRequest("server/discover"));
+    expect(discover.body.result.instructions).toContain("recommend_patterns");
   });
 });

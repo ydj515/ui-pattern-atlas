@@ -124,6 +124,12 @@ const STOP_WORDS = new Set([
   "on",
   "is",
   "it",
+  "are",
+  "be",
+  "can",
+  "do",
+  "if",
+  "when",
   // Every entry is UI; these would only find the few with "UI" in the name.
   "ui",
   "ux",
@@ -397,6 +403,16 @@ export function rankPatterns(
   return { patterns: scored.map(({ pattern }) => pattern), weak: !anchored };
 }
 
+/** The query words and joined pairs that matched a pattern, as the reason it was found. */
+function matchedTerms(catalog: McpCatalog, pattern: CatalogPattern, query: string): string[] {
+  const { words, pairs } = queryTerms(query);
+  const fields = searchFields(pattern, catalog);
+  return [
+    ...words.filter((word) => scoreQueryWord(fields, word) > 0),
+    ...pairs.filter((pair) => scorePair(fields, pair) > 0),
+  ];
+}
+
 function findPattern(catalog: McpCatalog, slug: string): CatalogPattern | undefined {
   return catalog.patterns.find((pattern) => pattern.slug === slug);
 }
@@ -540,7 +556,8 @@ const searchPatterns: ToolDefinition = {
   name: "search_patterns",
   title: "Search UI patterns",
   description:
-    "Finds UI patterns for a screen, a region of a screen or a user task. Accepts keywords or a " +
+    "Finds UI patterns for a screen, a region of a screen or a user task (for a symptom or a " +
+    "problem users have, use recommend_patterns). Accepts keywords or a " +
     "whole page description in Korean or English, including everyday words and product areas " +
     '(e.g. "드랍존", "어드민", "e-commerce"), and returns candidates with one-line summaries. ' +
     "Call get_pattern on the likely ones before choosing.",
@@ -831,6 +848,212 @@ const reviewImplementation: ToolDefinition = {
         ...patterns.flatMap((pattern) => patternChecks(pattern, language)),
         ...togetherChecks(patterns, language),
       ],
+    });
+  },
+};
+
+const DEFAULT_RECOMMEND_LIMIT = 5;
+const MAX_RECOMMEND_LIMIT = 8;
+const MAX_RECOMMEND_GUIDES = 3;
+const MAX_RECOMMEND_COMPARISONS = 4;
+const MAX_RECOMMEND_QUESTIONS = 5;
+
+/**
+ * How the client decides, returned with every recommendation: the server gathers the evidence
+ * and never matches the user's words against whenNotToUse itself.
+ */
+const RECOMMEND_RULES = [
+  "Read the problem, context and constraints against each candidate's whenToUse and whenNotToUse yourself; the order of candidates is search relevance, not fit.",
+  "If the context or a constraint matches an item in a candidate's whenNotToUse, drop the candidate and look at its alternatives instead. Name the item that ruled it out.",
+  "When a user flow guide below covers the situation, follow the first of its rules whose conditions all hold before choosing between candidates.",
+  "When two candidates have a comparison below, answer its deciding question for this screen.",
+  "A candidate whose kind is concept explains why something works; it is not a component to copy. Pair it with a component that applies it.",
+  "If what decides between candidates is missing, ask the questions below before recommending. If no candidate fits, say so rather than stretching one.",
+];
+
+function readLimitWithin(args: ToolArguments, fallback: number, max: number): number {
+  const value = args["limit"];
+  if (value === undefined) return fallback;
+  if (typeof value !== "number" || !Number.isInteger(value) || value < 1)
+    throw new ToolInputError('"limit" must be a positive integer.');
+  return Math.min(value, max);
+}
+
+/** Share of guides a word may appear in and still point to one of them. */
+const MAX_GUIDE_WORD_SHARE = 1 / 3;
+
+/** Candidates whose links to a guide count toward it; lower ones are often loose matches. */
+const GUIDE_LINK_CANDIDATES = 3;
+
+/**
+ * Guides with two signs of being about this problem: words shared with its title, situation,
+ * steps, conditions or methods, or links to one of the best candidates. One shared word alone is often a verb or a function
+ * word ("보여", "when"). A shared word counts double in the order.
+ */
+function guidesFor(
+  catalog: McpCatalog,
+  candidates: readonly CatalogPattern[],
+  problem: string,
+): CatalogFlowGuide[] {
+  const slugs = new Set(candidates.slice(0, GUIDE_LINK_CANDIDATES).map((pattern) => pattern.slug));
+  const words = tokenize(problem).flatMap((word) => {
+    const stem = withoutParticle(word);
+    return word.length >= 2 ? [stem ?? word] : [];
+  });
+  const texts = catalog.guides.map((guide) =>
+    normalize(
+      [
+        ...[guide.title, guide.entry].flatMap((value) => [value.ko, value.en]),
+        ...guide.steps.ko,
+        ...guide.steps.en,
+        ...guide.conditions.flatMap((condition) => [condition.label.ko, condition.label.en]),
+        ...guide.methods.flatMap((method) => [method.name.ko, method.name.en]),
+      ].join(" "),
+    ),
+  );
+  // A word in many guides ("button", "검색") tells none of them apart.
+  const telling = words.filter(
+    (word) =>
+      texts.filter((text) => text.includes(word)).length <=
+      catalog.guides.length * MAX_GUIDE_WORD_SHARE,
+  );
+  const scored = catalog.guides.map((guide, index) => {
+    const linked = guide.related.filter((slug) => slugs.has(slug)).length;
+    const named = telling.filter((word) => texts[index]?.includes(word)).length;
+    return { guide, signs: linked + named, score: linked + named * 2 };
+  });
+  return scored
+    .filter(({ signs }) => signs >= 2)
+    .toSorted((left, right) => right.score - left.score)
+    .slice(0, MAX_RECOMMEND_GUIDES)
+    .map(({ guide }) => guide);
+}
+
+/** Comparisons between two candidates first, then ones that involve the best candidate. */
+function comparisonsFor(catalog: McpCatalog, candidates: readonly CatalogPattern[]) {
+  const slugs = candidates.map((pattern) => pattern.slug);
+  const both = catalog.comparisons.filter(
+    (comparison) => comparison.patterns.filter((slug) => slugs.includes(slug)).length >= 2,
+  );
+  const first = catalog.comparisons.filter(
+    (comparison) => !both.includes(comparison) && comparison.patterns.includes(slugs[0] ?? ""),
+  );
+  return [...both, ...first].slice(0, MAX_RECOMMEND_COMPARISONS);
+}
+
+const recommendPatterns: ToolDefinition = {
+  name: "recommend_patterns",
+  title: "Recommend UI patterns for a problem",
+  description:
+    "Use when the user describes a symptom or problem rather than a pattern or a region (e.g. " +
+    '"선택지가 너무 많아서 어디부터 봐야 할지 모르겠어", "the sticky button covers the input"). ' +
+    "Searches components and UX concepts together and returns each candidate with when to use " +
+    "it, when not to, its alternatives and links, the user flow guide rules and comparisons that " +
+    "decide between them, questions to ask when the problem leaves the choice open, and the " +
+    "rules for choosing. The server does not judge fit; apply the rules. To browse patterns " +
+    "for a region or a task, use search_patterns instead.",
+  inputSchema: {
+    type: "object",
+    properties: {
+      problem: {
+        type: "string",
+        description: "What goes wrong for users, in their words or yours.",
+      },
+      context: {
+        type: "string",
+        description:
+          'The screen and its situation, e.g. "모바일 문의 폼, 입력창 아래에 하단 고정 버튼".',
+      },
+      constraints: {
+        type: "string",
+        description: 'What must hold, e.g. "브랜드 색상 유지" or "no new dependencies".',
+      },
+      limit: { type: "integer", minimum: 1, maximum: MAX_RECOMMEND_LIMIT },
+      language: LANGUAGE_SCHEMA,
+    },
+    required: ["problem"],
+    additionalProperties: false,
+  },
+  run(args, context) {
+    const problem = requireString(args, "problem");
+    if (problem.length > MAX_QUERY_LENGTH)
+      throw new ToolInputError(`"problem" must be at most ${MAX_QUERY_LENGTH} characters.`);
+    const screen = readBoundedString(args, "context", MAX_PAGE_LENGTH);
+    const constraints = readBoundedString(args, "constraints", MAX_QUERY_LENGTH);
+    const language = readLanguage(args);
+    const limit = readLimitWithin(args, DEFAULT_RECOMMEND_LIMIT, MAX_RECOMMEND_LIMIT);
+    const ranking = rankPatterns(context.catalog, problem, "all");
+    const candidates = ranking.patterns.slice(0, limit);
+    const echo = {
+      problem,
+      ...(screen ? { context: screen } : {}),
+      ...(constraints ? { constraints } : {}),
+    };
+    if (candidates.length === 0)
+      return json({
+        ...echo,
+        candidates: [],
+        note:
+          "No catalog pattern matched this problem. Say so instead of stretching one, or ask " +
+          "which region or task it is about and search again with those words.",
+        rules: RECOMMEND_RULES,
+      });
+
+    const guides = guidesFor(context.catalog, candidates, problem);
+    const comparisons = comparisonsFor(context.catalog, candidates);
+    const questions = [
+      ...comparisons.map((comparison) => comparison.breakdown[language].summary.question),
+      ...guides.flatMap((guide) =>
+        guide.conditions.map((condition) => {
+          const options = condition.values
+            ? condition.values.map((value) => value.label[language])
+            : [language === "ko" ? "예" : "yes", NO[language]];
+          return `${condition.label[language]}? (${options.join(" / ")})`;
+        }),
+      ),
+    ];
+    return json({
+      ...echo,
+      candidates: candidates.map((pattern) => {
+        const guide = pattern.guide[language];
+        return {
+          ...patternCard(context, pattern, language),
+          copyReady: pattern.sourceFiles.length > 0,
+          matched: matchedTerms(context.catalog, pattern, problem),
+          whenToUse: guide.whenToUse,
+          whenNotToUse: guide.whenNotToUse,
+          alternatives: guide.alternatives.map((alternative) => {
+            const target = alternative.slug
+              ? findPattern(context.catalog, alternative.slug)
+              : undefined;
+            return {
+              name: alternative.name,
+              reason: alternative.reason,
+              ...(target
+                ? { slug: target.slug, url: siteUrl(context, language, target.path) }
+                : { inCatalog: false }),
+            };
+          }),
+        };
+      }),
+      guides: guides.map((guide) => ({
+        slug: guide.slug,
+        title: guide.title[language],
+        situation: guide.entry[language],
+        rules: describeRules(guide, guide.rules, language),
+        patterns: guide.related,
+        url: siteUrl(context, language, guide.path),
+      })),
+      comparisons: comparisons.map((comparison) => ({
+        slug: comparison.slug,
+        title: comparison.title[language],
+        patterns: comparison.patterns,
+        decide: comparison.breakdown[language].summary,
+        url: siteUrl(context, language, comparison.path),
+      })),
+      questions: [...new Set(questions)].slice(0, MAX_RECOMMEND_QUESTIONS),
+      rules: RECOMMEND_RULES,
+      ...(ranking.weak ? { hint: WEAK_HINT } : {}),
     });
   },
 };
@@ -1165,6 +1388,7 @@ export const TOOLS: readonly ToolDefinition[] = [
   planPage,
   auditPage,
   searchPatterns,
+  recommendPatterns,
   getPattern,
   listTopics,
   listComparisons,
