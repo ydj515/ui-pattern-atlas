@@ -129,6 +129,12 @@ describe("MCP usage counting", () => {
       ...(await recorded(
         modern("tools/call", { name: "get_pattern", arguments: { slug: secrets[1] } }),
       )),
+      ...(await recorded(
+        modern("tools/call", {
+          name: "recommend_patterns",
+          arguments: { problem: secrets[0], context: secrets[2], constraints: secrets[1] },
+        }),
+      )),
       ...(await recorded(modern("tools/call", { name: secrets[1], arguments: {} }))),
       ...(await recorded(modern(secrets[1]))),
     ];
@@ -152,8 +158,10 @@ describe("MCP usage counting", () => {
       throw new Error("dataset unavailable");
     });
     const response = await handleMcpRequest(search({ query: "toast" }), failing);
+    const plain = await handleMcpRequest(search({ query: "toast" }), backendWith(undefined));
     expect(response.status).toBe(200);
     const body = await response.json();
+    expect(body).toEqual(await plain.json());
     expect(JSON.parse(body.result.content[0].text).results.length).toBeGreaterThan(0);
     const bad = await handleMcpRequest(legacy("{"), failing);
     expect(bad.status).toBe(400);
