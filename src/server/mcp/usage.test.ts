@@ -138,6 +138,11 @@ describe("MCP usage counting", () => {
     expect(few).toMatchObject({ results: "1-3", language: "en" });
     const [many] = await recorded(search({ query: "toast", kind: "all" }));
     expect(many).toMatchObject({ results: "4+", kind: "all" });
+    // search_patterns trims its arguments, so the stored values must match what it searched.
+    const [padded] = await recorded(
+      search({ query: "toast", kind: " concept ", language: " en " }),
+    );
+    expect(padded).toMatchObject({ kind: "concept", language: "en" });
     const [other] = await recorded(modern("tools/call", { name: "get_pattern", arguments: {} }));
     expect(other).toMatchObject({ name: "get_pattern", outcome: "tool_error", results: "" });
   });

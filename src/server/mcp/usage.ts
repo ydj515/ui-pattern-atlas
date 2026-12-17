@@ -57,6 +57,12 @@ function known(value: unknown, list: ReadonlySet<string>): string {
   return typeof value === "string" && list.has(value) ? value : OTHER;
 }
 
+/** A search argument as search_patterns reads it: trimmed, with its default when absent. */
+function searchArgument(value: unknown, absent: string, list: ReadonlySet<string>): string {
+  if (value === undefined) return absent;
+  return known(typeof value === "string" ? value.trim() : value, list);
+}
+
 function resultBucket(count: number): UsageEvent["results"] {
   if (count === 0) return "0";
   return count <= 3 ? "1-3" : "4+";
@@ -147,12 +153,8 @@ export function describeUsage(
     outcome,
     status,
     results: count === undefined ? "" : resultBucket(count),
-    kind: search ? (args["kind"] === undefined ? "component" : known(args["kind"], KINDS)) : "",
-    language: search
-      ? args["language"] === undefined
-        ? "ko"
-        : known(args["language"], LANGUAGES)
-      : "",
+    kind: search ? searchArgument(args["kind"], "component", KINDS) : "",
+    language: search ? searchArgument(args["language"], "ko", LANGUAGES) : "",
   };
 }
 
