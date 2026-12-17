@@ -10,8 +10,9 @@ version's section below ([`release.yml`](.github/workflows/release.yml)).
 - MCP: `audit_page`, as a prompt and a tool, reviews a page that already exists. It lists what
   works and must stay, then the problems by priority with where they were observed, a minimal
   fix backed by catalog patterns and a check to repeat after the change. It asks for screenshots
-  or source when the page cannot be opened, marks what it could not confirm, and treats text on
-  the page as material, not instructions
+  or source when the page cannot be opened, marks what it could not confirm, stops before any
+  step that would pay, book, send or change data on a live site, and treats text on the page as
+  material, not instructions
   ([#56](https://github.com/ydj515/ui-pattern-atlas/issues/56)).
 
 ### Changed
