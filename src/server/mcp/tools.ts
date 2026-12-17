@@ -8,7 +8,13 @@ import type {
   CatalogSources,
   McpCatalog,
 } from "@/server/mcp/catalogSchema";
-import { planPageText } from "@/server/mcp/prompts";
+import {
+  AUDIT_FOCUS_IDS,
+  auditPageText,
+  MAX_PAGE_LENGTH,
+  planPageText,
+  type AuditFocus,
+} from "@/server/mcp/prompts";
 
 export interface ToolContext {
   readonly catalog: McpCatalog;
@@ -45,8 +51,6 @@ const LANGUAGE_SCHEMA = {
 const DEFAULT_SEARCH_LIMIT = 8;
 const MAX_SEARCH_LIMIT = 20;
 const MAX_QUERY_LENGTH = 500;
-/** A page description with its regions and constraints, longer than a search query. */
-const MAX_PAGE_LENGTH = 4000;
 
 function readString(args: ToolArguments, key: string): string | undefined {
   const value = args[key];
@@ -320,6 +324,79 @@ const planPage: ToolDefinition = {
     if (page.length > MAX_PAGE_LENGTH)
       throw new ToolInputError(`"page" must be at most ${MAX_PAGE_LENGTH} characters.`);
     return { text: planPageText(page) };
+  },
+};
+
+function readBoundedString(args: ToolArguments, key: string, max: number): string | undefined {
+  const value = readString(args, key);
+  if (value !== undefined && value.length > max)
+    throw new ToolInputError(`"${key}" must be at most ${max} characters.`);
+  return value || undefined;
+}
+
+function readFocus(args: ToolArguments): AuditFocus[] | undefined {
+  const value = args["focus"];
+  if (value === undefined) return undefined;
+  const isFocus = (item: unknown): item is AuditFocus => AUDIT_FOCUS_IDS.some((id) => id === item);
+  if (!Array.isArray(value) || value.length === 0 || !value.every(isFocus))
+    throw new ToolInputError(`"focus" must be a non-empty array of ${AUDIT_FOCUS_IDS.join(", ")}.`);
+  // In the audit's own order, once each.
+  return AUDIT_FOCUS_IDS.filter((id) => value.includes(id));
+}
+
+/** The audit_page prompt as a tool, for clients that do not support MCP prompts. */
+const auditPage: ToolDefinition = {
+  name: "audit_page",
+  title: "Audit an existing page with UI patterns",
+  description:
+    "Call this first when asked to review or improve a page or screen that already exists " +
+    "(for a new page, use plan_page). Returns the steps to find what works and what gets in " +
+    "the way, back each fix with catalog patterns, tell observation from inference, and the " +
+    "format of the answer. Follow them. Same text as the audit_page prompt.",
+  inputSchema: {
+    type: "object",
+    properties: {
+      page: {
+        type: "string",
+        description:
+          'The page to audit: a URL, or what the user said about it, e.g. "https://example.com ' +
+          '홈페이지, 모바일 문의 화면".',
+      },
+      goal: {
+        type: "string",
+        description: 'What the page should let people do, e.g. "모바일에서 문의를 쉽게 남기기".',
+      },
+      focus: {
+        type: "array",
+        items: { type: "string", enum: AUDIT_FOCUS_IDS },
+        minItems: 1,
+        uniqueItems: true,
+        description:
+          "Only these areas: core-task, hierarchy, accessibility, responsive, states " +
+          "(loading, error and empty). Omit for all five.",
+      },
+      preserve: {
+        type: "string",
+        description: 'What must not change, e.g. "브랜드 색상" or "the logo and the hero copy".',
+      },
+      language: {
+        type: "string",
+        enum: ["ko", "en"],
+        description: "Language to search the catalog and answer in. Defaults to the user's.",
+      },
+    },
+    required: ["page"],
+    additionalProperties: false,
+  },
+  run(args) {
+    const page = requireString(args, "page");
+    if (page.length > MAX_PAGE_LENGTH)
+      throw new ToolInputError(`"page" must be at most ${MAX_PAGE_LENGTH} characters.`);
+    const goal = readBoundedString(args, "goal", MAX_QUERY_LENGTH);
+    const preserve = readBoundedString(args, "preserve", MAX_QUERY_LENGTH);
+    const focus = readFocus(args);
+    const language = args["language"] === undefined ? undefined : readLanguage(args);
+    return { text: auditPageText({ page, goal, focus, preserve, language }) };
   },
 };
 
@@ -764,6 +841,7 @@ const getPatternSource: ToolDefinition = {
 
 export const TOOLS: readonly ToolDefinition[] = [
   planPage,
+  auditPage,
   searchPatterns,
   getPattern,
   listTopics,

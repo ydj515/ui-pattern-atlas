@@ -42,18 +42,23 @@ UI Pattern Atlas는 React, TypeScript, Tailwind CSS로 만든 오픈소스 UI·U
 사이트는 `https://ui-pattern-atlas.pages.dev/mcp`에서 읽기 전용
 [MCP](https://modelcontextprotocol.io/) 서버를 제공합니다(Streamable HTTP, MCP 2026-07-28과 이전 버전 클라이언트 지원, 로그인 없음).
 만들 페이지를 설명하면 AI 도구가 카탈로그 패턴으로 배치를 정하고 코드까지 가져옵니다.
+이미 있는 페이지를 알려 주면 사용을 막는 지점을 찾고 카탈로그를 근거로 수정안을 제시합니다.
 
 ```sh
 claude mcp add --transport http ui-pattern-atlas https://ui-pattern-atlas.pages.dev/mcp
 ```
 
-- 도구: `plan_page`, `search_patterns`, `get_pattern`, `list_topics`, `list_comparisons`,
-  `get_comparison`, `list_guides`, `get_guide`, `get_pattern_source`
-- 프롬프트: `plan_page`는 페이지 설명을 받아 페이지 골격과 영역마다 고른 패턴, 휴대폰과 넓은
-  화면에서 달라지는 배치를 정리해 줍니다.
-  Claude Code에서는 명령 뒤에 설명을 이어서 적습니다:
-  `/mcp__ui-pattern-atlas__plan_page 미용실 예약 변경 화면, 주말은 요금이 다름`
-  MCP 프롬프트를 지원하지 않는 클라이언트는 `plan_page` 도구로 같은 절차를 받습니다.
+- 도구: `plan_page`, `audit_page`, `search_patterns`, `get_pattern`, `list_topics`,
+  `list_comparisons`, `get_comparison`, `list_guides`, `get_guide`, `get_pattern_source`
+- 프롬프트(프롬프트를 지원하지 않는 클라이언트는 같은 이름의 도구로 같은 절차를 받습니다):
+  - `plan_page`는 페이지 설명을 받아 페이지 골격과 영역마다 고른 패턴, 휴대폰과 넓은 화면에서
+    달라지는 배치를 정리해 줍니다. Claude Code에서는 명령 뒤에 설명을 이어서 적습니다:
+    `/mcp__ui-pattern-atlas__plan_page 미용실 예약 변경 화면, 주말은 요금이 다름`
+  - `audit_page`는 이미 있는 페이지를 진단합니다. 잘 동작해서 유지할 부분을 먼저 정리하고, 문제를
+    우선순위대로 위치, 관찰 근거(브라우저, 스크린샷, 소스, 추정), 최소 수정안과 패턴, 변경 전후에
+    같은 조건으로 확인할 방법과 함께 제시합니다. 페이지를 열 수 없으면 스크린샷이나 소스를 요청하고,
+    스크린샷만으로 알 수 없는 키보드 동작 같은 항목은 확인 불가로 표시합니다:
+    `/mcp__ui-pattern-atlas__audit_page https://example.com 모바일에서 문의하기 쉽게, 브랜드 색상은 유지`
 
 ## 로컬 실행
 

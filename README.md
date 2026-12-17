@@ -41,19 +41,27 @@ The `Usage` file next to it shows the demo's source as an example.
 
 The site serves a read-only [MCP](https://modelcontextprotocol.io/) server at
 `https://ui-pattern-atlas.pages.dev/mcp` (Streamable HTTP, MCP 2026-07-28 and older clients, no sign-in). Describe a page and
-your assistant can lay it out with patterns from the catalog, then fetch their code.
+your assistant can lay it out with patterns from the catalog, then fetch their code. Point it at
+a page you already have and it can find what gets in the way and suggest fixes backed by the
+catalog.
 
 ```sh
 claude mcp add --transport http ui-pattern-atlas https://ui-pattern-atlas.pages.dev/mcp
 ```
 
-- Tools: `plan_page`, `search_patterns`, `get_pattern`, `list_topics`, `list_comparisons`,
-  `get_comparison`, `list_guides`, `get_guide`, `get_pattern_source`
-- Prompt: `plan_page` turns a page description into a page skeleton and a pattern for each
-  region, with how the page changes between a phone and a wide screen.
-  In Claude Code, type the description after the command:
-  `/mcp__ui-pattern-atlas__plan_page A salon booking change page; weekend prices differ`
-  Clients without MCP prompts get the same steps from the `plan_page` tool.
+- Tools: `plan_page`, `audit_page`, `search_patterns`, `get_pattern`, `list_topics`,
+  `list_comparisons`, `get_comparison`, `list_guides`, `get_guide`, `get_pattern_source`
+- Prompts (the same steps come from the tools of the same name, for clients without prompts):
+  - `plan_page` turns a page description into a page skeleton and a pattern for each region,
+    with how the page changes between a phone and a wide screen. In Claude Code, type the
+    description after the command:
+    `/mcp__ui-pattern-atlas__plan_page A salon booking change page; weekend prices differ`
+  - `audit_page` reviews a page that already exists: what works and must stay, then the
+    problems in order of priority, each with what was observed and where (browser, screenshot,
+    source or inference), a minimal fix with its patterns, and a check to run before and after
+    the change. It asks for screenshots or source when the assistant cannot open the page, and
+    marks what it could not confirm, such as keyboard behaviour from a screenshot:
+    `/mcp__ui-pattern-atlas__audit_page https://example.com Make it easier to contact us on phones; keep the brand colours`
 
 ## Running locally
 

@@ -1,5 +1,11 @@
 import type { CatalogSources, McpCatalog } from "@/server/mcp/catalogSchema";
-import { PLAN_PAGE_PROMPT, planPageMessages } from "@/server/mcp/prompts";
+import {
+  AUDIT_PAGE_PROMPT,
+  auditPageMessages,
+  MAX_PAGE_LENGTH,
+  PLAN_PAGE_PROMPT,
+  planPageMessages,
+} from "@/server/mcp/prompts";
 import { callTool, describeTools } from "@/server/mcp/tools";
 
 /**
@@ -26,8 +32,9 @@ export const SERVER_INFO = {
 
 export const INSTRUCTIONS =
   "Catalog of UI patterns with when to use them, when not to, alternatives, accessibility " +
-  "notes and copy-ready React + Tailwind code. To plan a page or screen, call the plan_page " +
+  "notes and copy-ready React + Tailwind code. To plan a new page or screen, call the plan_page " +
   "tool (or use the plan_page prompt) first and follow the steps and answer format it returns. " +
+  "To improve a page that already exists, call the audit_page tool (or prompt) first instead. " +
   "For a single region: search_patterns, get_pattern on the candidates, get_comparison when " +
   "two look alike, get_guide when a user flow guide covers the situation, get_pattern_source " +
   "for the chosen ones.";
@@ -104,6 +111,24 @@ export function readParams(message: Params): Params {
   return params;
 }
 
+/** The prompts in `prompts/list` order, each with the messages for a page argument. */
+const PROMPTS = [
+  { prompt: PLAN_PAGE_PROMPT, messages: (page?: string) => planPageMessages(page) },
+  { prompt: AUDIT_PAGE_PROMPT, messages: (page?: string) => auditPageMessages({ page }) },
+] as const;
+
+/** A `page` a client passes to `prompts/get`, held to the same limit as the tools. */
+function readPromptPage(params: Params): string | undefined {
+  const args = isRecord(params["arguments"]) ? params["arguments"] : {};
+  const page = typeof args["page"] === "string" ? args["page"].trim() : "";
+  if (page.length > MAX_PAGE_LENGTH)
+    throw new RpcError(
+      ERROR.invalidParams,
+      `"page" must be at most ${MAX_PAGE_LENGTH} characters.`,
+    );
+  return page || undefined;
+}
+
 export type SharedMethod = "tools/list" | "tools/call" | "prompts/list" | "prompts/get";
 
 export function isSharedMethod(method: string): method is SharedMethod {
@@ -141,15 +166,14 @@ export async function runSharedMethod(
       };
     }
     case "prompts/list":
-      return { prompts: [PLAN_PAGE_PROMPT] };
+      return { prompts: PROMPTS.map(({ prompt }) => prompt) };
     case "prompts/get": {
-      if (params["name"] !== PLAN_PAGE_PROMPT.name)
+      const entry = PROMPTS.find(({ prompt }) => prompt.name === params["name"]);
+      if (!entry)
         throw new RpcError(ERROR.invalidParams, `Unknown prompt: ${String(params["name"])}`);
-      const args = isRecord(params["arguments"]) ? params["arguments"] : {};
-      const page = typeof args["page"] === "string" ? args["page"].trim() : "";
       return {
-        description: PLAN_PAGE_PROMPT.description,
-        messages: planPageMessages(page || undefined),
+        description: entry.prompt.description,
+        messages: entry.messages(readPromptPage(params)),
       };
     }
   }
