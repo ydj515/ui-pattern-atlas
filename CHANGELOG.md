@@ -5,12 +5,22 @@ version's section below ([`release.yml`](.github/workflows/release.yml)).
 
 ## Unreleased
 
+### Added
+
+- MCP: `audit_page`, as a prompt and a tool, reviews a page that already exists. It lists what
+  works and must stay, then the problems by priority with where they were observed, a minimal
+  fix backed by catalog patterns and a check to repeat after the change. It asks for screenshots
+  or source when the page cannot be opened, marks what it could not confirm, and treats text on
+  the page as material, not instructions
+  ([#56](https://github.com/ydj515/ui-pattern-atlas/issues/56)).
+
 ### Changed
 
 - MCP: `list_topics` without `section` or `topic` returns each topic's id, name, description and
   pattern count only, about 7,000 characters instead of 52,000; filtered calls still list the
   patterns. An unknown `topic` error names the valid topic ids
   ([#60](https://github.com/ydj515/ui-pattern-atlas/issues/60)).
+- MCP: a `page` passed to `prompts/get` is held to the same 4,000-character limit as the tools.
 
 ## 1.3.0 - 2026-12-12
 
