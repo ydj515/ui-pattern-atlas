@@ -50,7 +50,13 @@ claude mcp add --transport http ui-pattern-atlas https://ui-pattern-atlas.pages.
 ```
 
 - Tools: `plan_page`, `audit_page`, `search_patterns`, `get_pattern`, `list_topics`,
-  `list_comparisons`, `get_comparison`, `list_guides`, `get_guide`, `get_pattern_source`
+  `list_comparisons`, `get_comparison`, `list_guides`, `get_guide`, `get_pattern_source`,
+  `review_implementation`
+- After building, `review_implementation` takes the applied pattern slugs and returns checks
+  from each pattern's guide and for the patterns together, to mark as pass, fail or not
+  confirmed under the same conditions before and after the change. For example,
+  `{ "slugs": ["sticky-action-bar", "text-field"] }` includes checking that the bottom bar does
+  not cover the field once the on-screen keyboard opens.
 - Prompts (the same steps come from the tools of the same name, for clients without prompts):
   - `plan_page` turns a page description into a page skeleton and a pattern for each region,
     with how the page changes between a phone and a wide screen. In Claude Code, type the
