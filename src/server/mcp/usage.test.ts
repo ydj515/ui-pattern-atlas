@@ -97,6 +97,27 @@ describe("MCP usage counting", () => {
       protocolVersion: "2025-06-18",
       method: "initialize",
     });
+    const [fromBody] = await recorded(
+      new Request(`${ORIGIN}/mcp`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          jsonrpc: "2.0",
+          id: 1,
+          method: "initialize",
+          params: { protocolVersion: "2025-03-26" },
+        }),
+      }),
+    );
+    expect(fromBody).toMatchObject({ generation: "legacy", protocolVersion: "2025-03-26" });
+    const [notification] = await recorded(
+      legacy({ jsonrpc: "2.0", method: "notifications/initialized" }),
+    );
+    expect(notification).toMatchObject({
+      method: "notifications/initialized",
+      outcome: "notification",
+      status: 202,
+    });
     const [prompt] = await recorded(modern("prompts/get", { name: "audit_page" }));
     expect(prompt).toMatchObject({ method: "prompts/get", name: "audit_page", outcome: "ok" });
   });
