@@ -835,6 +835,14 @@ describe("review_implementation", () => {
     expect(new Set(checks.map((check) => check.id)).size).toBe(checks.length);
   });
 
+  it("allows a modal to cover the page on purpose, but not a fixed bar to hide a field", async () => {
+    const { checks } = await review({ slugs: ["modal-dialog", "card-grid"] });
+    const overlap = checks.find((check) => check.id === "together/overlap")?.check ?? "";
+    expect(overlap).toContain("content people still need to see or use");
+    expect(overlap).toContain("A modal, sheet or drawer meant to take over the screen may cover");
+    expect(overlap).toContain("covered content is inert and focus stays inside");
+  });
+
   it("treats a pattern's uses as alternatives, so one that applies is enough", async () => {
     const { checks, steps } = await review({ slug: "modal-dialog" });
     const fit = checks.filter((check) => check.from === "whenToUse");

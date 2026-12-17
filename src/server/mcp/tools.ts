@@ -756,10 +756,12 @@ function togetherChecks(patterns: readonly CatalogPattern[], language: CatalogLa
       patterns: slugs,
       from: "together" as const,
       check:
-        `With ${names} on the same screen at a phone width, nothing fixed, floating or ` +
-        "overlaid covers another pattern's content or the field that has focus: with the " +
-        "on-screen keyboard open in each field, at the end of the page, and while a message " +
-        "or sheet is showing.",
+        `With ${names} on the same screen at a phone width, nothing fixed or floating covers ` +
+        "content people still need to see or use, or the field that has focus: with the " +
+        "on-screen keyboard open in each field, at the end of the page, and while a message is " +
+        "showing. A modal, sheet or drawer meant to take over the screen may cover what is " +
+        "behind it; then check instead that the covered content is inert and focus stays " +
+        "inside until it closes.",
     },
     {
       id: "together/order",
