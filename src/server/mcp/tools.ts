@@ -440,17 +440,21 @@ const listTopics: ToolDefinition = {
   name: "list_topics",
   title: "List pattern topics",
   description:
-    "Lists catalog topics with their patterns. Situation topics (checkout, booking, onboarding, " +
-    "auth, settings, empty and error states…) group the patterns a whole screen of that kind " +
-    'tends to need, and the "layout" topic holds page skeletons (sidebar layout, split view, ' +
-    "dashboard layout, sticky header, bottom fixed button…), which helps lay out a page.",
+    "Lists catalog topics. Without a filter it returns every topic's id, section, name, " +
+    'description and pattern count only; pass "section" or "topic" to get the patterns of ' +
+    "those topics. Situation topics (checkout, booking, onboarding, auth, settings, empty and " +
+    "error states…) group the patterns a whole screen of that kind tends to need, and the " +
+    '"layout" topic holds page skeletons (sidebar layout, split view, dashboard layout, sticky ' +
+    "header, bottom fixed button…), which helps lay out a page.",
   inputSchema: {
     type: "object",
     properties: {
       section: {
         type: "string",
         enum: SECTIONS,
-        description: "Only topics of this catalog section. Omit for all.",
+        description:
+          "Only topics of this catalog section, with their patterns. Omit both filters for the " +
+          "topic list without patterns.",
       },
       topic: {
         type: "string",
@@ -467,23 +471,30 @@ const listTopics: ToolDefinition = {
     const topicId = readString(args, "topic");
     if (topicId !== undefined && !context.catalog.topics.some((topic) => topic.id === topicId))
       throw new ToolInputError(
-        `No topic "${topicId}". Call list_topics without "topic" to see the topic ids.`,
+        `No topic "${topicId}". Topic ids: ${context.catalog.topics.map((topic) => topic.id).join(", ")}.`,
       );
     const language = readLanguage(args);
+    const filtered = section !== undefined || topicId !== undefined;
     return json(
       context.catalog.topics
         .filter((topic) => section === undefined || topic.section === section)
         .filter((topic) => topicId === undefined || topic.id === topicId)
-        .map((topic) => ({
-          id: topic.id,
-          section: topic.section,
-          name: topic.name[language],
-          description: topic.description[language],
-          patterns: topic.patterns.flatMap((slug) => {
+        .map((topic) => {
+          const patterns = topic.patterns.flatMap((slug) => {
             const pattern = findPattern(context.catalog, slug);
             return pattern ? [{ slug, name: pattern.name[language] }] : [];
-          }),
-        })),
+          });
+          const summary = {
+            id: topic.id,
+            section: topic.section,
+            name: topic.name[language],
+            description: topic.description[language],
+          };
+          // The unfiltered list is for picking a topic; its patterns would cost ~50K characters.
+          return filtered
+            ? { ...summary, patterns }
+            : { ...summary, patternCount: patterns.length };
+        }),
     );
   },
 };

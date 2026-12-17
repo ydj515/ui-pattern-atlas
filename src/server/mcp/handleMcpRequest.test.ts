@@ -514,6 +514,36 @@ describe("MCP tools", () => {
     expect(unknown.text).toContain('No topic "nope"');
   });
 
+  it("lists only topics and their pattern counts without a filter", async () => {
+    const { text } = await callTool("list_topics", {});
+    const topics = JSON.parse(text) as Record<string, unknown>[];
+    expect(topics).toHaveLength(catalog.topics.length);
+    for (const topic of topics) {
+      expect(Object.keys(topic)).toEqual(["id", "section", "name", "description", "patternCount"]);
+      const source = catalog.topics.find((candidate) => candidate.id === topic["id"]);
+      expect(topic["patternCount"]).toBe(source?.patterns.length);
+    }
+    // Picking a topic should not cost the whole catalog.
+    expect(text.length).toBeLessThan(15_000);
+    const en = JSON.parse((await callTool("list_topics", { language: "en" })).text) as {
+      id: string;
+      name: string;
+    }[];
+    expect(en.find((topic) => topic.id === "layout")?.name).toMatch(/^[\x20-\x7e]+$/);
+  });
+
+  it("names the valid ids when a topic or section does not exist", async () => {
+    const topic = await callTool("list_topics", { topic: "nope" });
+    expect(topic.isError).toBe(true);
+    for (const id of ["layout", "booking"]) expect(topic.text).toContain(id);
+    expect(topic.text).not.toContain('without "topic"');
+    const section = await callTool("list_topics", { section: "nope" });
+    expect(section).toEqual({
+      isError: true,
+      text: '"section" must be one of components, situations, ux-psychology, styles.',
+    });
+  });
+
   it("filters comparisons by a word", async () => {
     const { text } = await callTool("list_comparisons", { query: "checkbox" });
     const comparisons = JSON.parse(text) as { title: string }[];

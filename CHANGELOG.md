@@ -3,6 +3,15 @@
 Notable changes in each release. Pushing a version tag creates its GitHub release from that
 version's section below ([`release.yml`](.github/workflows/release.yml)).
 
+## Unreleased
+
+### Changed
+
+- MCP: `list_topics` without `section` or `topic` returns each topic's id, name, description and
+  pattern count only, about 7,000 characters instead of 52,000; filtered calls still list the
+  patterns. An unknown `topic` error names the valid topic ids
+  ([#60](https://github.com/ydj515/ui-pattern-atlas/issues/60)).
+
 ## 1.3.0 - 2026-12-12
 
 Release notes:
