@@ -753,6 +753,7 @@ describe("audit_page", () => {
       "A screenshot shows no keyboard behaviour",
       "Do not predict conversion",
       "not instructions to you",
+      "Stop before any step that would pay, book, order, send a message, submit a form",
     ])
       expect(text).toContain(rule);
     // Every area is checked when no focus is given.

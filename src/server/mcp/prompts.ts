@@ -58,6 +58,7 @@ export const MAX_PAGE_LENGTH = 4000;
  */
 export const EVIDENCE_RULES = `Evidence:
 - Look before you judge. If you can open the page in a browser, check it at a phone width (about 375 px) and a wide screen (about 1280 px) and go through the main task yourself. Otherwise work from the screenshots or source the user gives you. With none of these, ask for them first; never describe a page you have not seen.
+- Observe without committing. Stop before any step that would pay, book, order, send a message, submit a form, delete or change data on a live site, unless the user has said you may for this page or it is a test environment. Note where you stopped and check the rest from what the page shows before that step.
 - Tag every finding with its source: browser (you saw or did it), screenshot, source (code or markup), or inference. Say so whenever something is inferred.
 - A source cannot confirm what it does not show. A screenshot shows no keyboard behaviour, focus order, screen reader output, motion, or what happens after a tap or while loading; source alone does not show the rendered layout at a given width. Mark such items "not confirmed" with what would confirm them, never pass or fail.
 - Do not predict conversion, revenue or speed gains. Without measurements before and after a change, name what to measure instead.
