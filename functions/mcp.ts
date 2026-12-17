@@ -11,14 +11,21 @@ import {
   type McpCatalog,
 } from "@/server/mcp/catalogSchema";
 import { handleMcpRequest } from "@/server/mcp/handleMcpRequest";
+import { usageRecorder, type AnalyticsDataset } from "@/server/mcp/usage";
 
 interface Env {
   readonly ASSETS: { readonly fetch: (input: URL) => Promise<Response> };
+  /**
+   * Workers Analytics Engine dataset for request counts (docs/mcp-usage.md). Bound in the Pages
+   * project settings; without it nothing is counted.
+   */
+  readonly MCP_USAGE?: AnalyticsDataset;
 }
 
 interface PagesContext {
   readonly request: Request;
   readonly env: Env;
+  readonly waitUntil: (promise: Promise<unknown>) => void;
 }
 
 /** Parsed once per isolate; a failed load is retried on the next request. */
@@ -31,8 +38,11 @@ async function readAsset(env: Env, request: Request, path: string): Promise<unkn
   return response.json();
 }
 
-export async function onRequest({ request, env }: PagesContext): Promise<Response> {
+export async function onRequest(context: PagesContext): Promise<Response> {
+  const { request, env } = context;
+  const recordUsage = usageRecorder(env.MCP_USAGE, (promise) => context.waitUntil(promise));
   return handleMcpRequest(request, {
+    ...(recordUsage ? { recordUsage } : {}),
     loadCatalog: () => {
       catalog ??= readAsset(env, request, MCP_CATALOG_PATH)
         .then(parseMcpCatalog)

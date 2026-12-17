@@ -7,6 +7,7 @@ import {
   planPageMessages,
 } from "@/server/mcp/prompts";
 import { callTool, describeTools } from "@/server/mcp/tools";
+import type { UsageEvent } from "@/server/mcp/usage";
 
 /**
  * What both protocol eras share: the server's identity, error codes and the tool and prompt
@@ -16,6 +17,11 @@ import { callTool, describeTools } from "@/server/mcp/tools";
 export interface McpBackend {
   readonly loadCatalog: () => Promise<McpCatalog>;
   readonly loadSources: (slug: string) => Promise<CatalogSources | null>;
+  /**
+   * Counts a request without its arguments (`usage.ts`). Optional: without it nothing is
+   * counted. It should return at once; a throw is logged and the answer is unchanged.
+   */
+  readonly recordUsage?: (event: UsageEvent) => void;
 }
 
 export interface RequestContext {

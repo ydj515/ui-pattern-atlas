@@ -25,6 +25,11 @@ version's section below ([`release.yml`](.github/workflows/release.yml)).
   along with the user flow guide rules and comparisons that decide between them, questions to
   ask when the choice is open, and the rules for choosing. The server does not judge fit
   ([#58](https://github.com/ydj515/ui-pattern-atlas/issues/58)).
+- MCP: `/mcp` can count requests in Workers Analytics Engine: protocol era and version, method,
+  tool or prompt, outcome, and for `search_patterns` the result count bucket, kind and language.
+  No arguments, client names, IPs or User-Agents are stored, and a failing write never affects
+  the answer. It is off until the `MCP_USAGE` binding is added; `docs/mcp-usage.md` has the
+  setup and queries ([#61](https://github.com/ydj515/ui-pattern-atlas/issues/61)).
 
 ### Changed
 
