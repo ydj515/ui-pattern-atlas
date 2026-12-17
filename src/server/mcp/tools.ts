@@ -130,7 +130,6 @@ const STOP_WORDS = new Set([
   "do",
   "if",
   "when",
-  "while",
   // Every entry is UI; these would only find the few with "UI" in the name.
   "ui",
   "ux",
