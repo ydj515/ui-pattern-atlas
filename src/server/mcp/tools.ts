@@ -700,12 +700,16 @@ interface ReviewCheck {
   readonly check: string;
 }
 
-/** Checks for one pattern from its guide: fit, the cases to avoid, and accessibility. */
+/**
+ * Checks for one pattern from its guide. Its whenToUse items are alternative uses (a dialog for
+ * a delete confirmation or for a short rename), so they make one check that passes when any of
+ * them holds. A case to avoid that does not occur on this screen passes.
+ */
 function patternChecks(pattern: CatalogPattern, language: CatalogLanguage): ReviewCheck[] {
   const guide = pattern.guide[language];
   const name = pattern.name[language];
   const items = (
-    from: "whenToUse" | "whenNotToUse" | "accessibility",
+    from: "whenNotToUse" | "accessibility",
     list: readonly string[],
     phrase: (item: string) => string,
   ) =>
@@ -715,18 +719,28 @@ function patternChecks(pattern: CatalogPattern, language: CatalogLanguage): Revi
       from,
       check: phrase(item),
     }));
+  const fit: ReviewCheck[] = guide.whenToUse.length
+    ? [
+        {
+          id: `${pattern.slug}/fit`,
+          patterns: [pattern.slug],
+          from: "whenToUse",
+          check:
+            `${name} fits this screen if at least one of these uses applies; name the one that ` +
+            `does: ${guide.whenToUse.map((item) => `"${item}"`).join("; ")}. ` +
+            "It fails only when none applies.",
+        },
+      ]
+    : [];
   return [
-    ...items(
-      "whenToUse",
-      guide.whenToUse,
-      (item) => `${name} fits this screen: is this true here? "${item}"`,
-    ),
+    ...fit,
     ...items(
       "whenNotToUse",
       guide.whenNotToUse,
       (item) =>
         `${name} should not be used, or must handle it as noted, in this case: "${item}". ` +
-        "Check whether it happens on this screen and what the implementation does then.",
+        "If it does not occur on this screen, this check passes; if it does, check what the " +
+        "implementation does then.",
     ),
     ...items("accessibility", guide.accessibility, (item) => `${name}: ${item}`),
   ];
@@ -750,7 +764,8 @@ function togetherChecks(patterns: readonly CatalogPattern[], language: CatalogLa
       from: "together" as const,
       check:
         `Does ${otherNames} bring about this case for ${pattern.name[language]}: "${item}"? ` +
-        "If so, reproduce it on the same screen and confirm it is handled.",
+        "If not, this check passes; if so, reproduce it on the same screen and confirm it is " +
+        "handled.",
     }));
   });
   return [
@@ -759,10 +774,12 @@ function togetherChecks(patterns: readonly CatalogPattern[], language: CatalogLa
       patterns: slugs,
       from: "together" as const,
       check:
-        `With ${names} on the same screen at a phone width, nothing fixed, floating or ` +
-        "overlaid covers another pattern's content or the field that has focus: with the " +
-        "on-screen keyboard open in each field, at the end of the page, and while a message " +
-        "or sheet is showing.",
+        `With ${names} on the same screen at a phone width, nothing fixed or floating covers ` +
+        "content people still need to see or use, or the field that has focus: with the " +
+        "on-screen keyboard open in each field, at the end of the page, and while a message is " +
+        "showing. A modal, sheet or drawer meant to take over the screen may cover what is " +
+        "behind it; then check instead that the covered content is inert and focus stays " +
+        "inside until it closes.",
     },
     {
       id: "together/order",
