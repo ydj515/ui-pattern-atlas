@@ -261,7 +261,13 @@
   "fixed-header": ["fixed top bar", "pinned header", "always visible header", "position fixed"],
   "sticky-header": ["sticky top bar", "docking header", "section sticky bar", "position sticky"],
   "hybrid-header": ["auto-hide header", "hide on scroll", "headroom header", "smart sticky header"],
-  "sticky-action-bar": ["bottom bar", "sticky CTA", "buy bar"],
+  "sticky-action-bar": [
+    "bottom bar",
+    "sticky CTA",
+    "buy bar",
+    "sticky button",
+    "button covers the input"
+  ],
   "split-view": ["master-detail", "two pane", "list detail"],
   "sidebar-layout": ["two column", "app shell", "menu and content"],
   "responsive-grid": ["auto-fill grid", "fluid grid", "responsive columns"],

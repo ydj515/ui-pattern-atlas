@@ -381,6 +381,59 @@ describe("MCP tools", () => {
     expect(await searchSlugs("bottoms")).not.toContain("video-controls");
   });
 
+  it("counts a single Hangul syllable only as a whole name or alias", async () => {
+    // "내" is the start of 내보내기 and "때" sits in hundreds of entries.
+    expect(await searchSlugs("내")).toEqual([]);
+    expect(await searchSlugs("때")).toEqual([]);
+    expect(await searchSlugs("내 홈페이지 개선해줘")).not.toContain("export");
+  });
+
+  it("matches joined neighbours against names and aliases, stop words included", async () => {
+    expect((await searchSlugs("첫 화면"))[0]).toBe("hero-section");
+    expect((await searchSlugs("관리자 화면"))[0]).toBe("dashboard-layout");
+    expect((await searchSlugs("페이지 번호"))[0]).toBe("pagination");
+    expect((await searchSlugs("랜딩 페이지 첫 화면"))[0]).toBe("hero-section");
+  });
+
+  it("reads a word without its particle, ranking it below the plain word", async () => {
+    // "입력창을" is the 입력창 alias of a text field.
+    expect((await searchSlugs("입력창을"))[0]).toBe("text-field");
+    expect((await searchSlugs("모바일에서 문의 버튼이 입력창을 가려")).slice(0, 2)).toEqual([
+      "sticky-action-bar",
+      "text-field",
+    ]);
+    expect((await searchSlugs("키보드가 열릴 때 버튼이 가려")).slice(0, 3)).toContain(
+      "sticky-action-bar",
+    );
+    const { text } = await callTool("search_patterns", {
+      query: "선택지를 줄이고 싶어",
+      kind: "all",
+      limit: 3,
+    });
+    expect((JSON.parse(text).results as { slug: string }[]).map((r) => r.slug)).toContain(
+      "hicks-law",
+    );
+  });
+
+  it("adds a hint when no word names a pattern, an alias or a product area", async () => {
+    const vague = JSON.parse(
+      (await callTool("search_patterns", { query: "좋은 UI 추천해 줘" })).text,
+    );
+    expect(vague.results.length).toBeGreaterThan(0);
+    expect(vague.hint).toContain("Name the region or the task");
+    const empty = JSON.parse(
+      (await callTool("search_patterns", { query: "내 홈페이지 개선해줘" })).text,
+    );
+    expect(empty).toMatchObject({ results: [] });
+    expect(empty.hint).toContain("Nothing matched");
+    const english = JSON.parse(
+      (await callTool("search_patterns", { query: "make my website better", language: "en" })).text,
+    );
+    expect(english.hint).toBeDefined();
+    const specific = JSON.parse((await callTool("search_patterns", { query: "toast" })).text);
+    expect(specific).not.toHaveProperty("hint");
+  });
+
   it("keeps concepts out of results unless asked", async () => {
     const components = await searchSlugs("힉의 법칙");
     const kinds = components.map((slug) => catalog.patterns.find((p) => p.slug === slug)?.kind);

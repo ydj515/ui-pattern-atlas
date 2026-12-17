@@ -100,21 +100,85 @@ function normalize(value: string): string {
 
 /**
  * Words every page description has. Left in, "결제 페이지" would rank pagination next to the
- * payment patterns.
+ * payment patterns. They still join their neighbour, so "첫 화면" and "페이지 번호" find the
+ * patterns with those names.
  */
-const STOP_WORDS = new Set(["화면", "페이지", "page", "screen", "a", "an", "and", "the", "with"]);
+const STOP_WORDS = new Set([
+  "화면",
+  "페이지",
+  "page",
+  "screen",
+  "a",
+  "an",
+  "and",
+  "the",
+  "with",
+  "my",
+  "our",
+  "your",
+  "to",
+  "of",
+  "for",
+  "in",
+  "on",
+  "is",
+  "it",
+  // Every entry is UI; these would only find the few with "UI" in the name.
+  "ui",
+  "ux",
+]);
+
+const SPLIT_WORDS = /[\s,.;:!?/()[\]{}"'·・、。]+/;
 
 /** Splits free text, including a whole page description, into search words. */
 function tokenize(query: string): string[] {
   return [
     ...new Set(
       query
-        .split(/[\s,.;:!?/()[\]{}"'·・、。]+/)
+        .split(SPLIT_WORDS)
         .map(normalize)
         .filter((word) => word && !STOP_WORDS.has(word)),
     ),
   ];
 }
+
+/** The words of a query, and each pair of neighbours joined, stop words included. */
+interface QueryTerms {
+  readonly words: readonly string[];
+  readonly pairs: readonly string[];
+}
+
+function queryTerms(query: string): QueryTerms {
+  const all = query.split(SPLIT_WORDS).map(normalize).filter(Boolean);
+  const pairs = all.slice(1).map((word, index) => `${all[index]}${word}`);
+  return { words: tokenize(query), pairs: [...new Set(pairs)] };
+}
+
+/**
+ * Korean particles, longest first. "버튼이" or "입력창을" also searches as "버튼" or "입력창", so
+ * a summary or an exact alias can match, not only a name the word happens to contain.
+ */
+const PARTICLES = ["에서", "으로", "을", "를", "이", "가", "은", "는", "로", "의", "도", "만"];
+
+/** A match found only after taking off a particle ranks a little below the plain word. */
+const PARTICLE_PENALTY = 5;
+
+/** The word without a trailing particle, or null when none comes off. */
+function withoutParticle(word: string): string | null {
+  for (const particle of PARTICLES) {
+    if (!word.endsWith(particle)) continue;
+    const stem = word.slice(0, -particle.length);
+    // A one-syllable stem would match inside too many words; "아이" is not "아" + "이".
+    return /^[가-힣]{2,}$/.test(stem) ? stem : null;
+  }
+  return null;
+}
+
+/**
+ * One Hangul syllable such as "내", "때" or "이" is inside hundreds of names and aliases
+ * ("내보내기"), so it counts only as a whole name or alias.
+ */
+const SINGLE_HANGUL = /^[가-힣]$/;
 
 const SCORE = {
   exactName: 100,
@@ -134,6 +198,9 @@ const SCORE = {
   description: 15,
   meta: 10,
 } as const;
+
+/** A score at or above this means the word matched a name, an alias or a product area. */
+const ANCHOR_SCORE = SCORE.domainContains;
 
 /** A name or alias this short would match inside too many unrelated words. */
 const MIN_TERM_IN_WORD_LENGTH = 2;
@@ -210,12 +277,25 @@ function searchFields(pattern: CatalogPattern, catalog: McpCatalog): SearchField
   return fields;
 }
 
-function scoreWord(fields: SearchFields, word: string): number {
+/** A whole name or alias, the only match a single syllable or a joined pair of words gets. */
+function scoreExact(fields: SearchFields, word: string): number {
+  if (fields.names.some((field) => field.normalized === word)) return SCORE.exactName;
+  if (fields.aliases.some((field) => field.normalized === word)) return SCORE.exactAlias;
+  return 0;
+}
+
+/**
+ * How well one search word matches a pattern. `aroundTerms` lets a name, alias or product area
+ * count when it sits inside the word with a particle around it; the joined phrase of a query
+ * turns it off, or every word of a sentence would count twice.
+ */
+function scoreWord(fields: SearchFields, word: string, aroundTerms = true): number {
+  if (SINGLE_HANGUL.test(word)) return scoreExact(fields, word);
   const exact = (list: readonly SearchField[]) => list.some((field) => field.normalized === word);
   const contains = (list: readonly SearchField[]) =>
     list.some((field) => fieldContains(field, word));
   const around = (list: readonly SearchField[]) =>
-    list.some((field) => wordContainsTerm(word, field));
+    aroundTerms && list.some((field) => wordContainsTerm(word, field));
   if (exact(fields.names)) return SCORE.exactName;
   if (
     fields.names.some(
@@ -240,7 +320,39 @@ function scoreWord(fields: SearchFields, word: string): number {
   return 0;
 }
 
+/**
+ * The better of the word as typed and the word without its particle. The stem counts in full
+ * only as a whole name or alias ("버튼이" is the button); inside a longer name it is held to what
+ * the word with its particle got before stems existed, so "시간을" does not rank 시간 슬롯 above
+ * 예약 변경 just because the name starts with 시간.
+ */
+function scoreQueryWord(fields: SearchFields, word: string): number {
+  const plain = scoreWord(fields, word);
+  const stem = withoutParticle(word);
+  if (!stem) return plain;
+  const exact = scoreExact(fields, stem);
+  const partial = Math.min(scoreWord(fields, stem), SCORE.termInWord);
+  return Math.max(plain, Math.max(exact, partial) - PARTICLE_PENALTY);
+}
+
+/** Two neighbouring words joined, e.g. "첫화면", counted only as a whole name or alias. */
+function scorePair(fields: SearchFields, pair: string): number {
+  const stem = withoutParticle(pair);
+  const plain = scoreExact(fields, pair);
+  return stem ? Math.max(plain, scoreExact(fields, stem) - PARTICLE_PENALTY) : plain;
+}
+
 type KindFilter = "component" | "concept" | "all";
+
+export interface PatternRanking {
+  readonly patterns: CatalogPattern[];
+  /**
+   * True when no word of two or more letters, and no pair of words, matched a name, an alias or
+   * a product area in the searched patterns: the results come from summaries and descriptions
+   * alone, as for "내 홈페이지 개선해줘".
+   */
+  readonly weak: boolean;
+}
 
 /**
  * Ranks patterns by how many query words they match and how strongly. Unlike the site search,
@@ -250,21 +362,38 @@ export function rankPatterns(
   catalog: McpCatalog,
   query: string,
   kind: KindFilter = "component",
-): CatalogPattern[] {
-  const words = tokenize(query);
-  if (words.length === 0) return [];
-  const phrase = words.join("");
-  return catalog.patterns
+): PatternRanking {
+  const { words, pairs } = queryTerms(query);
+  if (words.length === 0 && pairs.length === 0) return { patterns: [], weak: true };
+  const phrase = words.length > 1 ? words.join("") : null;
+  // With two words and no stop word the pair is the phrase, which already scores it.
+  const joined = pairs.filter((pair) => pair !== phrase);
+  let anchored = false;
+  const scored = catalog.patterns
     .filter((pattern) => kind === "all" || pattern.kind === kind)
     .map((pattern) => {
       const fields = searchFields(pattern, catalog);
-      const wordScore = words.reduce((sum, word) => sum + scoreWord(fields, word), 0);
-      const phraseScore = words.length > 1 ? scoreWord(fields, phrase) : 0;
-      return { pattern, score: wordScore + phraseScore };
+      let score = 0;
+      for (const word of words) {
+        const wordScore = scoreQueryWord(fields, word);
+        if (wordScore >= ANCHOR_SCORE && word.length >= 2) anchored = true;
+        score += wordScore;
+      }
+      for (const pair of joined) {
+        const pairScore = scorePair(fields, pair);
+        if (pairScore > 0) anchored = true;
+        score += pairScore;
+      }
+      if (phrase) {
+        const phraseScore = scoreWord(fields, phrase, false);
+        if (phraseScore >= ANCHOR_SCORE) anchored = true;
+        score += phraseScore;
+      }
+      return { pattern, score };
     })
     .filter(({ score }) => score > 0)
-    .toSorted((left, right) => right.score - left.score)
-    .map(({ pattern }) => pattern);
+    .toSorted((left, right) => right.score - left.score);
+  return { patterns: scored.map(({ pattern }) => pattern), weak: !anchored };
 }
 
 function findPattern(catalog: McpCatalog, slug: string): CatalogPattern | undefined {
@@ -273,7 +402,7 @@ function findPattern(catalog: McpCatalog, slug: string): CatalogPattern | undefi
 
 function unknownSlug(context: ToolContext, slug: string): ToolResult {
   const suggestions = rankPatterns(context.catalog, slug.replace(/-/g, " "), "all")
-    .slice(0, 3)
+    .patterns.slice(0, 3)
     .map((pattern) => pattern.slug);
   return {
     isError: true,
@@ -400,6 +529,12 @@ const auditPage: ToolDefinition = {
   },
 };
 
+/** Added when no query word named a pattern, an alias or a product area. */
+const WEAK_HINT =
+  "No word matched a pattern name, an alias or a product area, so these results are loose. " +
+  'Name the region or the task in a few words instead, e.g. "문의 폼 하단 버튼 가림" or ' +
+  '"checkout payment step", or call list_topics to browse.';
+
 const searchPatterns: ToolDefinition = {
   name: "search_patterns",
   title: "Search UI patterns",
@@ -437,16 +572,20 @@ const searchPatterns: ToolDefinition = {
     if (kind !== "component" && kind !== "concept" && kind !== "all")
       throw new ToolInputError('"kind" must be component, concept or all.');
     const language = readLanguage(args);
-    const results = rankPatterns(context.catalog, query, kind).slice(0, readLimit(args));
+    const ranking = rankPatterns(context.catalog, query, kind);
+    const results = ranking.patterns.slice(0, readLimit(args));
     if (results.length === 0)
       return json({
         query,
         results: [],
-        hint: "Nothing matched. Try shorter words, the other language, or list_topics.",
+        hint:
+          "Nothing matched. Name the region or the task in a few words, try the other " +
+          "language, or call list_topics to browse.",
       });
     return json({
       query,
       results: results.map((pattern) => patternCard(context, pattern, language)),
+      ...(ranking.weak ? { hint: WEAK_HINT } : {}),
     });
   },
 };

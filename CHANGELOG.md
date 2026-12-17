@@ -21,6 +21,13 @@ version's section below ([`release.yml`](.github/workflows/release.yml)).
   patterns. An unknown `topic` error names the valid topic ids
   ([#60](https://github.com/ydj515/ui-pattern-atlas/issues/60)).
 - MCP: a `page` passed to `prompts/get` is held to the same 4,000-character limit as the tools.
+- MCP: `search_patterns` ranks problem sentences better: a single Hangul syllable such as "내" or
+  "때" counts only as a whole name or alias, a sentence's words are not counted twice through the
+  joined phrase, neighbouring words find names such as "첫 화면" and "페이지 번호", and a word with
+  a Korean particle is also read without it. Phrases such as "버튼 가림" and "선택지 줄이기" are
+  new aliases. When no word names a pattern, an alias or a product area, the answer adds a
+  `hint` asking for the region or task. On a 38-query evaluation set the top-three hit rate rose
+  from 28 to 37 ([#57](https://github.com/ydj515/ui-pattern-atlas/issues/57)).
 
 ## 1.3.0 - 2026-12-12
 
