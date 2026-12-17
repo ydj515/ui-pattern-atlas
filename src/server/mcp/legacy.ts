@@ -19,7 +19,7 @@ import {
  * server issues no session ID and remembers nothing between requests, which those revisions
  * allow. Remove this file, its routing in `handleMcpRequest.ts` and its tests once legacy
  * requests stay under 5% of `/mcp` traffic for a month or the main clients default to
- * 2026-07-28.
+ * 2026-07-28; docs/mcp-usage.md has the query for that share.
  */
 
 /** Newest first; an unknown requested version gets the newest. */

@@ -12,6 +12,7 @@ import {
   isModernRequest,
   MODERN_PROTOCOL_VERSIONS,
 } from "@/server/mcp/modern";
+import { describeUsage, invalidRequestUsage, type UsageEvent } from "@/server/mcp/usage";
 
 export type { McpBackend } from "@/server/mcp/methods";
 
@@ -112,6 +113,16 @@ async function readBodyWithin(request: Request, limit: number): Promise<string |
   return new TextDecoder().decode(bytes);
 }
 
+/** Counting must never change or fail the answer. */
+function recordUsage(backend: McpBackend, event: () => UsageEvent): void {
+  if (!backend.recordUsage) return;
+  try {
+    backend.recordUsage(event());
+  } catch (error) {
+    console.error("MCP usage was not recorded", error);
+  }
+}
+
 /** Handles an HTTP request to the MCP endpoint. */
 export async function handleMcpRequest(request: Request, backend: McpBackend): Promise<Response> {
   const origin = checkOrigin(request);
@@ -125,25 +136,30 @@ export async function handleMcpRequest(request: Request, backend: McpBackend): P
       headers: { ...corsHeaders(origin), Allow: "POST, OPTIONS" },
     });
 
+  const invalid = (answer: HttpAnswer) => {
+    recordUsage(backend, () => invalidRequestUsage(answer.status));
+    return toResponse(answer, origin);
+  };
   const body = await readBodyWithin(request, MAX_BODY_BYTES);
   if (body === null)
-    return toResponse(badRequest(ERROR.invalidRequest, "Request body is too large.", 413), origin);
+    return invalid(badRequest(ERROR.invalidRequest, "Request body is too large.", 413));
 
   let message: unknown;
   try {
     message = JSON.parse(body);
   } catch {
-    return toResponse(badRequest(ERROR.parse, "Body is not valid JSON."), origin);
+    return invalid(badRequest(ERROR.parse, "Body is not valid JSON."));
   }
   if (!isRecord(message) || message["jsonrpc"] !== "2.0")
-    return toResponse(
-      badRequest(ERROR.invalidRequest, "Expected a single JSON-RPC 2.0 message."),
-      origin,
-    );
+    return invalid(badRequest(ERROR.invalidRequest, "Expected a single JSON-RPC 2.0 message."));
 
   const context = { backend, origin: new URL(request.url).origin };
-  const answer = isModernRequest(message, request.headers)
+  const modern = isModernRequest(message, request.headers);
+  const answer = modern
     ? await handleModernMessage(message, request.headers, context, SUPPORTED_PROTOCOL_VERSIONS)
     : await handleLegacyMessage(message, request.headers, context);
+  recordUsage(backend, () =>
+    describeUsage(message, request.headers, modern, answer.status, answer.body),
+  );
   return toResponse(answer, origin);
 }
