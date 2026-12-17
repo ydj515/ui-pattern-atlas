@@ -62,6 +62,8 @@ function resultBucket(count: number): UsageEvent["results"] {
   return count <= 3 ? "1-3" : "4+";
 }
 
+const META_VERSION = "io.modelcontextprotocol/protocolVersion";
+
 /** The version a request speaks: its header, its `_meta`, or what `initialize` asked for. */
 function requestVersion(message: Readonly<Record<string, unknown>>, headers: Headers): unknown {
   const header = headers.get("MCP-Protocol-Version");
@@ -69,7 +71,7 @@ function requestVersion(message: Readonly<Record<string, unknown>>, headers: Hea
   const params = message["params"];
   if (!isRecord(params)) return undefined;
   const meta = params["_meta"];
-  if (isRecord(meta)) return meta["io.modelcontextprotocol/protocolVersion"];
+  if (isRecord(meta) && META_VERSION in meta) return meta[META_VERSION];
   return message["method"] === "initialize" ? params["protocolVersion"] : undefined;
 }
 

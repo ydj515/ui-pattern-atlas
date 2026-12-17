@@ -75,6 +75,8 @@ curl "https://api.cloudflare.com/client/v4/accounts/$ACCOUNT_ID/analytics_engine
 ```
 
 Analytics Engine may sample busy datasets, so count with `_sample_interval` rather than rows.
+A request without an `id` is a notification: the server answers 202 and runs nothing, even for
+`tools/call`. It is stored with outcome `notification`, so the call queries below leave it out.
 
 Legacy share per day, over the last 30 days:
 
@@ -96,9 +98,11 @@ SELECT
   blob3 AS method,
   blob4 AS name,
   sum(_sample_interval) AS calls,
-  sumIf(_sample_interval, blob5 != 'ok') AS errors
+  sumIf(_sample_interval, blob5 IN ('rpc_error', 'tool_error')) AS errors
 FROM ui_pattern_atlas_mcp
-WHERE timestamp > NOW() - INTERVAL '30' DAY AND blob3 IN ('tools/call', 'prompts/get')
+WHERE timestamp > NOW() - INTERVAL '30' DAY
+  AND blob3 IN ('tools/call', 'prompts/get')
+  AND blob5 != 'notification'
 GROUP BY method, name
 ORDER BY calls DESC
 ```
@@ -126,5 +130,7 @@ SELECT
     / sumIf(_sample_interval, blob4 IN ('plan_page', 'audit_page', 'recommend_patterns'))
     AS get_pattern_per_plan
 FROM ui_pattern_atlas_mcp
-WHERE timestamp > NOW() - INTERVAL '30' DAY AND blob3 IN ('tools/call', 'prompts/get')
+WHERE timestamp > NOW() - INTERVAL '30' DAY
+  AND blob3 IN ('tools/call', 'prompts/get')
+  AND blob5 != 'notification'
 ```

@@ -105,11 +105,20 @@ describe("MCP usage counting", () => {
           jsonrpc: "2.0",
           id: 1,
           method: "initialize",
-          params: { protocolVersion: "2025-03-26" },
+          params: { protocolVersion: "2025-03-26", _meta: {} },
         }),
       }),
     );
+    // A _meta without a version must not hide the version initialize asked for.
     expect(fromBody).toMatchObject({ generation: "legacy", protocolVersion: "2025-03-26" });
+    const [ignoredCall] = await recorded(
+      legacy({ jsonrpc: "2.0", method: "tools/call", params: { name: "get_pattern" } }),
+    );
+    expect(ignoredCall).toMatchObject({
+      name: "get_pattern",
+      outcome: "notification",
+      status: 202,
+    });
     const [notification] = await recorded(
       legacy({ jsonrpc: "2.0", method: "notifications/initialized" }),
     );
