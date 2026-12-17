@@ -835,6 +835,19 @@ describe("review_implementation", () => {
     expect(new Set(checks.map((check) => check.id)).size).toBe(checks.length);
   });
 
+  it("treats a pattern's uses as alternatives, so one that applies is enough", async () => {
+    const { checks, steps } = await review({ slug: "modal-dialog" });
+    const fit = checks.filter((check) => check.from === "whenToUse");
+    expect(fit).toHaveLength(1);
+    expect(fit[0]?.id).toBe("modal-dialog/fit");
+    expect(fit[0]?.check).toContain("at least one of these uses applies");
+    const guide = catalog.patterns.find((pattern) => pattern.slug === "modal-dialog")?.guide.ko;
+    for (const use of guide?.whenToUse ?? []) expect(fit[0]?.check).toContain(use);
+    for (const avoid of checks.filter((check) => check.from === "whenNotToUse"))
+      expect(avoid.check).toContain("If it does not occur on this screen, this check passes");
+    expect(steps).toContain("A check about a case that does not occur on this screen passes");
+  });
+
   it("checks that a bottom bar does not cover a field once the keyboard opens", async () => {
     const { checks } = await review({ slugs: ["sticky-action-bar", "text-field"] });
     const together = checks.filter((check) => check.from === "together");
