@@ -3,6 +3,18 @@
 Notable changes in each release. Pushing a version tag creates its GitHub release from that
 version's section below ([`release.yml`](.github/workflows/release.yml)).
 
+## Unreleased
+
+### Added
+
+- 26 patterns. A new Diagrams topic holds the flowchart, mind map, swimlane diagram, 2×2 matrix
+  and fishbone diagram. Data visualization gains cross-filtering, chart drilldown, a what-if
+  slider and the Sankey diagram, and lists and tables gain the crosstab, group subtotals and
+  in-cell data bars. Motion adds scroll-linked zoom, stacking cards, scroll-linked background
+  colour, scroll-driven video scrubbing, card flip, chart morph, floating cards and filter reflow,
+  and text motion the scroll-linked text fill. Also new: card stack hover, snap to grid, group by
+  drag and drop, the resizable widget and the two-tier sidebar.
+
 ## 1.4.0 - 2026-12-18
 
 Release notes:
