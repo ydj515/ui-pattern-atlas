@@ -3,7 +3,7 @@
 Notable changes in each release. Pushing a version tag creates its GitHub release from that
 version's section below ([`release.yml`](.github/workflows/release.yml)).
 
-## Unreleased
+## 1.4.1 - 2026-12-18
 
 ### Added
 

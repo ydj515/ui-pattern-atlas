@@ -33,7 +33,7 @@ export interface RequestContext {
 export const SERVER_INFO = {
   name: "ui-pattern-atlas",
   title: "UI Pattern Atlas",
-  version: "1.4.0",
+  version: "1.4.1",
 };
 
 export const INSTRUCTIONS =
