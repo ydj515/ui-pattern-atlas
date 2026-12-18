@@ -12,7 +12,7 @@ export const fareCalendarPattern: Pattern = {
     "price calendar",
     "low fare calendar",
   ],
-  category: "special-input",
+  category: "booking",
   summary: "날짜마다 최저가를 보여 주어 고르기 전에 비교",
   description:
     "달력의 날짜 칸마다 그날의 최저가를 함께 보여 주는 패턴입니다. 날짜를 누르기 전에 요일별 가격을 한눈에 비교할 수 있고, 가장 싼 날은 글자로도 표시되며, 고르면 아래 여정과 금액이 바뀝니다.",

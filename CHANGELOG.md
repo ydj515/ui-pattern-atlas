@@ -15,6 +15,13 @@ version's section below ([`release.yml`](.github/workflows/release.yml)).
   and text motion the scroll-linked text fill. Also new: card stack hover, snap to grid, group by
   drag and drop, the resizable widget and the two-tier sidebar.
 
+### Changed
+
+- 13 patterns move to the topic that fits them. The seat map, time slots, stay availability and
+  fare calendar go to Booking; social sign-in to Sign-up and sign-in; the four permission patterns
+  to Settings and permissions; the splash screen to Loading; the interactive transcript to Media
+  playback; the divider to Layout; and the receipt summary to Orders and payment.
+
 ## 1.4.0 - 2026-12-18
 
 Release notes:
