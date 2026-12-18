@@ -13,7 +13,7 @@ export const scrollShadowsPattern: Pattern = {
     "overflow shadow",
     "scroll affordance",
   ],
-  category: "navigation",
+  category: "indicator",
   summary: "더 읽을 내용이 남은 쪽 가장자리에만 그림자 표시",
   description:
     "높이가 정해진 상자 안에서 목록이 스크롤될 때, 가려진 내용이 남은 위·아래 가장자리에만 그림자를 보여 주는 패턴입니다. 처음에는 아래쪽, 중간에는 양쪽, 끝에서는 위쪽에만 남아 더 읽을 방향을 알려 줍니다.",
