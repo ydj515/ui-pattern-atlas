@@ -13,7 +13,7 @@ export const undoPattern: Pattern = {
     "방금 삭제한 항목 되살리기",
     "삭제 직후 되돌리기",
   ],
-  category: "feedback",
+  category: "risky-actions",
   summary: "삭제 등 작업을 되돌리는 알림",
   description:
     "삭제처럼 실수하기 쉬운 작업을 먼저 화면에서 처리하고, 잠깐 동안 되돌릴 기회를 주는 패턴입니다. 시간이 지나면 그때 실제로 확정합니다. 매번 확인 창을 띄우는 것보다 흐름을 덜 끊습니다.",

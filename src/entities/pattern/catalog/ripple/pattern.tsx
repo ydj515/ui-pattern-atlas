@@ -5,7 +5,7 @@ export const ripplePattern: Pattern = {
   name: "Ripple",
   nameKo: "리플",
   aliases: ["물결 효과", "누름 물결", "ripple effect", "touch ripple", "ink"],
-  category: "cursor",
+  category: "motion",
   summary: "누른 자리에서 물결이 퍼짐",
   description:
     "버튼을 누른 지점에서 옅은 원이 퍼져 나가 눌렸음을 알려 주는 패턴입니다. 마우스와 손가락은 누른 자리에서, 키보드는 가운데에서 퍼집니다.",

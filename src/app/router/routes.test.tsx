@@ -334,7 +334,7 @@ describe("catalog page", () => {
     expect(links.map((link) => link.getAttribute("href"))).toEqual(
       navigation.map((pattern) => `/patterns/${pattern.slug}`),
     );
-    expect(screen.getByRole("status")).toHaveTextContent(`23개 항목 · 데모 ${navigation.length}개`);
+    expect(screen.getByRole("status")).toHaveTextContent(`22개 항목 · 데모 ${navigation.length}개`);
   });
 
   // Renders the whole catalog under six tabs; under coverage on CI it takes 3-5 s.

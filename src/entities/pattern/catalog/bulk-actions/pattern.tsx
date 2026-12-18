@@ -13,7 +13,7 @@ export const bulkActionsPattern: Pattern = {
     "batch actions",
     "multi-select toolbar",
   ],
-  category: "risky-actions",
+  category: "list-table",
   summary: "파일을 함께 처리하고 실패한 항목만 재시도",
   description:
     "파일을 선택해 보관하거나 삭제합니다. 보관 중 연결이 끊긴 파일은 이유와 다시 시도 버튼이 남습니다. 되돌리기는 현재 작업에서 실제로 처리된 파일만 복원합니다.",

@@ -21,6 +21,9 @@ version's section below ([`release.yml`](.github/workflows/release.yml)).
   fare calendar go to Booking; social sign-in to Sign-up and sign-in; the four permission patterns
   to Settings and permissions; the splash screen to Loading; the interactive transcript to Media
   playback; the divider to Layout; and the receipt summary to Orders and payment.
+- 8 more patterns move: the streak and achievement badge to Events and rewards, split bill to
+  Money and verification, undo to Risky actions and undo, bulk actions to Lists and tables, scroll
+  shadows to Indicators, and the Ken Burns effect and ripple to Transitions and motion.
 
 ## 1.4.0 - 2026-12-18
 
