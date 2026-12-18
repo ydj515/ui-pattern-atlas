@@ -110,6 +110,7 @@ export const SEARCH_DOMAINS: readonly SearchDomain[] = [
       "notification-settings",
       "whats-new",
       "setup-checklist",
+      "cross-filtering",
     ],
   },
   {

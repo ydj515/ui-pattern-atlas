@@ -604,6 +604,10 @@ import { semanticColorPattern } from "@/entities/pattern/catalog/semantic-color/
 import { iconSizeStrokePattern } from "@/entities/pattern/catalog/icon-size-stroke/pattern";
 import { breakpointsPattern } from "@/entities/pattern/catalog/breakpoints/pattern";
 import { motionDurationPattern } from "@/entities/pattern/catalog/motion-duration/pattern";
+import { sankeyDiagramPattern } from "@/entities/pattern/catalog/sankey-diagram/pattern";
+import { crossFilteringPattern } from "@/entities/pattern/catalog/cross-filtering/pattern";
+import { chartDrilldownPattern } from "@/entities/pattern/catalog/chart-drilldown/pattern";
+import { whatIfSliderPattern } from "@/entities/pattern/catalog/what-if-slider/pattern";
 import { flowchartPattern } from "@/entities/pattern/catalog/flowchart/pattern";
 import { mindMapPattern } from "@/entities/pattern/catalog/mind-map/pattern";
 import { swimlaneDiagramPattern } from "@/entities/pattern/catalog/swimlane-diagram/pattern";
@@ -1215,6 +1219,10 @@ const UNORDERED_PATTERNS: readonly Pattern[] = [
   iconSizeStrokePattern,
   breakpointsPattern,
   motionDurationPattern,
+  sankeyDiagramPattern,
+  crossFilteringPattern,
+  chartDrilldownPattern,
+  whatIfSliderPattern,
   flowchartPattern,
   mindMapPattern,
   swimlaneDiagramPattern,

@@ -1246,6 +1246,20 @@
   "find-in-document": ["find in page", "search within document", "next match"],
   "paste-cell-range": ["paste a range", "spreadsheet paste", "paste multiple cells"],
   "share-link-settings": ["link expiration", "share permissions", "view-only link"],
+  "sankey-diagram": ["sankey chart", "alluvial diagram", "flow quantities chart"],
+  "cross-filtering": ["cross filter", "linked charts", "dashboard filter", "interactive filter"],
+  "chart-drilldown": [
+    "drill down",
+    "drill-down chart",
+    "hierarchical bar chart",
+    "breakdown chart"
+  ],
+  "what-if-slider": [
+    "what if analysis",
+    "scenario slider",
+    "forecast simulator",
+    "sensitivity analysis"
+  ],
   "flowchart": ["decision flow", "process flow", "decision tree diagram"],
   "mind-map": ["mind map", "idea map", "brainstorming map", "mindmap"],
   "swimlane-diagram": ["swimlane", "cross-functional flowchart", "process map", "handoff diagram"],

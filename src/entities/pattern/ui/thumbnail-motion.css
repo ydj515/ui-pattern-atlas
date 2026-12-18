@@ -70414,6 +70414,226 @@
   }
 }
 
+/* Cross-filtering: pressing 성수 narrows every panel to 성수; pressing it again shows all stores. */
+.thumb-t-cross-filtering {
+  --thumb-loop: 6.4s;
+  --thumb-delay: 0.2s;
+}
+.thumb-xfil-cursor {
+  animation-name: thumb-xfil-cursor;
+}
+.thumb-xfil-all {
+  animation-name: thumb-xfil-all;
+}
+.thumb-xfil-one {
+  animation-name: thumb-xfil-one;
+}
+@keyframes thumb-xfil-cursor {
+  0% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+  6% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  18% {
+    transform: translate(60px, 33px);
+  }
+  21% {
+    transform: translate(60px, 33px) scale(0.75);
+  }
+  24% {
+    transform: translate(60px, 33px);
+  }
+  34%,
+  46% {
+    transform: translate(140px, 70px);
+  }
+  56% {
+    transform: translate(60px, 33px);
+  }
+  59% {
+    transform: translate(60px, 33px) scale(0.75);
+  }
+  62% {
+    opacity: 1;
+    transform: translate(60px, 33px);
+  }
+  74% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  80%,
+  100% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+}
+@keyframes thumb-xfil-all {
+  0%,
+  21% {
+    opacity: 1;
+  }
+  23%,
+  59% {
+    opacity: 0;
+  }
+  61%,
+  100% {
+    opacity: 1;
+  }
+}
+@keyframes thumb-xfil-one {
+  0%,
+  21% {
+    opacity: 0;
+  }
+  23%,
+  59% {
+    opacity: 1;
+  }
+  61%,
+  100% {
+    opacity: 0;
+  }
+}
+
+/* What-if slider: dragging 객단가 7,000원 → 8,000원 grows the 바꾼 가정 bar; 되돌리기 resets it. */
+.thumb-t-what-if-slider {
+  --thumb-loop: 6.6s;
+  --thumb-delay: 0.2s;
+}
+.thumb-wif-cursor {
+  animation-name: thumb-wif-cursor;
+}
+.thumb-wif-knob {
+  animation-name: thumb-wif-knob;
+}
+.thumb-wif-fill {
+  animation-name: thumb-wif-fill;
+}
+.thumb-wif-bar {
+  animation-name: thumb-wif-bar;
+}
+.thumb-wif-before {
+  animation-name: thumb-wif-before;
+}
+.thumb-wif-after {
+  animation-name: thumb-wif-after;
+}
+@keyframes thumb-wif-cursor {
+  0% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+  6% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  18% {
+    transform: translate(88px, 51px);
+  }
+  21% {
+    transform: translate(88px, 51px) scale(0.75);
+  }
+  45% {
+    transform: translate(128px, 51px) scale(0.75);
+  }
+  48% {
+    transform: translate(128px, 51px);
+  }
+  56% {
+    transform: translate(158px, 9px);
+  }
+  59% {
+    transform: translate(158px, 9px) scale(0.75);
+  }
+  62% {
+    opacity: 1;
+    transform: translate(158px, 9px);
+  }
+  72% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  78%,
+  100% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+}
+@keyframes thumb-wif-knob {
+  0%,
+  21% {
+    transform: translateX(-40px);
+  }
+  45%,
+  60% {
+    transform: translateX(0);
+  }
+  62%,
+  100% {
+    transform: translateX(-40px);
+  }
+}
+@keyframes thumb-wif-fill {
+  0%,
+  21% {
+    transform: scaleX(0.6667);
+  }
+  45%,
+  60% {
+    transform: scaleX(1);
+  }
+  62%,
+  100% {
+    transform: scaleX(0.6667);
+  }
+}
+@keyframes thumb-wif-bar {
+  0%,
+  21% {
+    transform: scaleX(0.875);
+  }
+  45%,
+  60% {
+    transform: scaleX(1);
+  }
+  62%,
+  100% {
+    transform: scaleX(0.875);
+  }
+}
+@keyframes thumb-wif-before {
+  0%,
+  32% {
+    opacity: 1;
+  }
+  33%,
+  60% {
+    opacity: 0;
+  }
+  61%,
+  100% {
+    opacity: 1;
+  }
+}
+@keyframes thumb-wif-after {
+  0%,
+  32% {
+    opacity: 0;
+  }
+  33%,
+  60% {
+    opacity: 1;
+  }
+  61%,
+  100% {
+    opacity: 0;
+  }
+}
+
 /* 2×2 matrix: drag 알림 끄기 설정 from 미루기 to 바로 하기; the quadrant lights up, then the move is reported. */
 .thumb-t-two-by-two-matrix {
   --thumb-loop: 5.6s;
@@ -70510,6 +70730,93 @@
     opacity: 1;
   }
   95%,
+  100% {
+    opacity: 0;
+  }
+}
+
+/* Sankey diagram: pointing at 배달 lights its bands, then the 배달 → 취소 band shows that one flow. */
+.thumb-t-sankey-diagram {
+  --thumb-loop: 6.4s;
+  --thumb-delay: 0.2s;
+}
+.thumb-snk-cursor {
+  animation-name: thumb-snk-cursor;
+}
+.thumb-snk-idle {
+  animation-name: thumb-snk-idle;
+}
+.thumb-snk-node {
+  animation-name: thumb-snk-node;
+}
+.thumb-snk-link {
+  animation-name: thumb-snk-link;
+}
+@keyframes thumb-snk-cursor {
+  0% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+  6% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  20%,
+  44% {
+    transform: translate(89px, 57px);
+  }
+  54%,
+  76% {
+    transform: translate(116px, 70px);
+  }
+  84% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  90%,
+  100% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+}
+@keyframes thumb-snk-idle {
+  0%,
+  19% {
+    opacity: 1;
+  }
+  21%,
+  81% {
+    opacity: 0;
+  }
+  83%,
+  100% {
+    opacity: 1;
+  }
+}
+@keyframes thumb-snk-node {
+  0%,
+  19% {
+    opacity: 0;
+  }
+  21%,
+  48% {
+    opacity: 1;
+  }
+  50%,
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes thumb-snk-link {
+  0%,
+  51% {
+    opacity: 0;
+  }
+  53%,
+  81% {
+    opacity: 1;
+  }
+  83%,
   100% {
     opacity: 0;
   }

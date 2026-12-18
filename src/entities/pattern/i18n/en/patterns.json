@@ -2611,6 +2611,22 @@
     "summary": "Set a shared document link’s permissions and expiration, then open the recipient view.",
     "description": "Create a document link with view or edit access and a limited lifetime. Check what the recipient can do, then expire the link and revisit the same address. The demo stores the document and permissions locally in this browser."
   },
+  "sankey-diagram": {
+    "summary": "Compare how much flows between stages by the width of the bands joining them.",
+    "description": "Shows how many orders come in through the app, delivery apps and the kiosk, go through pickup, delivery or dine-in, and end as completed or cancelled, with each band as wide as its count. Pointing at or tabbing to a stage brightens only its bands and writes out what came in and went out; pointing at a band shows that one flow. Show as table lists every flow."
+  },
+  "cross-filtering": {
+    "summary": "Press one bar to narrow the dashboard's metrics and charts to that category.",
+    "description": "Pressing one store's bar in a cafe sales dashboard switches the sales, orders and average ticket, the weekday trend and the menu shares to that store. Pressing the same bar again, or Show all, brings back every store. Unlike chart brushing, which drags across a period, you pick separate categories such as stores."
+  },
+  "chart-drilldown": {
+    "summary": "Press a bar to open the breakdown one level down and come back along the path.",
+    "description": "In sales by store, pressing Seongsu draws its sales by menu group in the same place, and pressing Coffee draws sales by menu. The path above collects each level you passed, so pressing All stores or Seongsu takes you back up. Bars with nothing further to open cannot be pressed."
+  },
+  "what-if-slider": {
+    "summary": "Change assumptions on sliders and see the projection recalculated next to the baseline.",
+    "description": "Moving the orders-per-day and average-ticket sliders recalculates next month's projected sales at once, drawing the changed scenario's bar next to the current one. The difference and the formula are written out as text, and Reset returns to the starting assumptions."
+  },
   "flowchart": {
     "summary": "Shapes and arrows that show a process branching on conditions.",
     "description": "A flowchart draws a process whose next step depends on a condition, with shapes and arrows. Answer yes or no to each question in a refund-request flow and the path you take lights up step by step until it reaches the outcome."

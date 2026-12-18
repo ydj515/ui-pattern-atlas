@@ -1,0 +1,35 @@
+{
+  "origin": "Named after the Irish engineer Matthew H. P. R. Sankey, who in 1898 drew where a steam engine's energy went with arrows as wide as the amount.",
+  "whenToUse": [
+    "A fixed quantity, such as orders, visits or a budget, splits into several paths and joins up again.",
+    "People need to spot the widest path, or where much of it leaks away (cancellations, drop-offs), at a glance.",
+    "There are two or three stages with only a few branches each, so the bands do not tangle."
+  ],
+  "whenNotToUse": [
+    "The stages run in a single line and only the rate of moving on matters (use funnel analysis).",
+    "There are dozens of branches, so thin bands overlap and cannot be read.",
+    "Only the size of each item matters, with no flow (use a bar chart)."
+  ],
+  "alternatives": [
+    {
+      "name": "Funnel Analysis",
+      "slug": "funnel-analysis",
+      "reason": "Conversion rates of stages that run in a single line without branches."
+    },
+    {
+      "name": "Treemap",
+      "slug": "treemap",
+      "reason": "How much of the whole each item takes, rather than how it flows."
+    },
+    {
+      "name": "Bar Chart",
+      "slug": "bar-chart",
+      "reason": "Comparing the count at each stage exactly, leaving out the paths."
+    }
+  ],
+  "accessibility": [
+    "Make each stage reachable with Tab and read its flows in and out by name, such as \"Delivery 280 orders, in: delivery apps 220, out: cancelled 26\".",
+    "On focus or pointer, darken only the related bands and fade the rest, so they stand apart by lightness even when colour contrast is weak.",
+    "Do not carry values by band width alone: write the count beside each stage, and list every source, destination and count in a table."
+  ]
+}
