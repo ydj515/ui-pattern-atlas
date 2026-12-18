@@ -70413,3 +70413,104 @@
     transform: translate(140px, 63px);
   }
 }
+
+/* 2×2 matrix: drag 알림 끄기 설정 from 미루기 to 바로 하기; the quadrant lights up, then the move is reported. */
+.thumb-t-two-by-two-matrix {
+  --thumb-loop: 5.6s;
+  --thumb-delay: 0.4s;
+}
+.thumb-mtx-cursor {
+  animation-name: thumb-mtx-cursor;
+}
+.thumb-mtx-chip {
+  animation-name: thumb-mtx-chip;
+}
+.thumb-mtx-over {
+  animation-name: thumb-mtx-over;
+}
+.thumb-mtx-status {
+  animation-name: thumb-mtx-status;
+}
+@keyframes thumb-mtx-cursor {
+  0% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+  8% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  20% {
+    transform: translate(115px, 80px);
+  }
+  23% {
+    transform: translate(115px, 80px) scale(0.75);
+  }
+  50% {
+    transform: translate(39px, 41px) scale(0.75);
+  }
+  53% {
+    transform: translate(39px, 41px);
+  }
+  66% {
+    opacity: 1;
+    transform: translate(39px, 41px);
+  }
+  74%,
+  100% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+}
+@keyframes thumb-mtx-chip {
+  0%,
+  23% {
+    opacity: 1;
+    transform: translate(76px, 39px);
+  }
+  50%,
+  90% {
+    opacity: 1;
+    transform: translate(0, 0);
+  }
+  94% {
+    opacity: 0;
+    transform: translate(0, 0);
+  }
+  95% {
+    opacity: 0;
+    transform: translate(76px, 39px);
+  }
+  100% {
+    opacity: 1;
+    transform: translate(76px, 39px);
+  }
+}
+@keyframes thumb-mtx-over {
+  0%,
+  36% {
+    opacity: 0;
+  }
+  42%,
+  50% {
+    opacity: 1;
+  }
+  55%,
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes thumb-mtx-status {
+  0%,
+  52% {
+    opacity: 0;
+  }
+  58%,
+  90% {
+    opacity: 1;
+  }
+  95%,
+  100% {
+    opacity: 0;
+  }
+}

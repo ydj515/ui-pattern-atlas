@@ -2610,5 +2610,25 @@
   "share-link-settings": {
     "summary": "Set a shared document link’s permissions and expiration, then open the recipient view.",
     "description": "Create a document link with view or edit access and a limited lifetime. Check what the recipient can do, then expire the link and revisit the same address. The demo stores the document and permissions locally in this browser."
+  },
+  "flowchart": {
+    "summary": "Shapes and arrows that show a process branching on conditions.",
+    "description": "A flowchart draws a process whose next step depends on a condition, with shapes and arrows. Answer yes or no to each question in a refund-request flow and the path you take lights up step by step until it reaches the outcome."
+  },
+  "mind-map": {
+    "summary": "Ideas grouped on branches around a central topic, folded and unfolded as you work.",
+    "description": "A mind map draws ideas branching out from a central topic. Press the place, schedule, promotion and budget branches of a pop-up store plan to unfold or fold their ideas, and the map makes room only for the branches that are open."
+  },
+  "swimlane-diagram": {
+    "summary": "Lanes per role that show where work is handed from one owner to the next.",
+    "description": "A swimlane diagram gives each role its own lane and places each step in the lane of whoever owns it. Step through a bouquet delivery with the Next button and each hand-off between customer, florist and courier is highlighted in turn."
+  },
+  "two-by-two-matrix": {
+    "summary": "Prioritise by moving items between four quadrants split by two criteria.",
+    "description": "A 2×2 matrix splits the space into four quadrants by two criteria, such as impact and effort, and places each item in one. Drag an improvement task, or move it with the arrow keys, into another quadrant; the quadrant's name becomes its priority and the move is announced."
+  },
+  "fishbone-diagram": {
+    "summary": "Causes of one problem organised as branches by category.",
+    "description": "A fishbone diagram puts the problem at the fish's head, cause categories on the bones and specific causes on the spines. Choose the people, method, machine or material category for slow weekend pick-ups and its causes are drawn on that bone and listed below."
   }
 }

@@ -1,0 +1,35 @@
+{
+  "whenToUse": [
+    "Prioritising improvements or ideas by two criteria such as impact and effort.",
+    "A meeting has to agree on which quadrant each item belongs in by moving items around.",
+    "A rough high-or-low judgement is enough and exact scores are not needed."
+  ],
+  "whenNotToUse": [
+    "Both criteria have numeric values and the exact position matters (use a scatter plot).",
+    "There are three or more criteria, or the space does not split into four.",
+    "Items move by progress rather than priority, as in task tracking (use a kanban board)."
+  ],
+  "alternatives": [
+    {
+      "name": "Scatter Plot",
+      "slug": "scatter-plot",
+      "reason": "Measuring both criteria as numbers and plotting exact positions."
+    },
+    {
+      "name": "Kanban Board",
+      "slug": "kanban-board",
+      "reason": "Moving cards by stage of work rather than by priority."
+    },
+    {
+      "name": "Venn Diagram",
+      "slug": "venn-diagram",
+      "reason": "Showing overlapping sets rather than separate quadrants."
+    }
+  ],
+  "accessibility": [
+    "Make each quadrant a list with a heading, and put the high or low value of both criteria in the heading so its meaning reads without its position.",
+    "Do not rely on dragging alone: let people move a focused item to the neighbouring quadrant with the arrow keys.",
+    "Keep focus on a moved item in its new quadrant and announce the move with role=\"status\".",
+    "Do not mark the recommended quadrant by colour alone; its name, such as Do now, carries the meaning too."
+  ]
+}

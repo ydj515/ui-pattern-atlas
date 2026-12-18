@@ -535,6 +535,11 @@ export const SEARCH_DOMAINS: readonly SearchDomain[] = [
       "search-term-highlight",
       "find-in-document",
       "saved-views",
+      "flowchart",
+      "mind-map",
+      "swimlane-diagram",
+      "two-by-two-matrix",
+      "fishbone-diagram",
     ],
   },
   {

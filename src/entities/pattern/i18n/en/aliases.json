@@ -1245,5 +1245,16 @@
   "recurring-event-scope": ["edit recurring event", "this and following events", "edit series"],
   "find-in-document": ["find in page", "search within document", "next match"],
   "paste-cell-range": ["paste a range", "spreadsheet paste", "paste multiple cells"],
-  "share-link-settings": ["link expiration", "share permissions", "view-only link"]
+  "share-link-settings": ["link expiration", "share permissions", "view-only link"],
+  "flowchart": ["decision flow", "process flow", "decision tree diagram"],
+  "mind-map": ["mind map", "idea map", "brainstorming map", "mindmap"],
+  "swimlane-diagram": ["swimlane", "cross-functional flowchart", "process map", "handoff diagram"],
+  "two-by-two-matrix": [
+    "2x2 matrix",
+    "impact effort matrix",
+    "priority matrix",
+    "eisenhower matrix",
+    "quadrant chart"
+  ],
+  "fishbone-diagram": ["ishikawa diagram", "cause and effect diagram", "root cause analysis"]
 }

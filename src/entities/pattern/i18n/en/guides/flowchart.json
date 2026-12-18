@@ -1,0 +1,36 @@
+{
+  "origin": "It is usually traced to the flow process chart that Frank and Lillian Gilbreth presented to the American Society of Mechanical Engineers in 1921.",
+  "whenToUse": [
+    "Explaining rules where the next step depends on a condition, such as refunds, approvals or incident response.",
+    "A support agent or new hire has to answer questions one by one to reach the outcome.",
+    "People need to compare at a glance which condition leads to which result."
+  ],
+  "whenNotToUse": [
+    "The process is a fixed sequence with no branches (use a stepper).",
+    "The flow crosses several teams and who owns each step matters (use a swimlane diagram).",
+    "There are too many branches to fit on one screen (a step-by-step screen that asks one question at a time works better)."
+  ],
+  "alternatives": [
+    {
+      "name": "Stepper / Step Indicator",
+      "slug": "stepper",
+      "reason": "Showing a fixed order with no branches."
+    },
+    {
+      "name": "Swimlane Diagram",
+      "slug": "swimlane-diagram",
+      "reason": "Showing who owns each step and where work is handed over."
+    },
+    {
+      "name": "Tree View",
+      "slug": "tree-view",
+      "reason": "Presenting the rules as a hierarchy that people expand."
+    }
+  ],
+  "accessibility": [
+    "Hide the shapes and arrows with aria-hidden and provide a list that says where yes and no lead from each step.",
+    "Announce the current question and the result with role=\"status\" so the next step is read after every answer.",
+    "Mark the path taken with thicker lines and filled shapes, not colour alone, so it stays visible without colour.",
+    "When the answer buttons disappear, move focus to the restart button so keyboard users do not lose their place."
+  ]
+}

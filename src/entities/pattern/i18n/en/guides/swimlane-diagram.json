@@ -1,0 +1,36 @@
+{
+  "origin": "The name comes from lanes like those in a swimming pool; Rummler and Brache's 1990 book Improving Performance spread it as a way to draw work that crosses departments.",
+  "whenToUse": [
+    "Explaining a process where several roles take turns, such as ordering, delivery or approval.",
+    "Showing where work passes to another owner and how many hand-offs there are.",
+    "Finding where delays or drops happen together with the role responsible."
+  ],
+  "whenNotToUse": [
+    "One person handles the process from start to finish (use a stepper).",
+    "Branches by condition matter more than who owns each step (use a flowchart).",
+    "Durations and schedules of each step matter (use a Gantt chart)."
+  ],
+  "alternatives": [
+    {
+      "name": "Flowchart",
+      "slug": "flowchart",
+      "reason": "Drawing only a flow that branches on conditions, without owners."
+    },
+    {
+      "name": "Gantt Chart",
+      "slug": "gantt-chart",
+      "reason": "Showing durations and overlaps rather than the order of steps."
+    },
+    {
+      "name": "User Journey Map",
+      "slug": "user-journey-map",
+      "reason": "Mapping the stages and feelings a customer goes through rather than internal owners."
+    }
+  ],
+  "accessibility": [
+    "Hide the lanes and arrows with aria-hidden and provide an ordered list (ol) that names the owner of every step.",
+    "Mark the current step with aria-current=\"step\" in the list and announce it with role=\"status\", including the role it came from.",
+    "Set hand-off arrows apart by the bent line that crosses lanes, not colour alone, so they stay visible without colour.",
+    "When a button becomes disabled at the first or last step, move focus to the other button so keyboard focus is not lost."
+  ]
+}

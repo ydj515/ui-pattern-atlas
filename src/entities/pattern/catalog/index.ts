@@ -604,6 +604,11 @@ import { semanticColorPattern } from "@/entities/pattern/catalog/semantic-color/
 import { iconSizeStrokePattern } from "@/entities/pattern/catalog/icon-size-stroke/pattern";
 import { breakpointsPattern } from "@/entities/pattern/catalog/breakpoints/pattern";
 import { motionDurationPattern } from "@/entities/pattern/catalog/motion-duration/pattern";
+import { flowchartPattern } from "@/entities/pattern/catalog/flowchart/pattern";
+import { mindMapPattern } from "@/entities/pattern/catalog/mind-map/pattern";
+import { swimlaneDiagramPattern } from "@/entities/pattern/catalog/swimlane-diagram/pattern";
+import { twoByTwoMatrixPattern } from "@/entities/pattern/catalog/two-by-two-matrix/pattern";
+import { fishboneDiagramPattern } from "@/entities/pattern/catalog/fishbone-diagram/pattern";
 
 const UNORDERED_PATTERNS: readonly Pattern[] = [
   ganttChartPattern,
@@ -1210,6 +1215,11 @@ const UNORDERED_PATTERNS: readonly Pattern[] = [
   iconSizeStrokePattern,
   breakpointsPattern,
   motionDurationPattern,
+  flowchartPattern,
+  mindMapPattern,
+  swimlaneDiagramPattern,
+  twoByTwoMatrixPattern,
+  fishboneDiagramPattern,
 ];
 
 const categoryOrder = new Map<string, number>(

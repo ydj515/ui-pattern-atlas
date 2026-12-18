@@ -38,9 +38,9 @@ describe("roadmap catalog", () => {
   });
 
   it("keeps every topic and item available in the catalog data", () => {
-    expect(ROADMAP_TOPICS).toHaveLength(47);
+    expect(ROADMAP_TOPICS).toHaveLength(48);
     expect(new Set(ROADMAP_TOPICS.map(({ id }) => id)).size).toBe(ROADMAP_TOPICS.length);
-    expect(ROADMAP_TOPICS.flatMap(({ entries }) => entries)).toHaveLength(669);
+    expect(ROADMAP_TOPICS.flatMap(({ entries }) => entries)).toHaveLength(674);
   });
 
   it("opens icon names under the components tab", () => {

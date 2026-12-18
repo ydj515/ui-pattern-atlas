@@ -1,0 +1,36 @@
+{
+  "origin": "It was devised by the Japanese quality expert Kaoru Ishikawa, so it is also called an Ishikawa diagram; with the problem at the head and causes attached like spines, it looks like a fish skeleton.",
+  "whenToUse": [
+    "Searching for every cause of one problem, such as longer waits or a rising defect rate.",
+    "Sorting causes into categories such as people, method, machine and material in a retrospective or incident review.",
+    "Showing that the causes span several areas rather than one team."
+  ],
+  "whenNotToUse": [
+    "Explaining events that led to the problem in time order (use a timeline).",
+    "The size of each cause's effect has to be compared in numbers (a bar or Pareto chart works better).",
+    "There are only two or three causes with no categories (a list is enough)."
+  ],
+  "alternatives": [
+    {
+      "name": "Mind Map",
+      "slug": "mind-map",
+      "reason": "Branching out from a topic rather than tracing a problem."
+    },
+    {
+      "name": "Tree View",
+      "slug": "tree-view",
+      "reason": "Viewing categories and causes as a hierarchy that folds and unfolds."
+    },
+    {
+      "name": "Timeline",
+      "slug": "timeline",
+      "reason": "Ordering the events that led up to the problem in time."
+    }
+  ],
+  "accessibility": [
+    "Hide the spine and bones with aria-hidden; give the problem as real text and the causes as a list for the selected category.",
+    "Group categories as role=\"tab\" and the cause list as role=\"tabpanel\", so arrow keys, Home and End move between categories.",
+    "Mark the selected category with a thicker line and a filled button as well as colour, so it is clear without colour.",
+    "Even if the drawing shows only some causes, put every cause in the list."
+  ]
+}

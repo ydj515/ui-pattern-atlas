@@ -30,6 +30,12 @@ export const PATTERN_CATEGORIES = [
     description: "숫자의 차이, 변화, 구성비를 보여 주는 화면",
   },
   {
+    id: "diagram",
+    label: "Diagrams",
+    labelKo: "다이어그램",
+    description: "단계, 생각, 원인처럼 숫자가 아닌 관계를 도형과 선으로 정리하는 그림",
+  },
+  {
     id: "motion",
     label: "Motion",
     labelKo: "화면 전환과 움직임",
