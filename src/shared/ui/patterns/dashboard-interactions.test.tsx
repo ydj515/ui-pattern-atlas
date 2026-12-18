@@ -6,6 +6,7 @@ import { ChartDrilldownDemo } from "@/entities/pattern/catalog/chart-drilldown/C
 import { CrossFilterDemo } from "@/entities/pattern/catalog/cross-filtering/CrossFilterDemo";
 import { SankeyDiagramDemo } from "@/entities/pattern/catalog/sankey-diagram/SankeyDiagramDemo";
 import { WhatIfSliderDemo } from "@/entities/pattern/catalog/what-if-slider/WhatIfSliderDemo";
+import { ChartDrilldown } from "@/shared/ui/patterns/chart-drilldown/ChartDrilldown";
 import { layoutSankey } from "@/shared/ui/patterns/sankey-diagram/SankeyDiagram";
 
 describe("CrossFilter", () => {
@@ -83,6 +84,36 @@ describe("ChartDrilldown", () => {
     await user.click(within(path).getByRole("button", { name: "전체 매장" }));
     expect(screen.getByRole("button", { name: /^성수/ })).toHaveFocus();
     expect(screen.getByRole("status")).toHaveTextContent("전체 매장 · 매장별 매출 4개");
+  });
+
+  it("returns focus to the right bar when leaf rows come before it", async () => {
+    const user = userEvent.setup();
+    render(
+      <ChartDrilldown
+        root={{
+          label: "전체",
+          value: 30,
+          childrenTitle: "매장별 매출",
+          children: [
+            { label: "연남", value: 10 },
+            {
+              label: "성수",
+              value: 20,
+              childrenTitle: "메뉴 분류별 매출",
+              children: [{ label: "커피", value: 20 }],
+            },
+          ],
+        }}
+        labels={{
+          path: "단계",
+          open: (node) => `${node.childrenTitle} 보기`,
+          status: (path, node) => `${path.join(" › ")} · ${node.childrenTitle}`,
+        }}
+      />,
+    );
+    await user.click(screen.getByRole("button", { name: /^성수/ }));
+    await user.click(screen.getByRole("button", { name: "전체" }));
+    expect(screen.getByRole("button", { name: /^성수/ })).toHaveFocus();
   });
 
   it("works with the keyboard alone", async () => {

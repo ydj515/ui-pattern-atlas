@@ -59,7 +59,8 @@ export function ChartDrilldown({
     focusRef.current = null;
     if (target?.kind === "title") titleRef.current?.focus();
     if (target?.kind === "bar") {
-      listRef.current?.querySelectorAll("button")[target.index]?.focus();
+      // Leaf rows are not buttons, so find the bar by its row, not among the buttons.
+      listRef.current?.children[target.index]?.querySelector("button")?.focus();
     }
   }, [path]);
 

@@ -224,12 +224,13 @@ export function DragToGroup({ entries, onChange, labels, columns = 4 }: DragToGr
       <p id={hintId} className="sr-only">
         {labels.instructions}
       </p>
-      <div className="relative">
+      {/* The board and the open group share one grid cell, so the cell grows to whichever is taller. */}
+      <div className="grid">
         <ul
           aria-label={labels.board}
           inert={openGroup !== undefined}
           style={{ gridTemplateColumns: `repeat(${columns}, minmax(0, 1fr))` }}
-          className="grid touch-none gap-x-2 gap-y-3 rounded-xl border border-slate-200 bg-slate-50 p-3 select-none"
+          className="col-start-1 row-start-1 grid touch-none gap-x-2 gap-y-3 rounded-xl border border-slate-200 bg-slate-50 p-3 select-none"
         >
           {entries.map((entry, index) => {
             const id = entryId(entry);
@@ -307,14 +308,14 @@ export function DragToGroup({ entries, onChange, labels, columns = 4 }: DragToGr
             );
           })}
         </ul>
-        <div id={panelId}>
+        <div id={panelId} className={openGroup ? "z-20 col-start-1 row-start-1 p-2" : undefined}>
           {openGroup && (
             <section
               aria-label={openGroup.name || labels.newGroup}
               onKeyDown={(event) => {
                 if (event.key === "Escape") close(openGroup.id);
               }}
-              className="absolute inset-2 z-20 rounded-xl border border-slate-200 bg-white p-3 shadow-lg"
+              className="h-full rounded-xl border border-slate-200 bg-white p-3 shadow-lg"
             >
               <div className="flex items-center gap-2">
                 <input
