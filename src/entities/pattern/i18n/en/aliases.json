@@ -1306,6 +1306,26 @@
     "reading progress text"
   ],
   "card-stack-hover": ["photo stack", "fan out cards", "album preview", "stacked cards hover"],
+  "snap-to-grid": ["snap to grid", "grid snapping", "widget placement", "snap widget to grid"],
+  "drag-to-group": [
+    "group by drag and drop",
+    "drag to group",
+    "create folder by dragging",
+    "app folder",
+    "merge items"
+  ],
+  "resizable-widget": [
+    "resizable widget",
+    "resize handle",
+    "widget resizing",
+    "corner drag resize"
+  ],
+  "two-tier-sidebar": [
+    "two-tier sidebar",
+    "dual sidebar",
+    "nested sidebar",
+    "icon sidebar with submenu"
+  ],
   "crosstab": ["crosstab", "pivot table", "contingency table", "cross tabulation"],
   "group-subtotals": ["subtotal", "group subtotals", "grouped rows", "subtotal rows"],
   "in-cell-data-bars": [

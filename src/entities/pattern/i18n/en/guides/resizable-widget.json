@@ -1,0 +1,30 @@
+{
+  "whenToUse": [
+    "People want the widgets that matter to them to be bigger on a home screen or dashboard.",
+    "A widget has content for each size, step by step: a summary, a comparison, a detailed list.",
+    "Widgets on a grid must line up in whole cells."
+  ],
+  "whenNotToUse": [
+    "Two areas sit side by side and widening one narrows the other (use a resizable split pane).",
+    "There are only a few fixed sizes (choosing small, medium or large from a menu is easier).",
+    "The handle is too small to grab precisely on a small touch screen."
+  ],
+  "alternatives": [
+    {
+      "name": "Resizable Split Pane",
+      "slug": "resizable-split-pane",
+      "reason": "Moving the boundary between two areas to change their width ratio."
+    },
+    {
+      "name": "Bento Grid",
+      "slug": "bento-grid",
+      "reason": "The designer fixes each cell's size and people do not change it."
+    }
+  ],
+  "accessibility": [
+    "The handle is a focusable button: left and right change the width, up and down the height, in cells (WCAG 2.5.7).",
+    "The handle's name includes the current size (1 column by 1 row), and each new size is announced with role=\"status\".",
+    "The list that appears in a bigger widget has its own name (spending by category), so the added content is easy to find.",
+    "With reduced motion, the size changes at once without animating."
+  ]
+}

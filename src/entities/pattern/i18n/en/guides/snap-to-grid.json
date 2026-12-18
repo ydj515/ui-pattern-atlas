@@ -1,0 +1,31 @@
+{
+  "whenToUse": [
+    "Widgets are placed freely on fixed cells, as on a home screen or dashboard.",
+    "A rough drop should still line up so the screen never looks messy.",
+    "Each cell holds one widget and widgets must never overlap."
+  ],
+  "whenNotToUse": [
+    "Only the order within a list changes (use a sortable list).",
+    "Shapes or images need pixel-precise placement in a drawing tool (use free placement with guides).",
+    "There are few cells and picking the destination from a menu is faster."
+  ],
+  "alternatives": [
+    {
+      "name": "Sortable List",
+      "slug": "sortable-list",
+      "reason": "Changing only the order of items laid out in one line."
+    },
+    {
+      "name": "Drag and Drop",
+      "slug": "drag-and-drop",
+      "reason": "The drop area matters rather than the exact cell."
+    }
+  ],
+  "accessibility": [
+    "Enter or Space picks a widget up, the arrow keys move it one cell at a time, Enter drops it and Escape puts it back (WCAG 2.5.7).",
+    "Picking up, moving and dropping (weather → row 2, column 3) are announced with role=\"status\".",
+    "Each widget's name includes its current cell, so people know where it is.",
+    "The drop cell is marked with a border and background, and a cell already taken by another widget uses a different colour; dropping there returns the widget to its place.",
+    "With reduced motion, the widget lands at once instead of gliding into its cell."
+  ]
+}

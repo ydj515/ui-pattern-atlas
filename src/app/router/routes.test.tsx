@@ -44,20 +44,20 @@ describe("catalog page", () => {
     expect(screen.getByRole("button", { name: "전체" })).toHaveAttribute("aria-pressed", "true");
     // Every catalog pattern plus every comparison guide that ships a demo.
     const demoCount = PATTERNS.length + Object.keys(COMPARISON_GUIDES).length;
-    expect(screen.getByRole("status")).toHaveTextContent(`691개 항목 · 데모 ${demoCount}개`);
+    expect(screen.getByRole("status")).toHaveTextContent(`695개 항목 · 데모 ${demoCount}개`);
     const itemLinks = screen
       .getAllByRole("link")
       .map((link) => link.getAttribute("href") ?? "")
       .filter((href) => /^\/(patterns\/|concepts\/|roadmap\?|compare\/)/.test(href));
-    expect(itemLinks).toHaveLength(691);
-    expect(new Set(itemLinks).size).toBe(691);
+    expect(itemLinks).toHaveLength(695);
+    expect(new Set(itemLinks).size).toBe(695);
   }, 15_000);
 
   it("shows each category's entry count and indexes the topics on the page", async () => {
     renderAt("/");
     const tabs = within(screen.getByRole("group", { name: "카테고리" }));
     const count = (name: string) => tabs.getByRole("button", { name }).lastChild?.textContent;
-    expect(count("전체")).toBe("691");
+    expect(count("전체")).toBe("695");
     const topicIndex = within(screen.getByRole("navigation", { name: "주제 목차" }));
     const topics = topicIndex.getAllByRole("link").slice(0, -1);
     expect(topics.map((link) => new URL((link as HTMLAnchorElement).href).hash)).toEqual(
@@ -334,7 +334,7 @@ describe("catalog page", () => {
     expect(links.map((link) => link.getAttribute("href"))).toEqual(
       navigation.map((pattern) => `/patterns/${pattern.slug}`),
     );
-    expect(screen.getByRole("status")).toHaveTextContent(`23개 항목 · 데모 ${navigation.length}개`);
+    expect(screen.getByRole("status")).toHaveTextContent(`24개 항목 · 데모 ${navigation.length}개`);
   });
 
   // Renders the whole catalog under six tabs; under coverage on CI it takes 3-5 s.

@@ -114,6 +114,9 @@ export const SEARCH_DOMAINS: readonly SearchDomain[] = [
       "group-subtotals",
       "in-cell-data-bars",
       "cross-filtering",
+      "snap-to-grid",
+      "resizable-widget",
+      "two-tier-sidebar",
     ],
   },
   {
@@ -446,6 +449,7 @@ export const SEARCH_DOMAINS: readonly SearchDomain[] = [
       "passkey-login",
       "offline-state",
       "breakpoints",
+      "drag-to-group",
     ],
   },
   {

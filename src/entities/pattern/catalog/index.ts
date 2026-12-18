@@ -623,6 +623,10 @@ import { floatingCardsPattern } from "@/entities/pattern/catalog/floating-cards/
 import { filterReflowPattern } from "@/entities/pattern/catalog/filter-reflow/pattern";
 import { scrollTextFillPattern } from "@/entities/pattern/catalog/scroll-text-fill/pattern";
 import { cardStackHoverPattern } from "@/entities/pattern/catalog/card-stack-hover/pattern";
+import { snapToGridPattern } from "@/entities/pattern/catalog/snap-to-grid/pattern";
+import { dragToGroupPattern } from "@/entities/pattern/catalog/drag-to-group/pattern";
+import { resizableWidgetPattern } from "@/entities/pattern/catalog/resizable-widget/pattern";
+import { twoTierSidebarPattern } from "@/entities/pattern/catalog/two-tier-sidebar/pattern";
 import { crosstabPattern } from "@/entities/pattern/catalog/crosstab/pattern";
 import { groupSubtotalsPattern } from "@/entities/pattern/catalog/group-subtotals/pattern";
 import { inCellDataBarsPattern } from "@/entities/pattern/catalog/in-cell-data-bars/pattern";
@@ -1251,6 +1255,10 @@ const UNORDERED_PATTERNS: readonly Pattern[] = [
   filterReflowPattern,
   scrollTextFillPattern,
   cardStackHoverPattern,
+  snapToGridPattern,
+  dragToGroupPattern,
+  resizableWidgetPattern,
+  twoTierSidebarPattern,
   crosstabPattern,
   groupSubtotalsPattern,
   inCellDataBarsPattern,

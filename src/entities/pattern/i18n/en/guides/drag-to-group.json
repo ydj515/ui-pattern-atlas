@@ -1,0 +1,36 @@
+{
+  "whenToUse": [
+    "People tidy up items laid out side by side, such as home screen apps, bookmarks or cards on a board, by grouping them themselves.",
+    "There is no fixed classification for what belongs together, and it differs from person to person.",
+    "Items are often added to a group one at a time after it is made."
+  ],
+  "whenNotToUse": [
+    "Many items must be grouped at once (select them with checkboxes and use bulk actions).",
+    "The structure is deep, with folders inside folders (use a tree view).",
+    "Items are only moved and never grouped (use drag and drop)."
+  ],
+  "alternatives": [
+    {
+      "name": "Bulk Actions",
+      "slug": "bulk-actions",
+      "reason": "Selecting several items and grouping them in one step."
+    },
+    {
+      "name": "Drag and Drop",
+      "slug": "drag-and-drop",
+      "reason": "Items are only moved into a set area."
+    },
+    {
+      "name": "Tree View",
+      "slug": "tree-view",
+      "reason": "The structure is deep enough to need groups inside groups."
+    }
+  ],
+  "accessibility": [
+    "Enter or Space picks an app up, the arrow keys choose what to drop it on, Enter drops it and Escape cancels (WCAG 2.5.7).",
+    "The picked app, the target and the result (new group made with Subway and Bus) are announced with role=\"status\".",
+    "The dragged app disappears on drop, so focus moves to the new group and keyboard users keep their place.",
+    "Each group is a button with aria-expanded, and its name includes how many apps it holds.",
+    "The group name field has an aria-label, and the default name is shown as its placeholder."
+  ]
+}

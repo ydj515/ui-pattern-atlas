@@ -2687,6 +2687,22 @@
     "summary": "An album card whose stacked photos fan out on hover or focus.",
     "description": "Rest the pointer on an album card or focus it with the keyboard, and its three overlapping photos fan out to preview what is inside. On touch screens, which have no hover, a fan-out button opens the same preview."
   },
+  "snap-to-grid": {
+    "summary": "Snap a dropped widget into the nearest grid cell.",
+    "description": "Drag a widget on a home screen board and the cell it will land in is outlined; let go and it settles neatly into that cell. A cell already taken by another widget refuses the drop, and Enter with the arrow keys moves a widget to the same cell."
+  },
+  "drag-to-group": {
+    "summary": "Drop one item on another to make a group holding both.",
+    "description": "Drag an app onto another and a new group holding both appears; more apps can be dropped into the group. Open the group to see its apps and give it a name, and make the same group with Enter and the arrow keys."
+  },
+  "resizable-widget": {
+    "summary": "Drag a widget's corner to change its width and height in whole cells.",
+    "description": "Drag the handle at a widget's bottom-right corner and its width and height change one grid cell at a time; the bigger it gets, the more it shows, such as last month's comparison and spending by category. Focus the handle and use the arrow keys to pick the same size."
+  },
+  "two-tier-sidebar": {
+    "summary": "A sidebar whose second column swaps to the sub-menu of the section chosen in an icon column.",
+    "description": "A sidebar that keeps top-level sections such as orders, products and customers in a narrow first column as icons with short labels, and lists the chosen section's pages in a second column. Switching sections opens that section's first page and replaces the whole second-column menu."
+  },
   "crosstab": {
     "summary": "An aggregate in every cell where two categories cross, with row and column totals.",
     "description": "Branches run down the rows and quarters across the columns, with sales in every cell where they meet and totals on the right and bottom. Point at a cell or move to it with the arrow keys to tint its row and column and hear its share of the branch's year and of the quarter. Switch the measure to read every cell as a share of its branch total or its quarter total instead of an amount."
