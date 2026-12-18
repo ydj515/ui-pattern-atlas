@@ -390,6 +390,7 @@ export const SEARCH_DOMAINS: readonly SearchDomain[] = [
       "pinch-to-zoom",
       "download-button",
       "offline-state",
+      "scroll-video-scrubbing",
     ],
   },
   {

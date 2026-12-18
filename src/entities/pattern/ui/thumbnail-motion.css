@@ -70821,3 +70821,869 @@
     opacity: 0;
   }
 }
+
+/* Scroll-linked zoom: scrolling 빛과 그림자 shrinks the poster into place as the details rise. */
+.thumb-t-scroll-linked-zoom {
+  --thumb-loop: 5.6s;
+  --thumb-delay: 0.2s;
+}
+.thumb-szoom-cursor {
+  animation-name: thumb-szoom-cursor;
+}
+.thumb-szoom-poster {
+  animation-name: thumb-szoom-poster;
+}
+.thumb-szoom-after {
+  animation-name: thumb-szoom-after;
+}
+@keyframes thumb-szoom-cursor {
+  0% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+  6% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  14% {
+    transform: translate(100px, 92px);
+  }
+  52% {
+    opacity: 1;
+    transform: translate(100px, 40px);
+  }
+  62%,
+  100% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+}
+@keyframes thumb-szoom-poster {
+  0%,
+  14% {
+    transform: scale(2.6);
+  }
+  52%,
+  88% {
+    transform: scale(1);
+  }
+  96%,
+  100% {
+    transform: scale(2.6);
+  }
+}
+@keyframes thumb-szoom-after {
+  0%,
+  14% {
+    transform: translateY(44px);
+  }
+  52%,
+  88% {
+    transform: translateY(0);
+  }
+  96%,
+  100% {
+    transform: translateY(44px);
+  }
+}
+
+/* Stacking cards: each swipe slides the next 모임통장 card up over the pinned ones. */
+.thumb-t-stacking-cards {
+  --thumb-loop: 6.4s;
+  --thumb-delay: 0.2s;
+}
+.thumb-scstk-cursor {
+  animation-name: thumb-scstk-cursor;
+}
+.thumb-scstk-c0 {
+  animation-name: thumb-scstk-c0;
+}
+.thumb-scstk-c1 {
+  animation-name: thumb-scstk-c1;
+}
+.thumb-scstk-c2 {
+  animation-name: thumb-scstk-c2;
+}
+.thumb-scstk-c3 {
+  animation-name: thumb-scstk-c3;
+}
+.thumb-scstk-s0 {
+  animation-name: thumb-scstk-s0;
+}
+.thumb-scstk-s1 {
+  animation-name: thumb-scstk-s1;
+}
+.thumb-scstk-s2 {
+  animation-name: thumb-scstk-s2;
+}
+@keyframes thumb-scstk-cursor {
+  0% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+  6% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  12% {
+    opacity: 1;
+    transform: translate(88px, 92px);
+  }
+  30% {
+    opacity: 1;
+    transform: translate(88px, 46px);
+  }
+  34%,
+  36% {
+    opacity: 1;
+    transform: translate(88px, 92px);
+  }
+  54% {
+    opacity: 1;
+    transform: translate(88px, 46px);
+  }
+  58%,
+  60% {
+    opacity: 1;
+    transform: translate(88px, 92px);
+  }
+  78% {
+    opacity: 1;
+    transform: translate(88px, 46px);
+  }
+  86%,
+  100% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+}
+@keyframes thumb-scstk-c0 {
+  0%,
+  12% {
+    transform: none;
+  }
+  30%,
+  36% {
+    transform: scale(0.95);
+  }
+  54%,
+  60% {
+    transform: scale(0.9);
+  }
+  78%,
+  90% {
+    transform: scale(0.85);
+  }
+  98%,
+  100% {
+    transform: none;
+  }
+}
+@keyframes thumb-scstk-c1 {
+  0%,
+  12% {
+    transform: translateY(66px);
+  }
+  30%,
+  36% {
+    transform: none;
+  }
+  54%,
+  60% {
+    transform: scale(0.95);
+  }
+  78%,
+  90% {
+    transform: scale(0.9);
+  }
+  98%,
+  100% {
+    transform: translateY(66px);
+  }
+}
+@keyframes thumb-scstk-c2 {
+  0%,
+  12% {
+    transform: translateY(132px);
+  }
+  30%,
+  36% {
+    transform: translateY(66px);
+  }
+  54%,
+  60% {
+    transform: none;
+  }
+  78%,
+  90% {
+    transform: scale(0.95);
+  }
+  98%,
+  100% {
+    transform: translateY(132px);
+  }
+}
+@keyframes thumb-scstk-c3 {
+  0%,
+  12% {
+    transform: translateY(198px);
+  }
+  30%,
+  36% {
+    transform: translateY(132px);
+  }
+  54%,
+  60% {
+    transform: translateY(66px);
+  }
+  78%,
+  90% {
+    transform: none;
+  }
+  98%,
+  100% {
+    transform: translateY(198px);
+  }
+}
+@keyframes thumb-scstk-s0 {
+  0%,
+  12% {
+    opacity: 0;
+  }
+  30%,
+  90% {
+    opacity: 0.25;
+  }
+  98%,
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes thumb-scstk-s1 {
+  0%,
+  36% {
+    opacity: 0;
+  }
+  54%,
+  90% {
+    opacity: 0.25;
+  }
+  98%,
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes thumb-scstk-s2 {
+  0%,
+  60% {
+    opacity: 0;
+  }
+  78%,
+  90% {
+    opacity: 0.25;
+  }
+  98%,
+  100% {
+    opacity: 0;
+  }
+}
+
+/* Scroll-linked background color: each swipe blends the 계절 메뉴 background into the next season. */
+.thumb-t-scroll-background-color {
+  --thumb-loop: 6.4s;
+  --thumb-delay: 0.2s;
+}
+.thumb-sbgc-cursor {
+  animation-name: thumb-sbgc-cursor;
+}
+.thumb-sbgc-content {
+  animation-name: thumb-sbgc-content;
+}
+.thumb-sbgc-l1 {
+  animation-name: thumb-sbgc-l1;
+}
+.thumb-sbgc-l2 {
+  animation-name: thumb-sbgc-l2;
+}
+.thumb-sbgc-l3 {
+  animation-name: thumb-sbgc-l3;
+}
+@keyframes thumb-sbgc-cursor {
+  0% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+  6% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  12% {
+    transform: translate(88px, 92px);
+  }
+  30% {
+    transform: translate(88px, 46px);
+  }
+  34%,
+  36% {
+    transform: translate(88px, 92px);
+  }
+  54% {
+    transform: translate(88px, 46px);
+  }
+  58%,
+  60% {
+    transform: translate(88px, 92px);
+  }
+  78% {
+    opacity: 1;
+    transform: translate(88px, 46px);
+  }
+  86%,
+  100% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+}
+@keyframes thumb-sbgc-content {
+  0%,
+  12% {
+    transform: translateY(0);
+  }
+  30%,
+  36% {
+    transform: translateY(-104px);
+  }
+  54%,
+  60% {
+    transform: translateY(-208px);
+  }
+  78%,
+  90% {
+    transform: translateY(-312px);
+  }
+  98%,
+  100% {
+    transform: translateY(0);
+  }
+}
+@keyframes thumb-sbgc-l1 {
+  0%,
+  12% {
+    opacity: 0;
+  }
+  30%,
+  90% {
+    opacity: 1;
+  }
+  98%,
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes thumb-sbgc-l2 {
+  0%,
+  36% {
+    opacity: 0;
+  }
+  54%,
+  90% {
+    opacity: 1;
+  }
+  98%,
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes thumb-sbgc-l3 {
+  0%,
+  60% {
+    opacity: 0;
+  }
+  78%,
+  90% {
+    opacity: 1;
+  }
+  98%,
+  100% {
+    opacity: 0;
+  }
+}
+
+/* Scroll video scrubbing: one slow swipe plays the 무드 스탠드 assembly, step by step. */
+.thumb-t-scroll-video-scrubbing {
+  --thumb-loop: 6.8s;
+  --thumb-delay: 0.2s;
+}
+.thumb-vscr-cursor {
+  animation-name: thumb-vscr-cursor;
+}
+.thumb-vscr-base {
+  animation-name: thumb-vscr-base;
+}
+.thumb-vscr-pole {
+  animation-name: thumb-vscr-pole;
+}
+.thumb-vscr-shade {
+  animation-name: thumb-vscr-shade;
+}
+.thumb-vscr-light {
+  animation-name: thumb-vscr-light;
+}
+.thumb-vscr-bulb {
+  animation-name: thumb-vscr-bulb;
+}
+.thumb-vscr-bar {
+  animation-name: thumb-vscr-bar;
+}
+.thumb-vscr-t0 {
+  animation-name: thumb-vscr-t0;
+}
+.thumb-vscr-t1 {
+  animation-name: thumb-vscr-t1;
+}
+.thumb-vscr-t2 {
+  animation-name: thumb-vscr-t2;
+}
+.thumb-vscr-t3 {
+  animation-name: thumb-vscr-t3;
+}
+@keyframes thumb-vscr-cursor {
+  0% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+  6% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  12% {
+    transform: translate(120px, 92px);
+  }
+  72% {
+    opacity: 1;
+    transform: translate(120px, 40px);
+  }
+  80%,
+  100% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+}
+@keyframes thumb-vscr-base {
+  0%,
+  12% {
+    opacity: 0;
+    transform: translateY(-70px);
+  }
+  27%,
+  90% {
+    opacity: 1;
+    transform: none;
+  }
+  98%,
+  100% {
+    opacity: 0;
+    transform: translateY(-70px);
+  }
+}
+@keyframes thumb-vscr-pole {
+  0%,
+  27% {
+    opacity: 0;
+    transform: translateY(-60px);
+  }
+  42%,
+  90% {
+    opacity: 1;
+    transform: none;
+  }
+  98%,
+  100% {
+    opacity: 0;
+    transform: translateY(-60px);
+  }
+}
+@keyframes thumb-vscr-shade {
+  0%,
+  42% {
+    opacity: 0;
+    transform: translateY(-50px) rotate(-20deg);
+  }
+  57%,
+  90% {
+    opacity: 1;
+    transform: none;
+  }
+  98%,
+  100% {
+    opacity: 0;
+    transform: translateY(-50px) rotate(-20deg);
+  }
+}
+@keyframes thumb-vscr-light {
+  0%,
+  57% {
+    opacity: 0;
+  }
+  72%,
+  90% {
+    opacity: 0.7;
+  }
+  98%,
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes thumb-vscr-bulb {
+  0%,
+  57% {
+    opacity: 0;
+  }
+  72%,
+  90% {
+    opacity: 1;
+  }
+  98%,
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes thumb-vscr-bar {
+  0%,
+  12% {
+    transform: scaleX(0);
+  }
+  72%,
+  90% {
+    transform: scaleX(1);
+  }
+  98%,
+  100% {
+    transform: scaleX(0);
+  }
+}
+@keyframes thumb-vscr-t0 {
+  0%,
+  26% {
+    opacity: 1;
+  }
+  27%,
+  96% {
+    opacity: 0;
+  }
+  98%,
+  100% {
+    opacity: 1;
+  }
+}
+@keyframes thumb-vscr-t1 {
+  0%,
+  26% {
+    opacity: 0;
+  }
+  27%,
+  41% {
+    opacity: 1;
+  }
+  42%,
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes thumb-vscr-t2 {
+  0%,
+  41% {
+    opacity: 0;
+  }
+  42%,
+  56% {
+    opacity: 1;
+  }
+  57%,
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes thumb-vscr-t3 {
+  0%,
+  56% {
+    opacity: 0;
+  }
+  57%,
+  96% {
+    opacity: 1;
+  }
+  98%,
+  100% {
+    opacity: 0;
+  }
+}
+
+/* Scroll-linked text fill: one slow swipe fills the 빵집 passage word by word. */
+.thumb-t-scroll-text-fill {
+  --thumb-loop: 6.8s;
+  --thumb-delay: 0.2s;
+}
+.thumb-stfill-cursor {
+  animation-name: thumb-stfill-cursor;
+}
+.thumb-stfill-w0 {
+  animation-name: thumb-stfill-w0;
+}
+.thumb-stfill-w1 {
+  animation-name: thumb-stfill-w1;
+}
+.thumb-stfill-w2 {
+  animation-name: thumb-stfill-w2;
+}
+.thumb-stfill-w3 {
+  animation-name: thumb-stfill-w3;
+}
+.thumb-stfill-w4 {
+  animation-name: thumb-stfill-w4;
+}
+.thumb-stfill-w5 {
+  animation-name: thumb-stfill-w5;
+}
+.thumb-stfill-w6 {
+  animation-name: thumb-stfill-w6;
+}
+.thumb-stfill-w7 {
+  animation-name: thumb-stfill-w7;
+}
+.thumb-stfill-w8 {
+  animation-name: thumb-stfill-w8;
+}
+.thumb-stfill-w9 {
+  animation-name: thumb-stfill-w9;
+}
+.thumb-stfill-w10 {
+  animation-name: thumb-stfill-w10;
+}
+.thumb-stfill-w11 {
+  animation-name: thumb-stfill-w11;
+}
+.thumb-stfill-w12 {
+  animation-name: thumb-stfill-w12;
+}
+.thumb-stfill-w13 {
+  animation-name: thumb-stfill-w13;
+}
+@keyframes thumb-stfill-cursor {
+  0% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+  6% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  12% {
+    transform: translate(122px, 92px);
+  }
+  72% {
+    opacity: 1;
+    transform: translate(122px, 40px);
+  }
+  80%,
+  100% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+}
+@keyframes thumb-stfill-w0 {
+  0%,
+  12% {
+    opacity: 0;
+  }
+  16.3%,
+  90% {
+    opacity: 1;
+  }
+  96%,
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes thumb-stfill-w1 {
+  0%,
+  16.3% {
+    opacity: 0;
+  }
+  20.6%,
+  90% {
+    opacity: 1;
+  }
+  96%,
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes thumb-stfill-w2 {
+  0%,
+  20.6% {
+    opacity: 0;
+  }
+  24.9%,
+  90% {
+    opacity: 1;
+  }
+  96%,
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes thumb-stfill-w3 {
+  0%,
+  24.9% {
+    opacity: 0;
+  }
+  29.1%,
+  90% {
+    opacity: 1;
+  }
+  96%,
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes thumb-stfill-w4 {
+  0%,
+  29.1% {
+    opacity: 0;
+  }
+  33.4%,
+  90% {
+    opacity: 1;
+  }
+  96%,
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes thumb-stfill-w5 {
+  0%,
+  33.4% {
+    opacity: 0;
+  }
+  37.7%,
+  90% {
+    opacity: 1;
+  }
+  96%,
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes thumb-stfill-w6 {
+  0%,
+  37.7% {
+    opacity: 0;
+  }
+  42%,
+  90% {
+    opacity: 1;
+  }
+  96%,
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes thumb-stfill-w7 {
+  0%,
+  42% {
+    opacity: 0;
+  }
+  46.3%,
+  90% {
+    opacity: 1;
+  }
+  96%,
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes thumb-stfill-w8 {
+  0%,
+  46.3% {
+    opacity: 0;
+  }
+  50.6%,
+  90% {
+    opacity: 1;
+  }
+  96%,
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes thumb-stfill-w9 {
+  0%,
+  50.6% {
+    opacity: 0;
+  }
+  54.9%,
+  90% {
+    opacity: 1;
+  }
+  96%,
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes thumb-stfill-w10 {
+  0%,
+  54.9% {
+    opacity: 0;
+  }
+  59.1%,
+  90% {
+    opacity: 1;
+  }
+  96%,
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes thumb-stfill-w11 {
+  0%,
+  59.1% {
+    opacity: 0;
+  }
+  63.4%,
+  90% {
+    opacity: 1;
+  }
+  96%,
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes thumb-stfill-w12 {
+  0%,
+  63.4% {
+    opacity: 0;
+  }
+  67.7%,
+  90% {
+    opacity: 1;
+  }
+  96%,
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes thumb-stfill-w13 {
+  0%,
+  67.7% {
+    opacity: 0;
+  }
+  72%,
+  90% {
+    opacity: 1;
+  }
+  96%,
+  100% {
+    opacity: 0;
+  }
+}

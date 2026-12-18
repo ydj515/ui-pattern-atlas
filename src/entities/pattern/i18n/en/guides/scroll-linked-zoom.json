@@ -1,0 +1,30 @@
+{
+  "whenToUse": [
+    "The first screen of a launch or exhibition page that opens on one key image.",
+    "A big first impression should lead smoothly into the details.",
+    "You want to bring the reader closer to part of a photo as they scroll (zooming within a fixed crop)."
+  ],
+  "whenNotToUse": [
+    "Screens people need to read and use right away, such as lists or settings.",
+    "Several zoom sections follow one another on the same page (motion sickness and fatigue).",
+    "People need to read text inside the zoomed image."
+  ],
+  "alternatives": [
+    {
+      "name": "Zoom Transition",
+      "slug": "zoom-transition",
+      "reason": "A screen grows out of the element that was tapped, not out of the scroll."
+    },
+    {
+      "name": "Ken Burns Effect",
+      "slug": "ken-burns",
+      "reason": "A photo zooms slowly for atmosphere, regardless of scrolling."
+    }
+  ],
+  "accessibility": [
+    "With reduced motion the element is shown at its final size from the start, without zooming (WCAG 2.3.3).",
+    "Give the poster role=\"img\" and a name, and write details such as dates and venue as text outside the image.",
+    "The scroll area has tabIndex and a name, so it scrolls with the arrow keys and Page Down.",
+    "The scroll position is read once per frame instead of on every scroll event, so slow devices keep up."
+  ]
+}

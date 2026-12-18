@@ -613,6 +613,11 @@ import { mindMapPattern } from "@/entities/pattern/catalog/mind-map/pattern";
 import { swimlaneDiagramPattern } from "@/entities/pattern/catalog/swimlane-diagram/pattern";
 import { twoByTwoMatrixPattern } from "@/entities/pattern/catalog/two-by-two-matrix/pattern";
 import { fishboneDiagramPattern } from "@/entities/pattern/catalog/fishbone-diagram/pattern";
+import { scrollLinkedZoomPattern } from "@/entities/pattern/catalog/scroll-linked-zoom/pattern";
+import { stackingCardsPattern } from "@/entities/pattern/catalog/stacking-cards/pattern";
+import { scrollBackgroundColorPattern } from "@/entities/pattern/catalog/scroll-background-color/pattern";
+import { scrollVideoScrubbingPattern } from "@/entities/pattern/catalog/scroll-video-scrubbing/pattern";
+import { scrollTextFillPattern } from "@/entities/pattern/catalog/scroll-text-fill/pattern";
 import { crosstabPattern } from "@/entities/pattern/catalog/crosstab/pattern";
 import { groupSubtotalsPattern } from "@/entities/pattern/catalog/group-subtotals/pattern";
 import { inCellDataBarsPattern } from "@/entities/pattern/catalog/in-cell-data-bars/pattern";
@@ -1231,6 +1236,11 @@ const UNORDERED_PATTERNS: readonly Pattern[] = [
   swimlaneDiagramPattern,
   twoByTwoMatrixPattern,
   fishboneDiagramPattern,
+  scrollLinkedZoomPattern,
+  stackingCardsPattern,
+  scrollBackgroundColorPattern,
+  scrollVideoScrubbingPattern,
+  scrollTextFillPattern,
   crosstabPattern,
   groupSubtotalsPattern,
   inCellDataBarsPattern,

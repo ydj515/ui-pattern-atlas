@@ -1,0 +1,30 @@
+{
+  "whenToUse": [
+    "Landing pages whose sections each have their own colour, such as seasons or product lines.",
+    "You want to signal a new section smoothly, without a dividing line.",
+    "Long story pages that show one section per screen."
+  ],
+  "whenNotToUse": [
+    "The section colours differ so much in lightness that one text colour cannot keep its contrast.",
+    "Colour carries state or meaning on the screen (errors, warnings).",
+    "Sections are so short that the colour changes constantly."
+  ],
+  "alternatives": [
+    {
+      "name": "Scroll Reveal",
+      "slug": "scroll-reveal",
+      "reason": "Keeping the background still and bringing in only the new section's content."
+    },
+    {
+      "name": "Parallax",
+      "slug": "parallax",
+      "reason": "Setting the mood with depth in a background picture instead of colour."
+    }
+  ],
+  "accessibility": [
+    "Every section colour is a light tone, so the same dark text keeps 4.5:1 contrast even on the blended colours in between.",
+    "The background colour is decoration only; drink names and prices are all written as text.",
+    "With reduced motion the colours are not blended; the background switches straight to the nearest section's colour.",
+    "The scroll area has tabIndex and a name, so it scrolls with the keyboard."
+  ]
+}

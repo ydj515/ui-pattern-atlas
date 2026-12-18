@@ -1271,6 +1271,30 @@
     "quadrant chart"
   ],
   "fishbone-diagram": ["ishikawa diagram", "cause and effect diagram", "root cause analysis"],
+  "scroll-linked-zoom": [
+    "scroll zoom",
+    "zoom on scroll",
+    "zoom out on scroll",
+    "image zoom on scroll"
+  ],
+  "stacking-cards": ["sticky cards", "card stack scroll", "stacked cards", "sticky stacking cards"],
+  "scroll-background-color": [
+    "scroll color change",
+    "background color transition",
+    "section color change"
+  ],
+  "scroll-video-scrubbing": [
+    "video scrub",
+    "scroll-driven video",
+    "scroll video playback",
+    "frame sequence"
+  ],
+  "scroll-text-fill": [
+    "text fill on scroll",
+    "scroll text reveal",
+    "word highlight on scroll",
+    "reading progress text"
+  ],
   "crosstab": ["crosstab", "pivot table", "contingency table", "cross tabulation"],
   "group-subtotals": ["subtotal", "group subtotals", "grouped rows", "subtotal rows"],
   "in-cell-data-bars": [

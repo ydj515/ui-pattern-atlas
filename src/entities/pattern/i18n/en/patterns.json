@@ -2647,6 +2647,26 @@
     "summary": "Causes of one problem organised as branches by category.",
     "description": "A fishbone diagram puts the problem at the fish's head, cause categories on the bones and specific causes on the spines. Choose the people, method, machine or material category for slow weekend pick-ups and its causes are drawn on that bone and listed below."
   },
+  "scroll-linked-zoom": {
+    "summary": "An element that grows or shrinks with the scroll.",
+    "description": "Scroll-linked zoom shrinks an element that fills the screen back into its place as you scroll. In the example, a photo exhibition poster shrinks into position and the dates and venue rise up after it. The same component can also zoom a photo in within its fixed crop."
+  },
+  "stacking-cards": {
+    "summary": "Each next card sliding up over the one before.",
+    "description": "Cards pin near the top one by one, and scrolling slides the next card up to stack on the previous one. In the example, four shared-account feature cards stack in turn, and each covered card shrinks and dims a little so only its edge shows."
+  },
+  "scroll-background-color": {
+    "summary": "A background that blends into the next section's colour.",
+    "description": "As the scroll moves from one section to the next, the background blends continuously between the two sections' colours. In the example, scrolling a café's seasonal menu shifts the background with each drink, from cherry-blossom pink to yuzu-tea sky blue."
+  },
+  "scroll-video-scrubbing": {
+    "summary": "Scrolling sets the playback point of a video.",
+    "description": "The scene is pinned and the scroll moves its playback point back and forth. In the example, scrolling down assembles a desk lamp from the base to the shade and switches it on; scrolling up plays it backwards. The current time, frame and step name are shown alongside."
+  },
+  "scroll-text-fill": {
+    "summary": "Words filling with colour up to where you read.",
+    "description": "The paragraph is pinned and its words fill with colour from the first one on, as far as you scroll. In the example, a neighbourhood bakery's intro fills word by word from dim grey to a bright tone, and the opening hours follow once it is full."
+  },
   "crosstab": {
     "summary": "An aggregate in every cell where two categories cross, with row and column totals.",
     "description": "Branches run down the rows and quarters across the columns, with sales in every cell where they meet and totals on the right and bottom. Point at a cell or move to it with the arrow keys to tint its row and column and hear its share of the branch's year and of the quarter. Switch the measure to read every cell as a share of its branch total or its quarter total instead of an amount."

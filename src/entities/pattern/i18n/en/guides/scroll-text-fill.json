@@ -1,0 +1,30 @@
+{
+  "whenToUse": [
+    "You want people to read one or two sentences slowly, such as a brand story.",
+    "One paragraph of large text fills a screen on a landing page.",
+    "You want the fill to pace the reading as it follows the reader."
+  ],
+  "whenNotToUse": [
+    "Long text such as terms or help articles (people wait for every word to fill).",
+    "Content people need to skim right away, such as search results or lists.",
+    "Small text (the unfilled words lose too much contrast)."
+  ],
+  "alternatives": [
+    {
+      "name": "Staggered Text Reveal",
+      "slug": "staggered-text-reveal",
+      "reason": "Bringing the text in once, in turn, regardless of scrolling."
+    },
+    {
+      "name": "Animated Highlight",
+      "slug": "animated-highlight",
+      "reason": "Emphasising only the key words instead of the whole passage."
+    }
+  ],
+  "accessibility": [
+    "The whole passage is one sr-only text and the word pieces are aria-hidden, so screen readers read it without breaks.",
+    "Choose large text (24px) and colours so even unfilled words keep at least 3:1 contrast with the background.",
+    "With reduced motion every word is shown filled from the start.",
+    "The scroll area has tabIndex and a name, so it scrolls with the keyboard."
+  ]
+}

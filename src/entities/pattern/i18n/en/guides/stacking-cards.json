@@ -1,0 +1,30 @@
+{
+  "whenToUse": [
+    "Introducing three to five items of similar weight in turn, such as features, plans or case studies.",
+    "You want the edge of each passed item to stay visible so people feel how far along they are.",
+    "A landing page shows one message per screen."
+  ],
+  "whenNotToUse": [
+    "Items must be compared side by side (covered cards are hard to look at again).",
+    "Card heights differ a lot from one item to the next.",
+    "There are so many items that the stacked edges take over the screen."
+  ],
+  "alternatives": [
+    {
+      "name": "Carousel",
+      "slug": "carousel",
+      "reason": "Swiping sideways through the cards without making the page longer."
+    },
+    {
+      "name": "Scroll Reveal",
+      "slug": "scroll-reveal",
+      "reason": "Bringing each card in once as it appears, without stacking them."
+    }
+  ],
+  "accessibility": [
+    "The cards are a list (ul, li), so screen readers announce how many there are and in what order.",
+    "Covered cards are not hidden, so reading order and Tab order stay the same.",
+    "With reduced motion, pinning and shrinking are turned off and the cards read as a plain list.",
+    "The scroll area has tabIndex and a name, so it scrolls with the keyboard."
+  ]
+}

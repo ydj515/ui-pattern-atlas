@@ -1,0 +1,30 @@
+{
+  "whenToUse": [
+    "Showing a process step by step, such as assembling a product or something that folds.",
+    "You want people to stop at the moment they care about and look closely.",
+    "A launch page leads the visitor through one scene with the scroll."
+  ],
+  "whenNotToUse": [
+    "Videos where sound or speech matters (scrolling cannot follow the audio).",
+    "Long or heavy videos (mobile data and slow seeking).",
+    "Screens many people scroll quickly past."
+  ],
+  "alternatives": [
+    {
+      "name": "Video Controls",
+      "slug": "video-controls",
+      "reason": "People play, pause and seek the video themselves."
+    },
+    {
+      "name": "Carousel",
+      "slug": "carousel",
+      "reason": "A few still images of each step, swiped through, are enough."
+    }
+  ],
+  "accessibility": [
+    "The step name is announced with aria-live=\"polite\" only when the step changes; time and frame numbers are not read out.",
+    "The scene drawing is aria-hidden, and each step is described in text.",
+    "With reduced motion the scene does not play continuously; it shows four stills, each at the end of a step.",
+    "Mute real video, and encode it with frequent keyframes so seeking does not stutter."
+  ]
+}
