@@ -6,7 +6,7 @@ export const systemPermissionDialogPattern: Pattern = {
   name: "System Permission Dialog",
   nameKo: "시스템 권한 요청",
   aliases: ["권한 팝업", "OS 권한 창", "permission prompt", "runtime permission"],
-  category: "onboarding",
+  category: "settings",
   summary: "기기에서 권한 결정을 받는 단계",
   description:
     "앱이 이유를 설명한 다음 기기가 직접 띄우는 권한 창입니다. 앱은 창의 모양을 바꿀 수 없고 설명 문구만 넣을 수 있으므로, 무엇에 쓰는지 한 문장으로 정확히 씁니다. 결과마다 다음 화면을 준비해 둡니다.",

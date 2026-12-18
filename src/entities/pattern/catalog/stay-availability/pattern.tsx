@@ -12,7 +12,7 @@ export const stayAvailabilityPattern: Pattern = {
     "check-in check-out picker",
     "night availability",
   ],
-  category: "special-input",
+  category: "booking",
   summary: "체크인 뒤에는 매진된 밤을 건너지 않는 체크아웃만 남기기",
   description:
     "숙소의 밤별 재고에 맞춰 체크인과 체크아웃을 고르는 패턴입니다. 체크인을 고르면 매진된 밤을 건너지 않고 닿을 수 있는 체크아웃 날짜만 남아서, 토요일 밤이 매진이면 토요일 체크아웃은 되지만 일요일은 안 됩니다.",

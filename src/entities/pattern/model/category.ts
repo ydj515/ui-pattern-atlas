@@ -195,7 +195,7 @@ export const PATTERN_CATEGORIES = [
     id: "settings",
     label: "Settings and permissions",
     labelKo: "설정과 권한",
-    description: "알림, 화면, 공개 범위처럼 내 계정을 내 뜻대로 바꾸는 화면",
+    description: "알림, 화면, 공개 범위, 기기 권한처럼 내 뜻대로 정하고 바꾸는 화면",
   },
   {
     id: "empty-error",

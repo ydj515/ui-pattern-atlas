@@ -6,7 +6,7 @@ export const socialSignInPattern: Pattern = {
   name: "Social Sign-in",
   nameKo: "간편 로그인",
   aliases: ["소셜 로그인", "외부 계정 로그인", "SSO", "continue with"],
-  category: "onboarding",
+  category: "auth",
   summary: "외부 계정으로 바로 가입하고 로그인",
   description:
     "이미 쓰는 외부 계정으로 가입과 로그인을 한 번에 하는 버튼 묶음입니다. 버튼마다 어느 계정인지 글자로 쓰고, 누른 버튼만 연결 중으로 바뀌며 나머지는 기다리게 해 두 번 시작되지 않게 합니다.",

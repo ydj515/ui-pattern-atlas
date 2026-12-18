@@ -129,7 +129,7 @@
   },
   "settings": {
     "name": "Settings and permissions",
-    "description": "Screens for making an account your own: notifications, display, and privacy."
+    "description": "Screens for deciding what an account and an app may do: notifications, display, privacy and device permissions."
   },
   "risky-actions": {
     "name": "Risky actions and undo",
