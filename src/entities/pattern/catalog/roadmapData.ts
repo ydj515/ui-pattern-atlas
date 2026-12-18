@@ -1709,6 +1709,27 @@ export const ROADMAP_DATA: readonly RoadmapTopic[] = [
         priority: "완료",
         group: "",
       },
+      {
+        nameKo: "교차표",
+        name: "Crosstab",
+        description: "두 기준이 만나는 칸마다 집계값을 놓고 행과 열 합계로 비교",
+        priority: "완료",
+        group: "",
+      },
+      {
+        nameKo: "묶음 소계",
+        name: "Group Subtotals",
+        description: "행을 묶음별로 모아 소계 행을 넣고 접어서 묶음끼리 비교",
+        priority: "완료",
+        group: "",
+      },
+      {
+        nameKo: "셀 속 데이터 막대",
+        name: "In-cell Data Bars",
+        description: "숫자는 그대로 두고 셀 안의 막대로 열 안의 크기를 한눈에 비교",
+        priority: "완료",
+        group: "",
+      },
     ],
   },
   {

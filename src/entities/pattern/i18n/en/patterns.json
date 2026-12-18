@@ -2646,5 +2646,17 @@
   "fishbone-diagram": {
     "summary": "Causes of one problem organised as branches by category.",
     "description": "A fishbone diagram puts the problem at the fish's head, cause categories on the bones and specific causes on the spines. Choose the people, method, machine or material category for slow weekend pick-ups and its causes are drawn on that bone and listed below."
+  },
+  "crosstab": {
+    "summary": "An aggregate in every cell where two categories cross, with row and column totals.",
+    "description": "Branches run down the rows and quarters across the columns, with sales in every cell where they meet and totals on the right and bottom. Point at a cell or move to it with the arrow keys to tint its row and column and hear its share of the branch's year and of the quarter. Switch the measure to read every cell as a share of its branch total or its quarter total instead of an amount."
+  },
+  "group-subtotals": {
+    "summary": "Rows grouped with a subtotal row closing each group, folding to compare groups.",
+    "description": "Branches are grouped into the north and south of the river, with a subtotal row where each group ends and a grand total at the bottom. Press a subtotal row to fold its branches away and leave only the subtotal, or fold every group at once to compare the areas side by side."
+  },
+  "in-cell-data-bars": {
+    "summary": "Numbers stay as text while a bar in each cell compares sizes within the column.",
+    "description": "Each sales cell lays a bar behind its number, scaled to the largest value in the column, and the year-on-year column grows right for a gain and left for a loss from a centre line. Sort by a header and the bars move with their rows, so the comparison stays right in any order."
   }
 }

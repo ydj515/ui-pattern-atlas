@@ -1,0 +1,35 @@
+{
+  "whenToUse": [
+    "When rows fall into a natural higher level, such as branches into areas or orders into months.",
+    "When group totals and the grand total are needed together with the individual values inside each group.",
+    "To skim a report group by group first and open only the groups that need a closer look."
+  ],
+  "whenNotToUse": [
+    "When each group holds a single row, so the subtotal just repeats the value.",
+    "When the grouping and another category must be compared at once (use a crosstab).",
+    "When the values are averages or rates that mean nothing when added (show a group average instead of a subtotal)."
+  ],
+  "alternatives": [
+    {
+      "name": "Grouped List",
+      "slug": "grouped-list",
+      "reason": "When items only need to be shown in groups, without totals."
+    },
+    {
+      "name": "Crosstab",
+      "slug": "crosstab",
+      "reason": "When the grouping should spread into columns to compare two categories at once."
+    },
+    {
+      "name": "Expandable Row",
+      "slug": "expandable-row",
+      "reason": "When a single row opens its details rather than a group opening its rows."
+    }
+  ],
+  "accessibility": [
+    "Give each group its own tbody and make branch names and subtotal names th scope=\"row\", so every value is read with its row.",
+    "The subtotal row's name is the collapse button: aria-expanded reports its state and aria-controls points at the branch rows it hides.",
+    "Collapsed branch rows are hidden so they also leave the reading order, and the button shows the group size, such as \"4 branches\".",
+    "Subtotals and the grand total are told apart by the words \"subtotal\" and \"grand total\", not only by weight and background."
+  ]
+}

@@ -1270,5 +1270,13 @@
     "eisenhower matrix",
     "quadrant chart"
   ],
-  "fishbone-diagram": ["ishikawa diagram", "cause and effect diagram", "root cause analysis"]
+  "fishbone-diagram": ["ishikawa diagram", "cause and effect diagram", "root cause analysis"],
+  "crosstab": ["crosstab", "pivot table", "contingency table", "cross tabulation"],
+  "group-subtotals": ["subtotal", "group subtotals", "grouped rows", "subtotal rows"],
+  "in-cell-data-bars": [
+    "data bars",
+    "in-cell bar chart",
+    "conditional formatting bars",
+    "table bars"
+  ]
 }

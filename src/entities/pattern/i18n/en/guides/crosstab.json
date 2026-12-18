@@ -1,0 +1,37 @@
+{
+  "origin": "Short for cross tabulation: counting where rows and columns cross. Karl Pearson called a table that counts where two categories meet a contingency table in 1904, and a spreadsheet pivot table builds the same table.",
+  "whenToUse": [
+    "To set two categories side by side, such as branch and quarter or product and channel, and see which combinations are large or small.",
+    "When row totals and column totals need to be checked against each other in the same table.",
+    "To switch between each quarter's share within a branch and each branch's share within a quarter."
+  ],
+  "whenNotToUse": [
+    "When there is only one category (use a data table or a bar chart).",
+    "When rows or columns run past ten and single cells become hard to read (start with a heatmap to see the highs and lows).",
+    "When most combinations are empty (list only the combinations that exist)."
+  ],
+  "alternatives": [
+    {
+      "name": "Heatmap",
+      "slug": "heatmap",
+      "reason": "When there are so many cells that the pattern of highs and lows matters more than exact values."
+    },
+    {
+      "name": "Group Subtotals",
+      "slug": "group-subtotals",
+      "reason": "When the second category groups the rows rather than forming columns."
+    },
+    {
+      "name": "Data Table",
+      "slug": "data-table",
+      "reason": "When there is one category and sorting and column controls matter more."
+    }
+  ],
+  "accessibility": [
+    "Use a real table with a caption, quarters as th scope=\"col\" and branches as th scope=\"row\", so every cell is read with its branch and quarter.",
+    "Put the total row in tfoot and the total column under a \"Total\" header, so aggregates are read apart from the original values.",
+    "Highlighting works from the keyboard too: one Tab enters the table, and the arrow keys, Home and End move between cells.",
+    "Announce what the highlighted cell means (Seongsu Q3, 51.3 million won, 26% of Seongsu's year) with role=\"status\", so the crossing is clear without seeing the colour.",
+    "The measure buttons report the current measure with aria-pressed, and numbers use tabular-nums so digits line up."
+  ]
+}
