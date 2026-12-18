@@ -1,0 +1,35 @@
+{
+  "whenToUse": [
+    "An admin tool has four to eight top-level sections, each with several pages.",
+    "People move often between pages of one section and only now and then to another section.",
+    "Listing everything in one column would be so long that the current place gets lost."
+  ],
+  "whenNotToUse": [
+    "Sections have hardly any pages and people only switch sections (use a navigation rail).",
+    "There are only two or three sections, so collapsing groups in one column is simpler (use sidebar navigation).",
+    "The screen is narrow and two columns would take too much room from the content."
+  ],
+  "alternatives": [
+    {
+      "name": "Sidebar Navigation",
+      "slug": "sidebar-navigation",
+      "reason": "Showing sub-menus by expanding and collapsing groups in one column."
+    },
+    {
+      "name": "Navigation Rail",
+      "slug": "navigation-rail",
+      "reason": "Switching top-level destinations with an icon column and no sub-menu."
+    },
+    {
+      "name": "Mega Menu",
+      "slug": "mega-menu",
+      "reason": "Opening the sub-menus of many sections at once from the top."
+    }
+  ],
+  "accessibility": [
+    "Each column is a named nav (store admin, products), so they are told apart in a screen reader's landmark list.",
+    "The current section has aria-current=\"true\" and the current page aria-current=\"page\", and both also get a background colour.",
+    "The icon column always shows short labels, so nobody has to guess meanings from icons alone.",
+    "Every item is a link, so Tab moves from the icon column to the second column in order."
+  ]
+}

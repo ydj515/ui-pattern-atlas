@@ -110,6 +110,13 @@ export const SEARCH_DOMAINS: readonly SearchDomain[] = [
       "notification-settings",
       "whats-new",
       "setup-checklist",
+      "crosstab",
+      "group-subtotals",
+      "in-cell-data-bars",
+      "cross-filtering",
+      "snap-to-grid",
+      "resizable-widget",
+      "two-tier-sidebar",
     ],
   },
   {
@@ -162,6 +169,7 @@ export const SEARCH_DOMAINS: readonly SearchDomain[] = [
       "anchoring",
       "zero-price-effect",
       "bundle-pricing",
+      "filter-reflow",
     ],
   },
   {
@@ -386,6 +394,8 @@ export const SEARCH_DOMAINS: readonly SearchDomain[] = [
       "pinch-to-zoom",
       "download-button",
       "offline-state",
+      "scroll-video-scrubbing",
+      "card-stack-hover",
     ],
   },
   {
@@ -439,6 +449,7 @@ export const SEARCH_DOMAINS: readonly SearchDomain[] = [
       "passkey-login",
       "offline-state",
       "breakpoints",
+      "drag-to-group",
     ],
   },
   {
@@ -535,6 +546,11 @@ export const SEARCH_DOMAINS: readonly SearchDomain[] = [
       "search-term-highlight",
       "find-in-document",
       "saved-views",
+      "flowchart",
+      "mind-map",
+      "swimlane-diagram",
+      "two-by-two-matrix",
+      "fishbone-diagram",
     ],
   },
   {
@@ -567,6 +583,10 @@ export const SEARCH_DOMAINS: readonly SearchDomain[] = [
       "quick-date-chips",
       "meter",
       "nps-scale",
+      "chart-morph",
+      "crosstab",
+      "group-subtotals",
+      "in-cell-data-bars",
     ],
   },
   {

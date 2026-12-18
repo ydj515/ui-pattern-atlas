@@ -1,0 +1,36 @@
+{
+  "whenToUse": [
+    "The same metrics need to be read separately for each of a few categories, such as stores, regions or channels.",
+    "The metrics and charts on one screen split the same data, so choosing a category must carry through all of them.",
+    "Choosing straight from the chart is faster than opening a separate filter menu."
+  ],
+  "whenNotToUse": [
+    "People pick an interval of continuous values such as dates (use chart brushing).",
+    "There are dozens of categories, too many to show as bars (use search filters).",
+    "The charts show unrelated data, so a selection in one means nothing to the others."
+  ],
+  "alternatives": [
+    {
+      "name": "Chart Brushing",
+      "slug": "chart-brushing",
+      "reason": "Dragging across a continuous period instead of picking categories."
+    },
+    {
+      "name": "Chart Drilldown",
+      "slug": "chart-drilldown",
+      "reason": "Opening the breakdown under the chosen bar without filtering other charts."
+    },
+    {
+      "name": "Dashboard Layout",
+      "slug": "dashboard-layout",
+      "reason": "Arranging several metric cards and charts on one screen without a filter."
+    }
+  ],
+  "accessibility": [
+    "Each bar is a toggle button with aria-pressed, reached with Tab and switched with Enter or Space.",
+    "Announce what is being shown (only the Seongsu store, 35% of all sales) with role=\"status\" so people hear that the other charts changed.",
+    "Do not rely on colour alone for the unselected bars; the selected bar's name turns bold so it stands out when contrast is weak.",
+    "Offer a separate Show all button that removes the filter, disabled while nothing is selected.",
+    "Give the weekday bars a visually hidden amount so the values read without the bars."
+  ]
+}

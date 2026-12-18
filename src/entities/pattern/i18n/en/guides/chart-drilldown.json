@@ -1,0 +1,35 @@
+{
+  "whenToUse": [
+    "The data splits into levels, such as all stores, then a store, then its menu, and people narrow down a cause from the largest chunk.",
+    "Laying out every level on one screen would make too many bars to read.",
+    "A path can show which level people are on and how to go back."
+  ],
+  "whenNotToUse": [
+    "Sub-items must be compared side by side, such as the menus of different stores (use a stacked bar chart).",
+    "There is only one level, so there is nothing to step into (use a bar chart).",
+    "The chosen category must also change the other charts and metrics (use cross-filtering)."
+  ],
+  "alternatives": [
+    {
+      "name": "Cross-filtering",
+      "slug": "cross-filtering",
+      "reason": "Choosing a bar narrows the other metrics and charts on the same screen to that category."
+    },
+    {
+      "name": "Treemap",
+      "slug": "treemap",
+      "reason": "Seeing at a glance how much of the whole each item takes, without moving between levels."
+    },
+    {
+      "name": "Stacked Bar Chart",
+      "slug": "stacked-bar-chart",
+      "reason": "Comparing the make-up of each parent category inside one bar."
+    }
+  ],
+  "accessibility": [
+    "Make only the bars that open a breakdown into buttons, and add visually hidden text such as \"show sales by menu group\" to say what opens.",
+    "When going down a level, move focus to the new chart's title so focus is not left on a button that disappeared.",
+    "Put the path in a list inside nav with aria-current on the current level, and when going back up, return focus to the bar you came out of.",
+    "Announce the current path and the number of bars with role=\"status\" after every move."
+  ]
+}

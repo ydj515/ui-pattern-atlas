@@ -604,6 +604,32 @@ import { semanticColorPattern } from "@/entities/pattern/catalog/semantic-color/
 import { iconSizeStrokePattern } from "@/entities/pattern/catalog/icon-size-stroke/pattern";
 import { breakpointsPattern } from "@/entities/pattern/catalog/breakpoints/pattern";
 import { motionDurationPattern } from "@/entities/pattern/catalog/motion-duration/pattern";
+import { sankeyDiagramPattern } from "@/entities/pattern/catalog/sankey-diagram/pattern";
+import { crossFilteringPattern } from "@/entities/pattern/catalog/cross-filtering/pattern";
+import { chartDrilldownPattern } from "@/entities/pattern/catalog/chart-drilldown/pattern";
+import { whatIfSliderPattern } from "@/entities/pattern/catalog/what-if-slider/pattern";
+import { flowchartPattern } from "@/entities/pattern/catalog/flowchart/pattern";
+import { mindMapPattern } from "@/entities/pattern/catalog/mind-map/pattern";
+import { swimlaneDiagramPattern } from "@/entities/pattern/catalog/swimlane-diagram/pattern";
+import { twoByTwoMatrixPattern } from "@/entities/pattern/catalog/two-by-two-matrix/pattern";
+import { fishboneDiagramPattern } from "@/entities/pattern/catalog/fishbone-diagram/pattern";
+import { scrollLinkedZoomPattern } from "@/entities/pattern/catalog/scroll-linked-zoom/pattern";
+import { stackingCardsPattern } from "@/entities/pattern/catalog/stacking-cards/pattern";
+import { scrollBackgroundColorPattern } from "@/entities/pattern/catalog/scroll-background-color/pattern";
+import { scrollVideoScrubbingPattern } from "@/entities/pattern/catalog/scroll-video-scrubbing/pattern";
+import { cardFlipPattern } from "@/entities/pattern/catalog/card-flip/pattern";
+import { chartMorphPattern } from "@/entities/pattern/catalog/chart-morph/pattern";
+import { floatingCardsPattern } from "@/entities/pattern/catalog/floating-cards/pattern";
+import { filterReflowPattern } from "@/entities/pattern/catalog/filter-reflow/pattern";
+import { scrollTextFillPattern } from "@/entities/pattern/catalog/scroll-text-fill/pattern";
+import { cardStackHoverPattern } from "@/entities/pattern/catalog/card-stack-hover/pattern";
+import { snapToGridPattern } from "@/entities/pattern/catalog/snap-to-grid/pattern";
+import { dragToGroupPattern } from "@/entities/pattern/catalog/drag-to-group/pattern";
+import { resizableWidgetPattern } from "@/entities/pattern/catalog/resizable-widget/pattern";
+import { twoTierSidebarPattern } from "@/entities/pattern/catalog/two-tier-sidebar/pattern";
+import { crosstabPattern } from "@/entities/pattern/catalog/crosstab/pattern";
+import { groupSubtotalsPattern } from "@/entities/pattern/catalog/group-subtotals/pattern";
+import { inCellDataBarsPattern } from "@/entities/pattern/catalog/in-cell-data-bars/pattern";
 
 const UNORDERED_PATTERNS: readonly Pattern[] = [
   ganttChartPattern,
@@ -1210,6 +1236,32 @@ const UNORDERED_PATTERNS: readonly Pattern[] = [
   iconSizeStrokePattern,
   breakpointsPattern,
   motionDurationPattern,
+  sankeyDiagramPattern,
+  crossFilteringPattern,
+  chartDrilldownPattern,
+  whatIfSliderPattern,
+  flowchartPattern,
+  mindMapPattern,
+  swimlaneDiagramPattern,
+  twoByTwoMatrixPattern,
+  fishboneDiagramPattern,
+  scrollLinkedZoomPattern,
+  stackingCardsPattern,
+  scrollBackgroundColorPattern,
+  scrollVideoScrubbingPattern,
+  cardFlipPattern,
+  chartMorphPattern,
+  floatingCardsPattern,
+  filterReflowPattern,
+  scrollTextFillPattern,
+  cardStackHoverPattern,
+  snapToGridPattern,
+  dragToGroupPattern,
+  resizableWidgetPattern,
+  twoTierSidebarPattern,
+  crosstabPattern,
+  groupSubtotalsPattern,
+  inCellDataBarsPattern,
 ];
 
 const categoryOrder = new Map<string, number>(

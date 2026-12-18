@@ -1,0 +1,30 @@
+{
+  "whenToUse": [
+    "The same data is read both as a trend (line) and as sizes (bars).",
+    "About 5 to 12 values, few enough to follow one by one.",
+    "People should see they are still looking at the same values after the switch."
+  ],
+  "whenNotToUse": [
+    "Dozens of points, too many to follow in motion.",
+    "The two shapes would use different axes or data.",
+    "Data that reads well in a single shape."
+  ],
+  "alternatives": [
+    {
+      "name": "Line Chart",
+      "slug": "line-chart",
+      "reason": "Only the trend matters."
+    },
+    {
+      "name": "Column Chart",
+      "slug": "column-chart",
+      "reason": "Only the sizes need comparing."
+    }
+  ],
+  "accessibility": [
+    "The shape picker is a pair of radio buttons, switched with the arrow keys.",
+    "The plot is one image whose name lists every day's value.",
+    "Each value is also written as a number, whatever the shape.",
+    "With reduced motion the shape changes at once."
+  ]
+}

@@ -71,6 +71,10 @@
     "name": "Data visualization",
     "description": "UI that shows differences, changes, and shares in numbers."
   },
+  "diagram": {
+    "name": "Diagrams",
+    "description": "Shapes and lines that organise steps, ideas and causes rather than numbers."
+  },
   "empty-error": {
     "name": "Empty states and errors",
     "description": "What to show when there is nothing to show or loading failed."

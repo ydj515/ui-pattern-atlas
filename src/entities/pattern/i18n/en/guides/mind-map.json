@@ -1,0 +1,36 @@
+{
+  "origin": "Tony Buzan made the name popular in 1974 through his BBC series and book Use Your Head.",
+  "whenToUse": [
+    "Gathering and grouping ideas that grow out of one topic, as in a planning meeting.",
+    "Which group an idea belongs to matters more than the order between ideas.",
+    "People want to fold and unfold branches to see only the part they are working on."
+  ],
+  "whenNotToUse": [
+    "Exploring a deep hierarchy with many items, like folders (use a tree view).",
+    "The ideas follow an order or depend on conditions (use a flowchart).",
+    "There are so many branches that the labels overlap on a small screen."
+  ],
+  "alternatives": [
+    {
+      "name": "Tree View",
+      "slug": "tree-view",
+      "reason": "Exploring a deep hierarchy as an indented list."
+    },
+    {
+      "name": "Flowchart",
+      "slug": "flowchart",
+      "reason": "Drawing an order with conditions rather than ideas."
+    },
+    {
+      "name": "Minimap",
+      "slug": "minimap",
+      "reason": "A large map spreads beyond the screen and people need to see where they are."
+    }
+  ],
+  "accessibility": [
+    "Hide the curves with aria-hidden and mark up the branches and ideas as nested lists under the topic, so the same structure is read.",
+    "Make each branch a button whose aria-expanded tells whether it is open and whose aria-controls points to the list it reveals.",
+    "Show how many ideas a folded branch hides, so the folded state is visible as text, not only colour.",
+    "Offer expand-all and collapse-all buttons so people can switch the whole map without pressing every branch."
+  ]
+}

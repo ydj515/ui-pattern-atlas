@@ -1,0 +1,30 @@
+{
+  "whenToUse": [
+    "Setting the mood around a landing headline with examples of the service.",
+    "The cards are decoration and their content appears again further down.",
+    "There is room for a few cards around the headline."
+  ],
+  "whenNotToUse": [
+    "The cards must be pressed, or hold information found nowhere else.",
+    "Screens for long reading or form filling, where motion pulls attention away.",
+    "Narrow phone screens where the cards would cover the headline."
+  ],
+  "alternatives": [
+    {
+      "name": "Hero Section",
+      "slug": "hero-section",
+      "reason": "Just the headline and main action, without motion."
+    },
+    {
+      "name": "Parallax",
+      "slug": "parallax",
+      "reason": "Depth only while scrolling."
+    }
+  ],
+  "accessibility": [
+    "The cards are aria-hidden decoration, and the headline never moves.",
+    "It moves for more than five seconds, so a button pauses it (WCAG 2.2.2).",
+    "With reduced motion the cards rest in place and the pause button is hidden.",
+    "Cards sit only around the headline so they never cover its text."
+  ]
+}

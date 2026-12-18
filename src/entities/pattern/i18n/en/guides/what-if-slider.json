@@ -1,0 +1,35 @@
+{
+  "whenToUse": [
+    "A few assumptions, such as price and order volume, decide a result, and people need a feel for it by trying values.",
+    "The result has to sit next to the current baseline for the size of the change to read.",
+    "The calculation is light enough to redraw while the slider moves."
+  ],
+  "whenNotToUse": [
+    "Exact values matter, as in a quote or contract where a single digit counts (use a number stepper).",
+    "There are more than ten assumptions, or they depend on each other in ways a few sliders cannot explain.",
+    "The calculation needs a server round trip, so the result lags every move."
+  ],
+  "alternatives": [
+    {
+      "name": "Number Stepper",
+      "slug": "number-stepper",
+      "reason": "Entering each assumption as an exact number."
+    },
+    {
+      "name": "Slider",
+      "slug": "slider",
+      "reason": "Picking a single value in a range without comparing results."
+    },
+    {
+      "name": "KPI Card",
+      "slug": "kpi-card",
+      "reason": "Showing settled metrics and their change without changing assumptions."
+    }
+  ],
+  "accessibility": [
+    "Use a native range input with a connected label for each assumption, so arrow keys, Page Up/Down and Home/End change it.",
+    "Set aria-valuetext so the value is read with its unit, such as \"7,500 won\".",
+    "Write the result out as text, such as \"3.6 million won more than now (+14%)\", not only as a bar length, and announce it with role=\"status\".",
+    "Mark the baseline on each slider track, and offer a reset button that returns every assumption to its starting value."
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "origin": "The name spread when Excel 2007 added Data Bars to conditional formatting. Putting a small graphic inside a table cell echoes Edward Tufte's sparklines.",
+  "whenToUse": [
+    "When exact numbers such as sales or stock are needed, but which rows are large should show first.",
+    "In a table that is re-sorted often, where a separate chart is hard to fit.",
+    "To split rows that grew from rows that shrank in a column mixing gains and losses."
+  ],
+  "whenNotToUse": [
+    "When readers would compare bar lengths across columns (bars only compare within one column).",
+    "When there are only two or three rows and the numbers compare at a glance.",
+    "When order matters more than size (use a leaderboard)."
+  ],
+  "alternatives": [
+    {
+      "name": "Bar Chart",
+      "slug": "bar-chart",
+      "reason": "When comparing sizes matters more than the numbers."
+    },
+    {
+      "name": "Heatmap",
+      "slug": "heatmap",
+      "reason": "To see highs and lows along both rows and columns."
+    },
+    {
+      "name": "Leaderboard",
+      "slug": "leaderboard",
+      "reason": "When the rank matters more than the size of the value."
+    }
+  ],
+  "accessibility": [
+    "Hide the bars with aria-hidden and keep the numbers as text, so the same information reads without the bars.",
+    "Mark a decrease with a minus sign and a bar pointing left, not with red alone.",
+    "Put the sort buttons inside the headers, report the direction with aria-sort, and announce the result (sales, highest first) with role=\"status\".",
+    "When a number sits on a bar, paint the bar light so the number keeps at least 4.5:1 contrast."
+  ]
+}
