@@ -72309,13 +72309,16 @@
   }
 }
 
-/* Scroll video scrubbing: one slow swipe plays the 무드 스탠드 assembly, step by step. */
+/* Scroll video scrubbing: one slow swipe plays the 무드 스탠드 assembly step by step, then swiping on brings up the product note. */
 .thumb-t-scroll-video-scrubbing {
-  --thumb-loop: 6.8s;
+  --thumb-loop: 8s;
   --thumb-delay: 0.2s;
 }
 .thumb-vscr-cursor {
   animation-name: thumb-vscr-cursor;
+}
+.thumb-vscr-page {
+  animation-name: thumb-vscr-page;
 }
 .thumb-vscr-base {
   animation-name: thumb-vscr-base;
@@ -72347,35 +72350,79 @@
 .thumb-vscr-t3 {
   animation-name: thumb-vscr-t3;
 }
+.thumb-vscr-r0 {
+  animation-name: thumb-vscr-r0;
+}
+.thumb-vscr-r1 {
+  animation-name: thumb-vscr-r1;
+}
+.thumb-vscr-r2 {
+  animation-name: thumb-vscr-r2;
+}
+.thumb-vscr-r3 {
+  animation-name: thumb-vscr-r3;
+}
+.thumb-vscr-r4 {
+  animation-name: thumb-vscr-r4;
+}
+.thumb-vscr-r5 {
+  animation-name: thumb-vscr-r5;
+}
+.thumb-vscr-r6 {
+  animation-name: thumb-vscr-r6;
+}
+.thumb-vscr-r7 {
+  animation-name: thumb-vscr-r7;
+}
+.thumb-vscr-r8 {
+  animation-name: thumb-vscr-r8;
+}
 @keyframes thumb-vscr-cursor {
   0% {
     opacity: 0;
     transform: translate(150px, 104px);
   }
-  6% {
+  5% {
     opacity: 1;
     transform: translate(150px, 104px);
   }
-  12% {
-    transform: translate(120px, 92px);
+  10% {
+    transform: translate(120px, 94px);
   }
-  72% {
+  62% {
+    transform: translate(120px, 50px);
+  }
+  76% {
     opacity: 1;
-    transform: translate(120px, 40px);
+    transform: translate(120px, 30px);
   }
-  80%,
+  82%,
   100% {
     opacity: 0;
     transform: translate(150px, 104px);
   }
 }
+@keyframes thumb-vscr-page {
+  0%,
+  64% {
+    transform: none;
+  }
+  76%,
+  90% {
+    transform: translateY(-44px);
+  }
+  95%,
+  100% {
+    transform: none;
+  }
+}
 @keyframes thumb-vscr-base {
   0%,
-  12% {
+  10% {
     opacity: 0;
     transform: translateY(-70px);
   }
-  27%,
+  23%,
   90% {
     opacity: 1;
     transform: none;
@@ -72388,11 +72435,11 @@
 }
 @keyframes thumb-vscr-pole {
   0%,
-  27% {
+  23% {
     opacity: 0;
     transform: translateY(-60px);
   }
-  42%,
+  36%,
   90% {
     opacity: 1;
     transform: none;
@@ -72405,11 +72452,11 @@
 }
 @keyframes thumb-vscr-shade {
   0%,
-  42% {
+  36% {
     opacity: 0;
     transform: translateY(-50px) rotate(-20deg);
   }
-  57%,
+  49%,
   90% {
     opacity: 1;
     transform: none;
@@ -72422,10 +72469,10 @@
 }
 @keyframes thumb-vscr-light {
   0%,
-  57% {
+  49% {
     opacity: 0;
   }
-  72%,
+  62%,
   90% {
     opacity: 0.7;
   }
@@ -72436,10 +72483,10 @@
 }
 @keyframes thumb-vscr-bulb {
   0%,
-  57% {
+  49% {
     opacity: 0;
   }
-  72%,
+  62%,
   90% {
     opacity: 1;
   }
@@ -72450,10 +72497,10 @@
 }
 @keyframes thumb-vscr-bar {
   0%,
-  12% {
+  10% {
     transform: scaleX(0);
   }
-  72%,
+  62%,
   90% {
     transform: scaleX(1);
   }
@@ -72464,11 +72511,11 @@
 }
 @keyframes thumb-vscr-t0 {
   0%,
-  26% {
+  22.9% {
     opacity: 1;
   }
-  27%,
-  96% {
+  23%,
+  97.9% {
     opacity: 0;
   }
   98%,
@@ -72478,39 +72525,165 @@
 }
 @keyframes thumb-vscr-t1 {
   0%,
-  26% {
+  22.9% {
     opacity: 0;
   }
-  27%,
-  41% {
+  23%,
+  35.9% {
     opacity: 1;
   }
-  42%,
+  36%,
   100% {
     opacity: 0;
   }
 }
 @keyframes thumb-vscr-t2 {
   0%,
-  41% {
+  35.9% {
     opacity: 0;
   }
-  42%,
-  56% {
+  36%,
+  48.9% {
     opacity: 1;
   }
-  57%,
+  49%,
   100% {
     opacity: 0;
   }
 }
 @keyframes thumb-vscr-t3 {
   0%,
-  56% {
+  48.9% {
     opacity: 0;
   }
-  57%,
-  96% {
+  49%,
+  97.9% {
+    opacity: 1;
+  }
+  98%,
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes thumb-vscr-r0 {
+  0%,
+  13.15% {
+    opacity: 1;
+  }
+  13.25%,
+  97.9% {
+    opacity: 0;
+  }
+  98%,
+  100% {
+    opacity: 1;
+  }
+}
+@keyframes thumb-vscr-r1 {
+  0%,
+  13.15% {
+    opacity: 0;
+  }
+  13.25%,
+  19.65% {
+    opacity: 1;
+  }
+  19.75%,
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes thumb-vscr-r2 {
+  0%,
+  19.65% {
+    opacity: 0;
+  }
+  19.75%,
+  26.15% {
+    opacity: 1;
+  }
+  26.25%,
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes thumb-vscr-r3 {
+  0%,
+  26.15% {
+    opacity: 0;
+  }
+  26.25%,
+  32.65% {
+    opacity: 1;
+  }
+  32.75%,
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes thumb-vscr-r4 {
+  0%,
+  32.65% {
+    opacity: 0;
+  }
+  32.75%,
+  39.15% {
+    opacity: 1;
+  }
+  39.25%,
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes thumb-vscr-r5 {
+  0%,
+  39.15% {
+    opacity: 0;
+  }
+  39.25%,
+  45.65% {
+    opacity: 1;
+  }
+  45.75%,
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes thumb-vscr-r6 {
+  0%,
+  45.65% {
+    opacity: 0;
+  }
+  45.75%,
+  52.15% {
+    opacity: 1;
+  }
+  52.25%,
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes thumb-vscr-r7 {
+  0%,
+  52.15% {
+    opacity: 0;
+  }
+  52.25%,
+  58.65% {
+    opacity: 1;
+  }
+  58.75%,
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes thumb-vscr-r8 {
+  0%,
+  58.65% {
+    opacity: 0;
+  }
+  58.75%,
+  97.9% {
     opacity: 1;
   }
   98%,
@@ -72519,13 +72692,16 @@
   }
 }
 
-/* Scroll-linked text fill: one slow swipe fills the 빵집 passage word by word. */
+/* Scroll-linked text fill: one slow swipe fills the 빵집 passage word by word, then swiping on brings up the shop's hours. */
 .thumb-t-scroll-text-fill {
-  --thumb-loop: 6.8s;
+  --thumb-loop: 8s;
   --thumb-delay: 0.2s;
 }
 .thumb-stfill-cursor {
   animation-name: thumb-stfill-cursor;
+}
+.thumb-stfill-page {
+  animation-name: thumb-stfill-page;
 }
 .thumb-stfill-w0 {
   animation-name: thumb-stfill-w0;
@@ -72574,29 +72750,46 @@
     opacity: 0;
     transform: translate(150px, 104px);
   }
-  6% {
+  5% {
     opacity: 1;
     transform: translate(150px, 104px);
   }
-  12% {
-    transform: translate(122px, 92px);
+  10% {
+    transform: translate(122px, 94px);
   }
-  72% {
+  62% {
+    transform: translate(122px, 50px);
+  }
+  76% {
     opacity: 1;
-    transform: translate(122px, 40px);
+    transform: translate(122px, 30px);
   }
-  80%,
+  82%,
   100% {
     opacity: 0;
     transform: translate(150px, 104px);
   }
 }
+@keyframes thumb-stfill-page {
+  0%,
+  64% {
+    transform: none;
+  }
+  76%,
+  90% {
+    transform: translateY(-40px);
+  }
+  95%,
+  100% {
+    transform: none;
+  }
+}
 @keyframes thumb-stfill-w0 {
   0%,
-  12% {
+  10% {
     opacity: 0;
   }
-  16.3%,
+  13.71%,
   90% {
     opacity: 1;
   }
@@ -72607,10 +72800,10 @@
 }
 @keyframes thumb-stfill-w1 {
   0%,
-  16.3% {
+  13.71% {
     opacity: 0;
   }
-  20.6%,
+  17.43%,
   90% {
     opacity: 1;
   }
@@ -72621,10 +72814,10 @@
 }
 @keyframes thumb-stfill-w2 {
   0%,
-  20.6% {
+  17.43% {
     opacity: 0;
   }
-  24.9%,
+  21.14%,
   90% {
     opacity: 1;
   }
@@ -72635,10 +72828,10 @@
 }
 @keyframes thumb-stfill-w3 {
   0%,
-  24.9% {
+  21.14% {
     opacity: 0;
   }
-  29.1%,
+  24.86%,
   90% {
     opacity: 1;
   }
@@ -72649,10 +72842,10 @@
 }
 @keyframes thumb-stfill-w4 {
   0%,
-  29.1% {
+  24.86% {
     opacity: 0;
   }
-  33.4%,
+  28.57%,
   90% {
     opacity: 1;
   }
@@ -72663,10 +72856,10 @@
 }
 @keyframes thumb-stfill-w5 {
   0%,
-  33.4% {
+  28.57% {
     opacity: 0;
   }
-  37.7%,
+  32.29%,
   90% {
     opacity: 1;
   }
@@ -72677,10 +72870,10 @@
 }
 @keyframes thumb-stfill-w6 {
   0%,
-  37.7% {
+  32.29% {
     opacity: 0;
   }
-  42%,
+  36%,
   90% {
     opacity: 1;
   }
@@ -72691,10 +72884,10 @@
 }
 @keyframes thumb-stfill-w7 {
   0%,
-  42% {
+  36% {
     opacity: 0;
   }
-  46.3%,
+  39.71%,
   90% {
     opacity: 1;
   }
@@ -72705,10 +72898,10 @@
 }
 @keyframes thumb-stfill-w8 {
   0%,
-  46.3% {
+  39.71% {
     opacity: 0;
   }
-  50.6%,
+  43.43%,
   90% {
     opacity: 1;
   }
@@ -72719,10 +72912,10 @@
 }
 @keyframes thumb-stfill-w9 {
   0%,
-  50.6% {
+  43.43% {
     opacity: 0;
   }
-  54.9%,
+  47.14%,
   90% {
     opacity: 1;
   }
@@ -72733,10 +72926,10 @@
 }
 @keyframes thumb-stfill-w10 {
   0%,
-  54.9% {
+  47.14% {
     opacity: 0;
   }
-  59.1%,
+  50.86%,
   90% {
     opacity: 1;
   }
@@ -72747,10 +72940,10 @@
 }
 @keyframes thumb-stfill-w11 {
   0%,
-  59.1% {
+  50.86% {
     opacity: 0;
   }
-  63.4%,
+  54.57%,
   90% {
     opacity: 1;
   }
@@ -72761,10 +72954,10 @@
 }
 @keyframes thumb-stfill-w12 {
   0%,
-  63.4% {
+  54.57% {
     opacity: 0;
   }
-  67.7%,
+  58.29%,
   90% {
     opacity: 1;
   }
@@ -72775,10 +72968,10 @@
 }
 @keyframes thumb-stfill-w13 {
   0%,
-  67.7% {
+  58.29% {
     opacity: 0;
   }
-  72%,
+  62%,
   90% {
     opacity: 1;
   }
