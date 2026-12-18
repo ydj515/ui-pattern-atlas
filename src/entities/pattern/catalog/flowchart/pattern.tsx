@@ -3,8 +3,17 @@ import { BASE_TAGS, type Pattern } from "@/entities/pattern/model/pattern";
 export const flowchartPattern: Pattern = {
   slug: "flowchart",
   name: "Flowchart",
-  nameKo: "플로차트",
-  aliases: ["순서도", "흐름도", "의사결정 흐름", "flowchart", "decision flow", "process flow"],
+  nameKo: "플로우 차트",
+  aliases: [
+    "플로우차트",
+    "플로차트",
+    "순서도",
+    "흐름도",
+    "의사결정 흐름",
+    "flowchart",
+    "decision flow",
+    "process flow",
+  ],
   category: "diagram",
   summary: "조건에 따라 다음 단계가 갈라지는 흐름을 도형과 화살표로 표현",
   description:

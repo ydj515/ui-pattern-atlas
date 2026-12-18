@@ -11,12 +11,12 @@ export const guide: PatternGuide = {
   ],
   whenNotToUse: [
     "폴더처럼 깊고 항목이 많은 계층을 탐색할 때(트리 뷰 사용)",
-    "생각 사이에 순서나 조건이 있을 때(플로차트 사용)",
+    "생각 사이에 순서나 조건이 있을 때(플로우 차트 사용)",
     "가지가 너무 많아 작은 화면에서 글자가 겹칠 때",
   ],
   alternatives: [
     { name: "트리 뷰", slug: "tree-view", reason: "깊은 계층을 들여쓴 목록으로 탐색할 때" },
-    { name: "플로차트", slug: "flowchart", reason: "생각이 아니라 순서와 조건을 그릴 때" },
+    { name: "플로우 차트", slug: "flowchart", reason: "생각이 아니라 순서와 조건을 그릴 때" },
     {
       name: "캔버스 미니맵",
       slug: "minimap",

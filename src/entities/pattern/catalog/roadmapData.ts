@@ -636,7 +636,7 @@ export const ROADMAP_DATA: readonly RoadmapTopic[] = [
     description: "단계, 생각, 원인처럼 숫자가 아닌 관계를 도형과 선으로 정리하는 그림",
     entries: [
       {
-        nameKo: "플로차트",
+        nameKo: "플로우 차트",
         name: "Flowchart",
         description: "조건에 따라 다음 단계가 갈라지는 흐름을 도형과 화살표로 표현",
         priority: "완료",
