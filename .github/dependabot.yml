@@ -28,10 +28,10 @@ updates:
         update-types: ["version-update:semver-major"]
       - dependency-name: "@types/node"
         update-types: ["version-update:semver-major"]
-      # jsdom 31.3부터 기본 matchMedia와 포인터 캡처 검사가 생기고, Vitest가 jsdom Blob을 읽지 못해
-      # 단위 테스트가 깨진다. 테스트 설정과 Vitest를 맞춘 뒤 이 규칙을 지운다.
+      # jsdom을 31.0.1에 둔다. 31.2에서는 기본 matchMedia가 테스트 대역을 대신하고 포인터 캡처 검사로
+      # 제스처 테스트가 깨지며, 31.3부터는 Vitest가 jsdom Blob을 읽지 못한다. 테스트 설정과 Vitest를
+      # 맞춘 뒤 이 규칙을 지운다.
       - dependency-name: "jsdom"
-        versions: [">=31.3.0"]
 
   - package-ecosystem: github-actions
     directory: "/"
