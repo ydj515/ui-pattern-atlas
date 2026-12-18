@@ -1289,12 +1289,23 @@
     "scroll video playback",
     "frame sequence"
   ],
+  "card-flip": ["flip card", "flashcard", "card flip animation", "3d card flip"],
+  "chart-morph": ["chart transition", "morphing chart", "line to bar", "chart type switch"],
+  "floating-cards": [
+    "floating elements",
+    "flying cards",
+    "ambient motion",
+    "drifting cards",
+    "hero cards"
+  ],
+  "filter-reflow": ["flip animation", "layout animation", "shuffle grid", "animated filter"],
   "scroll-text-fill": [
     "text fill on scroll",
     "scroll text reveal",
     "word highlight on scroll",
     "reading progress text"
   ],
+  "card-stack-hover": ["photo stack", "fan out cards", "album preview", "stacked cards hover"],
   "crosstab": ["crosstab", "pivot table", "contingency table", "cross tabulation"],
   "group-subtotals": ["subtotal", "group subtotals", "grouped rows", "subtotal rows"],
   "in-cell-data-bars": [

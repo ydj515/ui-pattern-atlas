@@ -1,0 +1,30 @@
+{
+  "whenToUse": [
+    "Cards that bundle many items, like albums, collections and folders.",
+    "Previewing a few photos inside before the card is opened.",
+    "A few cards with room around them to fan out."
+  ],
+  "whenNotToUse": [
+    "Each fanned photo must open on its own (every photo needs a link).",
+    "Cards packed so tightly that the fan would cover the next card.",
+    "Only one photo to preview."
+  ],
+  "alternatives": [
+    {
+      "name": "Hover Card",
+      "slug": "hover-card",
+      "reason": "Pop a separate summary card over a link."
+    },
+    {
+      "name": "Image Gallery",
+      "slug": "image-gallery",
+      "reason": "Lay out every photo from the start."
+    }
+  ],
+  "accessibility": [
+    "The album title is a link that covers the card, and focusing it fans the photos out.",
+    "Touch has no hover, so a fan-out button reports its state with aria-pressed.",
+    "The button's name includes the album title, so each card's button is distinct.",
+    "The photos are aria-hidden decoration; with reduced motion they change place without moving."
+  ]
+}

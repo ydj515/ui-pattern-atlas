@@ -617,7 +617,12 @@ import { scrollLinkedZoomPattern } from "@/entities/pattern/catalog/scroll-linke
 import { stackingCardsPattern } from "@/entities/pattern/catalog/stacking-cards/pattern";
 import { scrollBackgroundColorPattern } from "@/entities/pattern/catalog/scroll-background-color/pattern";
 import { scrollVideoScrubbingPattern } from "@/entities/pattern/catalog/scroll-video-scrubbing/pattern";
+import { cardFlipPattern } from "@/entities/pattern/catalog/card-flip/pattern";
+import { chartMorphPattern } from "@/entities/pattern/catalog/chart-morph/pattern";
+import { floatingCardsPattern } from "@/entities/pattern/catalog/floating-cards/pattern";
+import { filterReflowPattern } from "@/entities/pattern/catalog/filter-reflow/pattern";
 import { scrollTextFillPattern } from "@/entities/pattern/catalog/scroll-text-fill/pattern";
+import { cardStackHoverPattern } from "@/entities/pattern/catalog/card-stack-hover/pattern";
 import { crosstabPattern } from "@/entities/pattern/catalog/crosstab/pattern";
 import { groupSubtotalsPattern } from "@/entities/pattern/catalog/group-subtotals/pattern";
 import { inCellDataBarsPattern } from "@/entities/pattern/catalog/in-cell-data-bars/pattern";
@@ -1240,7 +1245,12 @@ const UNORDERED_PATTERNS: readonly Pattern[] = [
   stackingCardsPattern,
   scrollBackgroundColorPattern,
   scrollVideoScrubbingPattern,
+  cardFlipPattern,
+  chartMorphPattern,
+  floatingCardsPattern,
+  filterReflowPattern,
   scrollTextFillPattern,
+  cardStackHoverPattern,
   crosstabPattern,
   groupSubtotalsPattern,
   inCellDataBarsPattern,

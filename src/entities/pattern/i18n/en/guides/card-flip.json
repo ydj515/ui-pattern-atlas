@@ -1,0 +1,30 @@
+{
+  "whenToUse": [
+    "Flashcards and quizzes, where you recall the answer before checking it.",
+    "Two short faces of the same size.",
+    "One or two cards on a screen."
+  ],
+  "whenNotToUse": [
+    "Both faces need to be compared side by side.",
+    "The back is too long to fit on the card.",
+    "The back holds many fields or buttons."
+  ],
+  "alternatives": [
+    {
+      "name": "Expand/Collapse Motion",
+      "slug": "expand-collapse-motion",
+      "reason": "Keep the front and show more below it."
+    },
+    {
+      "name": "Disclosure",
+      "slug": "disclosure",
+      "reason": "Keep the answer folded away until opened."
+    }
+  ],
+  "accessibility": [
+    "A button under the card turns it, so it works from the keyboard.",
+    "The button's name follows the face on show, and aria-controls points to the card.",
+    "The hidden face is inert and aria-hidden, so it is neither read nor focused.",
+    "With reduced motion the card does not turn; the faces swap with a short fade."
+  ]
+}

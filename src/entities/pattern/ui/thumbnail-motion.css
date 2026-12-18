@@ -70499,6 +70499,204 @@
   }
 }
 
+/* Card flip: 뜻 보기 turns resilience over to 회복력, and 단어 보기 turns it back. */
+.thumb-t-card-flip {
+  --thumb-loop: 6s;
+  --thumb-delay: 0.15s;
+}
+.thumb-cflip-cursor {
+  animation-name: thumb-cflip-cursor;
+}
+.thumb-cflip-card {
+  animation-name: thumb-cflip-card;
+}
+.thumb-cflip-front-label {
+  animation-name: thumb-cflip-front-label;
+}
+.thumb-cflip-back-label {
+  animation-name: thumb-cflip-back-label;
+}
+@keyframes thumb-cflip-cursor {
+  0% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+  6% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  16% {
+    transform: translate(90px, 94px) scale(1);
+  }
+  19% {
+    transform: translate(90px, 94px) scale(0.75);
+  }
+  22% {
+    transform: translate(90px, 94px) scale(1);
+  }
+  60% {
+    transform: translate(90px, 94px) scale(1);
+  }
+  63% {
+    transform: translate(90px, 94px) scale(0.75);
+  }
+  66% {
+    transform: translate(90px, 94px) scale(1);
+  }
+  80% {
+    opacity: 1;
+    transform: translate(90px, 94px);
+  }
+  90%,
+  100% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+}
+@keyframes thumb-cflip-card {
+  0%,
+  20% {
+    transform: rotateY(0deg);
+  }
+  34%,
+  64% {
+    transform: rotateY(180deg);
+  }
+  78%,
+  100% {
+    transform: rotateY(0deg);
+  }
+}
+@keyframes thumb-cflip-front-label {
+  0%,
+  20% {
+    opacity: 1;
+  }
+  22%,
+  64% {
+    opacity: 0;
+  }
+  66%,
+  100% {
+    opacity: 1;
+  }
+}
+@keyframes thumb-cflip-back-label {
+  0%,
+  20% {
+    opacity: 0;
+  }
+  22%,
+  64% {
+    opacity: 1;
+  }
+  66%,
+  100% {
+    opacity: 0;
+  }
+}
+
+/* Chart morph: 막대 grows each dot into a bar in place, and 선 shrinks them back to dots. */
+.thumb-t-chart-morph {
+  --thumb-loop: 6.4s;
+  --thumb-delay: 0.15s;
+}
+.thumb-cmorph-cursor {
+  animation-name: thumb-cmorph-cursor;
+}
+.thumb-cmorph-pick {
+  animation-name: thumb-cmorph-pick;
+}
+.thumb-cmorph-line {
+  animation-name: thumb-cmorph-line;
+}
+.thumb-cmorph-mark {
+  animation-name: thumb-cmorph-mark;
+}
+@keyframes thumb-cmorph-cursor {
+  0% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+  6% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  14% {
+    transform: translate(157px, 12px) scale(1);
+  }
+  17% {
+    transform: translate(157px, 12px) scale(0.75);
+  }
+  20% {
+    transform: translate(157px, 12px) scale(1);
+  }
+  50% {
+    transform: translate(157px, 12px) scale(1);
+  }
+  58%,
+  62% {
+    transform: translate(135px, 12px) scale(1);
+  }
+  65% {
+    transform: translate(135px, 12px) scale(0.75);
+  }
+  68% {
+    transform: translate(135px, 12px) scale(1);
+  }
+  80% {
+    opacity: 1;
+    transform: translate(135px, 12px);
+  }
+  90%,
+  100% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+}
+@keyframes thumb-cmorph-pick {
+  0%,
+  18% {
+    transform: translateX(-22px);
+  }
+  24%,
+  64% {
+    transform: translateX(0);
+  }
+  70%,
+  100% {
+    transform: translateX(-22px);
+  }
+}
+@keyframes thumb-cmorph-line {
+  0%,
+  18% {
+    opacity: 1;
+  }
+  22%,
+  78% {
+    opacity: 0;
+  }
+  84%,
+  100% {
+    opacity: 1;
+  }
+}
+@keyframes thumb-cmorph-mark {
+  0%,
+  20% {
+    transform: scale(0.4, var(--cmorph-dot));
+  }
+  34%,
+  66% {
+    transform: none;
+  }
+  80%,
+  100% {
+    transform: scale(0.4, var(--cmorph-dot));
+  }
+}
+
 /* What-if slider: dragging 객단가 7,000원 → 8,000원 grows the 바꾼 가정 bar; 되돌리기 resets it. */
 .thumb-t-what-if-slider {
   --thumb-loop: 6.6s;
@@ -70631,6 +70829,195 @@
   61%,
   100% {
     opacity: 0;
+  }
+}
+
+/* Floating cards: class cards drift around 이번 주말엔 동네 공방에서, far ones less and slower. */
+.thumb-t-floating-cards {
+  --thumb-loop: 6s;
+  --thumb-delay: 0s;
+}
+.thumb-fcard-near {
+  animation-name: thumb-fcard-near;
+  animation-timing-function: ease-in-out;
+}
+.thumb-fcard-mid {
+  animation-name: thumb-fcard-mid;
+  animation-timing-function: ease-in-out;
+}
+.thumb-fcard-far {
+  animation-name: thumb-fcard-far;
+  animation-timing-function: ease-in-out;
+}
+@keyframes thumb-fcard-near {
+  0%,
+  100% {
+    transform: translate(0, 0) rotate(-1deg);
+  }
+  33% {
+    transform: translate(5px, -4px) rotate(1deg);
+  }
+  66% {
+    transform: translate(-3px, 3px) rotate(0deg);
+  }
+}
+@keyframes thumb-fcard-mid {
+  0%,
+  100% {
+    transform: translate(0, 0) rotate(0deg);
+  }
+  40% {
+    transform: translate(-3.5px, 3px) rotate(-1deg);
+  }
+  75% {
+    transform: translate(3px, -2px) rotate(0.5deg);
+  }
+}
+@keyframes thumb-fcard-far {
+  0%,
+  100% {
+    transform: translate(0, 0);
+  }
+  50% {
+    transform: translate(2px, 2px);
+  }
+}
+
+/* Filter reflow: 음식 fades the other popups out and slides the two left into place; 전체 undoes it. */
+.thumb-t-filter-reflow {
+  --thumb-loop: 6.4s;
+  --thumb-delay: 0.15s;
+}
+.thumb-frflow-cursor {
+  animation-name: thumb-frflow-cursor;
+}
+.thumb-frflow-all {
+  animation-name: thumb-frflow-all;
+}
+.thumb-frflow-food {
+  animation-name: thumb-frflow-food;
+}
+.thumb-frflow-out {
+  animation-name: thumb-frflow-out;
+}
+.thumb-frflow-bagel {
+  animation-name: thumb-frflow-bagel;
+}
+.thumb-frflow-gelato {
+  animation-name: thumb-frflow-gelato;
+}
+@keyframes thumb-frflow-cursor {
+  0% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+  6% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  14% {
+    transform: translate(64px, 11px) scale(1);
+  }
+  17% {
+    transform: translate(64px, 11px) scale(0.75);
+  }
+  20% {
+    transform: translate(64px, 11px) scale(1);
+  }
+  52% {
+    transform: translate(64px, 11px) scale(1);
+  }
+  60%,
+  62% {
+    transform: translate(18px, 11px) scale(1);
+  }
+  65% {
+    transform: translate(18px, 11px) scale(0.75);
+  }
+  68% {
+    transform: translate(18px, 11px) scale(1);
+  }
+  82% {
+    opacity: 1;
+    transform: translate(18px, 11px);
+  }
+  92%,
+  100% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+}
+@keyframes thumb-frflow-all {
+  0%,
+  18% {
+    opacity: 1;
+  }
+  20%,
+  66% {
+    opacity: 0;
+  }
+  68%,
+  100% {
+    opacity: 1;
+  }
+}
+@keyframes thumb-frflow-food {
+  0%,
+  18% {
+    opacity: 0;
+  }
+  20%,
+  66% {
+    opacity: 1;
+  }
+  68%,
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes thumb-frflow-out {
+  0%,
+  20% {
+    opacity: 1;
+    transform: none;
+  }
+  28%,
+  78% {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  88%,
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes thumb-frflow-bagel {
+  0%,
+  22% {
+    transform: translate(54px, 0);
+  }
+  38%,
+  68% {
+    transform: translate(0, 0);
+  }
+  82%,
+  100% {
+    transform: translate(54px, 0);
+  }
+}
+@keyframes thumb-frflow-gelato {
+  0%,
+  22% {
+    transform: translate(0, 42px);
+  }
+  38%,
+  68% {
+    transform: translate(0, 0);
+  }
+  82%,
+  100% {
+    transform: translate(0, 42px);
   }
 }
 
@@ -70884,6 +71271,77 @@
   96%,
   100% {
     transform: translateY(44px);
+  }
+}
+
+/* Card stack hover: the pointer rests on 서울숲 산책, then 한강 야경, and each stack fans out. */
+.thumb-t-card-stack-hover {
+  --thumb-loop: 6s;
+  --thumb-delay: 0.15s;
+}
+.thumb-cstack-cursor {
+  animation-name: thumb-cstack-cursor;
+}
+.thumb-cstack-first {
+  animation-name: thumb-cstack-first;
+}
+.thumb-cstack-second {
+  animation-name: thumb-cstack-second;
+}
+@keyframes thumb-cstack-cursor {
+  0% {
+    opacity: 0;
+    transform: translate(172px, 108px);
+  }
+  6% {
+    opacity: 1;
+    transform: translate(172px, 108px);
+  }
+  16%,
+  46% {
+    transform: translate(46px, 36px);
+  }
+  56%,
+  80% {
+    opacity: 1;
+    transform: translate(130px, 36px);
+  }
+  90% {
+    opacity: 1;
+    transform: translate(172px, 108px);
+  }
+  96%,
+  100% {
+    opacity: 0;
+    transform: translate(172px, 108px);
+  }
+}
+@keyframes thumb-cstack-first {
+  0%,
+  16% {
+    transform: var(--cstack-rest);
+  }
+  26%,
+  48% {
+    transform: var(--cstack-spread);
+  }
+  58%,
+  100% {
+    transform: var(--cstack-rest);
+  }
+}
+@keyframes thumb-cstack-second {
+  0%,
+  54% {
+    transform: var(--cstack-rest);
+  }
+  64%,
+  82% {
+    transform: var(--cstack-spread);
+  }
+  92%,
+  100% {
+    transform: var(--cstack-rest);
   }
 }
 

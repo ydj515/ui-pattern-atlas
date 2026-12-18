@@ -166,6 +166,7 @@ export const SEARCH_DOMAINS: readonly SearchDomain[] = [
       "anchoring",
       "zero-price-effect",
       "bundle-pricing",
+      "filter-reflow",
     ],
   },
   {
@@ -391,6 +392,7 @@ export const SEARCH_DOMAINS: readonly SearchDomain[] = [
       "download-button",
       "offline-state",
       "scroll-video-scrubbing",
+      "card-stack-hover",
     ],
   },
   {
@@ -577,6 +579,7 @@ export const SEARCH_DOMAINS: readonly SearchDomain[] = [
       "quick-date-chips",
       "meter",
       "nps-scale",
+      "chart-morph",
       "crosstab",
       "group-subtotals",
       "in-cell-data-bars",

@@ -1,0 +1,30 @@
+{
+  "whenToUse": [
+    "A card grid that people often narrow and widen with filters.",
+    "Around 20 items, few enough to follow the motion.",
+    "Items stay across the change, so where they move to matters."
+  ],
+  "whenNotToUse": [
+    "Hundreds of results, or new results from the server with no link to the old ones.",
+    "Tables and lists scanned row by row.",
+    "Lists so long that each filter change runs far off screen."
+  ],
+  "alternatives": [
+    {
+      "name": "Filter Chip",
+      "slug": "filter-chip",
+      "reason": "Turn several conditions on and off without motion."
+    },
+    {
+      "name": "Stagger",
+      "slug": "stagger",
+      "reason": "Bring a new list in one item after another."
+    }
+  ],
+  "accessibility": [
+    "The filters are radio buttons, switched with the arrow keys.",
+    "The remaining count is announced with role=status.",
+    "Leaving items fade as aria-hidden copies, so they are not read or focused again.",
+    "With reduced motion the grid changes at once."
+  ]
+}

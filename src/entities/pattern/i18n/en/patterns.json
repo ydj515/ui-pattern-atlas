@@ -2663,9 +2663,29 @@
     "summary": "Scrolling sets the playback point of a video.",
     "description": "The scene is pinned and the scroll moves its playback point back and forth. In the example, scrolling down assembles a desk lamp from the base to the shade and switches it on; scrolling up plays it backwards. The current time, frame and step name are shown alongside."
   },
+  "card-flip": {
+    "summary": "Turn a card over to show what is on its back.",
+    "description": "A word card turns over to show its meaning on the back. The button under the card spins it around its vertical axis and back again; with reduced motion the two faces swap with a fade instead."
+  },
+  "chart-morph": {
+    "summary": "Switching chart type turns each value into its new shape in place.",
+    "description": "Switching between a line and a bar chart grows each dot into a bar at the same x position, and shrinks it back again. You can flip a week of visitor counts between the two shapes without losing track of which value went where."
+  },
+  "floating-cards": {
+    "summary": "Cards drift slowly at different depths around a headline.",
+    "description": "Class cards drift slowly near their places around a landing headline, as decoration. Far cards are smaller, fainter and slower, near ones larger and move further, which gives depth; a button pauses the motion."
+  },
+  "filter-reflow": {
+    "summary": "Changing a filter slides the remaining items into their new places.",
+    "description": "Pick a kind in a grid of pop-up stores: cards that no longer match fade out where they stood, and the rest slide to their new grid cells. You can follow what left and where the rest moved, and the remaining count is announced."
+  },
   "scroll-text-fill": {
     "summary": "Words filling with colour up to where you read.",
     "description": "The paragraph is pinned and its words fill with colour from the first one on, as far as you scroll. In the example, a neighbourhood bakery's intro fills word by word from dim grey to a bright tone, and the opening hours follow once it is full."
+  },
+  "card-stack-hover": {
+    "summary": "An album card whose stacked photos fan out on hover or focus.",
+    "description": "Rest the pointer on an album card or focus it with the keyboard, and its three overlapping photos fan out to preview what is inside. On touch screens, which have no hover, a fan-out button opens the same preview."
   },
   "crosstab": {
     "summary": "An aggregate in every cell where two categories cross, with row and column totals.",
