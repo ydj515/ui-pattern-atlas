@@ -1,4 +1,5 @@
 import type { McpCatalog } from "@/server/mcp/catalogSchema";
+import { readBodyWithin } from "@/server/mcp/readBody";
 import { callTool } from "@/server/mcp/tools";
 import { MAX_PROBLEM_LENGTH } from "@/shared/api/recommendations";
 
@@ -60,9 +61,9 @@ export async function handleRecommendRequest(
   if (!request.headers.get("Content-Type")?.includes("application/json"))
     return failure(415, "Send the body as application/json.");
 
-  const text = await request.text();
-  if (new TextEncoder().encode(text).length > MAX_BODY_BYTES)
-    return failure(413, "The request body is too large.");
+  // Read chunk by chunk and stop at the limit, as /mcp does, rather than buffering it whole.
+  const text = await readBodyWithin(request, MAX_BODY_BYTES);
+  if (text === null) return failure(413, "The request body is too large.");
   let body: unknown;
   try {
     body = JSON.parse(text);

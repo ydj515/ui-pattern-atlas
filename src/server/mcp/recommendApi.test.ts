@@ -129,6 +129,36 @@ describe("POST /api/recommend", () => {
     expect(await errorOf(response)).toEqual(expect.any(String));
   });
 
+  it("stops reading a chunked body as soon as it passes the limit", async () => {
+    let pulled = 0;
+    let cancelled = false;
+    const chunk = new TextEncoder().encode("x".repeat(4096));
+    const body = new ReadableStream<Uint8Array>({
+      pull(controller) {
+        pulled += 1;
+        controller.enqueue(chunk);
+      },
+      cancel() {
+        cancelled = true;
+      },
+    });
+    const request = new Request(`${SITE}${RECOMMEND_API_PATH}`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body,
+      duplex: "half",
+    } as RequestInit);
+    const response = await send(request);
+    expect(response.status).toBe(413);
+    expect(cancelled).toBe(true);
+    expect(pulled).toBeLessThan(5);
+  });
+
+  it("refuses a body whose declared length is over the limit without reading it", async () => {
+    const request = post({ problem: "toast" }, { "Content-Length": String(64 * 1024) });
+    expect((await send(request)).status).toBe(413);
+  });
+
   it("refuses other methods", async () => {
     const response = await send(new Request(`${SITE}${RECOMMEND_API_PATH}?problem=toast`));
     expect(response.status).toBe(405);
