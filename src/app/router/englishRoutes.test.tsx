@@ -250,6 +250,33 @@ describe("English pages", () => {
     );
   });
 
+  it("filters to patterns with code and labels them in English", async () => {
+    const router = renderIn("en", "/?q=modal");
+    const toggle = screen.getByRole("button", { name: "Patterns with code only" });
+    expect(toggle).toHaveAttribute("aria-pressed", "false");
+    await userEvent.click(toggle);
+    expect(router.state.location.search).toBe("?q=modal&code=1");
+    const cards = screen
+      .getAllByRole("link")
+      .filter((link) => /^\/en\/(patterns|concepts)\//.test(link.getAttribute("href") ?? ""));
+    expect(cards.length).toBeGreaterThan(0);
+    for (const card of cards) {
+      expect(card.getAttribute("href")).toMatch(/^\/en\/patterns\//);
+      expect(within(card).getByText("Includes code")).toBeInTheDocument();
+    }
+  });
+
+  it("offers to turn the code filter off in English when nothing with code matches", async () => {
+    const router = renderIn("en", "/?category=ui-comparison&code=1");
+    expect(
+      screen.getByText(
+        "No pattern with code matches. Turn off the code filter to see concepts and comparisons too.",
+      ),
+    ).toBeInTheDocument();
+    await userEvent.click(screen.getByRole("button", { name: "Turn off the code filter" }));
+    expect(router.state.location.search).toBe("?category=ui-comparison");
+  });
+
   it("shows English alias match hints and partial suggestions on English search", () => {
     renderIn("en", "/?q=freeze+panes");
     const pinnedCard = screen.getByRole("link", { name: /Column Pinning/ });

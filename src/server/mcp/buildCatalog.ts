@@ -11,7 +11,12 @@ import { COMPARISON_BREAKDOWNS } from "@/entities/pattern/catalog/comparisons/co
 import { findPatternByTerm } from "@/entities/pattern/catalog/roadmapLinks";
 import { CATALOG_TEXT_EN } from "@/entities/pattern/i18n/en";
 import englishAliases from "@/entities/pattern/i18n/en/aliases.json";
-import { patternPath, type Pattern, type PatternGuide } from "@/entities/pattern/model/pattern";
+import {
+  hasCopyReadySource,
+  patternPath,
+  type Pattern,
+  type PatternGuide,
+} from "@/entities/pattern/model/pattern";
 import { SEARCH_ALIASES } from "@/features/search-patterns/model/searchAliases";
 import { patternDomainTerms } from "@/features/search-patterns/model/searchDomains";
 import { MESSAGES } from "@/shared/i18n/messages";
@@ -224,7 +229,7 @@ function buildGuides(): CatalogFlowGuide[] {
 /** Copy-ready source files of every component pattern; concept entries have none. */
 export async function buildMcpSources(): Promise<CatalogSources[]> {
   return Promise.all(
-    PATTERNS.filter((pattern) => pattern.sources?.length).map(async (pattern) => ({
+    PATTERNS.filter(hasCopyReadySource).map(async (pattern) => ({
       slug: pattern.slug,
       files: await Promise.all(
         (pattern.sources ?? []).map(async ({ fileName, role, load }) => ({
