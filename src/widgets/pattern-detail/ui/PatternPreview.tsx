@@ -17,28 +17,89 @@ export type PatternPreviewProps = (
   readonly resetKey?: number;
 };
 
+type PreviewState =
+  | { readonly status: "loading" }
+  | { readonly status: "loaded"; readonly Component: ComponentType }
+  | { readonly status: "failed" };
+
+/**
+ * Loads the demo on demand. `retry` runs the loader again after a failure, and `attempts`
+ * counts the failed tries, so the stage can suggest a page reload once retrying has not helped:
+ * some browsers keep a failed module request until the page reloads.
+ */
 function usePreviewComponent(
   Preview: ComponentType | undefined,
   loadPreview: PreviewLoader | undefined,
-): ComponentType | null {
-  const [loaded, setLoaded] = useState<{
+): { readonly state: PreviewState; readonly failures: number; readonly retry: () => void } {
+  const [attempt, setAttempt] = useState(0);
+  const [result, setResult] = useState<{
     loadPreview: PreviewLoader;
-    Component: ComponentType;
+    attempt: number;
+    state: PreviewState;
+    failures: number;
   } | null>(null);
 
   useEffect(() => {
     if (!loadPreview) return;
     let cancelled = false;
-    loadPreview().then((Component) => {
-      if (!cancelled) setLoaded({ loadPreview, Component });
-    });
+    loadPreview().then(
+      (Component) => {
+        if (!cancelled)
+          setResult({ loadPreview, attempt, state: { status: "loaded", Component }, failures: 0 });
+      },
+      () => {
+        if (cancelled) return;
+        setResult((previous) => ({
+          loadPreview,
+          attempt,
+          state: { status: "failed" },
+          failures: previous?.loadPreview === loadPreview ? previous.failures + 1 : 1,
+        }));
+      },
+    );
     return () => {
       cancelled = true;
     };
-  }, [loadPreview]);
+  }, [loadPreview, attempt]);
 
-  if (Preview) return Preview;
-  return loaded && loaded.loadPreview === loadPreview ? loaded.Component : null;
+  const retry = () => setAttempt((count) => count + 1);
+  if (Preview) return { state: { status: "loaded", Component: Preview }, failures: 0, retry };
+  const sameDemo = result?.loadPreview === loadPreview ? result : null;
+  return {
+    state: sameDemo?.attempt === attempt ? sameDemo.state : { status: "loading" },
+    failures: sameDemo?.failures ?? 0,
+    retry,
+  };
+}
+
+/** The message shown in place of a demo that could not be loaded. */
+function PreviewFailure({
+  failures,
+  onRetry,
+}: {
+  readonly failures: number;
+  readonly onRetry: () => void;
+}) {
+  const messages = useMessages();
+  const retried = failures > 1;
+  return (
+    <div role="alert" className="grid justify-items-center gap-3 text-center">
+      <p className="text-body text-canvas-ink">{messages.detail.previewFailed}</p>
+      {retried ? (
+        <p className="text-caption text-canvas-muted">{messages.detail.previewReloadHint}</p>
+      ) : null}
+      <div className="flex flex-wrap justify-center gap-2">
+        <Button variant="quietOnCanvas" onClick={onRetry}>
+          {messages.detail.retry}
+        </Button>
+        {retried ? (
+          <Button variant="quietOnCanvas" onClick={() => window.location.reload()}>
+            {messages.detail.reloadPage}
+          </Button>
+        ) : null}
+      </div>
+    </div>
+  );
 }
 
 /** "Start over" for a demo stage, for pages that place it outside the stage. */
@@ -78,11 +139,17 @@ export function PatternPreview({
   const messages = useMessages();
   const [innerResetKey, setResetKey] = useState(0);
   const resetKey = outerResetKey ?? innerResetKey;
-  const component = usePreviewComponent(Preview, loadPreview);
+  const { state, failures, retry } = usePreviewComponent(Preview, loadPreview);
+  // "Start over" also tries a demo that failed to load again, whichever button the page shows.
+  const [seenResetKey, setSeenResetKey] = useState(resetKey);
+  if (resetKey !== seenResetKey) {
+    setSeenResetKey(resetKey);
+    if (state.status === "failed") retry();
+  }
 
   return (
     <PreviewStage
-      busy={component === null}
+      busy={state.status === "loading"}
       overlay={
         <>
           {messages.detail.demoLanguageNote ? (
@@ -102,7 +169,8 @@ export function PatternPreview({
         </>
       }
     >
-      {component ? createElement(component, { key: resetKey }) : null}
+      {state.status === "loaded" ? createElement(state.Component, { key: resetKey }) : null}
+      {state.status === "failed" ? <PreviewFailure failures={failures} onRetry={retry} /> : null}
     </PreviewStage>
   );
 }

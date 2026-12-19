@@ -7,6 +7,9 @@ version's section below ([`release.yml`](.github/workflows/release.yml)).
 
 ### Fixed
 
+- A live demo that fails to load now says so instead of leaving a blank, busy stage, and offers
+  Try again; Start over retries it too. When a retry fails as well, it suggests reloading the
+  page.
 - Usage files now import their component from the same folder (`./DropdownMenu` instead of
   Atlas's `@/shared/ui/patterns/...` path), so the component and usage files work side by side
   once copied. The code tab, the Markdown page copy and the MCP `get_pattern_source` tool all
