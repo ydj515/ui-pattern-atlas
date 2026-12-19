@@ -22,8 +22,8 @@ function saveFile(blob: Blob, fileName: string) {
 
 /**
  * Downloads a pattern's implementation files and a README as one `<slug>.zip`, under a
- * `<slug>/` folder. If a file cannot be loaded nothing is downloaded and it says so; the
- * per-file copy buttons keep working either way.
+ * `<slug>/` folder. If a file cannot be loaded nothing is downloaded and it says so; the files
+ * that did load can still be copied from their tabs.
  */
 export function DownloadBundleButton({
   pattern,

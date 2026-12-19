@@ -77,7 +77,7 @@ describe("DownloadBundleButton", () => {
     );
     await user.click(button);
     expect(await screen.findByRole("alert")).toHaveTextContent(
-      "Couldn't load the files, so nothing was downloaded. Try again; copying each file still works.",
+      "Couldn't load the files, so nothing was downloaded. Try again, or copy the files that loaded from their tabs.",
     );
     expect(downloads.names).toEqual([]);
 
