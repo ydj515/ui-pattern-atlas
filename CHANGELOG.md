@@ -21,6 +21,10 @@ version's section below ([`release.yml`](.github/workflows/release.yml)).
   the catalog search, the command palette and MCP `search_patterns`.
 - In a page copied as Markdown, Alternatives links between a concept and a component now point
   at the target's own address (`/patterns/…` or `/concepts/…`), keeping `/en/` on English pages.
+- Searching everything in the catalog now lists the user flow guides whose name, question or
+  steps match, next to patterns and comparisons, so a flow's title finds it without switching to
+  the User flows tab. Flow search also ignores spacing and case, and matches each word anywhere
+  in the flow.
 - `pnpm run dev`, `test` and `build` no longer warn that the Vite config imports a file without
   its extension, which the upcoming native config loader would not support.
 
