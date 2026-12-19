@@ -5,6 +5,12 @@ version's section below ([`release.yml`](.github/workflows/release.yml)).
 
 ## Unreleased
 
+### Added
+
+- A catalog search that finds nothing now links to Find patterns by problem with what you typed,
+  so a sentence the name search could not match does not have to be typed again. The link is
+  left out while a topic or the code filter narrows the search.
+
 ### Changed
 
 - The "Add to compare" icon is now two opposed arrows (⇄); the two bars it replaces looked like

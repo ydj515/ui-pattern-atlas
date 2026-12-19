@@ -328,6 +328,12 @@ export function CatalogPage() {
           6,
         )
       : [];
+  // An empty search over everything is often a sentence rather than a name; the problem finder
+  // matches some of its words, so the link carries the text instead of making people retype it.
+  const problemSearch =
+    total === 0 && trimmedText && !currentScopeLabel && !codeOnly
+      ? { pathname: "/problems", search: `?${new URLSearchParams({ q: trimmedText })}` }
+      : null;
 
   function updateParams(next: { text?: string; category?: string; code?: boolean }) {
     const nextCategory = next.category ?? category;
@@ -576,6 +582,17 @@ export function CatalogPage() {
                   </Button>
                 )}
               </div>
+              {problemSearch ? (
+                <p className="mt-4 text-body-sm">
+                  <Link to={problemSearch} className={textLinkClassName}>
+                    {messages.catalog.searchByProblem(trimmedText)}
+                  </Link>
+                  <span aria-hidden="true" className="text-graphite">
+                    {" "}
+                    ›
+                  </span>
+                </p>
+              ) : null}
               {partialResults.length > 0 ? (
                 <section
                   aria-labelledby="partial-search-results"

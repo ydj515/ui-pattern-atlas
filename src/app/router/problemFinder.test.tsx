@@ -218,6 +218,39 @@ describe("problem finder", () => {
     await user.click(await screen.findByRole("link", { name: "패턴 이름을 모른다면 문제로 찾기" }));
     await waitFor(() => expect(router.state.location.pathname).toBe("/problems"));
   });
+
+  it("takes over a catalog search that found nothing, without retyping it", async () => {
+    const { requests } = serveRecommendations();
+    const user = userEvent.setup();
+    const problem = "회원가입 화면에 입력할 내용이 너무 많아서 중간에 이탈해요";
+    const router = renderIn("ko", `/?q=${encodeURIComponent(problem)}`);
+    expect(await screen.findByText(`'${problem}'에 맞는 패턴이 없어요`)).toBeVisible();
+
+    await user.click(screen.getByRole("link", { name: `문제로 찾기에서 '${problem}' 찾아보기` }));
+    await waitFor(() => expect(router.state.location.pathname).toBe("/problems"));
+    expect(await screen.findByRole("textbox", { name: "어떤 문제가 있나요?" })).toHaveValue(
+      problem,
+    );
+    await candidates();
+    expect(requests).toEqual([{ problem, language: "ko", limit: 6 }]);
+  });
+
+  it("links an empty English catalog search to the English problem finder", async () => {
+    renderIn("en", "/?q=zxqv%20wplk");
+    expect(
+      await screen.findByRole("link", { name: "Try 'zxqv wplk' in Find patterns by problem" }),
+    ).toHaveAttribute("href", "/en/problems?q=zxqv+wplk");
+  });
+
+  it.each([
+    ["a search that found patterns", `/?q=${encodeURIComponent("모달")}`],
+    ["an empty search inside one topic", `/?category=ui-comparison&q=zxqv`],
+    ["an empty search among patterns with code", "/?code=1&q=zxqv"],
+  ])("does not offer to take over %s", async (_case, path) => {
+    renderIn("ko", path);
+    await screen.findByRole("searchbox", { name: "UI 패턴 검색" });
+    expect(screen.queryByRole("link", { name: /^문제로 찾기에서/ })).not.toBeInTheDocument();
+  });
 });
 
 describe("matchedPhrases", () => {
