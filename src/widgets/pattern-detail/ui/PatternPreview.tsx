@@ -15,8 +15,6 @@ export type PatternPreviewProps = (
    * the demo, and the stage leaves out its built-in button.
    */
   readonly resetKey?: number;
-  /** `frame` fills the window, for the demo opened on its own in a viewport-sized frame. */
-  readonly stage?: "standard" | "frame";
 };
 
 type PreviewState =
@@ -137,7 +135,6 @@ export function PatternPreview({
   Preview,
   loadPreview,
   resetKey: outerResetKey,
-  stage = "standard",
 }: PatternPreviewProps) {
   const messages = useMessages();
   const [innerResetKey, setResetKey] = useState(0);
@@ -152,7 +149,6 @@ export function PatternPreview({
 
   return (
     <PreviewStage
-      size={stage}
       busy={state.status === "loading"}
       overlay={
         <>

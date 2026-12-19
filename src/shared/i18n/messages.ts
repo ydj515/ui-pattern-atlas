@@ -1892,7 +1892,7 @@ const ko = {
     none: "이 릴리스에는 새 패턴이 없어요.",
     releaseNotes: (version: string) => `v${version} 릴리스 노트`,
     allReleases: "GitHub의 모든 릴리스",
-    catalogLink: (version: string, value: number) => `v${version}에서 새 패턴 ${value}개`,
+    catalogLink: "릴리스별 새 패턴 보기",
   },
   problems: {
     title: "문제로 패턴 찾기",
@@ -1964,17 +1964,6 @@ const ko = {
     previewReloadHint: "다시 시도해도 안 되면 페이지를 새로고침해 주세요.",
     reloadPage: "새로고침",
     demoLanguageNote: null as string | null,
-    viewport: "미리보기 화면 크기",
-    viewports: {
-      mobile: "모바일",
-      tablet: "태블릿",
-      desktop: "데스크톱",
-      full: "전체",
-    },
-    viewportWidth: (width: number) => `${width}px 너비로 보는 중`,
-    viewportFull: "페이지 너비에 맞춰 보는 중",
-    viewportScroll: "미리보기보다 넓으면 가로로 스크롤해서 볼 수 있어요.",
-    viewportFrame: (name: string, width: number) => `${name} 미리보기, ${width}px 너비`,
   },
   source: {
     lines: (value: number) => `${value}줄`,
@@ -3977,8 +3966,7 @@ const en: Messages = {
     none: "This release added no patterns.",
     releaseNotes: (version: string) => `v${version} release notes`,
     allReleases: "All releases on GitHub",
-    catalogLink: (version: string, value: number) =>
-      `${count(value, "new pattern", "new patterns")} in v${version}`,
+    catalogLink: "New patterns by release",
   },
   problems: {
     title: "Find patterns by problem",
@@ -4050,17 +4038,6 @@ const en: Messages = {
     previewReloadHint: "If trying again doesn't help, reload the page.",
     reloadPage: "Reload page",
     demoLanguageNote: "The demo uses Korean UI copy.",
-    viewport: "Preview screen size",
-    viewports: {
-      mobile: "Mobile",
-      tablet: "Tablet",
-      desktop: "Desktop",
-      full: "Full",
-    },
-    viewportWidth: (width: number) => `Showing ${width}px wide`,
-    viewportFull: "Showing the page's width",
-    viewportScroll: "Scroll sideways when the screen is wider than the preview.",
-    viewportFrame: (name: string, width: number) => `${name} preview, ${width}px wide`,
   },
   source: {
     lines: (value: number) => count(value, "line", "lines"),

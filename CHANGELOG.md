@@ -3,6 +3,21 @@
 Notable changes in each release. Pushing a version tag creates its GitHub release from that
 version's section below ([`release.yml`](.github/workflows/release.yml)).
 
+## Unreleased
+
+### Changed
+
+- The catalog link to the New patterns page now reads "New patterns by release" instead of
+  naming the last release that added patterns, which read as out of date once later releases
+  added none.
+- The "Add to compare" icon is now two opposed arrows (⇄); the two bars it replaces looked like
+  a pause button.
+
+### Removed
+
+- The mobile, tablet and desktop width switch above live demos, and the demo-only `/demo/:slug`
+  pages behind it. Demos show at the page's width, as before 1.4.3.
+
 ## 1.4.4 - 2026-12-19
 
 Release notes:
