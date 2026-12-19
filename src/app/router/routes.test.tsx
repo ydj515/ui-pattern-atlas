@@ -323,6 +323,23 @@ describe("catalog page", () => {
     ]);
   });
 
+  it("lists a matching flow in the full search, even when no pattern matches", () => {
+    renderAt(`/?q=${encodeURIComponent("호텔 객실 예약하기")}`);
+    const flows = within(screen.getByRole("list", { name: "사용 흐름" }));
+    expect(flows.getByRole("link", { name: /호텔 객실 예약하기/ })).toHaveAttribute(
+      "href",
+      "/guides/hotel-booking",
+    );
+    expect(screen.getByRole("status")).not.toHaveTextContent(/^0개/);
+    expect(screen.queryByText("'호텔 객실 예약하기'에 맞는 패턴이 없어요")).not.toBeInTheDocument();
+    expect(screen.queryByText("일부 단어가 맞는 패턴")).not.toBeInTheDocument();
+  });
+
+  it("leaves flows out of a search scoped to one tab", () => {
+    renderAt(`/?category=components&q=${encodeURIComponent("호텔 객실 예약하기")}`);
+    expect(screen.queryByRole("list", { name: "사용 흐름" })).not.toBeInTheDocument();
+  });
+
   it("keeps the topic scope of a bookmarked navigation category", () => {
     renderAt("/?category=navigation");
     expect(screen.getByRole("button", { name: "컴포넌트" })).toHaveAttribute(

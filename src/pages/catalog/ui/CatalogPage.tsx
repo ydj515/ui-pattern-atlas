@@ -53,7 +53,7 @@ import { Button } from "@/shared/ui/primitives/Button";
 import { textLinkClassName } from "@/shared/ui/primitives/textLink";
 
 import { BackToTopButton } from "@/shared/ui/BackToTopButton";
-import { GUIDES } from "@/widgets/situation-guide/model/guides";
+import { GUIDES, searchGuides } from "@/widgets/situation-guide/model/guides";
 import { FlowList } from "@/widgets/situation-guide/ui/SituationGuide";
 
 import {
@@ -299,18 +299,13 @@ export function CatalogPage() {
   // Comparison guides keep their thumbnail cards in search results, as when browsing.
   const comparisons = related.filter(({ topic }) => topic.kind === "비교");
   const otherReferences = related.filter(({ topic }) => topic.kind !== "비교");
-  // A search under the flows tab looks through each flow's name, question and steps.
-  const flows = GUIDES.filter((guide) => {
-    if (!trimmedText) return true;
-    const copy = messages[guide.messages];
-    return [copy.entry, copy.title, ...copy.steps].some((value) =>
-      value.toLocaleLowerCase().includes(trimmedText.toLocaleLowerCase()),
-    );
-  });
-  const total = onFlows ? flows.length : results.length + related.length;
+  const flows = searchGuides(text, messages);
+  // Searching everything lists the matching flows beside patterns and comparisons.
+  const flowMatches = !onFlows && !isBrowsing && category === "all" ? flows : [];
+  const total = onFlows ? flows.length : results.length + related.length + flowMatches.length;
   const demoCount = onFlows
     ? flows.length
-    : results.length + related.filter(({ hasDemo }) => hasDemo).length;
+    : results.length + related.filter(({ hasDemo }) => hasDemo).length + flowMatches.length;
   const partialResults =
     total === 0 && trimmedText && !currentScopeLabel
       ? searchPartialPatterns(allLocalizedPatterns, { text, category: "all" }, 6)
@@ -637,6 +632,9 @@ export function CatalogPage() {
               ) : null}
               {comparisons.length > 0 ? (
                 <ComparisonGrid references={comparisons} query={text} returnSearch={returnSearch} />
+              ) : null}
+              {flowMatches.length > 0 ? (
+                <FlowList label={messages.sections.flows} guides={flowMatches} />
               ) : null}
               {otherReferences.length > 0 ? (
                 <ReferenceList

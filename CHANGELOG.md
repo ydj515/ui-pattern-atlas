@@ -3,6 +3,15 @@
 Notable changes in each release. Pushing a version tag creates its GitHub release from that
 version's section below ([`release.yml`](.github/workflows/release.yml)).
 
+## Unreleased
+
+### Fixed
+
+- Searching everything in the catalog now lists the user flow guides whose name, question or
+  steps match, next to patterns and comparisons, so a flow's title finds it without switching to
+  the User flows tab. Flow search also ignores spacing and case, and matches each word anywhere
+  in the flow.
+
 ## 1.4.1 - 2026-12-18
 
 ### Added
