@@ -25,6 +25,8 @@ version's section below ([`release.yml`](.github/workflows/release.yml)).
   steps match, next to patterns and comparisons, so a flow's title finds it without switching to
   the User flows tab. Flow search also ignores spacing and case, and matches each word anywhere
   in the flow.
+- `pnpm run dev`, `test` and `build` no longer warn that the Vite config imports a file without
+  its extension, which the upcoming native config loader would not support.
 
 ## 1.4.1 - 2026-12-18
 

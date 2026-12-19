@@ -8,11 +8,21 @@ import { playwright } from "@vitest/browser-playwright";
 import { runnerImport, type Plugin } from "vite";
 import { configDefaults, defineConfig } from "vitest/config";
 
-// The `@` alias is defined by this file, so it cannot resolve while the config itself loads.
-// eslint-disable-next-line @typescript-eslint/no-restricted-imports
-import { localizeIndexHtmlForEnglish } from "./src/app/englishIndexHtml";
-// Types only: the module itself loads at build time through Vite's module runner.
+// Types only: these modules load at build time through Vite's module runner, since the `@`
+// alias they use is defined by this file and cannot resolve while the config itself loads.
+import type * as EnglishIndexHtmlModule from "@/app/englishIndexHtml";
 import type * as SitemapModule from "@/app/sitemap";
+
+const SRC = fileURLToPath(new URL("./src", import.meta.url));
+
+/** Loads a module under `src` through Vite's module runner, with the `@` alias. */
+async function loadSourceModule<T>(path: string): Promise<T> {
+  const { module } = await runnerImport<T>(join(SRC, path), {
+    configFile: false,
+    resolve: { alias: { "@": SRC } },
+  });
+  return module;
+}
 
 /**
  * Emits `en/index.html`, the built page with an English <head>, so link previews of English
@@ -24,11 +34,13 @@ function englishIndexHtml(): Plugin {
     name: "english-index-html",
     apply: "build",
     enforce: "post",
-    generateBundle(_options, bundle) {
+    async generateBundle(_options, bundle) {
       const page = bundle["index.html"];
       if (page?.type !== "asset" || typeof page.source !== "string") {
         this.error("english-index-html: built index.html not found");
       }
+      const { localizeIndexHtmlForEnglish } =
+        await loadSourceModule<typeof EnglishIndexHtmlModule>("app/englishIndexHtml.ts");
       this.emitFile({
         type: "asset",
         fileName: "en/index.html",
@@ -39,20 +51,15 @@ function englishIndexHtml(): Plugin {
 }
 
 /**
- * Emits `sitemap.xml` with every page in both languages. The list comes from the catalog, which
- * imports through the `@` alias, so it loads through Vite's module runner with that alias.
+ * Emits `sitemap.xml` with every page in both languages, from the catalog.
  */
 function sitemap(): Plugin {
-  const src = fileURLToPath(new URL("./src", import.meta.url));
   return {
     name: "sitemap",
     apply: "build",
     async generateBundle() {
-      const { module } = await runnerImport<typeof SitemapModule>(join(src, "app/sitemap.ts"), {
-        configFile: false,
-        resolve: { alias: { "@": src } },
-      });
-      this.emitFile({ type: "asset", fileName: "sitemap.xml", source: module.renderSitemap() });
+      const { renderSitemap } = await loadSourceModule<typeof SitemapModule>("app/sitemap.ts");
+      this.emitFile({ type: "asset", fileName: "sitemap.xml", source: renderSitemap() });
     },
   };
 }
@@ -107,7 +114,7 @@ export default defineConfig({
   },
   resolve: {
     alias: {
-      "@": fileURLToPath(new URL("./src", import.meta.url)),
+      "@": SRC,
       "@storybook-config": fileURLToPath(new URL("./.storybook", import.meta.url)),
     },
   },
