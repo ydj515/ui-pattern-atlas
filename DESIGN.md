@@ -139,7 +139,12 @@ Shared chrome primitives live in `src/shared/ui/primitives/`.
   hover. The looping thumbnail fills the top on `field`; under a rule, a semibold headword with the
   English term on the next line in `graphite`, an optional `service · scene` example line in `caption`
   `graphite`, and a one-line definition. No shadow; hover underlines the headword and darkens the
-  field.
+  field. A star `icon` button sits at the right of the headword, outside the card link and never
+  over the thumbnail; it is filled in `ink` when the pattern is saved.
+- **Saved patterns**: `/saved` lists the patterns saved on this device and the ones viewed most
+  recently, as pattern cards under ruled sections. The header links to it with a star `icon`
+  button (the site menu on small screens). A pattern page shows a bordered "Save" toggle with a
+  star beside the copy button.
 - **Demo area**: on a detail page, "Preview" and "Code" tabs (ink underline on the selected
   one) over the demo stage, with "start over" at the right of the row. The code tab holds the
   implementation files; concept entries have no code tab. The section list on the right starts

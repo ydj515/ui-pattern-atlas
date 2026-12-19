@@ -5,6 +5,7 @@ import { CatalogPage } from "@/pages/catalog/ui/CatalogPage";
 import { NotFoundPage } from "@/pages/not-found/ui/NotFoundPage";
 import { PatternDetailPage } from "@/pages/pattern-detail/ui/PatternDetailPage";
 import { RoadmapPage } from "@/pages/roadmap/ui/RoadmapPage";
+import { SavedPage } from "@/pages/saved/ui/SavedPage";
 import { ComparisonPage } from "@/pages/ui-comparison/ui/ComparisonPage";
 import { useMessages } from "@/shared/i18n/messages";
 import { textLinkClassName } from "@/shared/ui/primitives/textLink";
@@ -132,6 +133,7 @@ export const routes: RouteObject[] = [
       { path: "roadmap", element: <RoadmapPage /> },
       { path: "compare", element: <ComparisonPage /> },
       { path: "compare/:slug", element: <ComparisonPage /> },
+      { path: "saved", element: <SavedPage /> },
       { path: "*", element: <NotFoundPage /> },
     ],
   },

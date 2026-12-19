@@ -13,6 +13,8 @@ import {
 
 import { localizePattern } from "@/entities/pattern/i18n/catalogText";
 import { CopyPageButton } from "@/features/copy-page/ui/CopyPageButton";
+import { savedPatternsStore } from "@/features/save-patterns/model/useSavedPatterns";
+import { FavoriteButton } from "@/features/save-patterns/ui/FavoriteButton";
 import { DemoPanel } from "@/widgets/pattern-detail/ui/DemoPanel";
 import { useLocale, type Locale } from "@/shared/i18n/locale";
 import { useMessages } from "@/shared/i18n/messages";
@@ -186,6 +188,10 @@ export function PatternDetail({ pattern }: { readonly pattern: Pattern }) {
   const { status, guide, retry } = usePatternGuide(pattern.loadGuide);
   const headingRef = useRef<HTMLHeadingElement>(null);
   const similar = similarPatterns(pattern, locale);
+  // Opening a pattern puts it first in the recently viewed list.
+  useEffect(() => {
+    savedPatternsStore.recordVisit(pattern.slug);
+  }, [pattern.slug]);
   // The sections arrive after the first render on a fresh visit, so a link to one of them
   // (e.g. #accessibility) lands only once they exist.
   const arrivedLate = useRef(status !== "ready");
@@ -213,7 +219,12 @@ export function PatternDetail({ pattern }: { readonly pattern: Pattern }) {
               ) : null}
             </h1>
             <p className="text-lead sm:col-span-2 sm:row-start-2">{pattern.description}</p>
-            <div className="justify-self-start sm:col-start-2 sm:row-start-1 sm:justify-self-end">
+            <div className="flex flex-wrap items-start gap-2 justify-self-start sm:col-start-2 sm:row-start-1 sm:justify-self-end">
+              <FavoriteButton
+                slug={pattern.slug}
+                name={patternHeadword(pattern, locale)}
+                variant="page"
+              />
               <CopyPageButton pattern={pattern} />
             </div>
           </div>

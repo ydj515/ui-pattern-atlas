@@ -3,6 +3,15 @@
 Notable changes in each release. Pushing a version tag creates its GitHub release from that
 version's section below ([`release.yml`](.github/workflows/release.yml)).
 
+## Unreleased
+
+### Added
+
+- Patterns can be saved from their card or page with a star, and `/saved` lists them with the
+  patterns viewed most recently. The lists stay on this device (`localStorage`), with no
+  sign-in, and Korean and English pages share them. Broken or blocked storage leaves the site
+  usable.
+
 ## 1.4.2 - 2026-12-19
 
 ### Fixed
