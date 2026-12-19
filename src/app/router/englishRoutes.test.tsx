@@ -266,3 +266,16 @@ describe("English pages", () => {
     );
   });
 });
+
+describe("full search on English pages", () => {
+  beforeAll(() => loadCatalogText("en"));
+
+  it("lists a matching user flow", () => {
+    renderIn("en", "/?q=Booking%20a%20hotel%20room");
+    const flows = within(screen.getByRole("list", { name: "User flows" }));
+    expect(flows.getByRole("link", { name: /Booking a hotel room/ })).toHaveAttribute(
+      "href",
+      "/en/guides/hotel-booking",
+    );
+  });
+});

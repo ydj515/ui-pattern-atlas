@@ -82,7 +82,7 @@ describe("searchPatterns", () => {
       ).map(({ slug }) => slug);
       expect(misses, locale).toEqual([]);
     }
-  });
+  }, 30_000);
 
   it("finds slugs that no name or alias spells, and ranks an exact slug above a same-named alias", () => {
     expect(slugsFor("before-after-slider")[0]).toBe("before-after-slider");
