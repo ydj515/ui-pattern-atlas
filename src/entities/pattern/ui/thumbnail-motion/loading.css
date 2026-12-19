@@ -1137,18 +1137,6 @@
     opacity: 0;
   }
 }
-.thumb-t-optimistic-ui-skeleton {
-  --thumb-loop: 6.58s;
-  --thumb-delay: 0.45s;
-}
-.thumb-t-progress-bar-step-indicator {
-  --thumb-loop: 5.72s;
-  --thumb-delay: 0.3s;
-}
-.thumb-t-spinner-skeleton {
-  --thumb-loop: 6.27s;
-  --thumb-delay: 0.45s;
-}
 .thumb-t-splash-screen {
   --thumb-loop: 5.2s;
   --thumb-delay: 0.6s;

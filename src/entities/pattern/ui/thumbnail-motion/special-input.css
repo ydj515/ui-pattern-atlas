@@ -1473,10 +1473,6 @@
     opacity: 0;
   }
 }
-.thumb-t-date-input-date-picker {
-  --thumb-loop: 5.28s;
-  --thumb-delay: 0.4s;
-}
 .thumb-t-calendar {
   --thumb-loop: 4.8s;
   --thumb-delay: 0s;

@@ -1822,18 +1822,6 @@
     opacity: 0;
   }
 }
-.thumb-t-breadcrumb-hierarchy-back {
-  --thumb-loop: 7.06s;
-  --thumb-delay: 0.6s;
-}
-.thumb-t-history-back-hierarchy-back {
-  --thumb-loop: 5.45s;
-  --thumb-delay: 0.15s;
-}
-.thumb-t-pagination-infinite-scroll {
-  --thumb-loop: 5.65s;
-  --thumb-delay: 0.2s;
-}
 .thumb-t-back-navigation {
   --thumb-loop: 4.8s;
   --thumb-delay: 0s;

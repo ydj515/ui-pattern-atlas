@@ -1,5 +1,5 @@
 import { readdirSync, readFileSync, statSync } from "node:fs";
-import { basename, join, relative, resolve } from "node:path";
+import { basename, join, relative, resolve, sep } from "node:path";
 
 import { describe, expect, it } from "vitest";
 
@@ -45,33 +45,43 @@ function folderCategories(): Map<string, string> {
   return categories;
 }
 
-/** Names a set of sources can put on an element: whole tokens, and prefixes of `${…}` names. */
+/**
+ * Names a set of sources can put on an element: whole tokens, `thumb-` names passed alone as a
+ * string (a helper's `motion` prop), and the fixed start of `${…}` template names.
+ */
 interface Vocabulary {
   readonly tokens: Set<string>;
+  readonly props: Set<string>;
   readonly templatePrefixes: string[];
 }
 
 function vocabulary(sources: readonly string[]): Vocabulary {
   const tokens = new Set<string>();
+  const props = new Set<string>();
   const templatePrefixes: string[] = [];
   for (const source of sources) {
     for (const [token] of source.matchAll(/[A-Za-z_][\w-]*/g)) tokens.add(token);
+    for (const [, prop = ""] of source.matchAll(/["'`](thumb-[\w-]+)["'`]/g)) props.add(prop);
     for (const [, prefix = ""] of source.matchAll(/([A-Za-z_][\w-]*)\$\{/g)) {
       templatePrefixes.push(prefix);
     }
   }
-  return { tokens, templatePrefixes };
+  return { tokens, props, templatePrefixes };
 }
 
 /**
- * Whether the sources can produce this class or keyframes name: literally, from a prefix
- * passed as a prop and completed with a suffix (`${motion}-from`) or an index
- * (`${motion}${index}`), or from a template.
+ * Whether the sources can produce this class or keyframes name: as a whole token; from a name
+ * passed alone as a prop that a helper completes with an index (`${motion}${index}`) or a
+ * suffix (`${motion}-from`); or from a template. A class written out in a className list counts
+ * only as itself, so `thumb-x-typo` does not pass because `thumb-x` is used. This is a
+ * heuristic: a template prefix such as `thumb-sequence-` accepts any ending.
  */
-function canProduce({ tokens, templatePrefixes }: Vocabulary, name: string): boolean {
-  if (tokens.has(name) || tokens.has(name.replace(/\d+$/, ""))) return true;
+function canProduce({ tokens, props, templatePrefixes }: Vocabulary, name: string): boolean {
+  if (tokens.has(name)) return true;
+  const stem = name.replace(/\d+$/, "");
+  if (stem !== name && props.has(stem)) return true;
   for (let cut = name.lastIndexOf("-"); cut > 7; cut = name.lastIndexOf("-", cut - 1)) {
-    if (tokens.has(name.slice(0, cut)) || tokens.has(name.slice(0, cut + 1))) return true;
+    if (props.has(name.slice(0, cut))) return true;
   }
   return templatePrefixes.some((prefix) => prefix.length > 6 && name.startsWith(prefix));
 }
@@ -136,7 +146,7 @@ describe("thumbnail motion", () => {
     const helpers = files.filter((file) => relative(CATALOG, file) === basename(file));
     const sourcesOf = (category: string) => {
       const own = files.filter((file) => {
-        const [folder = ""] = relative(CATALOG, file).split("/");
+        const [folder = ""] = relative(CATALOG, file).split(sep);
         return categories.get(folder) === category;
       });
       const used = helpers.filter((helper) => {

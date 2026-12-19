@@ -1411,34 +1411,6 @@
     opacity: 0;
   }
 }
-.thumb-t-alert-dialog-toast {
-  --thumb-loop: 7.17s;
-  --thumb-delay: 0.7s;
-}
-.thumb-t-bottom-sheet-drawer {
-  --thumb-loop: 5.14s;
-  --thumb-delay: 0.15s;
-}
-.thumb-t-dim-blur {
-  --thumb-loop: 6.93s;
-  --thumb-delay: 0.65s;
-}
-.thumb-t-modal-dialog-bottom-sheet {
-  --thumb-loop: 6.68s;
-  --thumb-delay: 0.5s;
-}
-.thumb-t-modal-dialog-full-screen-page {
-  --thumb-loop: 5.55s;
-  --thumb-delay: 0.25s;
-}
-.thumb-t-popover-dropdown-menu {
-  --thumb-loop: 6.51s;
-  --thumb-delay: 0.55s;
-}
-.thumb-t-tooltip-popover {
-  --thumb-loop: 6.07s;
-  --thumb-delay: 0.15s;
-}
 .thumb-t-alert-dialog {
   --thumb-loop: 5.8s;
   --thumb-delay: 0s;

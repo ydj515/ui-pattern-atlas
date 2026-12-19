@@ -1080,14 +1080,6 @@
     opacity: 0;
   }
 }
-.thumb-t-hamburger-kebab {
-  --thumb-loop: 5.41s;
-  --thumb-delay: 0.3s;
-}
-.thumb-t-kebab-meatballs {
-  --thumb-loop: 6.75s;
-  --thumb-delay: 0.6s;
-}
 .thumb-t-bento {
   --thumb-loop: 4.8s;
   --thumb-delay: 0s;

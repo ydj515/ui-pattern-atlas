@@ -888,20 +888,6 @@
     opacity: 0;
   }
 }
-
-/* Comparison thumbnails: each has its own loop length and start offset so the grid does not move in lockstep. */
-.thumb-t-accordion-read-more {
-  --thumb-loop: 5s;
-  --thumb-delay: 0s;
-}
-.thumb-t-tabs-accordion {
-  --thumb-loop: 6s;
-  --thumb-delay: 0.1s;
-}
-.thumb-t-tabs-segmented-control {
-  --thumb-loop: 6.2s;
-  --thumb-delay: 0.55s;
-}
 .thumb-t-accordion {
   --thumb-loop: 4.8s;
   --thumb-delay: 0s;

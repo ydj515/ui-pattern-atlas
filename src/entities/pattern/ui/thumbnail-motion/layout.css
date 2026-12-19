@@ -1378,10 +1378,6 @@
     opacity: 1;
   }
 }
-.thumb-t-fixed-header-sticky-header {
-  --thumb-loop: 6.86s;
-  --thumb-delay: 0.7s;
-}
 .thumb-t-divider {
   --thumb-loop: 4.94s;
   --thumb-delay: 0.7s;

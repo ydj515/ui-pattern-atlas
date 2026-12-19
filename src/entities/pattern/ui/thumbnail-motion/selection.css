@@ -1765,26 +1765,6 @@
     opacity: 0;
   }
 }
-.thumb-t-radio-group-checkbox {
-  --thumb-loop: 6.48s;
-  --thumb-delay: 0.85s;
-}
-.thumb-t-select-combobox {
-  --thumb-loop: 6.34s;
-  --thumb-delay: 0.75s;
-}
-.thumb-t-select-dropdown-menu {
-  --thumb-loop: 5.89s;
-  --thumb-delay: 0.4s;
-}
-.thumb-t-switch-checkbox {
-  --thumb-loop: 5.96s;
-  --thumb-delay: 0.2s;
-}
-.thumb-t-switch-toggle-button {
-  --thumb-loop: 6.24s;
-  --thumb-delay: 0.7s;
-}
 .thumb-t-cascader {
   --thumb-loop: 5.8s;
   --thumb-delay: 0s;

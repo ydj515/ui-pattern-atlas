@@ -1626,10 +1626,6 @@
     opacity: 0;
   }
 }
-.thumb-t-recently-viewed-wishlist {
-  --thumb-loop: 6.44s;
-  --thumb-delay: 0.6s;
-}
 .thumb-t-recent-searches {
   --thumb-loop: 5.8s;
   --thumb-delay: 0s;

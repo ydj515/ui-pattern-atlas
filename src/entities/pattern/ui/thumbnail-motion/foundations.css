@@ -1,15 +1,5 @@
 /* Loops for the thumbnails of patterns in the "foundations" category. */
 
-/* Persona: 인구통계만 → 목표와 불편. */
-
-/* User Journey Map: 화면 순서만 → 느낌과 불편. */
-
-/* Jobs to Be Done: 기능 요청 → 해결할 일. */
-
-/* Heuristic Evaluation: 느낌으로 → 원칙과 심각도. */
-
-/* First-Click Test: 성공률만 → 첫 클릭 위치. */
-
 /* Interaction States: 한 가지 모양 → 상태마다 다르게. */
 .thumb-cc-interaction-states-cursor {
   animation-name: thumb-cc-interaction-states-cursor;

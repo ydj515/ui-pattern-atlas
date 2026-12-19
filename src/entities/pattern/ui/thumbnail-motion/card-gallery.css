@@ -1007,14 +1007,6 @@
     opacity: 0;
   }
 }
-.thumb-t-carousel-horizontal-scroll {
-  --thumb-loop: 5.17s;
-  --thumb-delay: 0.35s;
-}
-.thumb-t-lightbox-modal-dialog {
-  --thumb-loop: 5.48s;
-  --thumb-delay: 0.35s;
-}
 .thumb-t-before-after-slider {
   --thumb-loop: 4.8s;
   --thumb-delay: 0s;

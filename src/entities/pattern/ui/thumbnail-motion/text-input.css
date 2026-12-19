@@ -3149,30 +3149,6 @@
     opacity: 0;
   }
 }
-.thumb-t-character-counter-max-length {
-  --thumb-loop: 7.03s;
-  --thumb-delay: 0.9s;
-}
-.thumb-t-helper-text-error-message {
-  --thumb-loop: 6.79s;
-  --thumb-delay: 0.85s;
-}
-.thumb-t-number-stepper-slider {
-  --thumb-loop: 5.58s;
-  --thumb-delay: 0.4s;
-}
-.thumb-t-numeric-keypad-keyboard {
-  --thumb-loop: 6.62s;
-  --thumb-delay: 0.65s;
-}
-.thumb-t-placeholder-label {
-  --thumb-loop: 5.69s;
-  --thumb-delay: 0.1s;
-}
-.thumb-t-text-field-textarea {
-  --thumb-loop: 6.03s;
-  --thumb-delay: 0.3s;
-}
 .thumb-t-character-counter {
   --thumb-loop: 5.8s;
   --thumb-delay: 0s;

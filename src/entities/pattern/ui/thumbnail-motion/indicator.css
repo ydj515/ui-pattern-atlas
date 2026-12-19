@@ -1244,10 +1244,6 @@
     opacity: 0;
   }
 }
-.thumb-t-badge-notification-dot {
-  --thumb-loop: 5.1s;
-  --thumb-delay: 0.3s;
-}
 .thumb-t-avatar {
   --thumb-loop: 4.8s;
   --thumb-delay: 0s;

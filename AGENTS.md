@@ -90,9 +90,12 @@ component in `src/shared/ui/patterns/<slug>/`.
 - When the demo changes (copy, flow, or state rules), update the thumbnail and its
   keyframes in `src/entities/pattern/ui/thumbnail-motion/<category>.css` in the same change.
   Each pattern's loops go in the file of its `category`, loops several categories reuse in
-  `shared.css`; `thumbnail-motion.test.ts` fails on a loop in the wrong file or one no
-  thumbnail uses, and `thumbnailMotion.browser.test.tsx` (`mise run test:layout`) on a
-  `thumb-` class a thumbnail renders with no rule, such as one built as `${motion}${index}`.
+  `shared.css`, and the comparison guides' loops in `comparisons.css`.
+  `thumbnail-motion.test.ts` flags a class or keyframes name it cannot match to that file's
+  thumbnails; the match is a heuristic (a `${…}` template prefix accepts any ending), so it
+  does not catch every unused loop. `thumbnailMotion.browser.test.tsx`
+  (`mise run test:layout`) fails on a `thumb-` class a thumbnail renders with no rule, such as
+  one built as `${motion}${index}`.
 - In UX psychology entries (UX 법칙, 인지 편향, 습관과 동기, 가격의 심리), the right side of
   the service toggle and of the comparison is the recommended design that takes the principle
   into account, whether it uses the principle or guards against it; the left side is the screen

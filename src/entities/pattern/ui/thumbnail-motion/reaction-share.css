@@ -2026,10 +2026,6 @@
     opacity: 0;
   }
 }
-.thumb-t-follow-subscribe-to-notifications {
-  --thumb-loop: 6.82s;
-  --thumb-delay: 0.55s;
-}
 .thumb-t-comment-thread {
   --thumb-loop: 5.8s;
   --thumb-delay: 0s;

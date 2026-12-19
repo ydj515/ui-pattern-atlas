@@ -843,14 +843,6 @@
     opacity: 0;
   }
 }
-.thumb-t-alert-banner-push-notification {
-  --thumb-loop: 7.2s;
-  --thumb-delay: 0.45s;
-}
-.thumb-t-toast-snackbar {
-  --thumb-loop: 6.17s;
-  --thumb-delay: 0.85s;
-}
 .thumb-t-alert-banner {
   --thumb-loop: 4.8s;
   --thumb-delay: 0s;

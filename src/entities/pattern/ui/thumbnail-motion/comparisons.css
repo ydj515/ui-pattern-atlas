@@ -6753,9 +6753,23 @@
     transform: translate(110px, 33px);
   }
 }
+
+/* Comparison thumbnails: each has its own loop length and start offset so the grid does not move in lockstep. */
+.thumb-t-accordion-read-more {
+  --thumb-loop: 5s;
+  --thumb-delay: 0s;
+}
+.thumb-t-alert-banner-push-notification {
+  --thumb-loop: 7.2s;
+  --thumb-delay: 0.45s;
+}
 .thumb-t-alert-confirmation-dialog {
   --thumb-loop: 5.03s;
   --thumb-delay: 0.2s;
+}
+.thumb-t-alert-dialog-toast {
+  --thumb-loop: 7.17s;
+  --thumb-delay: 0.7s;
 }
 .thumb-t-archive-delete {
   --thumb-loop: 5.07s;
@@ -6765,9 +6779,29 @@
   --thumb-loop: 7.13s;
   --thumb-delay: 0.55s;
 }
+.thumb-t-badge-notification-dot {
+  --thumb-loop: 5.1s;
+  --thumb-delay: 0.3s;
+}
 .thumb-t-bookmark-like {
   --thumb-loop: 7.1s;
   --thumb-delay: 0.85s;
+}
+.thumb-t-bottom-sheet-drawer {
+  --thumb-loop: 5.14s;
+  --thumb-delay: 0.15s;
+}
+.thumb-t-breadcrumb-hierarchy-back {
+  --thumb-loop: 7.06s;
+  --thumb-delay: 0.6s;
+}
+.thumb-t-carousel-horizontal-scroll {
+  --thumb-loop: 5.17s;
+  --thumb-delay: 0.35s;
+}
+.thumb-t-character-counter-max-length {
+  --thumb-loop: 7.03s;
+  --thumb-delay: 0.9s;
 }
 .thumb-t-chip-badge {
   --thumb-loop: 5.21s;
@@ -6785,6 +6819,14 @@
   --thumb-loop: 6.96s;
   --thumb-delay: 0.75s;
 }
+.thumb-t-date-input-date-picker {
+  --thumb-loop: 5.28s;
+  --thumb-delay: 0.4s;
+}
+.thumb-t-dim-blur {
+  --thumb-loop: 6.93s;
+  --thumb-delay: 0.65s;
+}
 .thumb-t-dropdown-picker {
   --thumb-loop: 5.31s;
   --thumb-delay: 0s;
@@ -6797,9 +6839,37 @@
   --thumb-loop: 5.34s;
   --thumb-delay: 0.2s;
 }
+.thumb-t-fixed-header-sticky-header {
+  --thumb-loop: 6.86s;
+  --thumb-delay: 0.7s;
+}
 .thumb-t-floating-action-button-sticky-action-bar {
   --thumb-loop: 5.38s;
   --thumb-delay: 0.1s;
+}
+.thumb-t-follow-subscribe-to-notifications {
+  --thumb-loop: 6.82s;
+  --thumb-delay: 0.55s;
+}
+.thumb-t-hamburger-kebab {
+  --thumb-loop: 5.41s;
+  --thumb-delay: 0.3s;
+}
+.thumb-t-helper-text-error-message {
+  --thumb-loop: 6.79s;
+  --thumb-delay: 0.85s;
+}
+.thumb-t-history-back-hierarchy-back {
+  --thumb-loop: 5.45s;
+  --thumb-delay: 0.15s;
+}
+.thumb-t-kebab-meatballs {
+  --thumb-loop: 6.75s;
+  --thumb-delay: 0.6s;
+}
+.thumb-t-lightbox-modal-dialog {
+  --thumb-loop: 5.48s;
+  --thumb-delay: 0.35s;
 }
 .thumb-t-like-reaction {
   --thumb-loop: 6.72s;
@@ -6809,21 +6879,65 @@
   --thumb-loop: 5.52s;
   --thumb-delay: 0.05s;
 }
+.thumb-t-modal-dialog-bottom-sheet {
+  --thumb-loop: 6.68s;
+  --thumb-delay: 0.5s;
+}
+.thumb-t-modal-dialog-full-screen-page {
+  --thumb-loop: 5.55s;
+  --thumb-delay: 0.25s;
+}
 .thumb-t-non-modal-popup-modal-dialog {
   --thumb-loop: 6.65s;
   --thumb-delay: 0.75s;
+}
+.thumb-t-number-stepper-slider {
+  --thumb-loop: 5.58s;
+  --thumb-delay: 0.4s;
+}
+.thumb-t-numeric-keypad-keyboard {
+  --thumb-loop: 6.62s;
+  --thumb-delay: 0.65s;
 }
 .thumb-t-onboarding-coach-mark {
   --thumb-loop: 5.62s;
   --thumb-delay: 0s;
 }
+.thumb-t-optimistic-ui-skeleton {
+  --thumb-loop: 6.58s;
+  --thumb-delay: 0.45s;
+}
+.thumb-t-pagination-infinite-scroll {
+  --thumb-loop: 5.65s;
+  --thumb-delay: 0.2s;
+}
 .thumb-t-password-otp {
   --thumb-loop: 6.55s;
   --thumb-delay: 0.7s;
 }
+.thumb-t-placeholder-label {
+  --thumb-loop: 5.69s;
+  --thumb-delay: 0.1s;
+}
+.thumb-t-popover-dropdown-menu {
+  --thumb-loop: 6.51s;
+  --thumb-delay: 0.55s;
+}
+.thumb-t-progress-bar-step-indicator {
+  --thumb-loop: 5.72s;
+  --thumb-delay: 0.3s;
+}
+.thumb-t-radio-group-checkbox {
+  --thumb-loop: 6.48s;
+  --thumb-delay: 0.85s;
+}
 .thumb-t-rating-review {
   --thumb-loop: 5.76s;
   --thumb-delay: 0.15s;
+}
+.thumb-t-recently-viewed-wishlist {
+  --thumb-loop: 6.44s;
+  --thumb-delay: 0.6s;
 }
 .thumb-t-refresh-undo {
   --thumb-loop: 5.79s;
@@ -6845,6 +6959,14 @@
   --thumb-loop: 5.86s;
   --thumb-delay: 0.25s;
 }
+.thumb-t-select-combobox {
+  --thumb-loop: 6.34s;
+  --thumb-delay: 0.75s;
+}
+.thumb-t-select-dropdown-menu {
+  --thumb-loop: 5.89s;
+  --thumb-delay: 0.4s;
+}
 .thumb-t-share-copy-link {
   --thumb-loop: 6.31s;
   --thumb-delay: 0.65s;
@@ -6852,6 +6974,38 @@
 .thumb-t-share-export {
   --thumb-loop: 5.93s;
   --thumb-delay: 0s;
+}
+.thumb-t-spinner-skeleton {
+  --thumb-loop: 6.27s;
+  --thumb-delay: 0.45s;
+}
+.thumb-t-switch-checkbox {
+  --thumb-loop: 5.96s;
+  --thumb-delay: 0.2s;
+}
+.thumb-t-switch-toggle-button {
+  --thumb-loop: 6.24s;
+  --thumb-delay: 0.7s;
+}
+.thumb-t-tabs-accordion {
+  --thumb-loop: 6s;
+  --thumb-delay: 0.1s;
+}
+.thumb-t-tabs-segmented-control {
+  --thumb-loop: 6.2s;
+  --thumb-delay: 0.55s;
+}
+.thumb-t-text-field-textarea {
+  --thumb-loop: 6.03s;
+  --thumb-delay: 0.3s;
+}
+.thumb-t-toast-snackbar {
+  --thumb-loop: 6.17s;
+  --thumb-delay: 0.85s;
+}
+.thumb-t-tooltip-popover {
+  --thumb-loop: 6.07s;
+  --thumb-delay: 0.15s;
 }
 .thumb-t-top-bar-bottom-tab-bar {
   --thumb-loop: 6.13s;
