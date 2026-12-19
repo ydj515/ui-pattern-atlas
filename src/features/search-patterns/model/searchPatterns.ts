@@ -26,6 +26,8 @@ export interface SearchField {
 }
 
 const SCORE = {
+  /** A slug copied from a link or an MCP result names exactly one pattern. */
+  exactSlug: 120,
   exactName: 100,
   exactAlias: 85,
   namePrefix: 80,
@@ -135,6 +137,7 @@ export function patternSearchAliases(pattern: Pattern): readonly string[] {
 }
 
 interface NormalizedPatternFields {
+  readonly slug: SearchField;
   readonly names: readonly SearchField[];
   readonly aliases: readonly SearchField[];
   readonly primaryDomains: readonly SearchField[];
@@ -164,6 +167,7 @@ function getNormalizedFields(pattern: Pattern): NormalizedPatternFields {
   const category = getCategory(pattern.category);
   const domainTerms = patternDomainTerms(pattern);
   const fields: NormalizedPatternFields = {
+    slug: toSearchField(pattern.slug),
     names: [pattern.name, pattern.nameKo].map(toSearchField),
     aliases: rawAliases.map(toSearchField),
     primaryDomains: [category.label, category.labelKo, ...domainTerms.primary].map(toSearchField),
@@ -179,12 +183,14 @@ function getNormalizedFields(pattern: Pattern): NormalizedPatternFields {
 }
 
 function scoreExactToken(fields: NormalizedPatternFields, token: string): number {
+  if (fields.slug.normalized === token) return SCORE.exactSlug;
   if (fields.names.some((name) => name.normalized === token)) return SCORE.exactName;
   if (fields.aliases.some((alias) => alias.normalized === token)) return SCORE.exactAlias;
   if (fields.names.some((name) => name.normalized.startsWith(token))) return SCORE.namePrefix;
 
   if (fields.names.some((name) => matchesSearchField(name, token))) return SCORE.nameContains;
   if (fields.aliases.some((alias) => matchesSearchField(alias, token))) return SCORE.aliasContains;
+  if (matchesSearchField(fields.slug, token)) return SCORE.aliasContains;
   if (fields.exampleService && matchesSearchField(fields.exampleService, token))
     return SCORE.aliasContains;
 
