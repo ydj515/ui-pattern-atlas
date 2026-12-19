@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import { Link } from "react-router";
 
 import { useLocale } from "@/shared/i18n/locale";
@@ -31,21 +32,33 @@ export interface PatternCardProps {
   readonly matchHint?: string | null;
   /** Catalog search string to restore when the user comes back from the detail page. */
   readonly returnSearch?: string;
+  /**
+   * A control for this entry, such as a save button. It sits beside the headword as a sibling of
+   * the card link, so each is reached and announced on its own, and it never covers the looping
+   * thumbnail.
+   */
+  readonly action?: ReactNode;
 }
 
 /**
  * Dictionary-style entry: a live miniature of the pattern, the Korean headword with
  * its English term, and a one-line definition. The whole entry is one link.
  */
-export function PatternCard({ pattern, query = "", matchHint, returnSearch }: PatternCardProps) {
+export function PatternCard({
+  pattern,
+  query = "",
+  matchHint,
+  returnSearch,
+  action,
+}: PatternCardProps) {
   const locale = useLocale();
   const messages = useMessages();
   const secondaryName = patternSecondaryName(pattern, locale);
-  return (
+  const card = (
     <Link to={patternPath(pattern)} state={{ returnSearch }} className={catalogCardClassName}>
       <ThumbnailFrame load={pattern.loadThumbnail} />
       <div className={catalogCardBodyClassName}>
-        <h3 className="flex flex-col">
+        <h3 className={action ? "flex flex-col pr-10" : "flex flex-col"}>
           <span className={catalogCardHeadwordClassName}>
             <Highlight text={patternHeadword(pattern, locale)} query={query} />
           </span>
@@ -85,5 +98,13 @@ export function PatternCard({ pattern, query = "", matchHint, returnSearch }: Pa
       </div>
       <span className="sr-only">{messages.catalog.demo}</span>
     </Link>
+  );
+  if (!action) return card;
+  // The thumbnail is 3:2, so the body starts two thirds of the card's width down.
+  return (
+    <div className="@container relative h-full">
+      {card}
+      <div className="absolute top-[calc(200cqw/3+0.5rem)] right-2">{action}</div>
+    </div>
   );
 }

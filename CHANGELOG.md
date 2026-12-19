@@ -11,6 +11,10 @@ version's section below ([`release.yml`](.github/workflows/release.yml)).
   filter keeps the search and category, lives in the address (`?code=1`), and offers to turn
   itself off when nothing matches. Cards that include code say so, using the same rule as MCP
   `get_pattern_source`.
+- Patterns can be saved from their card or page with a star, and `/saved` lists them with the
+  patterns viewed most recently. The lists stay on this device (`localStorage`), with no
+  sign-in, and Korean and English pages share them. Broken or blocked storage leaves the site
+  usable.
 
 ## 1.4.2 - 2026-12-19
 

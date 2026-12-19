@@ -46,6 +46,7 @@ import {
 import { roadmapEntryMatcher } from "@/features/search-patterns/model/searchRoadmap";
 import { CategoryFilter } from "@/features/search-patterns/ui/CategoryFilter";
 import { SearchField, SearchJumpButton } from "@/features/search-patterns/ui/SearchField";
+import { FavoriteButton } from "@/features/save-patterns/ui/FavoriteButton";
 import { useLocale } from "@/shared/i18n/locale";
 import { useMessages } from "@/shared/i18n/messages";
 import { useUrlSearchText } from "@/shared/lib/useUrlSearchText";
@@ -146,6 +147,9 @@ function PatternGrid({ label, patterns, query, returnSearch }: PatternGridProps)
               query={query}
               matchHint={matchHint}
               returnSearch={returnSearch}
+              action={
+                <FavoriteButton slug={pattern.slug} name={patternHeadword(pattern, locale)} />
+              }
             />
           </li>
         );

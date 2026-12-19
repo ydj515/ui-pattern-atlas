@@ -151,6 +151,25 @@ export function RootLayout() {
           </div>
           <div className="flex items-center gap-2 sm:gap-3">
             <PatternCommandPalette showTrigger={!isCatalog} />
+            {/* Small screens reach the saved patterns from the menu. */}
+            <Link
+              to="/saved"
+              aria-label={messages.saved.title}
+              title={messages.saved.title}
+              className={`max-sm:hidden ${buttonClassName("icon")}`}
+            >
+              <svg
+                viewBox="0 0 20 20"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.5"
+                strokeLinejoin="round"
+                aria-hidden="true"
+                className="size-5"
+              >
+                <path d="M10 1.8a.9.9 0 0 1 .8.5l2.2 4.5 5 .7a.9.9 0 0 1 .5 1.5l-3.6 3.5.9 4.9a.9.9 0 0 1-1.3 1L10 16.1l-4.5 2.3a.9.9 0 0 1-1.3-1l.9-4.9L1.5 9a.9.9 0 0 1 .5-1.5l5-.7 2.2-4.5a.9.9 0 0 1 .8-.5Z" />
+              </svg>
+            </Link>
             <a
               href={REPOSITORY_URL}
               target="_blank"
