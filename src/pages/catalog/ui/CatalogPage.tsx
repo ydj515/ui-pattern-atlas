@@ -47,6 +47,7 @@ import { roadmapEntryMatcher } from "@/features/search-patterns/model/searchRoad
 import { CategoryFilter } from "@/features/search-patterns/ui/CategoryFilter";
 import { SearchField, SearchJumpButton } from "@/features/search-patterns/ui/SearchField";
 import { FavoriteButton } from "@/features/save-patterns/ui/FavoriteButton";
+import { ThumbnailMotionToggle } from "@/features/thumbnail-motion/ui/ThumbnailMotionToggle";
 import { useLocale } from "@/shared/i18n/locale";
 import { useMessages } from "@/shared/i18n/messages";
 import { useUrlSearchText } from "@/shared/lib/useUrlSearchText";
@@ -495,13 +496,16 @@ export function CatalogPage() {
               {messages.catalog.status(total, demoCount)}
             </p>
             {onFlows ? null : (
-              <Button
-                aria-pressed={codeOnly}
-                onClick={() => updateParams({ code: !codeOnly })}
-                className="ml-auto min-h-9 border border-rule px-3 aria-pressed:border-transparent aria-pressed:bg-marker aria-pressed:text-marker-ink"
-              >
-                {messages.catalog.codeOnly}
-              </Button>
+              <div className="ml-auto flex flex-wrap items-center gap-2">
+                <ThumbnailMotionToggle />
+                <Button
+                  aria-pressed={codeOnly}
+                  onClick={() => updateParams({ code: !codeOnly })}
+                  className="min-h-9 border border-rule px-3 aria-pressed:border-transparent aria-pressed:bg-marker aria-pressed:text-marker-ink"
+                >
+                  {messages.catalog.codeOnly}
+                </Button>
+              </div>
             )}
           </div>
 

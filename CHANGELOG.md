@@ -7,6 +7,10 @@ version's section below ([`release.yml`](.github/workflows/release.yml)).
 
 ### Added
 
+- "Pause thumbnails" in the catalog stops every looping thumbnail on its representative frame
+  and plays them again. The choice is remembered on this device, applies to thumbnails that
+  appear later, and works when storage is blocked; with reduced motion set on the device,
+  thumbnails stay still.
 - The catalog can show only patterns with implementation code ("Patterns with code only"). The
   filter keeps the search and category, lives in the address (`?code=1`), and offers to turn
   itself off when nothing matches. Cards that include code say so, using the same rule as MCP
