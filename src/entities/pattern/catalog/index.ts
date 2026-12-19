@@ -34,6 +34,7 @@ import { reschedulePattern } from "@/entities/pattern/catalog/reschedule/pattern
 import { waitlistPattern } from "@/entities/pattern/catalog/waitlist/pattern";
 import { PATTERN_CATEGORIES } from "@/entities/pattern/model/category";
 import type { Pattern } from "@/entities/pattern/model/pattern";
+import { portableSources } from "@/entities/pattern/model/portableSource";
 import { accordionPattern } from "@/entities/pattern/catalog/accordion/accordion";
 import { alertBannerPattern } from "@/entities/pattern/catalog/alert-banner/alertBanner";
 import { breadcrumbPattern } from "@/entities/pattern/catalog/breadcrumb/breadcrumb";
@@ -1268,11 +1269,18 @@ const categoryOrder = new Map<string, number>(
   PATTERN_CATEGORIES.map((category, index) => [category.id, index]),
 );
 
+/** Offers component sources as they work once copied: the files import each other by `./`. */
+function withPortableSources(pattern: Pattern): Pattern {
+  return pattern.kind === "concept"
+    ? pattern
+    : { ...pattern, sources: portableSources(pattern.sources) };
+}
+
 /** Every catalog pattern, ordered by category and then by declaration order. */
 export const PATTERNS: readonly Pattern[] = UNORDERED_PATTERNS.toSorted(
   (left, right) =>
     (categoryOrder.get(left.category) ?? 0) - (categoryOrder.get(right.category) ?? 0),
-);
+).map(withPortableSources);
 
 export function findPatternBySlug(slug: string): Pattern | undefined {
   return PATTERNS.find((pattern) => pattern.slug === slug);
