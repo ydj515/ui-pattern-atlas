@@ -45,6 +45,13 @@ export const routes: RouteObject[] = [
       { path: "patterns/:slug", element: <PatternDetailPage /> },
       { path: "concepts/:slug", element: <PatternDetailPage /> },
       {
+        path: "problems",
+        lazy: async () => ({
+          Component: (await import("@/pages/problem-finder/ui/ProblemFinderPage"))
+            .ProblemFinderPage,
+        }),
+      },
+      {
         path: "guides",
         lazy: async () => ({
           Component: (await import("@/pages/guides/ui/GuidesPage")).GuidesPage,

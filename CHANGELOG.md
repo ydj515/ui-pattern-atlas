@@ -5,6 +5,26 @@ version's section below ([`release.yml`](.github/workflows/release.yml)).
 
 ## Unreleased
 
+### Added
+
+- Find patterns by problem (`/problems`): describe what goes wrong for users, such as "too many
+  fields on the sign-up form, so people quit halfway", and see the components and UX principles
+  to consider. Each candidate shows the words that found it, when to use it and when not to, its
+  alternatives and whether it includes code, followed by the questions, comparisons and user flow
+  guides that decide between them. The order only reflects shared words, and the page says so.
+  When nothing matches it asks for the screen and the task. The page asks the site's new
+  `/api/recommend` endpoint, which answers as MCP `recommend_patterns` does and stores nothing
+  ([#86](https://github.com/ydj515/ui-pattern-atlas/issues/86)).
+- MCP `search_patterns` and `recommend_patterns` find multi-step form and progressive disclosure
+  for long sign-up forms people abandon, in Korean and English, with two new evaluation queries.
+
+### Changed
+
+- The site search and the MCP server share one set of text rules: case and Unicode folding,
+  spaces, hyphens and middle dots, how sentences split into words, and short Latin words such as
+  "AI" or "OTT" matched only as whole words. Search results are unchanged
+  ([#95](https://github.com/ydj515/ui-pattern-atlas/issues/95)).
+
 ### Fixed
 
 - When "Download files" cannot load a file, its message no longer says every file can still be

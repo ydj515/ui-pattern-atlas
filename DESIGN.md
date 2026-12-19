@@ -166,6 +166,16 @@ Shared chrome primitives live in `src/shared/ui/primitives/`.
   text link on the right, then the release's pattern cards, or one `body-sm` `graphite` line when
   it added none. Under the catalog search suggestions, a centred `caption` text link names the
   newest release with additions; the site menu on small screens links the page too.
+- **Problem finder**: `/problems` has a labelled `textarea` in the search input style
+  (`rounded-input`, `rule-strong` border, ink border and ring on focus), a `caption` `graphite`
+  line saying the text is not stored, a `primary` "Find candidates" button, and example problems as
+  pills (`rule` border on `field`). Results sit under a ruled `title` heading with a `caption`
+  `graphite` line saying the order is not a fit score; loose results add a `field` note. Each
+  candidate is a `rule` outlined `rounded-surface` card: `headword` semibold name linking to the
+  pattern, the English term in `caption` `graphite`, a `micro` `graphite` line of kind, topic and
+  code, the definition, a "found by" line, then when to use and when not to as two columns from
+  `md` up, and alternatives as text links. Ruled sections follow for questions, comparisons and
+  user flow guide rules. The catalog links the page under the search field, as does the site menu.
 - **Demo area**: on a detail page, "Preview" and "Code" tabs (ink underline on the selected
   one) over the demo stage, with "start over" at the right of the row. The code tab holds the
   implementation files under a bordered "Download files" button (download icon, `caption`) with

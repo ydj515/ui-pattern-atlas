@@ -393,7 +393,19 @@ export const SEARCH_ALIASES: Readonly<Record<string, readonly string[]>> = {
   "infinite-scroll": ["인피니트 스크롤", "무한 로딩", "무한스크롤", "스크롤 로딩"],
   "pull-to-refresh": ["풀 투 리프레시", "풀투리프레시", "당겨서 새로 고침"],
   stepper: ["스텝퍼", "스텝 인디케이터", "단계 바", "위자드 스텝"],
-  "multi-step-form": ["위자드", "위저드", "멀티 스텝", "단계별 입력", "스텝별 폼"],
+  "multi-step-form": [
+    "위자드",
+    "위저드",
+    "멀티 스텝",
+    "단계별 입력",
+    "스텝별 폼",
+    // Problems as people write them (#86).
+    "입력할 내용",
+    "입력 항목",
+    "긴 폼",
+    "가입 이탈",
+    "이탈",
+  ],
   "table-of-contents": ["티오씨", "문서 목차", "사이드 목차", "우측 목차", "스크롤스파이"],
   "back-to-top": [
     "탑버튼",
@@ -1047,5 +1059,6 @@ export const SEARCH_ALIASES: Readonly<Record<string, readonly string[]>> = {
   reciprocity: ["먼저 주고 받기", "무료 제공 심리", "상호성 원칙"],
   "zero-price-effect": ["무료배송 심리", "무료 심리", "0원의 힘"],
   "bundle-pricing": ["세트 할인 심리", "묶음 판매 심리", "패키지 가격 심리"],
+  "progressive-disclosure": ["입력할 내용", "입력 항목", "나중에 받기", "옵션 숨기기"],
   "hicks-law": ["선택지 줄이기", "선택지가 많음", "메뉴가 너무 많음", "고르기 어려움"],
 };
