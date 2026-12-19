@@ -5,7 +5,7 @@ import { describe, expect, it } from "vitest";
  * Excluded on purpose:
  * - shared/ui/patterns: copy-paste components use the default Tailwind palette.
  * - entities/pattern/catalog: demos and thumbnails draw sample UIs, not site chrome.
- * - ThumbStage: its px sizes are a contract with thumbnail-motion.css.
+ * - ThumbStage: its px sizes are a contract with the keyframes in thumbnail-motion/.
  */
 const sources = import.meta.glob<string>("/src/**/*.tsx", {
   query: "?raw",

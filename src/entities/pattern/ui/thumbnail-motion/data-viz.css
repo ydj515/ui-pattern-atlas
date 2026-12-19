@@ -1,0 +1,3025 @@
+/* Loops for the thumbnails of patterns in the "data-viz" category. */
+
+/* Bar chart: 이번 주 → 지난주, every bar eases to its new length on the same scale. */
+
+.thumb-dv-bar-cursor {
+  animation-name: thumb-dv-bar-cursor;
+}
+
+.thumb-dv-bar-pill {
+  animation-name: thumb-dv-bar-pill;
+}
+
+.thumb-dv-bar-a {
+  animation-name: thumb-dv-bar-a;
+}
+
+.thumb-dv-bar-b {
+  animation-name: thumb-dv-bar-b;
+}
+
+.thumb-dv-bar-grow {
+  animation-name: thumb-dv-bar-grow;
+}
+
+@keyframes thumb-dv-bar-cursor {
+  0% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+  6% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  14%,
+  20% {
+    transform: translate(121px, 21px);
+  }
+  34% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  40%,
+  100% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+}
+
+@keyframes thumb-dv-bar-pill {
+  0%,
+  19% {
+    transform: translateX(0);
+  }
+  23%,
+  96% {
+    transform: translateX(66px);
+  }
+  99%,
+  100% {
+    transform: translateX(0);
+  }
+}
+
+@keyframes thumb-dv-bar-a {
+  0%,
+  19% {
+    opacity: 1;
+  }
+  20%,
+  96% {
+    opacity: 0;
+  }
+  97%,
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes thumb-dv-bar-b {
+  0%,
+  19% {
+    opacity: 0;
+  }
+  20%,
+  96% {
+    opacity: 1;
+  }
+  97%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes thumb-dv-bar-grow {
+  0%,
+  19% {
+    transform: scaleX(1);
+  }
+  25%,
+  96% {
+    transform: scaleX(var(--to));
+  }
+  99%,
+  100% {
+    transform: scaleX(1);
+  }
+}
+
+/* Stacked bar chart: 개수 → 비율, then 11월 대기 shows its value. */
+
+.thumb-dv-stk-cursor {
+  animation-name: thumb-dv-stk-cursor;
+}
+
+.thumb-dv-stk-pill {
+  animation-name: thumb-dv-stk-pill;
+}
+
+.thumb-dv-stk-a {
+  animation-name: thumb-dv-stk-a;
+}
+
+.thumb-dv-stk-b {
+  animation-name: thumb-dv-stk-b;
+}
+
+.thumb-dv-stk-tip {
+  animation-name: thumb-dv-stk-tip;
+}
+
+@keyframes thumb-dv-stk-cursor {
+  0% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+  6% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  14%,
+  20% {
+    transform: translate(121px, 21px);
+  }
+  42%,
+  60% {
+    transform: translate(136px, 89px);
+  }
+  74% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  80%,
+  100% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+}
+
+@keyframes thumb-dv-stk-pill {
+  0%,
+  19% {
+    transform: translateX(0);
+  }
+  23%,
+  96% {
+    transform: translateX(66px);
+  }
+  99%,
+  100% {
+    transform: translateX(0);
+  }
+}
+
+@keyframes thumb-dv-stk-a {
+  0%,
+  19% {
+    opacity: 1;
+  }
+  20%,
+  96% {
+    opacity: 0;
+  }
+  97%,
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes thumb-dv-stk-b {
+  0%,
+  19% {
+    opacity: 0;
+  }
+  20%,
+  96% {
+    opacity: 1;
+  }
+  97%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes thumb-dv-stk-tip {
+  0%,
+  45% {
+    opacity: 0;
+  }
+  46%,
+  60% {
+    opacity: 1;
+  }
+  61%,
+  100% {
+    opacity: 0;
+  }
+}
+
+/* Line chart: the crosshair reads out 올해 and 작년 at 8월, 10월 and 11월. */
+
+.thumb-dv-line-cursor {
+  animation-name: thumb-dv-line-cursor;
+}
+
+.thumb-dv-line-p0 {
+  animation-name: thumb-dv-line-p0;
+}
+
+.thumb-dv-line-p1 {
+  animation-name: thumb-dv-line-p1;
+}
+
+.thumb-dv-line-p2 {
+  animation-name: thumb-dv-line-p2;
+}
+
+@keyframes thumb-dv-line-cursor {
+  0% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+  6% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  14%,
+  34% {
+    transform: translate(70px, 62px);
+  }
+  40%,
+  56% {
+    transform: translate(106px, 58px);
+  }
+  62%,
+  72% {
+    transform: translate(124px, 54px);
+  }
+  86% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  92%,
+  100% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+}
+
+@keyframes thumb-dv-line-p0 {
+  0%,
+  15% {
+    opacity: 0;
+  }
+  16%,
+  36% {
+    opacity: 1;
+  }
+  37%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes thumb-dv-line-p1 {
+  0%,
+  39% {
+    opacity: 0;
+  }
+  40%,
+  58% {
+    opacity: 1;
+  }
+  59%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes thumb-dv-line-p2 {
+  0%,
+  61% {
+    opacity: 0;
+  }
+  62%,
+  74% {
+    opacity: 1;
+  }
+  75%,
+  100% {
+    opacity: 0;
+  }
+}
+
+/* Donut chart: pointing at 교통, then 식비, puts its share in the centre. */
+
+.thumb-dv-donut-cursor {
+  animation-name: thumb-dv-donut-cursor;
+}
+
+.thumb-dv-donut-total {
+  animation-name: thumb-dv-donut-total;
+}
+
+.thumb-dv-donut-a {
+  animation-name: thumb-dv-donut-a;
+}
+
+.thumb-dv-donut-b {
+  animation-name: thumb-dv-donut-b;
+}
+
+@keyframes thumb-dv-donut-cursor {
+  0% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+  6% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  16%,
+  40% {
+    transform: translate(100px, 67px);
+  }
+  46%,
+  66% {
+    transform: translate(100px, 44px);
+  }
+  80% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  86%,
+  100% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+}
+
+@keyframes thumb-dv-donut-total {
+  0%,
+  19% {
+    opacity: 1;
+  }
+  20%,
+  40% {
+    opacity: 0;
+  }
+  41%,
+  45% {
+    opacity: 1;
+  }
+  46%,
+  66% {
+    opacity: 0;
+  }
+  67%,
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes thumb-dv-donut-a {
+  0%,
+  19% {
+    opacity: 0;
+  }
+  20%,
+  40% {
+    opacity: 1;
+  }
+  41%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes thumb-dv-donut-b {
+  0%,
+  45% {
+    opacity: 0;
+  }
+  46%,
+  66% {
+    opacity: 1;
+  }
+  67%,
+  100% {
+    opacity: 0;
+  }
+}
+
+/* Sparkline: 7일 → 30일 redraws each page's trend. */
+
+.thumb-dv-spark-cursor {
+  animation-name: thumb-dv-spark-cursor;
+}
+
+.thumb-dv-spark-pill {
+  animation-name: thumb-dv-spark-pill;
+}
+
+.thumb-dv-spark-a {
+  animation-name: thumb-dv-spark-a;
+}
+
+.thumb-dv-spark-b {
+  animation-name: thumb-dv-spark-b;
+}
+
+@keyframes thumb-dv-spark-cursor {
+  0% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+  6% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  14%,
+  20% {
+    transform: translate(121px, 21px);
+  }
+  34% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  40%,
+  100% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+}
+
+@keyframes thumb-dv-spark-pill {
+  0%,
+  19% {
+    transform: translateX(0);
+  }
+  23%,
+  96% {
+    transform: translateX(66px);
+  }
+  99%,
+  100% {
+    transform: translateX(0);
+  }
+}
+
+@keyframes thumb-dv-spark-a {
+  0%,
+  19% {
+    opacity: 1;
+  }
+  20%,
+  96% {
+    opacity: 0;
+  }
+  97%,
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes thumb-dv-spark-b {
+  0%,
+  19% {
+    opacity: 0;
+  }
+  20%,
+  96% {
+    opacity: 1;
+  }
+  97%,
+  100% {
+    opacity: 0;
+  }
+}
+
+/* Gauge: 1,000걸음 더하기 twice passes the 8,000 target → 목표를 채웠어요. */
+
+.thumb-dv-gauge-cursor {
+  animation-name: thumb-dv-gauge-cursor;
+}
+
+.thumb-dv-gauge-s0 {
+  animation-name: thumb-dv-gauge-s0;
+}
+
+.thumb-dv-gauge-s1 {
+  animation-name: thumb-dv-gauge-s1;
+}
+
+.thumb-dv-gauge-s2 {
+  animation-name: thumb-dv-gauge-s2;
+}
+
+@keyframes thumb-dv-gauge-cursor {
+  0% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+  6% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  14%,
+  20% {
+    transform: translate(70px, 101px);
+  }
+  38%,
+  44% {
+    transform: translate(70px, 101px);
+  }
+  58% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  64%,
+  100% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+}
+
+@keyframes thumb-dv-gauge-s0 {
+  0%,
+  19% {
+    opacity: 1;
+  }
+  20%,
+  96% {
+    opacity: 0;
+  }
+  97%,
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes thumb-dv-gauge-s1 {
+  0%,
+  19% {
+    opacity: 0;
+  }
+  20%,
+  43% {
+    opacity: 1;
+  }
+  44%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes thumb-dv-gauge-s2 {
+  0%,
+  43% {
+    opacity: 0;
+  }
+  44%,
+  96% {
+    opacity: 1;
+  }
+  97%,
+  100% {
+    opacity: 0;
+  }
+}
+
+/* Heatmap: pointing at a cell outlines it and reads out day, hour and count. */
+
+.thumb-dv-heat-cursor {
+  animation-name: thumb-dv-heat-cursor;
+}
+
+.thumb-dv-heat-f0 {
+  animation-name: thumb-dv-heat-f0;
+}
+
+.thumb-dv-heat-f1 {
+  animation-name: thumb-dv-heat-f1;
+}
+
+@keyframes thumb-dv-heat-cursor {
+  0% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+  6% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  16%,
+  40% {
+    transform: translate(120px, 86px);
+  }
+  46%,
+  66% {
+    transform: translate(47px, 40px);
+  }
+  80% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  86%,
+  100% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+}
+
+@keyframes thumb-dv-heat-f0 {
+  0%,
+  19% {
+    opacity: 0;
+  }
+  20%,
+  40% {
+    opacity: 1;
+  }
+  41%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes thumb-dv-heat-f1 {
+  0%,
+  45% {
+    opacity: 0;
+  }
+  46%,
+  66% {
+    opacity: 1;
+  }
+  67%,
+  100% {
+    opacity: 0;
+  }
+}
+
+/* KPI card: 이번 주 → 이번 달; colour follows whether the change is good for the metric. */
+
+.thumb-dv-kpi-cursor {
+  animation-name: thumb-dv-kpi-cursor;
+}
+
+.thumb-dv-kpi-pill {
+  animation-name: thumb-dv-kpi-pill;
+}
+
+.thumb-dv-kpi-a {
+  animation-name: thumb-dv-kpi-a;
+}
+
+.thumb-dv-kpi-b {
+  animation-name: thumb-dv-kpi-b;
+}
+
+@keyframes thumb-dv-kpi-cursor {
+  0% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+  6% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  14%,
+  20% {
+    transform: translate(121px, 21px);
+  }
+  34% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  40%,
+  100% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+}
+
+@keyframes thumb-dv-kpi-pill {
+  0%,
+  19% {
+    transform: translateX(0);
+  }
+  23%,
+  96% {
+    transform: translateX(66px);
+  }
+  99%,
+  100% {
+    transform: translateX(0);
+  }
+}
+
+@keyframes thumb-dv-kpi-a {
+  0%,
+  19% {
+    opacity: 1;
+  }
+  20%,
+  96% {
+    opacity: 0;
+  }
+  97%,
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes thumb-dv-kpi-b {
+  0%,
+  19% {
+    opacity: 0;
+  }
+  20%,
+  96% {
+    opacity: 1;
+  }
+  97%,
+  100% {
+    opacity: 0;
+  }
+}
+
+/* Column chart: 상반기 → 하반기, columns grow on the same scale. */
+
+.thumb-dv-col-cursor {
+  animation-name: thumb-dv-col-cursor;
+}
+
+.thumb-dv-col-pill {
+  animation-name: thumb-dv-col-pill;
+}
+
+.thumb-dv-col-a {
+  animation-name: thumb-dv-col-a;
+}
+
+.thumb-dv-col-b {
+  animation-name: thumb-dv-col-b;
+}
+
+@keyframes thumb-dv-col-cursor {
+  0% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+  6% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  14%,
+  20% {
+    transform: translate(121px, 21px);
+  }
+  34% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  40%,
+  100% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+}
+
+@keyframes thumb-dv-col-pill {
+  0%,
+  19% {
+    transform: translateX(0);
+  }
+  23%,
+  96% {
+    transform: translateX(66px);
+  }
+  99%,
+  100% {
+    transform: translateX(0);
+  }
+}
+
+@keyframes thumb-dv-col-a {
+  0%,
+  19% {
+    opacity: 1;
+  }
+  20%,
+  96% {
+    opacity: 0;
+  }
+  97%,
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes thumb-dv-col-b {
+  0%,
+  19% {
+    opacity: 0;
+  }
+  20%,
+  96% {
+    opacity: 1;
+  }
+  97%,
+  100% {
+    opacity: 0;
+  }
+}
+
+.thumb-dv-col-grow {
+  animation-name: thumb-dv-col-grow;
+}
+
+@keyframes thumb-dv-col-grow {
+  0%,
+  19% {
+    transform: scaleY(1);
+  }
+  25%,
+  96% {
+    transform: scaleY(var(--to));
+  }
+  99%,
+  100% {
+    transform: scaleY(1);
+  }
+}
+
+/* Pie chart: 방문 → 구매. */
+
+.thumb-dv-pie-cursor {
+  animation-name: thumb-dv-pie-cursor;
+}
+
+.thumb-dv-pie-pill {
+  animation-name: thumb-dv-pie-pill;
+}
+
+.thumb-dv-pie-a {
+  animation-name: thumb-dv-pie-a;
+}
+
+.thumb-dv-pie-b {
+  animation-name: thumb-dv-pie-b;
+}
+
+@keyframes thumb-dv-pie-cursor {
+  0% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+  6% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  14%,
+  20% {
+    transform: translate(121px, 21px);
+  }
+  34% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  40%,
+  100% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+}
+
+@keyframes thumb-dv-pie-pill {
+  0%,
+  19% {
+    transform: translateX(0);
+  }
+  23%,
+  96% {
+    transform: translateX(66px);
+  }
+  99%,
+  100% {
+    transform: translateX(0);
+  }
+}
+
+@keyframes thumb-dv-pie-a {
+  0%,
+  19% {
+    opacity: 1;
+  }
+  20%,
+  96% {
+    opacity: 0;
+  }
+  97%,
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes thumb-dv-pie-b {
+  0%,
+  19% {
+    opacity: 0;
+  }
+  20%,
+  96% {
+    opacity: 1;
+  }
+  97%,
+  100% {
+    opacity: 0;
+  }
+}
+
+/* Histogram: 1만 원씩 → 2만 원씩 regroups the same orders. */
+
+.thumb-dv-hist-cursor {
+  animation-name: thumb-dv-hist-cursor;
+}
+
+.thumb-dv-hist-pill {
+  animation-name: thumb-dv-hist-pill;
+}
+
+.thumb-dv-hist-a {
+  animation-name: thumb-dv-hist-a;
+}
+
+.thumb-dv-hist-b {
+  animation-name: thumb-dv-hist-b;
+}
+
+@keyframes thumb-dv-hist-cursor {
+  0% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+  6% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  14%,
+  20% {
+    transform: translate(121px, 21px);
+  }
+  34% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  40%,
+  100% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+}
+
+@keyframes thumb-dv-hist-pill {
+  0%,
+  19% {
+    transform: translateX(0);
+  }
+  23%,
+  96% {
+    transform: translateX(66px);
+  }
+  99%,
+  100% {
+    transform: translateX(0);
+  }
+}
+
+@keyframes thumb-dv-hist-a {
+  0%,
+  19% {
+    opacity: 1;
+  }
+  20%,
+  96% {
+    opacity: 0;
+  }
+  97%,
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes thumb-dv-hist-b {
+  0%,
+  19% {
+    opacity: 0;
+  }
+  20%,
+  96% {
+    opacity: 1;
+  }
+  97%,
+  100% {
+    opacity: 0;
+  }
+}
+
+/* Venn diagram: 이메일, then 문자, outlines that set and reads its total. */
+
+.thumb-dv-venn-cursor {
+  animation-name: thumb-dv-venn-cursor;
+}
+
+.thumb-dv-venn-a {
+  animation-name: thumb-dv-venn-a;
+}
+
+.thumb-dv-venn-b {
+  animation-name: thumb-dv-venn-b;
+}
+
+@keyframes thumb-dv-venn-cursor {
+  0% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+  6% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  14%,
+  20% {
+    transform: translate(55px, 86px);
+  }
+  46%,
+  52% {
+    transform: translate(126px, 86px);
+  }
+  66% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  72%,
+  100% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+}
+
+@keyframes thumb-dv-venn-a {
+  0%,
+  19% {
+    opacity: 0;
+  }
+  20%,
+  51% {
+    opacity: 1;
+  }
+  52%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes thumb-dv-venn-b {
+  0%,
+  51% {
+    opacity: 0;
+  }
+  52%,
+  96% {
+    opacity: 1;
+  }
+  97%,
+  100% {
+    opacity: 0;
+  }
+}
+
+/* Bubble chart: pointing at 니트, then 가방. */
+
+.thumb-dv-bub-cursor {
+  animation-name: thumb-dv-bub-cursor;
+}
+
+.thumb-dv-bub-a {
+  animation-name: thumb-dv-bub-a;
+}
+
+.thumb-dv-bub-b {
+  animation-name: thumb-dv-bub-b;
+}
+
+@keyframes thumb-dv-bub-cursor {
+  0% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+  6% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  16%,
+  40% {
+    transform: translate(105px, 55px);
+  }
+  46%,
+  66% {
+    transform: translate(139px, 72px);
+  }
+  80% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  86%,
+  100% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+}
+
+@keyframes thumb-dv-bub-a {
+  0%,
+  19% {
+    opacity: 0;
+  }
+  20%,
+  40% {
+    opacity: 1;
+  }
+  41%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes thumb-dv-bub-b {
+  0%,
+  45% {
+    opacity: 0;
+  }
+  46%,
+  66% {
+    opacity: 1;
+  }
+  67%,
+  100% {
+    opacity: 0;
+  }
+}
+
+/* Radar chart: 에어 14와 비교 overlays the second shape. */
+
+.thumb-dv-radar-cursor {
+  animation-name: thumb-dv-radar-cursor;
+}
+
+.thumb-dv-radar-b {
+  animation-name: thumb-dv-radar-b;
+}
+
+@keyframes thumb-dv-radar-cursor {
+  0% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+  6% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  14%,
+  20% {
+    transform: translate(26px, 98px);
+  }
+  34% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  40%,
+  100% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+}
+
+@keyframes thumb-dv-radar-b {
+  0%,
+  19% {
+    opacity: 0;
+  }
+  20%,
+  96% {
+    opacity: 1;
+  }
+  97%,
+  100% {
+    opacity: 0;
+  }
+}
+
+/* Scatter plot: the outlier reads 8km · 10시간, then 평균선 보기. */
+
+.thumb-dv-scat-cursor {
+  animation-name: thumb-dv-scat-cursor;
+}
+
+.thumb-dv-scat-hit {
+  animation-name: thumb-dv-scat-hit;
+}
+
+.thumb-dv-scat-mean {
+  animation-name: thumb-dv-scat-mean;
+}
+
+@keyframes thumb-dv-scat-cursor {
+  0% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+  6% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  14%,
+  34% {
+    transform: translate(54px, 39px);
+  }
+  44%,
+  50% {
+    transform: translate(26px, 100px);
+  }
+  64% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  70%,
+  100% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+}
+
+@keyframes thumb-dv-scat-hit {
+  0%,
+  17% {
+    opacity: 0;
+  }
+  18%,
+  34% {
+    opacity: 1;
+  }
+  35%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes thumb-dv-scat-mean {
+  0%,
+  49% {
+    opacity: 0;
+  }
+  50%,
+  96% {
+    opacity: 1;
+  }
+  97%,
+  100% {
+    opacity: 0;
+  }
+}
+
+/* Area chart: the crosshair reads 2일, 5일 and 7일. */
+
+.thumb-dv-area-cursor {
+  animation-name: thumb-dv-area-cursor;
+}
+
+.thumb-dv-area-p0 {
+  animation-name: thumb-dv-area-p0;
+}
+
+.thumb-dv-area-p1 {
+  animation-name: thumb-dv-area-p1;
+}
+
+.thumb-dv-area-p2 {
+  animation-name: thumb-dv-area-p2;
+}
+
+@keyframes thumb-dv-area-cursor {
+  0% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+  6% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  14%,
+  34% {
+    transform: translate(53px, 70px);
+  }
+  40%,
+  56% {
+    transform: translate(106px, 64px);
+  }
+  62%,
+  72% {
+    transform: translate(141px, 62px);
+  }
+  86% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  92%,
+  100% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+}
+
+@keyframes thumb-dv-area-p0 {
+  0%,
+  15% {
+    opacity: 0;
+  }
+  16%,
+  36% {
+    opacity: 1;
+  }
+  37%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes thumb-dv-area-p1 {
+  0%,
+  39% {
+    opacity: 0;
+  }
+  40%,
+  58% {
+    opacity: 1;
+  }
+  59%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes thumb-dv-area-p2 {
+  0%,
+  61% {
+    opacity: 0;
+  }
+  62%,
+  74% {
+    opacity: 1;
+  }
+  75%,
+  100% {
+    opacity: 0;
+  }
+}
+
+/* Treemap: 휴대폰 → 태블릿. */
+
+.thumb-dv-tree-cursor {
+  animation-name: thumb-dv-tree-cursor;
+}
+
+.thumb-dv-tree-pill {
+  animation-name: thumb-dv-tree-pill;
+}
+
+.thumb-dv-tree-a {
+  animation-name: thumb-dv-tree-a;
+}
+
+.thumb-dv-tree-b {
+  animation-name: thumb-dv-tree-b;
+}
+
+@keyframes thumb-dv-tree-cursor {
+  0% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+  6% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  14%,
+  20% {
+    transform: translate(121px, 21px);
+  }
+  34% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  40%,
+  100% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+}
+
+@keyframes thumb-dv-tree-pill {
+  0%,
+  19% {
+    transform: translateX(0);
+  }
+  23%,
+  96% {
+    transform: translateX(66px);
+  }
+  99%,
+  100% {
+    transform: translateX(0);
+  }
+}
+
+@keyframes thumb-dv-tree-a {
+  0%,
+  19% {
+    opacity: 1;
+  }
+  20%,
+  96% {
+    opacity: 0;
+  }
+  97%,
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes thumb-dv-tree-b {
+  0%,
+  19% {
+    opacity: 0;
+  }
+  20%,
+  96% {
+    opacity: 1;
+  }
+  97%,
+  100% {
+    opacity: 0;
+  }
+}
+
+/* Waterfall chart: 11월 → 10월. */
+
+.thumb-dv-wf-cursor {
+  animation-name: thumb-dv-wf-cursor;
+}
+
+.thumb-dv-wf-pill {
+  animation-name: thumb-dv-wf-pill;
+}
+
+.thumb-dv-wf-a {
+  animation-name: thumb-dv-wf-a;
+}
+
+.thumb-dv-wf-b {
+  animation-name: thumb-dv-wf-b;
+}
+
+@keyframes thumb-dv-wf-cursor {
+  0% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+  6% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  14%,
+  20% {
+    transform: translate(57px, 21px);
+  }
+  34% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  40%,
+  100% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+}
+
+@keyframes thumb-dv-wf-pill {
+  0%,
+  19% {
+    transform: translateX(66px);
+  }
+  23%,
+  96% {
+    transform: translateX(0);
+  }
+  99%,
+  100% {
+    transform: translateX(66px);
+  }
+}
+
+@keyframes thumb-dv-wf-a {
+  0%,
+  19% {
+    opacity: 1;
+  }
+  20%,
+  96% {
+    opacity: 0;
+  }
+  97%,
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes thumb-dv-wf-b {
+  0%,
+  19% {
+    opacity: 0;
+  }
+  20%,
+  96% {
+    opacity: 1;
+  }
+  97%,
+  100% {
+    opacity: 0;
+  }
+}
+
+/* Bullet chart: 이번 달 → 지난달, bars move against fixed targets. */
+
+.thumb-dv-bul-cursor {
+  animation-name: thumb-dv-bul-cursor;
+}
+
+.thumb-dv-bul-pill {
+  animation-name: thumb-dv-bul-pill;
+}
+
+.thumb-dv-bul-a {
+  animation-name: thumb-dv-bul-a;
+}
+
+.thumb-dv-bul-b {
+  animation-name: thumb-dv-bul-b;
+}
+
+@keyframes thumb-dv-bul-cursor {
+  0% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+  6% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  14%,
+  20% {
+    transform: translate(121px, 21px);
+  }
+  34% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  40%,
+  100% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+}
+
+@keyframes thumb-dv-bul-pill {
+  0%,
+  19% {
+    transform: translateX(0);
+  }
+  23%,
+  96% {
+    transform: translateX(66px);
+  }
+  99%,
+  100% {
+    transform: translateX(0);
+  }
+}
+
+@keyframes thumb-dv-bul-a {
+  0%,
+  19% {
+    opacity: 1;
+  }
+  20%,
+  96% {
+    opacity: 0;
+  }
+  97%,
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes thumb-dv-bul-b {
+  0%,
+  19% {
+    opacity: 0;
+  }
+  20%,
+  96% {
+    opacity: 1;
+  }
+  97%,
+  100% {
+    opacity: 0;
+  }
+}
+
+.thumb-dv-bul-grow {
+  animation-name: thumb-dv-bul-grow;
+}
+
+@keyframes thumb-dv-bul-grow {
+  0%,
+  19% {
+    transform: scaleX(1);
+  }
+  25%,
+  96% {
+    transform: scaleX(var(--to));
+  }
+  99%,
+  100% {
+    transform: scaleX(1);
+  }
+}
+
+/* Waffle chart: 재구매 → 배송 만족. */
+
+.thumb-dv-waf-cursor {
+  animation-name: thumb-dv-waf-cursor;
+}
+
+.thumb-dv-waf-pill {
+  animation-name: thumb-dv-waf-pill;
+}
+
+.thumb-dv-waf-a {
+  animation-name: thumb-dv-waf-a;
+}
+
+.thumb-dv-waf-b {
+  animation-name: thumb-dv-waf-b;
+}
+
+@keyframes thumb-dv-waf-cursor {
+  0% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+  6% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  14%,
+  20% {
+    transform: translate(121px, 21px);
+  }
+  34% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  40%,
+  100% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+}
+
+@keyframes thumb-dv-waf-pill {
+  0%,
+  19% {
+    transform: translateX(0);
+  }
+  23%,
+  96% {
+    transform: translateX(66px);
+  }
+  99%,
+  100% {
+    transform: translateX(0);
+  }
+}
+
+@keyframes thumb-dv-waf-a {
+  0%,
+  19% {
+    opacity: 1;
+  }
+  20%,
+  96% {
+    opacity: 0;
+  }
+  97%,
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes thumb-dv-waf-b {
+  0%,
+  19% {
+    opacity: 0;
+  }
+  20%,
+  96% {
+    opacity: 1;
+  }
+  97%,
+  100% {
+    opacity: 0;
+  }
+}
+
+/* Box plot: 서울, then 강원. */
+
+.thumb-dv-box-cursor {
+  animation-name: thumb-dv-box-cursor;
+}
+
+.thumb-dv-box-a {
+  animation-name: thumb-dv-box-a;
+}
+
+.thumb-dv-box-b {
+  animation-name: thumb-dv-box-b;
+}
+
+@keyframes thumb-dv-box-cursor {
+  0% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+  6% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  16%,
+  40% {
+    transform: translate(98px, 35px);
+  }
+  46%,
+  66% {
+    transform: translate(98px, 71px);
+  }
+  80% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  86%,
+  100% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+}
+
+@keyframes thumb-dv-box-a {
+  0%,
+  19% {
+    opacity: 0;
+  }
+  20%,
+  40% {
+    opacity: 1;
+  }
+  41%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes thumb-dv-box-b {
+  0%,
+  45% {
+    opacity: 0;
+  }
+  46%,
+  66% {
+    opacity: 1;
+  }
+  67%,
+  100% {
+    opacity: 0;
+  }
+}
+
+/* Calendar heatmap: 21일, then 2일. */
+
+.thumb-dv-cal-cursor {
+  animation-name: thumb-dv-cal-cursor;
+}
+
+.thumb-dv-cal-a {
+  animation-name: thumb-dv-cal-a;
+}
+
+.thumb-dv-cal-b {
+  animation-name: thumb-dv-cal-b;
+}
+
+@keyframes thumb-dv-cal-cursor {
+  0% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+  6% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  16%,
+  40% {
+    transform: translate(60px, 76px);
+  }
+  46%,
+  66% {
+    transform: translate(42px, 31px);
+  }
+  80% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  86%,
+  100% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+}
+
+@keyframes thumb-dv-cal-a {
+  0%,
+  19% {
+    opacity: 0;
+  }
+  20%,
+  40% {
+    opacity: 1;
+  }
+  41%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes thumb-dv-cal-b {
+  0%,
+  45% {
+    opacity: 0;
+  }
+  46%,
+  66% {
+    opacity: 1;
+  }
+  67%,
+  100% {
+    opacity: 0;
+  }
+}
+
+/* Slope chart: 간편결제, then 카드. */
+
+.thumb-dv-slope-cursor {
+  animation-name: thumb-dv-slope-cursor;
+}
+
+.thumb-dv-slope-a {
+  animation-name: thumb-dv-slope-a;
+}
+
+.thumb-dv-slope-b {
+  animation-name: thumb-dv-slope-b;
+}
+
+@keyframes thumb-dv-slope-cursor {
+  0% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+  6% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  16%,
+  40% {
+    transform: translate(90px, 66px);
+  }
+  46%,
+  66% {
+    transform: translate(90px, 46px);
+  }
+  80% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  86%,
+  100% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+}
+
+@keyframes thumb-dv-slope-a {
+  0%,
+  19% {
+    opacity: 0;
+  }
+  20%,
+  40% {
+    opacity: 1;
+  }
+  41%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes thumb-dv-slope-b {
+  0%,
+  45% {
+    opacity: 0;
+  }
+  46%,
+  66% {
+    opacity: 1;
+  }
+  67%,
+  100% {
+    opacity: 0;
+  }
+}
+
+/* Polar area chart: 7월, then 1월. */
+
+.thumb-dv-polar-cursor {
+  animation-name: thumb-dv-polar-cursor;
+}
+
+.thumb-dv-polar-a {
+  animation-name: thumb-dv-polar-a;
+}
+
+.thumb-dv-polar-b {
+  animation-name: thumb-dv-polar-b;
+}
+
+@keyframes thumb-dv-polar-cursor {
+  0% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+  6% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  16%,
+  40% {
+    transform: translate(82px, 75px);
+  }
+  46%,
+  66% {
+    transform: translate(91px, 57px);
+  }
+  80% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  86%,
+  100% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+}
+
+@keyframes thumb-dv-polar-a {
+  0%,
+  19% {
+    opacity: 0;
+  }
+  20%,
+  40% {
+    opacity: 1;
+  }
+  41%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes thumb-dv-polar-b {
+  0%,
+  45% {
+    opacity: 0;
+  }
+  46%,
+  66% {
+    opacity: 1;
+  }
+  67%,
+  100% {
+    opacity: 0;
+  }
+}
+
+/* Chart brushing: drag 10일 → 16일; the interval is shaded and the list narrows to 14건. */
+.thumb-brush-cursor {
+  animation-name: thumb-brush-cursor;
+}
+.thumb-brush-rect {
+  animation-name: thumb-brush-rect;
+}
+.thumb-brush-before {
+  animation-name: thumb-brush-before;
+}
+.thumb-brush-after {
+  animation-name: thumb-brush-after;
+}
+@keyframes thumb-brush-cursor {
+  0% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+  6% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  18% {
+    transform: translate(55.7px, 36px);
+  }
+  20% {
+    transform: translate(55.7px, 36px) scale(0.75);
+  }
+  40% {
+    transform: translate(93.4px, 36px) scale(0.75);
+  }
+  42% {
+    transform: translate(93.4px, 36px);
+  }
+  64% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  72% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+}
+@keyframes thumb-brush-rect {
+  0% {
+    opacity: 0;
+    transform: scaleX(0);
+  }
+  20% {
+    opacity: 0;
+    transform: scaleX(0);
+  }
+  21% {
+    opacity: 1;
+    transform: scaleX(0.05);
+  }
+  40% {
+    opacity: 1;
+    transform: scaleX(1);
+  }
+  93% {
+    opacity: 1;
+    transform: scaleX(1);
+  }
+  97% {
+    opacity: 0;
+    transform: scaleX(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scaleX(0);
+  }
+}
+@keyframes thumb-brush-before {
+  0% {
+    opacity: 1;
+  }
+  41% {
+    opacity: 1;
+  }
+  42% {
+    opacity: 0;
+  }
+  96% {
+    opacity: 0;
+  }
+  97% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+@keyframes thumb-brush-after {
+  0% {
+    opacity: 0;
+  }
+  41% {
+    opacity: 0;
+  }
+  42% {
+    opacity: 1;
+  }
+  93% {
+    opacity: 1;
+  }
+  94% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+/* Gantt chart: drag 디자인's end two days later; 개발 and QA move with it. */
+.thumb-gantt {
+  --thumb-loop: 6s;
+}
+.thumb-gantt-cursor {
+  animation-name: thumb-gantt-cursor;
+}
+.thumb-gantt-grow {
+  animation-name: thumb-gantt-grow;
+}
+.thumb-gantt-push {
+  animation-name: thumb-gantt-push;
+}
+.thumb-gantt-late {
+  animation-name: thumb-gantt-late;
+}
+.thumb-gantt-before {
+  animation-name: thumb-gantt-before;
+}
+.thumb-gantt-after {
+  animation-name: thumb-gantt-after;
+}
+@keyframes thumb-gantt-cursor {
+  0% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+  5% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  14% {
+    transform: translate(83px, 37px);
+  }
+  17% {
+    transform: translate(83px, 37px) scale(0.75);
+  }
+  34% {
+    transform: translate(96.4px, 37px) scale(0.75);
+  }
+  37% {
+    transform: translate(96.4px, 37px);
+  }
+  62% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  70% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+}
+@keyframes thumb-gantt-grow {
+  0% {
+    transform: scaleX(1);
+  }
+  17% {
+    transform: scaleX(1);
+  }
+  34% {
+    transform: scaleX(1.5);
+  }
+  93% {
+    transform: scaleX(1.5);
+  }
+  97% {
+    transform: scaleX(1);
+  }
+  100% {
+    transform: scaleX(1);
+  }
+}
+@keyframes thumb-gantt-push {
+  0% {
+    transform: translateX(0px);
+  }
+  17% {
+    transform: translateX(0px);
+  }
+  34% {
+    transform: translateX(13.4px);
+  }
+  93% {
+    transform: translateX(13.4px);
+  }
+  97% {
+    transform: translateX(0px);
+  }
+  100% {
+    transform: translateX(0px);
+  }
+}
+@keyframes thumb-gantt-late {
+  0% {
+    opacity: 0;
+  }
+  33.5% {
+    opacity: 0;
+  }
+  34.5% {
+    opacity: 1;
+  }
+  93% {
+    opacity: 1;
+  }
+  94% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes thumb-gantt-before {
+  0% {
+    opacity: 1;
+  }
+  34% {
+    opacity: 1;
+  }
+  35% {
+    opacity: 0;
+  }
+  95% {
+    opacity: 0;
+  }
+  96% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+@keyframes thumb-gantt-after {
+  0% {
+    opacity: 0;
+  }
+  33.5% {
+    opacity: 0;
+  }
+  34.5% {
+    opacity: 1;
+  }
+  93% {
+    opacity: 1;
+  }
+  94% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+/* Candlestick chart: read 12/7 and 12/8, then switch to global colours. */
+.thumb-candle {
+  --thumb-loop: 7s;
+}
+.thumb-candle-cursor {
+  animation-name: thumb-candle-cursor;
+}
+.thumb-candle-col4 {
+  animation-name: thumb-candle-col4;
+}
+.thumb-candle-col5 {
+  animation-name: thumb-candle-col5;
+}
+.thumb-candle-read4 {
+  animation-name: thumb-candle-read4;
+}
+.thumb-candle-read5 {
+  animation-name: thumb-candle-read5;
+}
+.thumb-candle-kr {
+  animation-name: thumb-candle-kr;
+}
+.thumb-candle-global {
+  animation-name: thumb-candle-global;
+}
+@keyframes thumb-candle-cursor {
+  0% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+  5% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  14% {
+    transform: translate(90.8px, 44px);
+  }
+  34% {
+    transform: translate(90.8px, 44px);
+  }
+  38% {
+    transform: translate(105.2px, 46px);
+  }
+  52% {
+    transform: translate(105.2px, 46px);
+  }
+  58% {
+    transform: translate(10.5px, 101.5px);
+  }
+  60% {
+    transform: translate(10.5px, 101.5px) scale(0.75);
+  }
+  62% {
+    transform: translate(10.5px, 101.5px);
+  }
+  80% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  88% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+}
+@keyframes thumb-candle-col4 {
+  0% {
+    opacity: 0;
+  }
+  13.5% {
+    opacity: 0;
+  }
+  14.5% {
+    opacity: 1;
+  }
+  36% {
+    opacity: 1;
+  }
+  37% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes thumb-candle-col5 {
+  0% {
+    opacity: 0;
+  }
+  37.5% {
+    opacity: 0;
+  }
+  38.5% {
+    opacity: 1;
+  }
+  53% {
+    opacity: 1;
+  }
+  54% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes thumb-candle-read4 {
+  0% {
+    opacity: 0;
+  }
+  13.5% {
+    opacity: 0;
+  }
+  14.5% {
+    opacity: 1;
+  }
+  36% {
+    opacity: 1;
+  }
+  37% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes thumb-candle-read5 {
+  0% {
+    opacity: 0;
+  }
+  37.5% {
+    opacity: 0;
+  }
+  38.5% {
+    opacity: 1;
+  }
+  53% {
+    opacity: 1;
+  }
+  54% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes thumb-candle-kr {
+  0% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+@keyframes thumb-candle-global {
+  0% {
+    opacity: 0;
+  }
+  59.5% {
+    opacity: 0;
+  }
+  60.5% {
+    opacity: 1;
+  }
+  93% {
+    opacity: 1;
+  }
+  94% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+/* Choropleth map: read 강남, then keep only the 50천 이상 step in colour. */
+.thumb-choro {
+  --thumb-loop: 7s;
+}
+.thumb-choro-cursor {
+  animation-name: thumb-choro-cursor;
+}
+.thumb-choro-hover {
+  animation-name: thumb-choro-hover;
+}
+.thumb-choro-dim {
+  animation-name: thumb-choro-dim;
+}
+.thumb-choro-pressed {
+  animation-name: thumb-choro-pressed;
+}
+@keyframes thumb-choro-cursor {
+  0% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+  5% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  14% {
+    transform: translate(102.5px, 77.5px);
+  }
+  40% {
+    transform: translate(102.5px, 77.5px);
+  }
+  50% {
+    transform: translate(127px, 100.5px);
+  }
+  52% {
+    transform: translate(127px, 100.5px) scale(0.75);
+  }
+  54% {
+    transform: translate(127px, 100.5px);
+  }
+  78% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  86% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+}
+@keyframes thumb-choro-hover {
+  0% {
+    opacity: 0;
+  }
+  13.5% {
+    opacity: 0;
+  }
+  14.5% {
+    opacity: 1;
+  }
+  42% {
+    opacity: 1;
+  }
+  43% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes thumb-choro-dim {
+  0% {
+    opacity: 0;
+  }
+  51.5% {
+    opacity: 0;
+  }
+  52.5% {
+    opacity: 1;
+  }
+  93% {
+    opacity: 1;
+  }
+  94% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes thumb-choro-pressed {
+  0% {
+    opacity: 0;
+  }
+  51.5% {
+    opacity: 0;
+  }
+  52.5% {
+    opacity: 1;
+  }
+  93% {
+    opacity: 1;
+  }
+  94% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+.thumb-t-area-chart {
+  --thumb-loop: 4.8s;
+  --thumb-delay: 0s;
+}
+.thumb-t-bar-chart {
+  --thumb-loop: 5.8s;
+  --thumb-delay: 0.45s;
+}
+.thumb-t-box-plot {
+  --thumb-loop: 6.2s;
+  --thumb-delay: 0.2s;
+}
+.thumb-t-bubble-chart {
+  --thumb-loop: 4.87s;
+  --thumb-delay: 0.7s;
+}
+.thumb-t-bullet-chart {
+  --thumb-loop: 7.4s;
+  --thumb-delay: 0.1s;
+}
+.thumb-t-calendar-heatmap {
+  --thumb-loop: 6.13s;
+  --thumb-delay: 0.55s;
+}
+.thumb-t-chart-brushing {
+  --thumb-loop: 6.2s;
+  --thumb-delay: 0.3s;
+}
+.thumb-t-column-chart {
+  --thumb-loop: 4.95s;
+  --thumb-delay: 0.85s;
+}
+.thumb-t-donut-chart {
+  --thumb-loop: 6.05s;
+  --thumb-delay: 0.15s;
+}
+.thumb-t-gauge {
+  --thumb-loop: 5.02s;
+  --thumb-delay: 0.6s;
+}
+.thumb-t-heatmap {
+  --thumb-loop: 5.98s;
+  --thumb-delay: 0.35s;
+}
+.thumb-t-histogram {
+  --thumb-loop: 5.09s;
+  --thumb-delay: 0.9s;
+}
+.thumb-t-kpi-card {
+  --thumb-loop: 5.91s;
+  --thumb-delay: 0.05s;
+}
+.thumb-t-line-chart {
+  --thumb-loop: 5.17s;
+  --thumb-delay: 0.5s;
+}
+.thumb-t-pie-chart {
+  --thumb-loop: 5.83s;
+  --thumb-delay: 0.25s;
+}
+.thumb-t-polar-area-chart {
+  --thumb-loop: 5.24s;
+  --thumb-delay: 0.75s;
+}
+.thumb-t-radar-chart {
+  --thumb-loop: 5.76s;
+  --thumb-delay: 0.4s;
+}
+.thumb-t-scatter-plot {
+  --thumb-loop: 7s;
+  --thumb-delay: 0.65s;
+}
+.thumb-t-slope-chart {
+  --thumb-loop: 5.32s;
+  --thumb-delay: 0s;
+}
+.thumb-t-sparkline {
+  --thumb-loop: 5.68s;
+  --thumb-delay: 0.45s;
+}
+.thumb-t-stacked-bar-chart {
+  --thumb-loop: 6.6s;
+  --thumb-delay: 0.2s;
+}
+.thumb-t-treemap {
+  --thumb-loop: 5.39s;
+  --thumb-delay: 0.7s;
+}
+.thumb-t-venn-diagram {
+  --thumb-loop: 5.61s;
+  --thumb-delay: 0.1s;
+}
+.thumb-t-waffle-chart {
+  --thumb-loop: 5.46s;
+  --thumb-delay: 0.55s;
+}
+.thumb-t-waterfall-chart {
+  --thumb-loop: 5.54s;
+  --thumb-delay: 0.3s;
+}
+.thumb-t-candlestick-chart {
+  --thumb-delay: 0.85s;
+}
+.thumb-t-choropleth-map {
+  --thumb-delay: 0.15s;
+}
+.thumb-t-gantt-chart {
+  --thumb-delay: 0.6s;
+}
+
+/* Cross-filtering: pressing 성수 narrows every panel to 성수; pressing it again shows all stores. */
+.thumb-t-cross-filtering {
+  --thumb-loop: 6.4s;
+  --thumb-delay: 0.2s;
+}
+.thumb-xfil-cursor {
+  animation-name: thumb-xfil-cursor;
+}
+.thumb-xfil-all {
+  animation-name: thumb-xfil-all;
+}
+.thumb-xfil-one {
+  animation-name: thumb-xfil-one;
+}
+@keyframes thumb-xfil-cursor {
+  0% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+  6% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  18% {
+    transform: translate(60px, 33px);
+  }
+  21% {
+    transform: translate(60px, 33px) scale(0.75);
+  }
+  24% {
+    transform: translate(60px, 33px);
+  }
+  34%,
+  46% {
+    transform: translate(140px, 70px);
+  }
+  56% {
+    transform: translate(60px, 33px);
+  }
+  59% {
+    transform: translate(60px, 33px) scale(0.75);
+  }
+  62% {
+    opacity: 1;
+    transform: translate(60px, 33px);
+  }
+  74% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  80%,
+  100% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+}
+@keyframes thumb-xfil-all {
+  0%,
+  21% {
+    opacity: 1;
+  }
+  23%,
+  59% {
+    opacity: 0;
+  }
+  61%,
+  100% {
+    opacity: 1;
+  }
+}
+@keyframes thumb-xfil-one {
+  0%,
+  21% {
+    opacity: 0;
+  }
+  23%,
+  59% {
+    opacity: 1;
+  }
+  61%,
+  100% {
+    opacity: 0;
+  }
+}
+
+/* What-if slider: dragging 객단가 7,000원 → 8,000원 grows the 바꾼 가정 bar; 되돌리기 resets it. */
+.thumb-t-what-if-slider {
+  --thumb-loop: 6.6s;
+  --thumb-delay: 0.2s;
+}
+.thumb-wif-cursor {
+  animation-name: thumb-wif-cursor;
+}
+.thumb-wif-knob {
+  animation-name: thumb-wif-knob;
+}
+.thumb-wif-fill {
+  animation-name: thumb-wif-fill;
+}
+.thumb-wif-bar {
+  animation-name: thumb-wif-bar;
+}
+.thumb-wif-before {
+  animation-name: thumb-wif-before;
+}
+.thumb-wif-after {
+  animation-name: thumb-wif-after;
+}
+@keyframes thumb-wif-cursor {
+  0% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+  6% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  18% {
+    transform: translate(88px, 51px);
+  }
+  21% {
+    transform: translate(88px, 51px) scale(0.75);
+  }
+  45% {
+    transform: translate(128px, 51px) scale(0.75);
+  }
+  48% {
+    transform: translate(128px, 51px);
+  }
+  56% {
+    transform: translate(158px, 9px);
+  }
+  59% {
+    transform: translate(158px, 9px) scale(0.75);
+  }
+  62% {
+    opacity: 1;
+    transform: translate(158px, 9px);
+  }
+  72% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  78%,
+  100% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+}
+@keyframes thumb-wif-knob {
+  0%,
+  21% {
+    transform: translateX(-40px);
+  }
+  45%,
+  60% {
+    transform: translateX(0);
+  }
+  62%,
+  100% {
+    transform: translateX(-40px);
+  }
+}
+@keyframes thumb-wif-fill {
+  0%,
+  21% {
+    transform: scaleX(0.6667);
+  }
+  45%,
+  60% {
+    transform: scaleX(1);
+  }
+  62%,
+  100% {
+    transform: scaleX(0.6667);
+  }
+}
+@keyframes thumb-wif-bar {
+  0%,
+  21% {
+    transform: scaleX(0.875);
+  }
+  45%,
+  60% {
+    transform: scaleX(1);
+  }
+  62%,
+  100% {
+    transform: scaleX(0.875);
+  }
+}
+@keyframes thumb-wif-before {
+  0%,
+  32% {
+    opacity: 1;
+  }
+  33%,
+  60% {
+    opacity: 0;
+  }
+  61%,
+  100% {
+    opacity: 1;
+  }
+}
+@keyframes thumb-wif-after {
+  0%,
+  32% {
+    opacity: 0;
+  }
+  33%,
+  60% {
+    opacity: 1;
+  }
+  61%,
+  100% {
+    opacity: 0;
+  }
+}
+
+/* Sankey diagram: pointing at 배달 lights its bands, then the 배달 → 취소 band shows that one flow. */
+.thumb-t-sankey-diagram {
+  --thumb-loop: 6.4s;
+  --thumb-delay: 0.2s;
+}
+.thumb-snk-cursor {
+  animation-name: thumb-snk-cursor;
+}
+.thumb-snk-idle {
+  animation-name: thumb-snk-idle;
+}
+.thumb-snk-node {
+  animation-name: thumb-snk-node;
+}
+.thumb-snk-link {
+  animation-name: thumb-snk-link;
+}
+@keyframes thumb-snk-cursor {
+  0% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+  6% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  20%,
+  44% {
+    transform: translate(89px, 57px);
+  }
+  54%,
+  76% {
+    transform: translate(116px, 70px);
+  }
+  84% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  90%,
+  100% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+}
+@keyframes thumb-snk-idle {
+  0%,
+  19% {
+    opacity: 1;
+  }
+  21%,
+  81% {
+    opacity: 0;
+  }
+  83%,
+  100% {
+    opacity: 1;
+  }
+}
+@keyframes thumb-snk-node {
+  0%,
+  19% {
+    opacity: 0;
+  }
+  21%,
+  48% {
+    opacity: 1;
+  }
+  50%,
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes thumb-snk-link {
+  0%,
+  51% {
+    opacity: 0;
+  }
+  53%,
+  81% {
+    opacity: 1;
+  }
+  83%,
+  100% {
+    opacity: 0;
+  }
+}

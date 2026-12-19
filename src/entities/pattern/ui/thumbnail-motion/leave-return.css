@@ -1,0 +1,686 @@
+/* Loops for the thumbnails of patterns in the "leave-return" category. */
+
+/* Situations: leaving and returning (thumb-lr-). */
+.thumb-lr-so-cursor {
+  animation-name: thumb-lr-so-cursor;
+}
+.thumb-lr-so-t3 {
+  animation-name: thumb-lr-so-t3;
+}
+.thumb-lr-so-t2 {
+  animation-name: thumb-lr-so-t2;
+}
+.thumb-lr-so-t1 {
+  animation-name: thumb-lr-so-t1;
+}
+.thumb-lr-so-t60 {
+  animation-name: thumb-lr-so-t60;
+}
+.thumb-lr-so-warn {
+  animation-name: thumb-lr-so-warn;
+}
+.thumb-lr-so-out {
+  animation-name: thumb-lr-so-out;
+}
+.thumb-lr-so-done {
+  animation-name: thumb-lr-so-done;
+}
+.thumb-lr-rp-cursor {
+  animation-name: thumb-lr-rp-cursor;
+}
+.thumb-lr-rp-card {
+  animation-name: thumb-lr-rp-card;
+}
+.thumb-lr-rp-done {
+  animation-name: thumb-lr-rp-done;
+}
+.thumb-lr-sc-cursor {
+  animation-name: thumb-lr-sc-cursor;
+}
+.thumb-lr-sc-pick {
+  animation-name: thumb-lr-sc-pick;
+}
+.thumb-lr-sc-done {
+  animation-name: thumb-lr-sc-done;
+}
+.thumb-lr-da-cursor {
+  animation-name: thumb-lr-da-cursor;
+}
+.thumb-lr-da-done {
+  animation-name: thumb-lr-da-done;
+}
+.thumb-lr-up-cursor {
+  animation-name: thumb-lr-up-cursor;
+}
+.thumb-lr-up-opt {
+  animation-name: thumb-lr-up-opt;
+}
+.thumb-lr-up-req {
+  animation-name: thumb-lr-up-req;
+}
+.thumb-lr-up-done {
+  animation-name: thumb-lr-up-done;
+}
+.thumb-lr-up-seg {
+  animation-name: thumb-lr-up-seg;
+}
+
+/* Session timeout: the time runs out, what was kept is said, one step back in. */
+
+@keyframes thumb-lr-so-cursor {
+  0% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+  6% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  52%,
+  58% {
+    transform: translate(89px, 57px);
+  }
+  72% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  78%,
+  100% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+}
+
+@keyframes thumb-lr-so-t3 {
+  0%,
+  11% {
+    opacity: 1;
+  }
+  12%,
+  96% {
+    opacity: 0;
+  }
+  97%,
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes thumb-lr-so-t2 {
+  0%,
+  11% {
+    opacity: 0;
+  }
+  12%,
+  23% {
+    opacity: 1;
+  }
+  24%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes thumb-lr-so-t1 {
+  0%,
+  23% {
+    opacity: 0;
+  }
+  24%,
+  35% {
+    opacity: 1;
+  }
+  36%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes thumb-lr-so-t60 {
+  0%,
+  59% {
+    opacity: 0;
+  }
+  60%,
+  96% {
+    opacity: 1;
+  }
+  97%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes thumb-lr-so-warn {
+  0%,
+  35% {
+    opacity: 1;
+  }
+  36%,
+  59% {
+    opacity: 0;
+  }
+  60%,
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes thumb-lr-so-out {
+  0%,
+  35% {
+    opacity: 0;
+  }
+  36%,
+  59% {
+    opacity: 1;
+  }
+  60%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes thumb-lr-so-done {
+  0%,
+  59% {
+    opacity: 0;
+  }
+  60%,
+  96% {
+    opacity: 1;
+  }
+  97%,
+  100% {
+    opacity: 0;
+  }
+}
+
+/* Resume prompt: one button goes back to where it stopped. */
+
+@keyframes thumb-lr-rp-cursor {
+  0% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+  6% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  20%,
+  26% {
+    transform: translate(71px, 70px);
+  }
+  40% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  46%,
+  100% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+}
+
+@keyframes thumb-lr-rp-card {
+  0%,
+  27% {
+    opacity: 1;
+  }
+  28%,
+  96% {
+    opacity: 0;
+  }
+  97%,
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes thumb-lr-rp-done {
+  0%,
+  27% {
+    opacity: 0;
+  }
+  28%,
+  96% {
+    opacity: 1;
+  }
+  97%,
+  100% {
+    opacity: 0;
+  }
+}
+
+/* Subscription cancellation: an optional reason, then cancel beside a pause. */
+
+@keyframes thumb-lr-sc-cursor {
+  0% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+  6% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  14%,
+  20% {
+    transform: translate(74px, 70px);
+  }
+  40%,
+  46% {
+    transform: translate(123px, 93px);
+  }
+  60% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  66%,
+  100% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+}
+
+@keyframes thumb-lr-sc-pick {
+  0%,
+  19% {
+    opacity: 0;
+  }
+  20%,
+  96% {
+    opacity: 1;
+  }
+  97%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes thumb-lr-sc-done {
+  0%,
+  47% {
+    opacity: 0;
+  }
+  48%,
+  96% {
+    opacity: 1;
+  }
+  97%,
+  100% {
+    opacity: 0;
+  }
+}
+
+/* Dormant account: which account, what was kept, one step back in. */
+
+@keyframes thumb-lr-da-cursor {
+  0% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+  6% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  24%,
+  30% {
+    transform: translate(89px, 95px);
+  }
+  44% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  50%,
+  100% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+}
+
+@keyframes thumb-lr-da-done {
+  0%,
+  31% {
+    opacity: 0;
+  }
+  32%,
+  96% {
+    opacity: 1;
+  }
+  97%,
+  100% {
+    opacity: 0;
+  }
+}
+
+/* Update prompt: the required update drops the later button and says why. */
+
+@keyframes thumb-lr-up-cursor {
+  0% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+  6% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  14%,
+  20% {
+    transform: translate(122px, 20px);
+  }
+  42%,
+  48% {
+    transform: translate(89px, 83px);
+  }
+  62% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  68%,
+  100% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+}
+
+@keyframes thumb-lr-up-opt {
+  0%,
+  19% {
+    opacity: 1;
+  }
+  20%,
+  96% {
+    opacity: 0;
+  }
+  97%,
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes thumb-lr-up-req {
+  0%,
+  19% {
+    opacity: 0;
+  }
+  20%,
+  49% {
+    opacity: 1;
+  }
+  50%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes thumb-lr-up-done {
+  0%,
+  49% {
+    opacity: 0;
+  }
+  50%,
+  96% {
+    opacity: 1;
+  }
+  97%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes thumb-lr-up-seg {
+  0%,
+  19% {
+    transform: translateX(0);
+  }
+  22%,
+  96% {
+    transform: translateX(67px);
+  }
+  98%,
+  100% {
+    transform: translateX(0);
+  }
+}
+
+/* Pause subscription: 2개월 is picked and confirmed, the card shows the day billing returns. */
+.thumb-pause-cursor {
+  animation-name: thumb-pause-cursor;
+}
+@keyframes thumb-pause-cursor {
+  0% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+  6% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  18% {
+    transform: translate(66px, 50px) scale(1);
+  }
+  20% {
+    transform: translate(66px, 50px) scale(0.75);
+  }
+  22% {
+    transform: translate(66px, 50px) scale(1);
+  }
+  28% {
+    transform: translate(66px, 50px) scale(1);
+  }
+  42% {
+    transform: translate(89px, 93px) scale(1);
+  }
+  44% {
+    transform: translate(89px, 93px) scale(0.75);
+  }
+  46% {
+    transform: translate(89px, 93px) scale(1);
+  }
+  86% {
+    opacity: 1;
+    transform: translate(89px, 93px);
+  }
+  96%,
+  100% {
+    opacity: 0;
+    transform: translate(89px, 93px);
+  }
+}
+.thumb-pause-dot1 {
+  animation-name: thumb-pause-dot1;
+}
+@keyframes thumb-pause-dot1 {
+  0%,
+  18% {
+    opacity: 1;
+  }
+  20%,
+  94% {
+    opacity: 0;
+  }
+  96%,
+  100% {
+    opacity: 1;
+  }
+}
+.thumb-pause-dot2 {
+  animation-name: thumb-pause-dot2;
+}
+@keyframes thumb-pause-dot2 {
+  0%,
+  18% {
+    opacity: 0;
+  }
+  20%,
+  94% {
+    opacity: 1;
+  }
+  96%,
+  100% {
+    opacity: 0;
+  }
+}
+.thumb-pause-one {
+  animation-name: thumb-pause-one;
+}
+@keyframes thumb-pause-one {
+  0%,
+  18% {
+    opacity: 1;
+  }
+  20%,
+  94% {
+    opacity: 0;
+  }
+  96%,
+  100% {
+    opacity: 1;
+  }
+}
+.thumb-pause-two {
+  animation-name: thumb-pause-two;
+}
+@keyframes thumb-pause-two {
+  0%,
+  18% {
+    opacity: 0;
+  }
+  20%,
+  94% {
+    opacity: 1;
+  }
+  96%,
+  100% {
+    opacity: 0;
+  }
+}
+.thumb-pause-pick {
+  animation-name: thumb-pause-pick;
+}
+@keyframes thumb-pause-pick {
+  0%,
+  42% {
+    opacity: 1;
+  }
+  44%,
+  94% {
+    opacity: 0;
+  }
+  96%,
+  100% {
+    opacity: 1;
+  }
+}
+.thumb-pause-done {
+  animation-name: thumb-pause-done;
+}
+@keyframes thumb-pause-done {
+  0%,
+  42% {
+    opacity: 0;
+  }
+  44%,
+  94% {
+    opacity: 1;
+  }
+  96%,
+  100% {
+    opacity: 0;
+  }
+}
+
+/* Welcome back: 이어 보기 picks up 강의 3 at 4:12. */
+.thumb-welcome-cursor {
+  animation-name: thumb-welcome-cursor;
+}
+@keyframes thumb-welcome-cursor {
+  0% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+  6% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  30% {
+    transform: translate(73px, 94px) scale(1);
+  }
+  32% {
+    transform: translate(73px, 94px) scale(0.75);
+  }
+  34% {
+    transform: translate(73px, 94px) scale(1);
+  }
+  86% {
+    opacity: 1;
+    transform: translate(73px, 94px);
+  }
+  96%,
+  100% {
+    opacity: 0;
+    transform: translate(73px, 94px);
+  }
+}
+.thumb-welcome-card {
+  animation-name: thumb-welcome-card;
+}
+@keyframes thumb-welcome-card {
+  0%,
+  30% {
+    opacity: 1;
+  }
+  32%,
+  94% {
+    opacity: 0;
+  }
+  96%,
+  100% {
+    opacity: 1;
+  }
+}
+.thumb-welcome-play {
+  animation-name: thumb-welcome-play;
+}
+@keyframes thumb-welcome-play {
+  0%,
+  30% {
+    opacity: 0;
+  }
+  32%,
+  94% {
+    opacity: 1;
+  }
+  96%,
+  100% {
+    opacity: 0;
+  }
+}
+.thumb-t-dormant-account {
+  --thumb-loop: 4.8s;
+  --thumb-delay: 0s;
+}
+.thumb-t-pause-subscription {
+  --thumb-loop: 5.8s;
+  --thumb-delay: 0.45s;
+}
+.thumb-t-resume-prompt {
+  --thumb-loop: 6.2s;
+  --thumb-delay: 0.2s;
+}
+.thumb-t-session-timeout {
+  --thumb-loop: 7.4s;
+  --thumb-delay: 0.7s;
+}
+.thumb-t-subscription-cancellation {
+  --thumb-loop: 5.27s;
+  --thumb-delay: 0.1s;
+}
+.thumb-t-update-prompt {
+  --thumb-loop: 6.6s;
+  --thumb-delay: 0.55s;
+}
+.thumb-t-welcome-back {
+  --thumb-loop: 5.73s;
+  --thumb-delay: 0.3s;
+}

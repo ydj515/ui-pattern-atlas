@@ -1,0 +1,1469 @@
+/* Loops for the thumbnails of patterns in the "overlay" category. */
+
+/* ---------- Modal dialog: 삭제하기 → confirm → 삭제 → status ---------- */
+.thumb-modal-cursor {
+  animation-name: thumb-modal-cursor;
+}
+.thumb-modal-overlay {
+  animation-name: thumb-modal-overlay;
+}
+.thumb-modal-dialog {
+  animation-name: thumb-modal-dialog;
+}
+.thumb-modal-status {
+  opacity: 0;
+  animation-name: thumb-modal-status;
+}
+@keyframes thumb-modal-cursor {
+  0% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+  6% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  18% {
+    transform: translate(88px, 48px) scale(1);
+  }
+  21% {
+    transform: translate(88px, 48px) scale(0.75);
+  }
+  24% {
+    transform: translate(88px, 48px) scale(1);
+  }
+  48% {
+    transform: translate(137px, 78px) scale(1);
+  }
+  51% {
+    transform: translate(137px, 78px) scale(0.75);
+  }
+  54% {
+    transform: translate(137px, 78px) scale(1);
+  }
+  70% {
+    opacity: 1;
+    transform: translate(137px, 78px);
+  }
+  80%,
+  100% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+}
+@keyframes thumb-modal-overlay {
+  0%,
+  24% {
+    opacity: 0;
+  }
+  30%,
+  55% {
+    opacity: 1;
+  }
+  61%,
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes thumb-modal-dialog {
+  0%,
+  24% {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  31%,
+  55% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  61%,
+  100% {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+}
+@keyframes thumb-modal-status {
+  0%,
+  58% {
+    opacity: 0;
+  }
+  63%,
+  92% {
+    opacity: 1;
+  }
+  97%,
+  100% {
+    opacity: 0;
+  }
+}
+
+/* ---------- Drawer: 필터 열기 → 최신순 → 적용하기 → sort label updates ---------- */
+.thumb-drawer-cursor {
+  animation-name: thumb-drawer-cursor;
+}
+.thumb-drawer-overlay {
+  animation-name: thumb-drawer-overlay;
+}
+.thumb-drawer-panel {
+  animation-name: thumb-drawer-panel;
+}
+.thumb-drawer-select {
+  animation-name: thumb-drawer-select;
+}
+.thumb-drawer-sort-before {
+  animation-name: thumb-drawer-sort-before;
+}
+.thumb-drawer-sort-after {
+  opacity: 0;
+  animation-name: thumb-drawer-sort-after;
+}
+@keyframes thumb-drawer-cursor {
+  0% {
+    opacity: 0;
+    transform: translate(70px, 100px);
+  }
+  6% {
+    opacity: 1;
+    transform: translate(70px, 100px);
+  }
+  16% {
+    transform: translate(32px, 18px) scale(1);
+  }
+  19% {
+    transform: translate(32px, 18px) scale(0.75);
+  }
+  22% {
+    transform: translate(32px, 18px) scale(1);
+  }
+  40% {
+    transform: translate(128px, 52px) scale(1);
+  }
+  43% {
+    transform: translate(128px, 52px) scale(0.75);
+  }
+  46% {
+    transform: translate(128px, 52px) scale(1);
+  }
+  60% {
+    transform: translate(143px, 100px) scale(1);
+  }
+  63% {
+    transform: translate(143px, 100px) scale(0.75);
+  }
+  66% {
+    transform: translate(143px, 100px) scale(1);
+  }
+  76% {
+    opacity: 1;
+    transform: translate(143px, 100px);
+  }
+  84%,
+  100% {
+    opacity: 0;
+    transform: translate(70px, 100px);
+  }
+}
+@keyframes thumb-drawer-overlay {
+  0%,
+  22% {
+    opacity: 0;
+  }
+  30%,
+  68% {
+    opacity: 1;
+  }
+  76%,
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes thumb-drawer-panel {
+  0%,
+  22% {
+    transform: translateX(100%);
+  }
+  32%,
+  68% {
+    transform: translateX(0);
+  }
+  78%,
+  100% {
+    transform: translateX(100%);
+  }
+}
+@keyframes thumb-drawer-select {
+  0%,
+  44% {
+    transform: translateY(0);
+  }
+  48%,
+  84% {
+    transform: translateY(14px);
+  }
+  86%,
+  100% {
+    transform: translateY(0);
+  }
+}
+@keyframes thumb-drawer-sort-before {
+  0%,
+  70% {
+    opacity: 1;
+  }
+  74%,
+  94% {
+    opacity: 0;
+  }
+  98%,
+  100% {
+    opacity: 1;
+  }
+}
+@keyframes thumb-drawer-sort-after {
+  0%,
+  70% {
+    opacity: 0;
+  }
+  74%,
+  94% {
+    opacity: 1;
+  }
+  98%,
+  100% {
+    opacity: 0;
+  }
+}
+
+/* ---------- Popover: 요금 계산 방식 → panel → click outside ---------- */
+.thumb-popover-cursor {
+  animation-name: thumb-popover-cursor;
+}
+.thumb-popover-panel {
+  animation-name: thumb-popover-panel;
+}
+@keyframes thumb-popover-cursor {
+  0% {
+    opacity: 0;
+    transform: translate(150px, 100px);
+  }
+  6% {
+    opacity: 1;
+    transform: translate(150px, 100px);
+  }
+  16% {
+    transform: translate(88px, 32px) scale(1);
+  }
+  19% {
+    transform: translate(88px, 32px) scale(0.75);
+  }
+  22% {
+    transform: translate(88px, 32px) scale(1);
+  }
+  50% {
+    transform: translate(88px, 32px) scale(1);
+  }
+  62% {
+    transform: translate(12px, 102px) scale(1);
+  }
+  65% {
+    transform: translate(12px, 102px) scale(0.75);
+  }
+  68% {
+    transform: translate(12px, 102px) scale(1);
+  }
+  80% {
+    opacity: 1;
+    transform: translate(12px, 102px);
+  }
+  88%,
+  100% {
+    opacity: 0;
+    transform: translate(150px, 100px);
+  }
+}
+@keyframes thumb-popover-panel {
+  0%,
+  20% {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  28%,
+  66% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  72%,
+  100% {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+}
+
+/* ---------- Tooltip: hover the info icon, then leave ---------- */
+.thumb-tooltip-cursor {
+  animation-name: thumb-tooltip-cursor;
+}
+.thumb-tooltip-bubble {
+  animation-name: thumb-tooltip-bubble;
+}
+@keyframes thumb-tooltip-cursor {
+  0% {
+    opacity: 0;
+    transform: translate(40px, 104px);
+  }
+  6% {
+    opacity: 1;
+    transform: translate(40px, 104px);
+  }
+  26%,
+  70% {
+    transform: translate(117px, 77px);
+  }
+  84% {
+    opacity: 1;
+    transform: translate(40px, 104px);
+  }
+  92%,
+  100% {
+    opacity: 0;
+    transform: translate(40px, 104px);
+  }
+}
+@keyframes thumb-tooltip-bubble {
+  0%,
+  32% {
+    opacity: 0;
+    transform: translateY(3px);
+  }
+  38%,
+  70% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  76%,
+  100% {
+    opacity: 0;
+    transform: translateY(3px);
+  }
+}
+
+.thumb-sheet-before {
+  opacity: 0;
+  animation-name: thumb-sheet-before;
+}
+.thumb-sheet-after {
+  animation-name: thumb-sheet-after;
+}
+.thumb-sheet-scrim {
+  animation-name: thumb-sheet-scrim;
+}
+.thumb-sheet-panel {
+  animation-name: thumb-sheet-panel;
+}
+.thumb-sheet-cursor {
+  animation-name: thumb-sheet-cursor;
+}
+@keyframes thumb-sheet-before {
+  0%,
+  19%,
+  95%,
+  100% {
+    opacity: 1;
+  }
+  24%,
+  94% {
+    opacity: 0;
+  }
+}
+@keyframes thumb-sheet-after {
+  0%,
+  59%,
+  95%,
+  100% {
+    opacity: 0;
+  }
+  64%,
+  94% {
+    opacity: 1;
+  }
+}
+@keyframes thumb-sheet-scrim {
+  0%,
+  19%,
+  65%,
+  100% {
+    opacity: 0;
+  }
+  28%,
+  57% {
+    opacity: 1;
+  }
+}
+@keyframes thumb-sheet-panel {
+  0%,
+  19%,
+  65%,
+  100% {
+    opacity: 0;
+    transform: translateY(100%);
+  }
+  28%,
+  57% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@keyframes thumb-sheet-cursor {
+  0%,
+  5% {
+    opacity: 0;
+    transform: translate(130px, 44px);
+  }
+  13% {
+    opacity: 1;
+    transform: translate(89px, 24px);
+  }
+  18% {
+    transform: translate(89px, 24px) scale(0.78);
+  }
+  24%,
+  35% {
+    transform: translate(89px, 24px);
+  }
+  50% {
+    transform: translate(66px, 100px);
+  }
+  56% {
+    transform: translate(66px, 100px) scale(0.78);
+  }
+  61% {
+    transform: translate(66px, 100px);
+  }
+  77%,
+  100% {
+    opacity: 0;
+    transform: translate(66px, 100px);
+  }
+}
+
+/* ---------- Dropdown menu: ⋯ on 기획서 → menu → 복제 → result ---------- */
+.thumb-menu-cursor {
+  animation-name: thumb-menu-cursor;
+}
+.thumb-menu-list {
+  transform-origin: top right;
+  animation-name: thumb-menu-list;
+}
+.thumb-menu-hover {
+  animation-name: thumb-menu-hover;
+}
+.thumb-menu-status {
+  opacity: 0;
+  animation-name: thumb-menu-status;
+}
+@keyframes thumb-menu-cursor {
+  0% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+  6% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  18% {
+    transform: translate(147px, 27px) scale(1);
+  }
+  21% {
+    transform: translate(147px, 27px) scale(0.75);
+  }
+  24% {
+    transform: translate(147px, 27px) scale(1);
+  }
+  40%,
+  50% {
+    transform: translate(112px, 57px) scale(1);
+  }
+  53% {
+    transform: translate(112px, 57px) scale(0.75);
+  }
+  56% {
+    transform: translate(112px, 57px) scale(1);
+  }
+  70% {
+    opacity: 1;
+    transform: translate(112px, 57px);
+  }
+  80%,
+  100% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+}
+@keyframes thumb-menu-list {
+  0%,
+  23% {
+    opacity: 0;
+    transform: translateY(-3px) scale(0.97);
+  }
+  28%,
+  55% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+  60%,
+  100% {
+    opacity: 0;
+    transform: translateY(-3px) scale(0.97);
+  }
+}
+@keyframes thumb-menu-hover {
+  0%,
+  38% {
+    opacity: 0;
+  }
+  42%,
+  55% {
+    opacity: 1;
+  }
+  58%,
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes thumb-menu-status {
+  0%,
+  58% {
+    opacity: 0;
+  }
+  62%,
+  92% {
+    opacity: 1;
+  }
+  97%,
+  100% {
+    opacity: 0;
+  }
+}
+
+/* ---------- Context menu: right-click 사진.png → menu at the pointer → 다운로드 ---------- */
+.thumb-ctx-cursor {
+  animation-name: thumb-ctx-cursor;
+}
+.thumb-ctx-click {
+  opacity: 0;
+  animation-name: thumb-ctx-click;
+}
+.thumb-ctx-menu {
+  transform-origin: top left;
+  animation-name: thumb-ctx-menu;
+}
+.thumb-ctx-hover {
+  animation-name: thumb-ctx-hover;
+}
+.thumb-ctx-status {
+  opacity: 0;
+  animation-name: thumb-ctx-status;
+}
+@keyframes thumb-ctx-cursor {
+  0% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+  6% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  18% {
+    transform: translate(40px, 46px) scale(1);
+  }
+  21% {
+    transform: translate(40px, 46px) scale(0.75);
+  }
+  24% {
+    transform: translate(40px, 46px) scale(1);
+  }
+  40%,
+  50% {
+    transform: translate(70px, 65px) scale(1);
+  }
+  53% {
+    transform: translate(70px, 65px) scale(0.75);
+  }
+  56% {
+    transform: translate(70px, 65px) scale(1);
+  }
+  70% {
+    opacity: 1;
+    transform: translate(70px, 65px);
+  }
+  80%,
+  100% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+}
+@keyframes thumb-ctx-click {
+  0%,
+  18% {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+  21%,
+  30% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  34%,
+  100% {
+    opacity: 0;
+    transform: scale(1);
+  }
+}
+@keyframes thumb-ctx-menu {
+  0%,
+  22% {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  26%,
+  55% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  60%,
+  100% {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+}
+@keyframes thumb-ctx-hover {
+  0%,
+  38% {
+    opacity: 0;
+  }
+  42%,
+  55% {
+    opacity: 1;
+  }
+  58%,
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes thumb-ctx-status {
+  0%,
+  58% {
+    opacity: 0;
+  }
+  62%,
+  92% {
+    opacity: 1;
+  }
+  97%,
+  100% {
+    opacity: 0;
+  }
+}
+
+/* ---------- Alert dialog: 자리 비움 보기 → countdown warning → 로그인 유지 ---------- */
+.thumb-adlg-cursor {
+  animation-name: thumb-adlg-cursor;
+}
+.thumb-adlg-overlay {
+  animation-name: thumb-adlg-overlay;
+}
+.thumb-adlg-dialog {
+  animation-name: thumb-adlg-dialog;
+}
+.thumb-adlg-15 {
+  animation-name: thumb-adlg-15;
+}
+.thumb-adlg-14 {
+  opacity: 0;
+  animation-name: thumb-adlg-14;
+}
+.thumb-adlg-13 {
+  opacity: 0;
+  animation-name: thumb-adlg-13;
+}
+.thumb-adlg-status {
+  opacity: 0;
+  animation-name: thumb-adlg-status;
+}
+@keyframes thumb-adlg-cursor {
+  0% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+  6% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  16% {
+    transform: translate(88px, 56px) scale(1);
+  }
+  19% {
+    transform: translate(88px, 56px) scale(0.75);
+  }
+  22% {
+    transform: translate(88px, 56px) scale(1);
+  }
+  50%,
+  60% {
+    transform: translate(130px, 82px) scale(1);
+  }
+  63% {
+    transform: translate(130px, 82px) scale(0.75);
+  }
+  66% {
+    transform: translate(130px, 82px) scale(1);
+  }
+  78% {
+    opacity: 1;
+    transform: translate(130px, 82px);
+  }
+  86%,
+  100% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+}
+@keyframes thumb-adlg-overlay {
+  0%,
+  22% {
+    opacity: 0;
+  }
+  28%,
+  64% {
+    opacity: 1;
+  }
+  70%,
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes thumb-adlg-dialog {
+  0%,
+  22% {
+    opacity: 0;
+    transform: scale(0.92);
+  }
+  30%,
+  64% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  70%,
+  100% {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+}
+@keyframes thumb-adlg-15 {
+  0%,
+  42% {
+    opacity: 1;
+  }
+  44%,
+  98% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+@keyframes thumb-adlg-14 {
+  0%,
+  42% {
+    opacity: 0;
+  }
+  44%,
+  56% {
+    opacity: 1;
+  }
+  58%,
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes thumb-adlg-13 {
+  0%,
+  56% {
+    opacity: 0;
+  }
+  58%,
+  72% {
+    opacity: 1;
+  }
+  74%,
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes thumb-adlg-status {
+  0%,
+  68% {
+    opacity: 0;
+  }
+  74%,
+  94% {
+    opacity: 1;
+  }
+  98%,
+  100% {
+    opacity: 0;
+  }
+}
+
+/* ---------- Confirmation dialog: 목록으로 → confirm → 나가기 → list ---------- */
+.thumb-confirm-cursor {
+  animation-name: thumb-confirm-cursor;
+}
+.thumb-confirm-overlay {
+  animation-name: thumb-confirm-overlay;
+}
+.thumb-confirm-dialog {
+  animation-name: thumb-confirm-dialog;
+}
+.thumb-confirm-edit {
+  animation-name: thumb-confirm-edit;
+}
+.thumb-confirm-list {
+  opacity: 0;
+  animation-name: thumb-confirm-list;
+}
+@keyframes thumb-confirm-cursor {
+  0% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+  6% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  16% {
+    transform: translate(60px, 64px) scale(1);
+  }
+  19% {
+    transform: translate(60px, 64px) scale(0.75);
+  }
+  22% {
+    transform: translate(60px, 64px) scale(1);
+  }
+  42%,
+  44% {
+    transform: translate(128px, 73px) scale(1);
+  }
+  47% {
+    transform: translate(128px, 73px) scale(0.75);
+  }
+  50% {
+    transform: translate(128px, 73px) scale(1);
+  }
+  66% {
+    opacity: 1;
+    transform: translate(128px, 73px);
+  }
+  76%,
+  100% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+}
+@keyframes thumb-confirm-overlay {
+  0%,
+  22% {
+    opacity: 0;
+  }
+  28%,
+  50% {
+    opacity: 1;
+  }
+  56%,
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes thumb-confirm-dialog {
+  0%,
+  22% {
+    opacity: 0;
+    transform: scale(0.92);
+  }
+  30%,
+  50% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  56%,
+  100% {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+}
+@keyframes thumb-confirm-edit {
+  0%,
+  52% {
+    opacity: 1;
+  }
+  58%,
+  94% {
+    opacity: 0;
+  }
+  98%,
+  100% {
+    opacity: 1;
+  }
+}
+@keyframes thumb-confirm-list {
+  0%,
+  52% {
+    opacity: 0;
+  }
+  58%,
+  94% {
+    opacity: 1;
+  }
+  98%,
+  100% {
+    opacity: 0;
+  }
+}
+
+/* ---------- Command palette: 명령 열기 → type 초대 → 팀원 초대 → Enter ---------- */
+.thumb-cmd-cursor {
+  animation-name: thumb-cmd-cursor;
+}
+.thumb-cmd-overlay {
+  animation-name: thumb-cmd-overlay;
+}
+.thumb-cmd-palette {
+  animation-name: thumb-cmd-palette;
+}
+.thumb-cmd-placeholder {
+  opacity: 0;
+  animation-name: thumb-cmd-placeholder;
+}
+.thumb-cmd-cover {
+  transform: translateX(30px);
+  animation-name: thumb-cmd-cover;
+}
+.thumb-cmd-others {
+  opacity: 0;
+  animation-name: thumb-cmd-others;
+}
+.thumb-cmd-active {
+  transform: translateY(22px);
+  animation-name: thumb-cmd-active;
+}
+.thumb-cmd-enter {
+  opacity: 0;
+  animation-name: thumb-cmd-enter;
+}
+.thumb-cmd-status {
+  opacity: 0;
+  animation-name: thumb-cmd-status;
+}
+@keyframes thumb-cmd-cursor {
+  0% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+  6% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  14% {
+    transform: translate(88px, 30px) scale(1);
+  }
+  17% {
+    transform: translate(88px, 30px) scale(0.75);
+  }
+  20% {
+    transform: translate(88px, 30px) scale(1);
+  }
+  28% {
+    opacity: 1;
+    transform: translate(88px, 30px);
+  }
+  34%,
+  100% {
+    opacity: 0;
+    transform: translate(88px, 30px);
+  }
+}
+@keyframes thumb-cmd-overlay {
+  0%,
+  20% {
+    opacity: 0;
+  }
+  26%,
+  66% {
+    opacity: 1;
+  }
+  72%,
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes thumb-cmd-palette {
+  0%,
+  20% {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+  26%,
+  66% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  72%,
+  100% {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+}
+@keyframes thumb-cmd-placeholder {
+  0%,
+  32% {
+    opacity: 1;
+  }
+  34%,
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes thumb-cmd-cover {
+  0%,
+  33% {
+    transform: translateX(0);
+    animation-timing-function: steps(2, end);
+  }
+  44%,
+  100% {
+    transform: translateX(30px);
+  }
+}
+@keyframes thumb-cmd-others {
+  0%,
+  40% {
+    opacity: 1;
+  }
+  46%,
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes thumb-cmd-active {
+  0%,
+  40% {
+    transform: translateY(0);
+  }
+  46%,
+  100% {
+    transform: translateY(22px);
+  }
+}
+@keyframes thumb-cmd-enter {
+  0%,
+  54% {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  57%,
+  62% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  66%,
+  100% {
+    opacity: 0;
+    transform: scale(1);
+  }
+}
+@keyframes thumb-cmd-status {
+  0%,
+  68% {
+    opacity: 0;
+  }
+  74%,
+  94% {
+    opacity: 1;
+  }
+  98%,
+  100% {
+    opacity: 0;
+  }
+}
+
+/* ---------- Hover card: rest on @김하늘 → card → move into it → leave ---------- */
+.thumb-hcard-cursor {
+  animation-name: thumb-hcard-cursor;
+}
+.thumb-hcard-card {
+  animation-name: thumb-hcard-card;
+}
+@keyframes thumb-hcard-cursor {
+  0% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+  6% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  20%,
+  40% {
+    transform: translate(30px, 23px);
+  }
+  52%,
+  68% {
+    transform: translate(70px, 62px);
+  }
+  80% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  90%,
+  100% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+}
+@keyframes thumb-hcard-card {
+  0%,
+  30% {
+    opacity: 0;
+    transform: translateY(-3px);
+  }
+  36%,
+  78% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  84%,
+  100% {
+    opacity: 0;
+    transform: translateY(-3px);
+  }
+}
+
+/* Dim: 쿠폰 받기 opens the dialog over a dark page, 닫기 closes it. */
+.thumb-xdm-cursor {
+  animation-name: thumb-xdm-cursor;
+}
+@keyframes thumb-xdm-cursor {
+  0% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+  6% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  20% {
+    transform: translate(88px, 66px) scale(1);
+  }
+  22% {
+    transform: translate(88px, 66px) scale(0.75);
+  }
+  24%,
+  48% {
+    opacity: 1;
+    transform: translate(88px, 66px) scale(1);
+  }
+  60% {
+    transform: translate(88px, 67px) scale(1);
+  }
+  62% {
+    transform: translate(88px, 67px) scale(0.75);
+  }
+  64%,
+  88% {
+    opacity: 1;
+    transform: translate(88px, 67px) scale(1);
+  }
+  96%,
+  100% {
+    opacity: 0;
+    transform: translate(88px, 67px);
+  }
+}
+.thumb-xdm-open {
+  animation-name: thumb-xdm-open;
+}
+@keyframes thumb-xdm-open {
+  0% {
+    opacity: 0;
+  }
+  22% {
+    opacity: 0;
+  }
+  24% {
+    opacity: 1;
+  }
+  64% {
+    opacity: 1;
+  }
+  66% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+/* Blur: 쿠폰 받기 opens the dialog over a blurred page, 닫기 closes it. */
+.thumb-xbl-cursor {
+  animation-name: thumb-xbl-cursor;
+}
+@keyframes thumb-xbl-cursor {
+  0% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+  6% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  20% {
+    transform: translate(88px, 66px) scale(1);
+  }
+  22% {
+    transform: translate(88px, 66px) scale(0.75);
+  }
+  24%,
+  48% {
+    opacity: 1;
+    transform: translate(88px, 66px) scale(1);
+  }
+  60% {
+    transform: translate(88px, 67px) scale(1);
+  }
+  62% {
+    transform: translate(88px, 67px) scale(0.75);
+  }
+  64%,
+  88% {
+    opacity: 1;
+    transform: translate(88px, 67px) scale(1);
+  }
+  96%,
+  100% {
+    opacity: 0;
+    transform: translate(88px, 67px);
+  }
+}
+.thumb-xbl-open {
+  animation-name: thumb-xbl-open;
+}
+@keyframes thumb-xbl-open {
+  0% {
+    opacity: 0;
+  }
+  22% {
+    opacity: 0;
+  }
+  24% {
+    opacity: 1;
+  }
+  64% {
+    opacity: 1;
+  }
+  66% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+/* Popup: 담기 works behind it, then 닫기 puts it away. */
+.thumb-ypu-cursor {
+  animation-name: thumb-ypu-cursor;
+}
+@keyframes thumb-ypu-cursor {
+  0% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+  6% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  20% {
+    transform: translate(148px, 18px) scale(1);
+  }
+  22% {
+    transform: translate(148px, 18px) scale(0.75);
+  }
+  24%,
+  46% {
+    opacity: 1;
+    transform: translate(148px, 18px) scale(1);
+  }
+  58% {
+    transform: translate(146px, 94px) scale(1);
+  }
+  60% {
+    transform: translate(146px, 94px) scale(0.75);
+  }
+  62%,
+  88% {
+    opacity: 1;
+    transform: translate(146px, 94px) scale(1);
+  }
+  96%,
+  100% {
+    opacity: 0;
+    transform: translate(146px, 94px);
+  }
+}
+.thumb-ypu-zero {
+  animation-name: thumb-ypu-zero;
+}
+@keyframes thumb-ypu-zero {
+  0% {
+    opacity: 1;
+  }
+  22% {
+    opacity: 1;
+  }
+  24% {
+    opacity: 0;
+  }
+  96% {
+    opacity: 0;
+  }
+  98% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+.thumb-ypu-one {
+  animation-name: thumb-ypu-one;
+}
+@keyframes thumb-ypu-one {
+  0% {
+    opacity: 0;
+  }
+  22% {
+    opacity: 0;
+  }
+  24% {
+    opacity: 1;
+  }
+  96% {
+    opacity: 1;
+  }
+  98% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+.thumb-ypu-open {
+  animation-name: thumb-ypu-open;
+}
+@keyframes thumb-ypu-open {
+  0% {
+    opacity: 1;
+  }
+  62% {
+    opacity: 1;
+  }
+  64% {
+    opacity: 0;
+  }
+  94% {
+    opacity: 0;
+  }
+  96% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+.thumb-ypu-closed {
+  animation-name: thumb-ypu-closed;
+}
+@keyframes thumb-ypu-closed {
+  0% {
+    opacity: 0;
+  }
+  62% {
+    opacity: 0;
+  }
+  64% {
+    opacity: 1;
+  }
+  94% {
+    opacity: 1;
+  }
+  96% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+.thumb-t-alert-dialog {
+  --thumb-loop: 5.8s;
+  --thumb-delay: 0s;
+}
+.thumb-t-blur {
+  --thumb-loop: 4.8s;
+  --thumb-delay: 0.45s;
+}
+.thumb-t-bottom-sheet {
+  --thumb-loop: 7.4s;
+  --thumb-delay: 0.2s;
+}
+.thumb-t-command-palette {
+  --thumb-loop: 6.07s;
+  --thumb-delay: 0.7s;
+}
+.thumb-t-confirmation-dialog {
+  --thumb-loop: 7.13s;
+  --thumb-delay: 0.1s;
+}
+.thumb-t-context-menu {
+  --thumb-loop: 6.33s;
+  --thumb-delay: 0.55s;
+}
+.thumb-t-dim {
+  --thumb-loop: 6.2s;
+  --thumb-delay: 0.3s;
+}
+.thumb-t-drawer {
+  --thumb-loop: 6.87s;
+  --thumb-delay: 0.85s;
+}
+.thumb-t-dropdown-menu {
+  --thumb-loop: 5s;
+  --thumb-delay: 0.15s;
+}
+.thumb-t-hover-card {
+  --thumb-loop: 6s;
+  --thumb-delay: 0.6s;
+}
+.thumb-t-modal-dialog {
+  --thumb-loop: 5.8s;
+  --thumb-delay: 0.9s;
+}
+.thumb-t-popover {
+  --thumb-loop: 5.4s;
+  --thumb-delay: 0.05s;
+}
+.thumb-t-popup {
+  --thumb-loop: 6.6s;
+  --thumb-delay: 0.5s;
+}
+.thumb-t-tooltip {
+  --thumb-loop: 5.6s;
+  --thumb-delay: 0.25s;
+}

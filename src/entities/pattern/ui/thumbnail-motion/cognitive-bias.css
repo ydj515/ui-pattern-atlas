@@ -1,0 +1,355 @@
+/* Loops for the thumbnails of patterns in the "cognitive-bias" category. */
+
+.thumb-dk-loss-aversion-cursor {
+  animation-name: thumb-dk-loss-aversion-cursor;
+}
+.thumb-dk-loss-aversion-a {
+  animation-name: thumb-dk-loss-aversion-a;
+}
+.thumb-dk-loss-aversion-b {
+  animation-name: thumb-dk-loss-aversion-b;
+}
+@keyframes thumb-dk-loss-aversion-cursor {
+  0% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+  6% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  14%,
+  20% {
+    transform: translate(88px, 90px);
+  }
+  34% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  40%,
+  100% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+}
+@keyframes thumb-dk-loss-aversion-a {
+  0%,
+  19% {
+    opacity: 1;
+  }
+  20%,
+  96% {
+    opacity: 0;
+  }
+  97%,
+  100% {
+    opacity: 1;
+  }
+}
+@keyframes thumb-dk-loss-aversion-b {
+  0%,
+  19% {
+    opacity: 0;
+  }
+  20%,
+  96% {
+    opacity: 1;
+  }
+  97%,
+  100% {
+    opacity: 0;
+  }
+}
+.thumb-dk-default-effect-cursor {
+  animation-name: thumb-dk-default-effect-cursor;
+}
+.thumb-dk-default-effect-a {
+  animation-name: thumb-dk-default-effect-a;
+}
+.thumb-dk-default-effect-b {
+  animation-name: thumb-dk-default-effect-b;
+}
+@keyframes thumb-dk-default-effect-cursor {
+  0% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+  6% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  14%,
+  20% {
+    transform: translate(140px, 43px);
+  }
+  34% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  40%,
+  100% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+}
+@keyframes thumb-dk-default-effect-a {
+  0%,
+  19% {
+    opacity: 1;
+  }
+  20%,
+  96% {
+    opacity: 0;
+  }
+  97%,
+  100% {
+    opacity: 1;
+  }
+}
+@keyframes thumb-dk-default-effect-b {
+  0%,
+  19% {
+    opacity: 0;
+  }
+  20%,
+  96% {
+    opacity: 1;
+  }
+  97%,
+  100% {
+    opacity: 0;
+  }
+}
+.thumb-dk-social-proof-cursor {
+  animation-name: thumb-dk-social-proof-cursor;
+}
+.thumb-dk-social-proof-a {
+  animation-name: thumb-dk-social-proof-a;
+}
+.thumb-dk-social-proof-b {
+  animation-name: thumb-dk-social-proof-b;
+}
+@keyframes thumb-dk-social-proof-cursor {
+  0% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+  6% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  14%,
+  20% {
+    transform: translate(122px, 92px);
+  }
+  34% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  40%,
+  100% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+}
+@keyframes thumb-dk-social-proof-a {
+  0%,
+  19% {
+    opacity: 1;
+  }
+  20%,
+  96% {
+    opacity: 0;
+  }
+  97%,
+  100% {
+    opacity: 1;
+  }
+}
+@keyframes thumb-dk-social-proof-b {
+  0%,
+  19% {
+    opacity: 0;
+  }
+  20%,
+  96% {
+    opacity: 1;
+  }
+  97%,
+  100% {
+    opacity: 0;
+  }
+}
+.thumb-dk-scarcity-cursor {
+  animation-name: thumb-dk-scarcity-cursor;
+}
+.thumb-dk-scarcity-a {
+  animation-name: thumb-dk-scarcity-a;
+}
+.thumb-dk-scarcity-b {
+  animation-name: thumb-dk-scarcity-b;
+}
+@keyframes thumb-dk-scarcity-cursor {
+  0% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+  6% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  14%,
+  20% {
+    transform: translate(88px, 90px);
+  }
+  34% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  40%,
+  100% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+}
+@keyframes thumb-dk-scarcity-a {
+  0%,
+  19% {
+    opacity: 1;
+  }
+  20%,
+  96% {
+    opacity: 0;
+  }
+  97%,
+  100% {
+    opacity: 1;
+  }
+}
+@keyframes thumb-dk-scarcity-b {
+  0%,
+  19% {
+    opacity: 0;
+  }
+  20%,
+  96% {
+    opacity: 1;
+  }
+  97%,
+  100% {
+    opacity: 0;
+  }
+}
+.thumb-dk-framing-effect-cursor {
+  animation-name: thumb-dk-framing-effect-cursor;
+}
+.thumb-dk-framing-effect-a {
+  animation-name: thumb-dk-framing-effect-a;
+}
+.thumb-dk-framing-effect-b {
+  animation-name: thumb-dk-framing-effect-b;
+}
+@keyframes thumb-dk-framing-effect-cursor {
+  0% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+  6% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  14%,
+  20% {
+    transform: translate(122px, 34px);
+  }
+  34% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  40%,
+  100% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+}
+@keyframes thumb-dk-framing-effect-a {
+  0%,
+  19% {
+    opacity: 1;
+  }
+  20%,
+  96% {
+    opacity: 0;
+  }
+  97%,
+  100% {
+    opacity: 1;
+  }
+}
+@keyframes thumb-dk-framing-effect-b {
+  0%,
+  19% {
+    opacity: 0;
+  }
+  20%,
+  96% {
+    opacity: 1;
+  }
+  97%,
+  100% {
+    opacity: 0;
+  }
+}
+.thumb-statq-cursor {
+  animation-name: thumb-statq-cursor;
+}
+@keyframes thumb-statq-cursor {
+  0%,
+  42%,
+  76%,
+  100% {
+    opacity: 0;
+    transform: translate(145px, 100px);
+  }
+  18%,
+  23%,
+  88%,
+  93% {
+    opacity: 1;
+    transform: translate(88px, 93px);
+  }
+}
+
+/* UX psychology thumbnails: each has its own loop length and start offset so the grid does not move in lockstep. */
+.thumb-t-bandwagon-effect {
+  --thumb-loop: 5s;
+  --thumb-delay: 0s;
+}
+.thumb-t-default-effect {
+  --thumb-loop: 5.6s;
+  --thumb-delay: 0.45s;
+}
+.thumb-t-framing-effect {
+  --thumb-loop: 5.3s;
+  --thumb-delay: 0.2s;
+}
+.thumb-t-halo-effect {
+  --thumb-loop: 6s;
+  --thumb-delay: 0.7s;
+}
+.thumb-t-loss-aversion {
+  --thumb-loop: 4.8s;
+  --thumb-delay: 0.1s;
+}
+.thumb-t-scarcity {
+  --thumb-loop: 5.8s;
+  --thumb-delay: 0.55s;
+}
+.thumb-t-social-proof {
+  --thumb-loop: 5.4s;
+  --thumb-delay: 0.3s;
+}
+.thumb-t-status-quo-bias {
+  --thumb-loop: 6.2s;
+  --thumb-delay: 0.85s;
+}

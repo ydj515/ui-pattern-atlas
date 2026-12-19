@@ -1,0 +1,28 @@
+/* Rules every thumbnail loop uses. */
+
+.thumb-anim {
+  animation-duration: var(--thumb-loop, 5.2s);
+  animation-delay: var(--thumb-delay, 0s);
+  animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  animation-iteration-count: infinite;
+  animation-fill-mode: both;
+}
+
+.thumb-cursor {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 20;
+  pointer-events: none;
+  opacity: 0;
+  transform-origin: 0 0;
+}
+
+/* Reduced motion: show the representative base frame instead of looping. !important so no
+   per-pattern `animation-name` rule in a category file, which loads after this one, can
+   re-enable a loop. */
+@media (prefers-reduced-motion: reduce) {
+  .thumb-anim {
+    animation: none !important;
+  }
+}

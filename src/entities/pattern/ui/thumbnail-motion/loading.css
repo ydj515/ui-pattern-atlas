@@ -1,0 +1,1178 @@
+/* Loops for the thumbnails of patterns in the "loading" category. */
+
+/* ---------- Skeleton: placeholders → profile → 다시 불러오기 restarts loading ---------- */
+.thumb-skeleton-cursor {
+  animation-name: thumb-skeleton-cursor;
+}
+.thumb-skeleton-placeholder {
+  animation-name: thumb-skeleton-placeholder;
+}
+.thumb-skeleton-content {
+  opacity: 0;
+  animation-name: thumb-skeleton-content;
+}
+.thumb-skeleton-button {
+  animation-name: thumb-skeleton-button;
+}
+.thumb-skeleton-shimmer {
+  --thumb-loop: 1.2s;
+  animation-name: thumb-skeleton-shimmer;
+  animation-timing-function: linear;
+}
+@keyframes thumb-skeleton-cursor {
+  0%,
+  62% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+  68% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  80% {
+    transform: translate(88px, 85px) scale(1);
+  }
+  83% {
+    transform: translate(88px, 85px) scale(0.75);
+  }
+  86% {
+    transform: translate(88px, 85px) scale(1);
+  }
+  92% {
+    opacity: 1;
+    transform: translate(88px, 85px);
+  }
+  98%,
+  100% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+}
+@keyframes thumb-skeleton-placeholder {
+  0%,
+  56% {
+    opacity: 1;
+  }
+  64%,
+  86% {
+    opacity: 0;
+  }
+  90%,
+  100% {
+    opacity: 1;
+  }
+}
+@keyframes thumb-skeleton-content {
+  0%,
+  56% {
+    opacity: 0;
+  }
+  64%,
+  86% {
+    opacity: 1;
+  }
+  90%,
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes thumb-skeleton-button {
+  0%,
+  56% {
+    opacity: 0.5;
+  }
+  62%,
+  86% {
+    opacity: 1;
+  }
+  89%,
+  100% {
+    opacity: 0.5;
+  }
+}
+@keyframes thumb-skeleton-shimmer {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(100%);
+  }
+}
+
+/* Loading actions and short single-step selections. */
+.thumb-single-cursor {
+  animation-name: thumb-single-cursor;
+}
+.thumb-single-working {
+  opacity: 0;
+  animation-name: thumb-single-working;
+}
+.thumb-single-done {
+  animation-name: thumb-single-done;
+}
+@keyframes thumb-single-cursor {
+  0%,
+  4% {
+    opacity: 0;
+    transform: translate(119px, 56px);
+  }
+  12% {
+    opacity: 1;
+    transform: translate(88px, 35px);
+  }
+  17% {
+    transform: translate(88px, 35px) scale(0.78);
+  }
+  22% {
+    transform: translate(88px, 35px);
+  }
+  32%,
+  100% {
+    opacity: 0;
+    transform: translate(88px, 35px);
+  }
+}
+@keyframes thumb-single-working {
+  0%,
+  17%,
+  52%,
+  100% {
+    opacity: 0;
+  }
+  18%,
+  51% {
+    opacity: 1;
+  }
+}
+@keyframes thumb-single-done {
+  0%,
+  51%,
+  91%,
+  100% {
+    opacity: 0;
+  }
+  52%,
+  90% {
+    opacity: 1;
+  }
+}
+.thumb-progress-percent-start {
+  opacity: 0;
+  animation-name: thumb-progress-percent-start;
+}
+.thumb-progress-percent-twenty {
+  opacity: 0;
+  animation-name: thumb-progress-percent-twenty;
+}
+.thumb-progress-percent-forty {
+  opacity: 0;
+  animation-name: thumb-progress-percent-forty;
+}
+.thumb-progress-percent-sixty {
+  opacity: 0;
+  animation-name: thumb-progress-percent-sixty;
+}
+.thumb-progress-percent-eighty {
+  opacity: 0;
+  animation-name: thumb-progress-percent-eighty;
+}
+.thumb-progress-percent-done {
+  animation-name: thumb-progress-percent-done;
+}
+.thumb-progress-value {
+  animation-name: thumb-progress-value;
+  animation-timing-function: linear;
+}
+@keyframes thumb-progress-percent-start {
+  0%,
+  23%,
+  94%,
+  100% {
+    opacity: 1;
+  }
+  24%,
+  93% {
+    opacity: 0;
+  }
+}
+@keyframes thumb-progress-percent-twenty {
+  0%,
+  23%,
+  31%,
+  100% {
+    opacity: 0;
+  }
+  24%,
+  30% {
+    opacity: 1;
+  }
+}
+@keyframes thumb-progress-percent-forty {
+  0%,
+  30%,
+  38%,
+  100% {
+    opacity: 0;
+  }
+  31%,
+  37% {
+    opacity: 1;
+  }
+}
+@keyframes thumb-progress-percent-sixty {
+  0%,
+  37%,
+  45%,
+  100% {
+    opacity: 0;
+  }
+  38%,
+  44% {
+    opacity: 1;
+  }
+}
+@keyframes thumb-progress-percent-eighty {
+  0%,
+  44%,
+  52%,
+  100% {
+    opacity: 0;
+  }
+  45%,
+  51% {
+    opacity: 1;
+  }
+}
+@keyframes thumb-progress-percent-done {
+  0%,
+  51%,
+  94%,
+  100% {
+    opacity: 0;
+  }
+  52%,
+  93% {
+    opacity: 1;
+  }
+}
+@keyframes thumb-progress-value {
+  /* Same pace as the demo: an even fill from the click until 100%. */
+  0%,
+  24% {
+    transform: scaleX(0);
+  }
+  59%,
+  93% {
+    transform: scaleX(1);
+  }
+  94%,
+  100% {
+    transform: scaleX(0);
+  }
+}
+
+/* Progress ring: 백업 시작 → the arc fills at an even pace (two rotating half rings) → 백업 완료. */
+.thumb-ring-cursor {
+  animation-name: thumb-ring-cursor;
+}
+.thumb-ring-btn {
+  animation-name: thumb-ring-btn;
+}
+.thumb-ring-right,
+.thumb-ring-left {
+  animation-timing-function: linear;
+}
+.thumb-ring-right {
+  animation-name: thumb-ring-right;
+}
+.thumb-ring-left {
+  animation-name: thumb-ring-left;
+}
+.thumb-ring-done {
+  animation-name: thumb-ring-done;
+}
+.thumb-ring-idle {
+  animation-name: thumb-ring-idle;
+}
+.thumb-ring-busy {
+  animation-name: thumb-ring-busy;
+}
+.thumb-ring-p0 {
+  animation-name: thumb-ring-p0;
+}
+.thumb-ring-p10 {
+  animation-name: thumb-ring-p10;
+}
+.thumb-ring-p20 {
+  animation-name: thumb-ring-p20;
+}
+.thumb-ring-p30 {
+  animation-name: thumb-ring-p30;
+}
+.thumb-ring-p40 {
+  animation-name: thumb-ring-p40;
+}
+.thumb-ring-p50 {
+  animation-name: thumb-ring-p50;
+}
+.thumb-ring-p60 {
+  animation-name: thumb-ring-p60;
+}
+.thumb-ring-p70 {
+  animation-name: thumb-ring-p70;
+}
+.thumb-ring-p80 {
+  animation-name: thumb-ring-p80;
+}
+.thumb-ring-p90 {
+  animation-name: thumb-ring-p90;
+}
+.thumb-ring-p100 {
+  animation-name: thumb-ring-p100;
+}
+@keyframes thumb-ring-cursor {
+  0% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+  6% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  14%,
+  22% {
+    transform: translate(140px, 56px);
+  }
+  34% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  40%,
+  100% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+}
+@keyframes thumb-ring-btn {
+  0%,
+  20% {
+    opacity: 1;
+  }
+  21%,
+  54% {
+    opacity: 0.5;
+  }
+  55%,
+  100% {
+    opacity: 1;
+  }
+}
+@keyframes thumb-ring-right {
+  0%,
+  21% {
+    opacity: 0;
+    transform: rotate(0deg);
+  }
+  21.5% {
+    opacity: 1;
+    transform: rotate(5.45deg);
+  }
+  37.5%,
+  93% {
+    opacity: 1;
+    transform: rotate(180deg);
+  }
+  94%,
+  100% {
+    opacity: 0;
+    transform: rotate(0deg);
+  }
+}
+@keyframes thumb-ring-left {
+  0%,
+  37.5% {
+    opacity: 0;
+    transform: rotate(0deg);
+  }
+  38.0% {
+    opacity: 1;
+    transform: rotate(5.45deg);
+  }
+  54%,
+  93% {
+    opacity: 1;
+    transform: rotate(180deg);
+  }
+  94%,
+  100% {
+    opacity: 0;
+    transform: rotate(0deg);
+  }
+}
+@keyframes thumb-ring-done {
+  0%,
+  54% {
+    opacity: 0;
+  }
+  55%,
+  92% {
+    opacity: 1;
+  }
+  93%,
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes thumb-ring-idle {
+  0%,
+  20.99% {
+    opacity: 1;
+  }
+  21%,
+  92.99% {
+    opacity: 0;
+  }
+  93%,
+  100% {
+    opacity: 1;
+  }
+}
+@keyframes thumb-ring-busy {
+  0%,
+  20.99% {
+    opacity: 0;
+  }
+  21%,
+  53.99% {
+    opacity: 1;
+  }
+  54%,
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes thumb-ring-p0 {
+  0%,
+  22.64% {
+    opacity: 1;
+  }
+  22.65%,
+  92.99% {
+    opacity: 0;
+  }
+  93%,
+  100% {
+    opacity: 1;
+  }
+}
+@keyframes thumb-ring-p10 {
+  0%,
+  22.64% {
+    opacity: 0;
+  }
+  22.65%,
+  25.94% {
+    opacity: 1;
+  }
+  25.95%,
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes thumb-ring-p20 {
+  0%,
+  25.94% {
+    opacity: 0;
+  }
+  25.95%,
+  29.24% {
+    opacity: 1;
+  }
+  29.25%,
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes thumb-ring-p30 {
+  0%,
+  29.24% {
+    opacity: 0;
+  }
+  29.25%,
+  32.54% {
+    opacity: 1;
+  }
+  32.55%,
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes thumb-ring-p40 {
+  0%,
+  32.54% {
+    opacity: 0;
+  }
+  32.55%,
+  35.84% {
+    opacity: 1;
+  }
+  35.85%,
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes thumb-ring-p50 {
+  0%,
+  35.84% {
+    opacity: 0;
+  }
+  35.85%,
+  39.14% {
+    opacity: 1;
+  }
+  39.15%,
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes thumb-ring-p60 {
+  0%,
+  39.14% {
+    opacity: 0;
+  }
+  39.15%,
+  42.44% {
+    opacity: 1;
+  }
+  42.45%,
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes thumb-ring-p70 {
+  0%,
+  42.44% {
+    opacity: 0;
+  }
+  42.45%,
+  45.74% {
+    opacity: 1;
+  }
+  45.75%,
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes thumb-ring-p80 {
+  0%,
+  45.74% {
+    opacity: 0;
+  }
+  45.75%,
+  49.04% {
+    opacity: 1;
+  }
+  49.05%,
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes thumb-ring-p90 {
+  0%,
+  49.04% {
+    opacity: 0;
+  }
+  49.05%,
+  52.34% {
+    opacity: 1;
+  }
+  52.35%,
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes thumb-ring-p100 {
+  0%,
+  52.34% {
+    opacity: 0;
+  }
+  52.35%,
+  92.99% {
+    opacity: 1;
+  }
+  93%,
+  100% {
+    opacity: 0;
+  }
+}
+/* Optimistic UI: like shows 13 before the server; a failing request rolls back with a message. */
+.thumb-opt-cursor {
+  animation-name: thumb-opt-cursor;
+}
+.thumb-opt-on {
+  animation-name: thumb-opt-on;
+}
+.thumb-opt-off {
+  animation-name: thumb-opt-off;
+}
+.thumb-opt-saved12 {
+  animation-name: thumb-opt-saved12;
+}
+.thumb-opt-saved13 {
+  animation-name: thumb-opt-saved13;
+}
+.thumb-opt-error {
+  animation-name: thumb-opt-error;
+}
+.thumb-opt-check {
+  animation-name: thumb-opt-check;
+}
+@keyframes thumb-opt-cursor {
+  0% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+  6% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  12%,
+  18% {
+    transform: translate(58px, 51px);
+  }
+  44%,
+  52% {
+    transform: translate(27px, 93px);
+  }
+  60%,
+  66% {
+    transform: translate(58px, 51px);
+  }
+  80% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  86%,
+  100% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+}
+@keyframes thumb-opt-on {
+  0%,
+  17% {
+    opacity: 0;
+  }
+  18%,
+  64% {
+    opacity: 1;
+  }
+  65%,
+  77% {
+    opacity: 0;
+  }
+  78%,
+  95% {
+    opacity: 1;
+  }
+  96%,
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes thumb-opt-off {
+  0%,
+  17% {
+    opacity: 1;
+  }
+  18%,
+  64% {
+    opacity: 0;
+  }
+  65%,
+  77% {
+    opacity: 1;
+  }
+  78%,
+  95% {
+    opacity: 0;
+  }
+  96%,
+  100% {
+    opacity: 1;
+  }
+}
+@keyframes thumb-opt-saved12 {
+  0%,
+  33% {
+    opacity: 1;
+  }
+  34%,
+  95% {
+    opacity: 0;
+  }
+  96%,
+  100% {
+    opacity: 1;
+  }
+}
+@keyframes thumb-opt-saved13 {
+  0%,
+  33% {
+    opacity: 0;
+  }
+  34%,
+  95% {
+    opacity: 1;
+  }
+  96%,
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes thumb-opt-error {
+  0%,
+  77% {
+    opacity: 0;
+  }
+  78%,
+  94% {
+    opacity: 1;
+  }
+  96%,
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes thumb-opt-check {
+  0%,
+  50% {
+    opacity: 0;
+  }
+  51%,
+  77% {
+    opacity: 1;
+  }
+  78%,
+  100% {
+    opacity: 0;
+  }
+}
+/* Delayed spinner: the fast answer shows no spinner; the slow one shows it after a beat. */
+.thumb-ds-cursor {
+  animation-name: thumb-ds-cursor;
+}
+.thumb-ds-idle {
+  animation-name: thumb-ds-idle;
+}
+.thumb-ds-fast {
+  animation-name: thumb-ds-fast;
+}
+.thumb-ds-wait {
+  animation-name: thumb-ds-wait;
+}
+.thumb-ds-slow {
+  animation-name: thumb-ds-slow;
+}
+@keyframes thumb-ds-cursor {
+  0% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+  6% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  10%,
+  18% {
+    transform: translate(49px, 19px);
+  }
+  40%,
+  50% {
+    transform: translate(127px, 19px);
+  }
+  64% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  70%,
+  100% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+}
+@keyframes thumb-ds-idle {
+  0%,
+  16% {
+    opacity: 1;
+  }
+  17%,
+  95% {
+    opacity: 0;
+  }
+  96%,
+  100% {
+    opacity: 1;
+  }
+}
+@keyframes thumb-ds-fast {
+  0%,
+  20% {
+    opacity: 0;
+  }
+  21%,
+  47% {
+    opacity: 1;
+  }
+  48%,
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes thumb-ds-wait {
+  0%,
+  57% {
+    opacity: 0;
+  }
+  58%,
+  79% {
+    opacity: 1;
+  }
+  80%,
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes thumb-ds-slow {
+  0%,
+  79% {
+    opacity: 0;
+  }
+  80%,
+  94% {
+    opacity: 1;
+  }
+  95%,
+  100% {
+    opacity: 0;
+  }
+}
+/* Loading overlay: 저장 → the card is covered while saving → 저장했어요. */
+.thumb-lo-cursor {
+  animation-name: thumb-lo-cursor;
+}
+.thumb-lo-overlay {
+  animation-name: thumb-lo-overlay;
+}
+.thumb-lo-done {
+  animation-name: thumb-lo-done;
+}
+@keyframes thumb-lo-cursor {
+  0% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+  6% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  14%,
+  22% {
+    transform: translate(88px, 79px);
+  }
+  40% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  46%,
+  100% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+}
+@keyframes thumb-lo-overlay {
+  0%,
+  21% {
+    opacity: 0;
+  }
+  23%,
+  68% {
+    opacity: 1;
+  }
+  71%,
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes thumb-lo-done {
+  0%,
+  70% {
+    opacity: 0;
+  }
+  72%,
+  94% {
+    opacity: 1;
+  }
+  97%,
+  100% {
+    opacity: 0;
+  }
+}
+/* Blur-up image: blurred preview → sharp photo; 다시 불러오기 repeats it. */
+.thumb-blur-cursor {
+  animation-name: thumb-blur-cursor;
+}
+.thumb-blur-photo {
+  animation-name: thumb-blur-photo;
+}
+@keyframes thumb-blur-cursor {
+  0% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+  6% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  44%,
+  54% {
+    transform: translate(122px, 93px);
+  }
+  70% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  76%,
+  100% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+}
+@keyframes thumb-blur-photo {
+  0%,
+  22% {
+    opacity: 0;
+  }
+  32%,
+  52% {
+    opacity: 1;
+  }
+  53%,
+  74% {
+    opacity: 0;
+  }
+  84%,
+  94% {
+    opacity: 1;
+  }
+  99%,
+  100% {
+    opacity: 0;
+  }
+}
+
+/* Top loading bar: click 소식 → the bar creeps along the top → the page arrives. */
+.thumb-tlb-cursor {
+  animation-name: thumb-tlb-cursor;
+}
+.thumb-tlb-bar {
+  animation-name: thumb-tlb-bar;
+}
+.thumb-tlb-home {
+  animation-name: thumb-tlb-home;
+}
+.thumb-tlb-news {
+  animation-name: thumb-tlb-news;
+}
+@keyframes thumb-tlb-cursor {
+  0% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+  6% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  14%,
+  24% {
+    transform: translate(46px, 20px);
+  }
+  38% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  44%,
+  100% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+}
+@keyframes thumb-tlb-bar {
+  0%,
+  24% {
+    opacity: 0;
+    transform: scaleX(0);
+  }
+  26% {
+    opacity: 1;
+    transform: scaleX(0.1);
+  }
+  40% {
+    opacity: 1;
+    transform: scaleX(0.55);
+  }
+  56% {
+    opacity: 1;
+    transform: scaleX(0.82);
+  }
+  60% {
+    opacity: 1;
+    transform: scaleX(1);
+  }
+  66%,
+  100% {
+    opacity: 0;
+    transform: scaleX(1);
+  }
+}
+@keyframes thumb-tlb-home {
+  0%,
+  59% {
+    opacity: 1;
+  }
+  60%,
+  96% {
+    opacity: 0;
+  }
+  97%,
+  100% {
+    opacity: 1;
+  }
+}
+@keyframes thumb-tlb-news {
+  0%,
+  59% {
+    opacity: 0;
+  }
+  60%,
+  96% {
+    opacity: 1;
+  }
+  97%,
+  100% {
+    opacity: 0;
+  }
+}
+/* Splash screen: 동네가게 while loading → 오늘의 추천 → 앱 다시 열기. */
+.thumb-ss-cursor {
+  animation-name: thumb-ss-cursor;
+}
+.thumb-ss-app {
+  animation-name: thumb-ss-app;
+}
+.thumb-ss-splash {
+  animation-name: thumb-ss-splash;
+}
+.thumb-ss-spin {
+  animation-name: thumb-ss-spin;
+  animation-duration: 0.9s;
+  animation-timing-function: linear;
+}
+@keyframes thumb-ss-spin {
+  0% {
+    transform: rotate(0);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+@keyframes thumb-ss-cursor {
+  0% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+  6% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  66%,
+  72% {
+    transform: translate(80px, 99px);
+  }
+  86% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  92%,
+  100% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+}
+@keyframes thumb-ss-splash {
+  0%,
+  26% {
+    opacity: 1;
+  }
+  27%,
+  76% {
+    opacity: 0;
+  }
+  77%,
+  100% {
+    opacity: 1;
+  }
+}
+@keyframes thumb-ss-app {
+  0%,
+  26% {
+    opacity: 0;
+  }
+  32%,
+  76% {
+    opacity: 1;
+  }
+  77%,
+  100% {
+    opacity: 0;
+  }
+}
+.thumb-t-splash-screen {
+  --thumb-loop: 5.2s;
+  --thumb-delay: 0.6s;
+}
+.thumb-t-blur-up-image {
+  --thumb-loop: 4.8s;
+  --thumb-delay: 0s;
+}
+.thumb-t-delayed-spinner {
+  --thumb-loop: 5.8s;
+  --thumb-delay: 0.45s;
+}
+.thumb-t-loading-overlay {
+  --thumb-loop: 6.2s;
+  --thumb-delay: 0.2s;
+}
+.thumb-t-optimistic-ui {
+  --thumb-loop: 7.4s;
+  --thumb-delay: 0.7s;
+}
+.thumb-t-progress-bar {
+  --thumb-loop: 6.33s;
+  --thumb-delay: 0.1s;
+}
+.thumb-t-progress-ring {
+  --thumb-loop: 6.87s;
+  --thumb-delay: 0.55s;
+}
+.thumb-t-spinner {
+  --thumb-loop: 5.27s;
+  --thumb-delay: 0.3s;
+}
+.thumb-t-top-loading-bar {
+  --thumb-loop: 5.73s;
+  --thumb-delay: 0.85s;
+}
+.thumb-t-skeleton {
+  --thumb-delay: 0.15s;
+}

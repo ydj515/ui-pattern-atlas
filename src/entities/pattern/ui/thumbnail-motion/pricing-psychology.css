@@ -1,0 +1,406 @@
+/* Loops for the thumbnails of patterns in the "pricing-psychology" category. */
+
+.thumb-decoy-cursor {
+  animation-name: thumb-decoy-cursor;
+}
+.thumb-digit-cursor {
+  animation-name: thumb-digit-cursor;
+}
+@keyframes thumb-decoy-cursor {
+  0%,
+  5% {
+    opacity: 0;
+    transform: translate(136px, 28px);
+  }
+  13% {
+    opacity: 1;
+    transform: translate(112px, 10px);
+  }
+  19% {
+    transform: translate(112px, 10px) scale(0.78);
+  }
+  24% {
+    transform: translate(112px, 10px);
+  }
+  52%,
+  94% {
+    opacity: 1;
+  }
+}
+@keyframes thumb-digit-cursor {
+  0%,
+  5% {
+    opacity: 0;
+    transform: translate(148px, 104px);
+  }
+  13% {
+    opacity: 1;
+    transform: translate(122px, 92px);
+  }
+  19% {
+    transform: translate(122px, 92px) scale(0.78);
+  }
+  24% {
+    transform: translate(122px, 92px);
+  }
+  52%,
+  94% {
+    opacity: 1;
+  }
+}
+
+.thumb-compromise-third {
+  animation-name: thumb-price-picked;
+}
+.thumb-compromise-before {
+  opacity: 0;
+  animation-name: thumb-price-before;
+}
+.thumb-compromise-cursor {
+  animation-name: thumb-compromise-cursor;
+}
+@keyframes thumb-compromise-cursor {
+  0%,
+  5% {
+    opacity: 0;
+    transform: translate(136px, 28px);
+  }
+  13% {
+    opacity: 1;
+    transform: translate(112px, 10px);
+  }
+  19% {
+    transform: translate(112px, 10px) scale(0.78);
+  }
+  24%,
+  39% {
+    transform: translate(112px, 10px);
+  }
+  55%,
+  100% {
+    opacity: 0;
+    transform: translate(136px, 28px);
+  }
+}
+.thumb-dk-anchoring-cursor {
+  animation-name: thumb-dk-anchoring-cursor;
+}
+.thumb-dk-anchoring-a {
+  animation-name: thumb-dk-anchoring-a;
+}
+.thumb-dk-anchoring-b {
+  animation-name: thumb-dk-anchoring-b;
+}
+@keyframes thumb-dk-anchoring-cursor {
+  0% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+  6% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  14%,
+  20% {
+    transform: translate(122px, 92px);
+  }
+  34% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  40%,
+  100% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+}
+@keyframes thumb-dk-anchoring-a {
+  0%,
+  19% {
+    opacity: 1;
+  }
+  20%,
+  96% {
+    opacity: 0;
+  }
+  97%,
+  100% {
+    opacity: 1;
+  }
+}
+@keyframes thumb-dk-anchoring-b {
+  0%,
+  19% {
+    opacity: 0;
+  }
+  20%,
+  96% {
+    opacity: 1;
+  }
+  97%,
+  100% {
+    opacity: 0;
+  }
+}
+
+/* 아마존 example for zero-price-effect: switch, then the key action (7.0s loop). */
+.thumb-sx-zer {
+  --thumb-loop: 7s;
+  --thumb-delay: 0.55s;
+}
+.thumb-sx-zer-off {
+  animation-name: thumb-sx-zer-off;
+}
+@keyframes thumb-sx-zer-off {
+  0%,
+  20% {
+    opacity: 1;
+  }
+  22%,
+  92% {
+    opacity: 0;
+  }
+  94%,
+  100% {
+    opacity: 1;
+  }
+}
+.thumb-sx-zer-on {
+  animation-name: thumb-sx-zer-on;
+}
+@keyframes thumb-sx-zer-on {
+  0%,
+  20% {
+    opacity: 0;
+  }
+  22%,
+  92% {
+    opacity: 1;
+  }
+  94%,
+  100% {
+    opacity: 0;
+  }
+}
+.thumb-sx-zer-a {
+  animation-name: thumb-sx-zer-a;
+}
+@keyframes thumb-sx-zer-a {
+  0%,
+  20% {
+    opacity: 0;
+  }
+  22%,
+  54% {
+    opacity: 1;
+  }
+  56%,
+  100% {
+    opacity: 0;
+  }
+}
+.thumb-sx-zer-b {
+  animation-name: thumb-sx-zer-b;
+}
+@keyframes thumb-sx-zer-b {
+  0%,
+  54% {
+    opacity: 0;
+  }
+  56%,
+  92% {
+    opacity: 1;
+  }
+  94%,
+  100% {
+    opacity: 0;
+  }
+}
+.thumb-sx-zer-cursor {
+  animation-name: thumb-sx-zer-cursor;
+}
+@keyframes thumb-sx-zer-cursor {
+  0% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+  6% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  8% {
+    transform: translate(150px, 104px) scale(1);
+  }
+  16% {
+    transform: translate(123px, 29px) scale(1);
+  }
+  18% {
+    transform: translate(123px, 29px) scale(0.75);
+  }
+  20% {
+    transform: translate(123px, 29px) scale(1);
+  }
+  38% {
+    transform: translate(123px, 29px) scale(1);
+  }
+  46% {
+    transform: translate(90px, 88px) scale(1);
+  }
+  50% {
+    transform: translate(90px, 88px) scale(1);
+  }
+  52% {
+    transform: translate(90px, 88px) scale(0.75);
+  }
+  54% {
+    transform: translate(90px, 88px) scale(1);
+  }
+  74% {
+    opacity: 1;
+    transform: translate(90px, 88px);
+  }
+  80%,
+  100% {
+    opacity: 0;
+    transform: translate(90px, 88px);
+  }
+}
+
+/* 맥도날드 example for bundle-pricing: switch, then the key action (6.5s loop). */
+.thumb-sx-bun {
+  --thumb-loop: 6.5s;
+  --thumb-delay: 0.45s;
+}
+.thumb-sx-bun-off {
+  animation-name: thumb-sx-bun-off;
+}
+@keyframes thumb-sx-bun-off {
+  0%,
+  22% {
+    opacity: 1;
+  }
+  24%,
+  92% {
+    opacity: 0;
+  }
+  94%,
+  100% {
+    opacity: 1;
+  }
+}
+.thumb-sx-bun-on {
+  animation-name: thumb-sx-bun-on;
+}
+@keyframes thumb-sx-bun-on {
+  0%,
+  22% {
+    opacity: 0;
+  }
+  24%,
+  92% {
+    opacity: 1;
+  }
+  94%,
+  100% {
+    opacity: 0;
+  }
+}
+.thumb-sx-bun-a {
+  animation-name: thumb-sx-bun-a;
+}
+@keyframes thumb-sx-bun-a {
+  0%,
+  22% {
+    opacity: 0;
+  }
+  24%,
+  50% {
+    opacity: 1;
+  }
+  52%,
+  100% {
+    opacity: 0;
+  }
+}
+.thumb-sx-bun-b {
+  animation-name: thumb-sx-bun-b;
+}
+@keyframes thumb-sx-bun-b {
+  0%,
+  50% {
+    opacity: 0;
+  }
+  52%,
+  92% {
+    opacity: 1;
+  }
+  94%,
+  100% {
+    opacity: 0;
+  }
+}
+.thumb-sx-bun-cursor {
+  animation-name: thumb-sx-bun-cursor;
+}
+@keyframes thumb-sx-bun-cursor {
+  0% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+  6% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  10% {
+    transform: translate(150px, 104px) scale(1);
+  }
+  18% {
+    transform: translate(123px, 29px) scale(1);
+  }
+  20% {
+    transform: translate(123px, 29px) scale(0.75);
+  }
+  22% {
+    transform: translate(123px, 29px) scale(1);
+  }
+  34% {
+    transform: translate(123px, 29px) scale(1);
+  }
+  42% {
+    transform: translate(90px, 85px) scale(1);
+  }
+  46% {
+    transform: translate(90px, 85px) scale(1);
+  }
+  48% {
+    transform: translate(90px, 85px) scale(0.75);
+  }
+  50% {
+    transform: translate(90px, 85px) scale(1);
+  }
+  74% {
+    opacity: 1;
+    transform: translate(90px, 85px);
+  }
+  80%,
+  100% {
+    opacity: 0;
+    transform: translate(90px, 85px);
+  }
+}
+.thumb-t-anchoring {
+  --thumb-loop: 5s;
+  --thumb-delay: 0s;
+}
+.thumb-t-compromise-effect {
+  --thumb-loop: 6.4s;
+  --thumb-delay: 0.2s;
+}
+.thumb-t-decoy-effect {
+  --thumb-loop: 5.9s;
+  --thumb-delay: 0.7s;
+}
+.thumb-t-left-digit-effect {
+  --thumb-loop: 5.6s;
+  --thumb-delay: 0.1s;
+}

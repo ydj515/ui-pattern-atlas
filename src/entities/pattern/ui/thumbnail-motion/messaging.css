@@ -1,0 +1,914 @@
+/* Loops for the thumbnails of patterns in the "messaging" category. */
+
+/* Message grouping: sending 그럼 1시에 봬요 joins 좋아요, so the time moves to the new bubble. */
+.thumb-msggroup-cursor {
+  animation-name: thumb-msggroup-cursor;
+}
+@keyframes thumb-msggroup-cursor {
+  0% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+  6% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  24% {
+    transform: translate(151px, 98px) scale(1);
+  }
+  26% {
+    transform: translate(151px, 98px) scale(0.75);
+  }
+  28% {
+    transform: translate(151px, 98px) scale(1);
+  }
+  86% {
+    opacity: 1;
+    transform: translate(151px, 98px);
+  }
+  96%,
+  100% {
+    opacity: 0;
+    transform: translate(151px, 98px);
+  }
+}
+.thumb-msggroup-oldtime {
+  animation-name: thumb-msggroup-oldtime;
+}
+@keyframes thumb-msggroup-oldtime {
+  0%,
+  24% {
+    opacity: 1;
+  }
+  26%,
+  94% {
+    opacity: 0;
+  }
+  96%,
+  100% {
+    opacity: 1;
+  }
+}
+.thumb-msggroup-new {
+  animation-name: thumb-msggroup-new;
+}
+@keyframes thumb-msggroup-new {
+  0%,
+  24% {
+    opacity: 0;
+  }
+  26%,
+  94% {
+    opacity: 1;
+  }
+  96%,
+  100% {
+    opacity: 0;
+  }
+}
+.thumb-msggroup-draft {
+  animation-name: thumb-msggroup-draft;
+}
+@keyframes thumb-msggroup-draft {
+  0%,
+  24% {
+    opacity: 1;
+  }
+  26%,
+  94% {
+    opacity: 0;
+  }
+  96%,
+  100% {
+    opacity: 1;
+  }
+}
+.thumb-msggroup-mine {
+  animation-name: thumb-msggroup-mine;
+}
+@keyframes thumb-msggroup-mine {
+  0%,
+  24% {
+    border-bottom-right-radius: 7px;
+  }
+  26%,
+  94% {
+    border-bottom-right-radius: 3px;
+  }
+  96%,
+  100% {
+    border-bottom-right-radius: 7px;
+  }
+}
+
+/* Unread count: each person who comes in takes the count down, 3 → 2 → 1 → gone. */
+.thumb-unread-cursor {
+  animation-name: thumb-unread-cursor;
+}
+@keyframes thumb-unread-cursor {
+  0% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+  6% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  18% {
+    transform: translate(29px, 85px) scale(1);
+  }
+  20% {
+    transform: translate(29px, 85px) scale(0.75);
+  }
+  22% {
+    transform: translate(29px, 85px) scale(1);
+  }
+  26% {
+    transform: translate(29px, 85px) scale(1);
+  }
+  38% {
+    transform: translate(67px, 85px) scale(1);
+  }
+  40% {
+    transform: translate(67px, 85px) scale(0.75);
+  }
+  42% {
+    transform: translate(67px, 85px) scale(1);
+  }
+  46% {
+    transform: translate(67px, 85px) scale(1);
+  }
+  58% {
+    transform: translate(105px, 85px) scale(1);
+  }
+  60% {
+    transform: translate(105px, 85px) scale(0.75);
+  }
+  62% {
+    transform: translate(105px, 85px) scale(1);
+  }
+  86% {
+    opacity: 1;
+    transform: translate(105px, 85px);
+  }
+  96%,
+  100% {
+    opacity: 0;
+    transform: translate(105px, 85px);
+  }
+}
+.thumb-unread-c3 {
+  animation-name: thumb-unread-c3;
+}
+@keyframes thumb-unread-c3 {
+  0%,
+  18% {
+    opacity: 1;
+  }
+  20%,
+  94% {
+    opacity: 0;
+  }
+  96%,
+  100% {
+    opacity: 1;
+  }
+}
+.thumb-unread-c2 {
+  animation-name: thumb-unread-c2;
+}
+@keyframes thumb-unread-c2 {
+  0%,
+  18% {
+    opacity: 0;
+  }
+  20%,
+  38% {
+    opacity: 1;
+  }
+  40%,
+  100% {
+    opacity: 0;
+  }
+}
+.thumb-unread-c1 {
+  animation-name: thumb-unread-c1;
+}
+@keyframes thumb-unread-c1 {
+  0%,
+  38% {
+    opacity: 0;
+  }
+  40%,
+  58% {
+    opacity: 1;
+  }
+  60%,
+  100% {
+    opacity: 0;
+  }
+}
+.thumb-unread-in0 {
+  animation-name: thumb-unread-in0;
+}
+@keyframes thumb-unread-in0 {
+  0%,
+  18% {
+    opacity: 0;
+  }
+  20%,
+  94% {
+    opacity: 1;
+  }
+  96%,
+  100% {
+    opacity: 0;
+  }
+}
+.thumb-unread-in1 {
+  animation-name: thumb-unread-in1;
+}
+@keyframes thumb-unread-in1 {
+  0%,
+  38% {
+    opacity: 0;
+  }
+  40%,
+  94% {
+    opacity: 1;
+  }
+  96%,
+  100% {
+    opacity: 0;
+  }
+}
+.thumb-unread-in2 {
+  animation-name: thumb-unread-in2;
+}
+@keyframes thumb-unread-in2 {
+  0%,
+  58% {
+    opacity: 0;
+  }
+  60%,
+  94% {
+    opacity: 1;
+  }
+  96%,
+  100% {
+    opacity: 0;
+  }
+}
+
+/* Typing indicator: send 6시 어때요?, dots appear, then 김하늘's answer replaces them. */
+.thumb-typing-cursor {
+  animation-name: thumb-typing-cursor;
+}
+@keyframes thumb-typing-cursor {
+  0% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+  6% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  16% {
+    transform: translate(151px, 98px) scale(1);
+  }
+  18% {
+    transform: translate(151px, 98px) scale(0.75);
+  }
+  20% {
+    transform: translate(151px, 98px) scale(1);
+  }
+  86% {
+    opacity: 1;
+    transform: translate(151px, 98px);
+  }
+  96%,
+  100% {
+    opacity: 0;
+    transform: translate(151px, 98px);
+  }
+}
+.thumb-typing-sent {
+  animation-name: thumb-typing-sent;
+}
+@keyframes thumb-typing-sent {
+  0%,
+  16% {
+    opacity: 0;
+  }
+  18%,
+  94% {
+    opacity: 1;
+  }
+  96%,
+  100% {
+    opacity: 0;
+  }
+}
+.thumb-typing-draft {
+  animation-name: thumb-typing-draft;
+}
+@keyframes thumb-typing-draft {
+  0%,
+  16% {
+    opacity: 1;
+  }
+  18%,
+  94% {
+    opacity: 0;
+  }
+  96%,
+  100% {
+    opacity: 1;
+  }
+}
+.thumb-typing-dots {
+  animation-name: thumb-typing-dots;
+}
+@keyframes thumb-typing-dots {
+  0%,
+  28% {
+    opacity: 0;
+  }
+  30%,
+  60% {
+    opacity: 1;
+  }
+  62%,
+  100% {
+    opacity: 0;
+  }
+}
+.thumb-typing-reply {
+  animation-name: thumb-typing-reply;
+}
+@keyframes thumb-typing-reply {
+  0%,
+  60% {
+    opacity: 0;
+  }
+  62%,
+  94% {
+    opacity: 1;
+  }
+  96%,
+  100% {
+    opacity: 0;
+  }
+}
+.thumb-typing-dot0 {
+  animation-name: thumb-typing-dot0;
+}
+@keyframes thumb-typing-dot0 {
+  0%,
+  30% {
+    transform: translateY(0);
+  }
+  34% {
+    transform: translateY(-2px);
+  }
+  38% {
+    transform: translateY(0px);
+  }
+  42% {
+    transform: translateY(-2px);
+  }
+  46% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-2px);
+  }
+  54% {
+    transform: translateY(0px);
+  }
+  58%,
+  100% {
+    transform: translateY(0);
+  }
+}
+.thumb-typing-dot1 {
+  animation-name: thumb-typing-dot1;
+}
+@keyframes thumb-typing-dot1 {
+  0%,
+  31% {
+    transform: translateY(0);
+  }
+  35% {
+    transform: translateY(-2px);
+  }
+  39% {
+    transform: translateY(0px);
+  }
+  43% {
+    transform: translateY(-2px);
+  }
+  47% {
+    transform: translateY(0px);
+  }
+  51% {
+    transform: translateY(-2px);
+  }
+  55% {
+    transform: translateY(0px);
+  }
+  59%,
+  100% {
+    transform: translateY(0);
+  }
+}
+.thumb-typing-dot2 {
+  animation-name: thumb-typing-dot2;
+}
+@keyframes thumb-typing-dot2 {
+  0%,
+  32% {
+    transform: translateY(0);
+  }
+  36% {
+    transform: translateY(-2px);
+  }
+  40% {
+    transform: translateY(0px);
+  }
+  44% {
+    transform: translateY(-2px);
+  }
+  48% {
+    transform: translateY(0px);
+  }
+  52% {
+    transform: translateY(-2px);
+  }
+  56% {
+    transform: translateY(0px);
+  }
+  60%,
+  100% {
+    transform: translateY(0);
+  }
+}
+
+/* Message reply: 답장 opens the strip, sending quotes the message, the quote jumps back to it. */
+.thumb-reply-cursor {
+  animation-name: thumb-reply-cursor;
+}
+@keyframes thumb-reply-cursor {
+  0% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+  6% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  14% {
+    transform: translate(118px, 14px) scale(1);
+  }
+  16% {
+    transform: translate(118px, 14px) scale(0.75);
+  }
+  18% {
+    transform: translate(118px, 14px) scale(1);
+  }
+  24% {
+    transform: translate(118px, 14px) scale(1);
+  }
+  36% {
+    transform: translate(151px, 98px) scale(1);
+  }
+  38% {
+    transform: translate(151px, 98px) scale(0.75);
+  }
+  40% {
+    transform: translate(151px, 98px) scale(1);
+  }
+  46% {
+    transform: translate(151px, 98px) scale(1);
+  }
+  58% {
+    transform: translate(97px, 62px) scale(1);
+  }
+  60% {
+    transform: translate(97px, 62px) scale(0.75);
+  }
+  62% {
+    transform: translate(97px, 62px) scale(1);
+  }
+  86% {
+    opacity: 1;
+    transform: translate(97px, 62px);
+  }
+  96%,
+  100% {
+    opacity: 0;
+    transform: translate(97px, 62px);
+  }
+}
+.thumb-reply-bar {
+  animation-name: thumb-reply-bar;
+}
+@keyframes thumb-reply-bar {
+  0%,
+  14% {
+    opacity: 0;
+  }
+  16%,
+  36% {
+    opacity: 1;
+  }
+  38%,
+  100% {
+    opacity: 0;
+  }
+}
+.thumb-reply-new {
+  animation-name: thumb-reply-new;
+}
+@keyframes thumb-reply-new {
+  0%,
+  36% {
+    opacity: 0;
+  }
+  38%,
+  94% {
+    opacity: 1;
+  }
+  96%,
+  100% {
+    opacity: 0;
+  }
+}
+.thumb-reply-draft {
+  animation-name: thumb-reply-draft;
+}
+@keyframes thumb-reply-draft {
+  0%,
+  36% {
+    opacity: 1;
+  }
+  38%,
+  94% {
+    opacity: 0;
+  }
+  96%,
+  100% {
+    opacity: 1;
+  }
+}
+.thumb-reply-origin {
+  animation-name: thumb-reply-origin;
+}
+@keyframes thumb-reply-origin {
+  0%,
+  58% {
+    box-shadow: 0 0 0 0 transparent;
+  }
+  60%,
+  78% {
+    box-shadow: 0 0 0 1.5px #fbbf24;
+  }
+  80%,
+  100% {
+    box-shadow: 0 0 0 0 transparent;
+  }
+}
+
+/* Message retry: with 인터넷 연결 off the send fails; turn it on and 재전송 delivers it. */
+.thumb-retry-cursor {
+  animation-name: thumb-retry-cursor;
+}
+@keyframes thumb-retry-cursor {
+  0% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+  6% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  12% {
+    transform: translate(151px, 98px) scale(1);
+  }
+  14% {
+    transform: translate(151px, 98px) scale(0.75);
+  }
+  16% {
+    transform: translate(151px, 98px) scale(1);
+  }
+  28% {
+    transform: translate(151px, 98px) scale(1);
+  }
+  40% {
+    transform: translate(16px, 12px) scale(1);
+  }
+  42% {
+    transform: translate(16px, 12px) scale(0.75);
+  }
+  44% {
+    transform: translate(16px, 12px) scale(1);
+  }
+  56% {
+    transform: translate(130px, 53px) scale(1);
+  }
+  58% {
+    transform: translate(130px, 53px) scale(0.75);
+  }
+  60% {
+    transform: translate(130px, 53px) scale(1);
+  }
+  86% {
+    opacity: 1;
+    transform: translate(130px, 53px);
+  }
+  96%,
+  100% {
+    opacity: 0;
+    transform: translate(130px, 53px);
+  }
+}
+.thumb-retry-row {
+  animation-name: thumb-retry-row;
+}
+@keyframes thumb-retry-row {
+  0%,
+  12% {
+    opacity: 0;
+  }
+  14%,
+  94% {
+    opacity: 1;
+  }
+  96%,
+  100% {
+    opacity: 0;
+  }
+}
+.thumb-retry-draft {
+  animation-name: thumb-retry-draft;
+}
+@keyframes thumb-retry-draft {
+  0%,
+  12% {
+    opacity: 1;
+  }
+  14%,
+  94% {
+    opacity: 0;
+  }
+  96%,
+  100% {
+    opacity: 1;
+  }
+}
+.thumb-retry-spin {
+  animation-name: thumb-retry-spin;
+}
+@keyframes thumb-retry-spin {
+  0%,
+  12% {
+    opacity: 0;
+  }
+  14%,
+  24% {
+    opacity: 1;
+  }
+  26%,
+  56% {
+    opacity: 0;
+  }
+  58%,
+  68% {
+    opacity: 1;
+  }
+  70%,
+  100% {
+    opacity: 0;
+  }
+}
+.thumb-retry-bang {
+  animation-name: thumb-retry-bang;
+}
+@keyframes thumb-retry-bang {
+  0%,
+  24% {
+    opacity: 0;
+  }
+  26%,
+  56% {
+    opacity: 1;
+  }
+  58%,
+  100% {
+    opacity: 0;
+  }
+}
+.thumb-retry-actions {
+  animation-name: thumb-retry-actions;
+}
+@keyframes thumb-retry-actions {
+  0%,
+  24% {
+    opacity: 0;
+  }
+  26%,
+  56% {
+    opacity: 1;
+  }
+  58%,
+  100% {
+    opacity: 0;
+  }
+}
+.thumb-retry-time {
+  animation-name: thumb-retry-time;
+}
+@keyframes thumb-retry-time {
+  0%,
+  68% {
+    opacity: 0;
+  }
+  70%,
+  94% {
+    opacity: 1;
+  }
+  96%,
+  100% {
+    opacity: 0;
+  }
+}
+.thumb-retry-check {
+  animation-name: thumb-retry-check;
+}
+@keyframes thumb-retry-check {
+  0%,
+  40% {
+    opacity: 0;
+  }
+  42%,
+  94% {
+    opacity: 1;
+  }
+  96%,
+  100% {
+    opacity: 0;
+  }
+}
+.thumb-retry-bubble {
+  animation-name: thumb-retry-bubble;
+}
+@keyframes thumb-retry-bubble {
+  0%,
+  24% {
+    opacity: 0.6;
+    background-color: #2563eb;
+  }
+  26%,
+  56% {
+    opacity: 1;
+    background-color: #f43f5e;
+  }
+  58%,
+  68% {
+    opacity: 0.6;
+    background-color: #2563eb;
+  }
+  70%,
+  94% {
+    opacity: 1;
+    background-color: #2563eb;
+  }
+  96%,
+  100% {
+    opacity: 0.6;
+    background-color: #2563eb;
+  }
+}
+
+/* Pinned message: 고정 puts the message on top as 공지, pressing it finds the original. */
+.thumb-pinned-cursor {
+  animation-name: thumb-pinned-cursor;
+}
+@keyframes thumb-pinned-cursor {
+  0% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+  6% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  16% {
+    transform: translate(136px, 46px) scale(1);
+  }
+  18% {
+    transform: translate(136px, 46px) scale(0.75);
+  }
+  20% {
+    transform: translate(136px, 46px) scale(1);
+  }
+  26% {
+    transform: translate(136px, 46px) scale(1);
+  }
+  40% {
+    transform: translate(88px, 14px) scale(1);
+  }
+  42% {
+    transform: translate(88px, 14px) scale(0.75);
+  }
+  44% {
+    transform: translate(88px, 14px) scale(1);
+  }
+  86% {
+    opacity: 1;
+    transform: translate(88px, 14px);
+  }
+  96%,
+  100% {
+    opacity: 0;
+    transform: translate(88px, 14px);
+  }
+}
+.thumb-pinned-banner {
+  animation-name: thumb-pinned-banner;
+}
+@keyframes thumb-pinned-banner {
+  0%,
+  16% {
+    opacity: 0;
+  }
+  18%,
+  94% {
+    opacity: 1;
+  }
+  96%,
+  100% {
+    opacity: 0;
+  }
+}
+.thumb-pinned-pin {
+  animation-name: thumb-pinned-pin;
+}
+@keyframes thumb-pinned-pin {
+  0%,
+  16% {
+    color: #64748b;
+    font-weight: 400;
+  }
+  18%,
+  94% {
+    color: #b45309;
+    font-weight: 500;
+  }
+  96%,
+  100% {
+    color: #64748b;
+    font-weight: 400;
+  }
+}
+.thumb-pinned-origin {
+  animation-name: thumb-pinned-origin;
+}
+@keyframes thumb-pinned-origin {
+  0%,
+  40% {
+    box-shadow: 0 0 0 0 transparent;
+  }
+  42%,
+  62% {
+    box-shadow: 0 0 0 1.5px #fbbf24;
+  }
+  64%,
+  100% {
+    box-shadow: 0 0 0 0 transparent;
+  }
+}
+.thumb-t-message-grouping {
+  --thumb-loop: 5.8s;
+  --thumb-delay: 0s;
+}
+.thumb-t-message-reply {
+  --thumb-loop: 7.4s;
+  --thumb-delay: 0.45s;
+}
+.thumb-t-message-retry {
+  --thumb-loop: 6.33s;
+  --thumb-delay: 0.2s;
+}
+.thumb-t-pinned-message {
+  --thumb-loop: 4.8s;
+  --thumb-delay: 0.7s;
+}
+.thumb-t-typing-indicator {
+  --thumb-loop: 6.87s;
+  --thumb-delay: 0.1s;
+}
+.thumb-t-unread-count {
+  --thumb-loop: 6.2s;
+  --thumb-delay: 0.55s;
+}

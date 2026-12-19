@@ -91,8 +91,10 @@ pattern's Korean text is the source; English follows it.
    demo**: the same situation, the same Korean copy, the same state rules and the same order
    of user actions. If the copy is too long for the thumbnail, shorten it in the demo too.
    - Build it on the unscaled 176×112 `ThumbStage`, put its keyframes in
-     `src/entities/pattern/ui/thumbnail-motion.css`, and stop animations on a representative
-     frame under `prefers-reduced-motion`.
+     `src/entities/pattern/ui/thumbnail-motion/<category>.css` for the pattern's `category`,
+     and stop animations on a representative frame under `prefers-reduced-motion`. Loops that
+     thumbnails in several categories reuse go in `shared.css`. `thumbnail-motion.css` imports
+     every file in that folder.
    - Check the cursor and click targets in a browser after changing either.
 5. **Add `guide.ts`** next to the demo: where the name comes from (optional), when to use it,
    when not to, alternatives and accessibility notes, in Korean.
