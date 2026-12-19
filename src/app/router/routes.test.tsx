@@ -7,7 +7,6 @@ import { PATTERNS } from "@/entities/pattern/catalog";
 import { ROADMAP_PATTERN_TOPICS } from "@/entities/pattern/catalog/roadmap";
 import { roadmapEntryAnchor } from "@/entities/pattern/catalog/roadmapLinks";
 import { COMPARISON_GUIDES } from "@/entities/pattern/catalog/comparisons/comparisonGuides";
-import { hasCopyReadySource } from "@/entities/pattern/model/pattern";
 
 import { routes } from "@/app/router/routes";
 
@@ -487,27 +486,7 @@ describe("catalog page", () => {
 /** The site header; the detail page's own `<header>` also reads as a banner in jsdom. */
 const siteHeader = () => within(screen.getAllByRole("banner")[0]!);
 
-describe("catalog code filter", () => {
-  const WITH_CODE = PATTERNS.filter(hasCopyReadySource);
-  const codeToggle = () => screen.getByRole("button", { name: "구현 코드 있는 패턴만" });
-
-  it("keeps only patterns with code, counts them, and restores the filter from the address", () => {
-    renderAt("/?code=1");
-    expect(codeToggle()).toHaveAttribute("aria-pressed", "true");
-    const hrefs = getCardLinks().map((link) => link.getAttribute("href") ?? "");
-    expect(hrefs).toHaveLength(WITH_CODE.length);
-    expect(hrefs.every((href) => href.startsWith("/patterns/"))).toBe(true);
-    // Roadmap entries and comparison guides offer no files, so they leave the list too.
-    expect(screen.queryAllByRole("link", { name: /비교 가이드|준비 중/ })).toEqual([]);
-    expect(screen.getByRole("status")).toHaveTextContent(
-      `${WITH_CODE.length}개 항목 · 데모 ${WITH_CODE.length}개`,
-    );
-    const tabs = within(screen.getByRole("group", { name: "카테고리" }));
-    expect(tabs.getByRole("button", { name: "전체" }).lastChild?.textContent).toBe(
-      String(WITH_CODE.length),
-    );
-  }, 15_000);
-
+describe("catalog card code label", () => {
   it("labels the cards that include code", () => {
     renderAt("/?q=%EB%AA%A8%EB%8B%AC");
     const cards = getCardLinks();
@@ -517,46 +496,6 @@ describe("catalog code filter", () => {
       const labelled = within(card).queryByText("구현 코드 포함") !== null;
       expect(labelled, card.getAttribute("href") ?? "").toBe(withCode.includes(card));
     }
-  });
-
-  it("turns on and off with the search and category kept in the address", async () => {
-    const router = renderAt("/?q=%EB%AA%A8%EB%8B%AC&category=components");
-    const params = () => new URLSearchParams(router.state.location.search);
-    expect(codeToggle()).toHaveAttribute("aria-pressed", "false");
-
-    await userEvent.click(codeToggle());
-    expect(params().get("code")).toBe("1");
-    expect(params().get("q")).toBe("모달");
-    expect(params().get("category")).toBe("components");
-    expect(codeToggle()).toHaveAttribute("aria-pressed", "true");
-    const hrefs = getCardLinks().map((link) => link.getAttribute("href") ?? "");
-    expect(hrefs.length).toBeGreaterThan(0);
-    expect(hrefs.every((href) => href.startsWith("/patterns/"))).toBe(true);
-
-    await userEvent.click(codeToggle());
-    expect(params().has("code")).toBe(false);
-    expect(params().get("q")).toBe("모달");
-    expect(params().get("category")).toBe("components");
-  });
-
-  it("offers to turn the filter off when no pattern with code matches", async () => {
-    const router = renderAt("/?category=ui-comparison&code=1");
-    expect(getCardLinks()).toEqual([]);
-    expect(
-      screen.getByText(
-        "구현 코드가 있는 패턴 중에는 없어요. 코드 필터를 끄면 개념과 비교 항목도 볼 수 있어요.",
-      ),
-    ).toBeInTheDocument();
-    await userEvent.click(screen.getByRole("button", { name: "코드 필터 끄기" }));
-    expect(new URLSearchParams(router.state.location.search).get("category")).toBe("ui-comparison");
-    expect(router.state.location.search).not.toContain("code=");
-    expect(screen.getByRole("list", { name: "비교 가이드" })).toBeInTheDocument();
-  });
-
-  it("leaves the flows tab alone", () => {
-    renderAt("/?category=flows&code=1");
-    expect(screen.queryByRole("button", { name: "구현 코드 있는 패턴만" })).toBeNull();
-    expect(screen.getByRole("list", { name: "사용 흐름" })).toBeInTheDocument();
   });
 });
 

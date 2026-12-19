@@ -12,6 +12,10 @@ version's section below ([`release.yml`](.github/workflows/release.yml)).
 
 ### Removed
 
+- The catalog's "Pause thumbnails" toggle. Thumbnails stop on their own when the device asks for
+  reduced motion, as before 1.4.3.
+- The catalog's "Patterns with code only" filter and its `?code=1` address. Cards still say
+  "Includes code" when a pattern ships implementation files.
 - Find patterns by problem (`/problems`), its links from the catalog and the site menu, and the
   `/api/recommend` endpoint behind it. The catalog search finds the same candidates from a
   problem's key words, and MCP `recommend_patterns` still takes whole sentences.
