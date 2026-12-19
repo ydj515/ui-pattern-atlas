@@ -5,12 +5,6 @@ version's section below ([`release.yml`](.github/workflows/release.yml)).
 
 ## Unreleased
 
-### Added
-
-- A catalog search that finds nothing now links to Find patterns by problem with what you typed,
-  so a sentence the name search could not match does not have to be typed again. The link is
-  left out while a topic or the code filter narrows the search.
-
 ### Changed
 
 - The "Add to compare" icon is now two opposed arrows (⇄); the two bars it replaces looked like
@@ -18,6 +12,9 @@ version's section below ([`release.yml`](.github/workflows/release.yml)).
 
 ### Removed
 
+- Find patterns by problem (`/problems`), its links from the catalog and the site menu, and the
+  `/api/recommend` endpoint behind it. The catalog search finds the same candidates from a
+  problem's key words, and MCP `recommend_patterns` still takes whole sentences.
 - The New patterns page (`/new`) and its links from the catalog and the site menu. Release
   notes on GitHub list what each release added.
 - The mobile, tablet and desktop width switch above live demos, and the demo-only `/demo/:slug`
