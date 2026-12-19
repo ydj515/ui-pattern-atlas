@@ -19,6 +19,8 @@ version's section below ([`release.yml`](.github/workflows/release.yml)).
   search, and the roadmap keeps its topic alongside it. Typing adds no history entries.
 - Searching for a pattern's slug, such as `before-after-slider`, now shows that pattern first in
   the catalog search, the command palette and MCP `search_patterns`.
+- In a page copied as Markdown, Alternatives links between a concept and a component now point
+  at the target's own address (`/patterns/…` or `/concepts/…`), keeping `/en/` on English pages.
 - Searching everything in the catalog now lists the user flow guides whose name, question or
   steps match, next to patterns and comparisons, so a flow's title finds it without switching to
   the User flows tab. Flow search also ignores spacing and case, and matches each word anywhere
