@@ -3,6 +3,14 @@
 Notable changes in each release. Pushing a version tag creates its GitHub release from that
 version's section below ([`release.yml`](.github/workflows/release.yml)).
 
+## Unreleased
+
+### Fixed
+
+- A live demo that fails to load now says so instead of leaving a blank, busy stage, and offers
+  Try again; Start over retries it too. When a retry fails as well, it suggests reloading the
+  page.
+
 ## 1.4.1 - 2026-12-18
 
 ### Added
