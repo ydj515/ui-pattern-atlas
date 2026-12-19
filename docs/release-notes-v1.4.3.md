@@ -28,7 +28,8 @@ the 12 viewed most recently ([#87](https://github.com/ydj515/ui-pattern-atlas/is
 
 - The lists stay on this device (`localStorage`). There is no sign-in, and Korean and English
   pages share them.
-- A change in another tab is not overwritten.
+- A change made in another tab is kept: each change reads the saved list before writing it. Two
+  changes in two tabs at the same instant can still lose one.
 - When storage is blocked or damaged, the site still works and the lists start empty.
 
 ## Comparing patterns side by side
@@ -89,7 +90,8 @@ dropdown-menu/
 - The files import each other with `./` and compile without Atlas path aliases.
 - The README, in the page language, lists the files and the setup: React 19, TypeScript and
   Tailwind CSS v4.
-- If a file fails to load, nothing is downloaded and copying each file still works.
+- If a file fails to load, nothing is downloaded. Files that loaded can still be copied from their
+  tabs; the one that failed needs another try.
 - Concept entries have no implementation files, so they have no download.
 
 ## Known limitations

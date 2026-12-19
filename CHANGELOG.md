@@ -44,7 +44,7 @@ Release notes:
 - "Download files" in a pattern's code tab saves its component, usage example and a README (React
   19, TypeScript and Tailwind CSS v4 setup, in the page language) as one `<slug>.zip`. The files
   import each other with `./` and compile without Atlas path aliases; if a file fails to load,
-  nothing is downloaded and copying each file still works
+  nothing is downloaded, and the files that loaded can still be copied from their tabs
   ([#93](https://github.com/ydj515/ui-pattern-atlas/issues/93)).
 
 ## 1.4.2 - 2026-12-19

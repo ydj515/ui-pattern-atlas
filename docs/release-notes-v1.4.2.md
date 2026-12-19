@@ -28,7 +28,8 @@ again; Start over retries it too. When a retry fails as well, it suggests reload
   search, and the roadmap keeps its topic alongside it. Typing adds no history entries
   ([#83](https://github.com/ydj515/ui-pattern-atlas/issues/83)).
 - Searching for a pattern's slug, such as `before-after-slider`, shows that pattern first in the
-  catalog search, the command palette and MCP `search_patterns` ([#84](https://github.com/ydj515/ui-pattern-atlas/issues/84)).
+  catalog search, the command palette and MCP `search_patterns`. MCP searches components unless
+  `kind` is `"concept"` or `"all"`, so a concept's slug needs one of those ([#84](https://github.com/ydj515/ui-pattern-atlas/issues/84)).
 - Searching everything in the catalog lists the user flow guides whose name, question or steps
   match, next to patterns and comparisons. Flow search also ignores spacing and case, and matches
   each word anywhere in the flow ([#81](https://github.com/ydj515/ui-pattern-atlas/issues/81)).

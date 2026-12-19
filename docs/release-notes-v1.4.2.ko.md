@@ -25,7 +25,8 @@ v1.4.2는 카탈로그를 쓰다가 걸리던 문제를 고칩니다. 복사한 
   새로고침하거나, 공유한 링크를 열어도 같은 검색이 보이고, 전체 주제는 고른 주제도 함께 유지합니다.
   입력할 때마다 방문 기록이 쌓이지는 않습니다([#83](https://github.com/ydj515/ui-pattern-atlas/issues/83)).
 - `before-after-slider` 같은 패턴 slug로 검색하면 카탈로그 검색, 명령 팔레트, MCP `search_patterns`
-  모두에서 그 패턴이 맨 앞에 나옵니다([#84](https://github.com/ydj515/ui-pattern-atlas/issues/84)).
+  모두에서 그 패턴이 맨 앞에 나옵니다. MCP는 `kind`를 `"concept"`나 `"all"`로 주지 않으면
+  컴포넌트만 찾으므로, 개념의 slug는 둘 중 하나와 함께 검색해야 합니다([#84](https://github.com/ydj515/ui-pattern-atlas/issues/84)).
 - 카탈로그 전체 검색에 이름, 질문, 단계가 맞는 사용 흐름 가이드도 패턴과 비교 가이드 옆에 나옵니다.
   사용 흐름 검색은 띄어쓰기와 대소문자를 가리지 않고, 단어마다 흐름 어디에서든 찾습니다([#81](https://github.com/ydj515/ui-pattern-atlas/issues/81)).
 
