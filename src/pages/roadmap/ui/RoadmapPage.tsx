@@ -57,9 +57,12 @@ export function RoadmapPage() {
             value={category}
             onChange={(event) => {
               const next = event.target.value;
-              setQuery(query, (current) => {
-                if (next) current.set("category", next);
-                else current.delete("category");
+              setQuery(query, {
+                edit: (current) => {
+                  if (next) current.set("category", next);
+                  else current.delete("category");
+                },
+                resetScroll: true,
               });
             }}
             className="min-h-11 w-full rounded-input border border-rule-strong bg-paper px-3 text-body"

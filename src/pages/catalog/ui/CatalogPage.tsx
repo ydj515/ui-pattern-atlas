@@ -304,9 +304,13 @@ export function CatalogPage() {
 
   function updateParams(next: { text?: string; category?: string }) {
     const nextCategory = next.category ?? category;
-    updateText(next.text ?? text, (params) => {
-      if (nextCategory === "all") params.delete(CATEGORY_PARAM);
-      else params.set(CATEGORY_PARAM, nextCategory);
+    updateText(next.text ?? text, {
+      edit: (params) => {
+        if (nextCategory === "all") params.delete(CATEGORY_PARAM);
+        else params.set(CATEGORY_PARAM, nextCategory);
+      },
+      // Typing keeps the page where it is; another category starts from the top.
+      resetScroll: nextCategory !== category,
     });
   }
 

@@ -818,6 +818,26 @@ describe("roadmap and comparison", () => {
     expect(router.state.location.pathname).toBe("/");
   });
 
+  it("keeps the scroll position while typing a list search, and starts a new topic at the top", async () => {
+    const scrollTo = vi.spyOn(window, "scrollTo").mockImplementation(() => {});
+    try {
+      renderAt("/roadmap");
+      scrollTo.mockClear();
+      await userEvent.type(screen.getByRole("searchbox", { name: "로드맵 검색" }), "모달");
+      expect(scrollTo).not.toHaveBeenCalled();
+      await userEvent.selectOptions(screen.getByRole("combobox", { name: "주제" }), "overlay");
+      expect(scrollTo).toHaveBeenCalledWith(0, 0);
+
+      cleanup();
+      renderAt("/compare");
+      scrollTo.mockClear();
+      await userEvent.type(screen.getByRole("searchbox", { name: "비교쌍 검색" }), "모달");
+      expect(scrollTo).not.toHaveBeenCalled();
+    } finally {
+      scrollTo.mockRestore();
+    }
+  });
+
   it("opens the roadmap search from a shared address", () => {
     renderAt(`/roadmap?q=${encodeURIComponent("모달")}`);
     expect(screen.getByRole("searchbox", { name: "로드맵 검색" })).toHaveValue("모달");

@@ -12,7 +12,10 @@ import { useLocation, useNavigationType, useSearchParams } from "react-router";
  * other navigation (a link, back or forward) is an outside change and resets the text from the
  * URL.
  *
- * `update` sets the text and, in the same navigation, lets the caller change other parameters.
+ * `update` sets the text and, in the same navigation, lets the caller change other parameters
+ * (`edit`). Each write is a new location, which `ScrollRestoration` would scroll to the top, so
+ * the page keeps its scroll position unless the caller asks for `resetScroll`, as a list does when
+ * it switches to another topic.
  */
 export function useUrlSearchText(param = "q") {
   const [searchParams, setSearchParams] = useSearchParams();
@@ -26,17 +29,23 @@ export function useUrlSearchText(param = "q") {
     if (navigationType !== "REPLACE") setText(urlText);
   }
 
-  function update(nextText: string, editParams?: (params: URLSearchParams) => void) {
+  function update(
+    nextText: string,
+    {
+      edit,
+      resetScroll = false,
+    }: { readonly edit?: (params: URLSearchParams) => void; readonly resetScroll?: boolean } = {},
+  ) {
     setText(nextText);
     setSearchParams(
       (current) => {
         const params = new URLSearchParams(current);
         if (nextText) params.set(param, nextText);
         else params.delete(param);
-        editParams?.(params);
+        edit?.(params);
         return params;
       },
-      { replace: true },
+      { replace: true, preventScrollReset: !resetScroll },
     );
   }
 
