@@ -12,8 +12,6 @@ import { configDefaults, defineConfig } from "vitest/config";
 // alias they use is defined by this file and cannot resolve while the config itself loads.
 import type * as EnglishIndexHtmlModule from "@/app/englishIndexHtml";
 import type * as SitemapModule from "@/app/sitemap";
-import type * as BuildCatalogModule from "@/server/mcp/buildCatalog";
-import type * as RecommendApiModule from "@/server/mcp/recommendApi";
 
 const SRC = fileURLToPath(new URL("./src", import.meta.url));
 
@@ -67,52 +65,6 @@ function sitemap(): Plugin {
 }
 
 /**
- * Serves `/api/recommend` during `pnpm dev`, as `functions/api/recommend.ts` does on Pages, so
- * the problem finder works locally. The catalog is built from the source on the first request
- * and kept until the server restarts.
- */
-function devRecommendApi(): Plugin {
-  return {
-    name: "dev-recommend-api",
-    apply: "serve",
-    configureServer(server) {
-      let catalog: ReturnType<typeof BuildCatalogModule.buildMcpCatalog> | undefined;
-      server.middlewares.use("/api/recommend", (req, res, next) => {
-        void (async () => {
-          const chunks: Buffer[] = [];
-          for await (const chunk of req) chunks.push(chunk as Buffer);
-          const { buildMcpCatalog } = (await server.ssrLoadModule(
-            "/src/server/mcp/buildCatalog.ts",
-          )) as typeof BuildCatalogModule;
-          const { handleRecommendRequest } = (await server.ssrLoadModule(
-            "/src/server/mcp/recommendApi.ts",
-          )) as typeof RecommendApiModule;
-          const headers = new Headers();
-          for (const [name, value] of Object.entries(req.headers))
-            if (typeof value === "string") headers.set(name, value);
-          const body = chunks.length > 0 ? Buffer.concat(chunks) : undefined;
-          const request = new Request(`http://${req.headers.host}${req.originalUrl ?? req.url}`, {
-            method: req.method ?? "GET",
-            headers,
-            ...(body && req.method !== "GET" && req.method !== "HEAD" ? { body } : {}),
-          });
-          const response = await handleRecommendRequest(request, {
-            loadCatalog: () =>
-              (catalog ??= buildMcpCatalog().catch((error: unknown) => {
-                catalog = undefined;
-                throw error;
-              })),
-          });
-          res.statusCode = response.status;
-          response.headers.forEach((value, name) => res.setHeader(name, value));
-          res.end(await response.text());
-        })().catch(next);
-      });
-    },
-  };
-}
-
-/**
  * Maps each catalog folder to its pattern category by reading the entry file, so thumbnails
  * can be bundled per category.
  */
@@ -144,7 +96,7 @@ function thumbnailChunkName(moduleId: string): string | null {
 }
 
 export default defineConfig({
-  plugins: [react(), tailwindcss(), englishIndexHtml(), sitemap(), devRecommendApi()],
+  plugins: [react(), tailwindcss(), englishIndexHtml(), sitemap()],
   build: {
     rolldownOptions: {
       output: {

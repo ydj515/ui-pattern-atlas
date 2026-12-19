@@ -25,7 +25,6 @@ From basic components to complex interaction patterns, it helps developers disco
 ## Features
 
 - **UI Pattern Catalog**: search by name, Korean name, or what the UI looks like ("확인 창", "토글"), or browse by category. Every card loops a preview of the pattern in use.
-- **Find by problem**: don't know a pattern's name? Describe what goes wrong for users on [`/problems`](https://ui-pattern-atlas.pages.dev/problems) and get components and UX principles to consider, with when to use each and when not to.
 - **Interactive Previews**: each pattern page has a live demo you can click, type into, and use with the keyboard, followed by when to use it, when not to, alternatives, and accessibility notes.
 - **Reusable Implementations**: every component pattern is one self-contained React + TypeScript + Tailwind CSS file. Copy it into your project; no UI library needed.
 

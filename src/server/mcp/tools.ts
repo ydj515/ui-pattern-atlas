@@ -16,7 +16,6 @@ import {
   REVIEW_STEPS,
   type AuditFocus,
 } from "@/server/mcp/prompts";
-import type { RecommendResult } from "@/shared/api/recommendations";
 import {
   containsAsciiWord,
   isShortAsciiTerm,
@@ -984,7 +983,7 @@ const recommendPatterns: ToolDefinition = {
           "No catalog pattern matched this problem. Say so instead of stretching one, or ask " +
           "which region or task it is about and search again with those words.",
         rules: RECOMMEND_RULES,
-      } satisfies RecommendResult);
+      });
 
     const guides = guidesFor(context.catalog, candidates, problem);
     const comparisons = comparisonsFor(context.catalog, candidates);
@@ -1041,7 +1040,7 @@ const recommendPatterns: ToolDefinition = {
       questions: [...new Set(questions)].slice(0, MAX_RECOMMEND_QUESTIONS),
       rules: RECOMMEND_RULES,
       ...(ranking.weak ? { hint: WEAK_HINT } : {}),
-    } satisfies RecommendResult);
+    });
   },
 };
 

@@ -7,7 +7,6 @@ import { PatternDetailPage } from "@/pages/pattern-detail/ui/PatternDetailPage";
 import { RoadmapPage } from "@/pages/roadmap/ui/RoadmapPage";
 import { SavedPage } from "@/pages/saved/ui/SavedPage";
 import { SideBySidePage } from "@/pages/side-by-side/ui/SideBySidePage";
-import { WhatsNewPage } from "@/pages/whats-new/ui/WhatsNewPage";
 import { ComparisonPage } from "@/pages/ui-comparison/ui/ComparisonPage";
 import { useMessages } from "@/shared/i18n/messages";
 import { textLinkClassName } from "@/shared/ui/primitives/textLink";
@@ -41,13 +40,6 @@ export const routes: RouteObject[] = [
       { index: true, element: <CatalogPage /> },
       { path: "patterns/:slug", element: <PatternDetailPage /> },
       { path: "concepts/:slug", element: <PatternDetailPage /> },
-      {
-        path: "problems",
-        lazy: async () => ({
-          Component: (await import("@/pages/problem-finder/ui/ProblemFinderPage"))
-            .ProblemFinderPage,
-        }),
-      },
       {
         path: "guides",
         lazy: async () => ({
@@ -144,7 +136,6 @@ export const routes: RouteObject[] = [
       { path: "compare/:slug", element: <ComparisonPage /> },
       { path: "saved", element: <SavedPage /> },
       { path: "side-by-side", element: <SideBySidePage /> },
-      { path: "new", element: <WhatsNewPage /> },
       { path: "*", element: <NotFoundPage /> },
     ],
   },

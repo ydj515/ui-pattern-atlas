@@ -420,24 +420,6 @@ export function CatalogPage() {
               </button>
             ))}
           </p>
-          <p className="mt-3 text-center text-caption">
-            <Link to="/new" className={`${textLinkClassName} text-graphite hover:text-ink`}>
-              {messages.whatsNew.catalogLink}
-            </Link>
-            <span aria-hidden="true" className="text-graphite">
-              {" "}
-              ›
-            </span>
-          </p>
-          <p className="mt-2 text-center text-caption">
-            <Link to="/problems" className={`${textLinkClassName} text-graphite hover:text-ink`}>
-              {messages.problems.catalogLink}
-            </Link>
-            <span aria-hidden="true" className="text-graphite">
-              {" "}
-              ›
-            </span>
-          </p>
           {messages.catalog.demoLanguageNote ? (
             <p className="mt-2 text-center text-caption text-graphite">
               {messages.catalog.demoLanguageNote}

@@ -22,8 +22,6 @@ describe("sitemap", () => {
         "/",
         "/compare",
         "/roadmap",
-        "/new",
-        "/problems",
         "/guides/sneaker-checkout",
         "/guides/hotel-booking",
         "/guides/send-money",
@@ -40,7 +38,7 @@ describe("sitemap", () => {
         ...comparisons.map((entry) => `/compare/${comparisonSlug(entry)}`),
       ]),
     );
-    expect(paths).toHaveLength(17 + PATTERNS.length + comparisons.length);
+    expect(paths).toHaveLength(15 + PATTERNS.length + comparisons.length);
   });
 
   it("renders valid XML with both languages of each page linked to each other", () => {
