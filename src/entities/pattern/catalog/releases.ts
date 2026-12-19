@@ -20,6 +20,7 @@ export interface PatternRelease {
 }
 
 export const PATTERN_RELEASES: readonly PatternRelease[] = [
+  { version: "1.4.3", date: "2026-12-19", added: [] },
   { version: "1.4.2", date: "2026-12-19", added: [] },
   {
     version: "1.4.1",
