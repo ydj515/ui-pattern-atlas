@@ -26,6 +26,7 @@ import { NotFoundView } from "@/shared/ui/feedback/NotFoundView";
 import { CatalogBreadcrumb } from "@/entities/pattern/ui/CatalogBreadcrumb";
 import { useLocale, type Locale } from "@/shared/i18n/locale";
 import { useMessages } from "@/shared/i18n/messages";
+import { useUrlSearchText } from "@/shared/lib/useUrlSearchText";
 import { Highlight } from "@/shared/ui/Highlight";
 import { Button } from "@/shared/ui/primitives/Button";
 import { textLinkClassName } from "@/shared/ui/primitives/textLink";
@@ -61,7 +62,7 @@ export function ComparisonPage() {
 function ComparisonIndex() {
   const locale = useLocale();
   const messages = useMessages();
-  const [query, setQuery] = useState("");
+  const { text: query, update: setQuery } = useUrlSearchText();
   const trimmedQuery = query.trim();
   const matches = roadmapEntryMatcher(query, locale);
   const topic = COMPARISON_TOPIC;
