@@ -3,7 +3,11 @@
 Notable changes in each release. Pushing a version tag creates its GitHub release from that
 version's section below ([`release.yml`](.github/workflows/release.yml)).
 
-## Unreleased
+## 1.4.4 - 2026-12-19
+
+Release notes:
+[English](https://github.com/ydj515/ui-pattern-atlas/blob/v1.4.4/docs/release-notes-v1.4.4.md) ·
+[한국어](https://github.com/ydj515/ui-pattern-atlas/blob/v1.4.4/docs/release-notes-v1.4.4.ko.md)
 
 ### Added
 
@@ -28,7 +32,8 @@ version's section below ([`release.yml`](.github/workflows/release.yml)).
 ### Fixed
 
 - When "Download files" cannot load a file, its message no longer says every file can still be
-  copied: the files that loaded can, and the one that failed needs another try.
+  copied: the files that loaded can, and the one that failed needs another try
+  ([#122](https://github.com/ydj515/ui-pattern-atlas/pull/122)).
 
 ## 1.4.3 - 2026-12-19
 
