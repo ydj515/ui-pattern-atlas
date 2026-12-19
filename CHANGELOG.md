@@ -3,6 +3,15 @@
 Notable changes in each release. Pushing a version tag creates its GitHub release from that
 version's section below ([`release.yml`](.github/workflows/release.yml)).
 
+## Unreleased
+
+### Fixed
+
+- Usage files now import their component from the same folder (`./DropdownMenu` instead of
+  Atlas's `@/shared/ui/patterns/...` path), so the component and usage files work side by side
+  once copied. The code tab, the Markdown page copy and the MCP `get_pattern_source` tool all
+  hand out the same files.
+
 ## 1.4.1 - 2026-12-18
 
 ### Added
