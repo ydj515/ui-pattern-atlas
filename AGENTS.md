@@ -140,3 +140,7 @@ component in `src/shared/ui/patterns/<slug>/`.
   `## <version> - <date>` and bump `package.json#version` and `SERVER_INFO.version` in
   `src/server/mcp/methods.ts` with it; `scripts/release-notes.test.ts` fails when that version
   has no section, and `handleMcpRequest.test.ts` when the two versions differ.
+- Each release also gets an entry in `PATTERN_RELEASES` (`src/entities/pattern/catalog/releases.ts`)
+  with its date and the slugs of the patterns it added (none when it added none) for the New
+  patterns page. `releases.test.ts` fails when a released version is missing there or its count
+  differs from a "N patterns" line in that version's Added section.
