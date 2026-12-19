@@ -6,7 +6,7 @@ import { patternHeadword } from "@/entities/pattern/model/pattern";
 import {
   COMPARE_LIMIT,
   COMPARE_MINIMUM,
-  COMPARE_PATH,
+  isComparePath,
   compareHref,
 } from "@/features/compare-patterns/model/compareSelection";
 import { useCompareSelection } from "@/features/compare-patterns/model/useCompareSelection";
@@ -24,7 +24,7 @@ export function CompareTray() {
   const messages = useMessages();
   const { pathname } = useLocation();
   const { selection, remove, clear } = useCompareSelection();
-  if (selection.length === 0 || pathname === COMPARE_PATH) return null;
+  if (selection.length === 0 || isComparePath(pathname)) return null;
   const left = COMPARE_MINIMUM - selection.length;
   return (
     <>
@@ -34,14 +34,14 @@ export function CompareTray() {
         aria-labelledby="compare-tray-heading"
         className="fixed bottom-[calc(1rem_+_env(safe-area-inset-bottom))] left-4 right-20 z-20 rounded-surface border border-rule-strong bg-paper px-3 py-2 shadow-overlay sm:right-24 lg:left-1/2 lg:right-auto lg:w-max lg:max-w-page lg:-translate-x-1/2"
       >
-        <div className="flex items-center justify-between gap-3">
+        <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1">
           <h2 id="compare-tray-heading" className="text-caption font-medium whitespace-nowrap">
             {messages.sideBySide.tray}{" "}
             <span className="text-graphite">
               {selection.length}/{COMPARE_LIMIT}
             </span>
           </h2>
-          <div className="flex shrink-0 items-center gap-2">
+          <div className="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1">
             <Button onClick={clear}>{messages.sideBySide.clear}</Button>
             {left > 0 ? (
               <p className="text-caption text-graphite">{messages.sideBySide.needMore(left)}</p>

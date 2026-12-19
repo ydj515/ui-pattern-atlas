@@ -3874,7 +3874,7 @@ const en: Messages = {
       `Removed ${count(value, "pattern that does not exist", "patterns that do not exist")}.`,
     duplicates: "Each pattern is shown once.",
     overflow: (value: number) =>
-      `Up to three patterns fit, so the last ${count(value, "one was", "ones were")} removed.`,
+      `Up to three patterns fit, so the last ${count(value, "pattern was", "patterns were")} removed.`,
     aspects: {
       description: "Description",
       preview: "Preview",

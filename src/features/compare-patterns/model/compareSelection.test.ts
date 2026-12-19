@@ -4,6 +4,7 @@ import {
   COMPARE_STORAGE_KEY,
   compareHref,
   createCompareSelectionStore,
+  isComparePath,
   parseSelection,
   selectionChanged,
 } from "@/features/compare-patterns/model/compareSelection";
@@ -34,6 +35,15 @@ describe("parseSelection", () => {
       expect(parsed.slugs).toEqual([]);
       expect(selectionChanged(parsed)).toBe(false);
     }
+  });
+});
+
+describe("isComparePath", () => {
+  it("knows the comparison page with or without a trailing slash", () => {
+    expect(isComparePath("/side-by-side")).toBe(true);
+    expect(isComparePath("/side-by-side/")).toBe(true);
+    expect(isComparePath("/side-by-side-guide")).toBe(false);
+    expect(isComparePath("/")).toBe(false);
   });
 });
 

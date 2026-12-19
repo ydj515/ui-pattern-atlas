@@ -176,6 +176,9 @@ describe("comparing chosen patterns side by side", () => {
     // The tray stays out of the way on the comparison itself.
     expect(screen.queryByRole("region", { name: /비교할 패턴/ })).toBeNull();
 
+    await act(() => router.navigate("/side-by-side/?patterns=toast,drawer"));
+    expect(screen.queryByRole("region", { name: /비교할 패턴/ })).toBeNull();
+
     // Opening the page without picks in the address shows the ones picked while browsing.
     await act(() => router.navigate("/side-by-side"));
     expect(router.state.location.search).toBe("?patterns=toast,drawer");
@@ -217,6 +220,13 @@ describe("comparing chosen patterns side by side", () => {
       "Drawer",
     ]);
     expect(screen.getByRole("region", { name: "Code" })).toBeInTheDocument();
+  });
+
+  it("says how many patterns past the third were removed, in English", () => {
+    renderIn("en", "/side-by-side?patterns=modal-dialog,drawer,toast,tabs");
+    expect(
+      screen.getByText("Up to three patterns fit, so the last 1 pattern was removed."),
+    ).toBeInTheDocument();
   });
 });
 

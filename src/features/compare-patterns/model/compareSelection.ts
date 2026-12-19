@@ -6,6 +6,11 @@
  */
 
 export const COMPARE_PATH = "/side-by-side";
+
+/** True on the comparison page, which the router also opens with a trailing slash. */
+export function isComparePath(pathname: string): boolean {
+  return pathname.replace(/\/+$/, "") === COMPARE_PATH;
+}
 export const COMPARE_PARAM = "patterns";
 export const COMPARE_STORAGE_KEY = "ui-pattern-atlas:compare";
 /** Three columns still fit side by side on a laptop. */
