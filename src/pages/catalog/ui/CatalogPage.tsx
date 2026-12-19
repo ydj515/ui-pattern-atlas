@@ -19,7 +19,6 @@ import {
   topicName,
 } from "@/entities/pattern/i18n/catalogText";
 import { PATTERNS } from "@/entities/pattern/catalog";
-import { latestAdditions } from "@/entities/pattern/catalog/releases";
 import { comparisonThumbnailLoader } from "@/entities/pattern/catalog/comparisons/comparisonThumbnailLoader";
 import {
   roadmapEntryDestination,
@@ -69,8 +68,6 @@ import {
   topicSectionId,
 } from "@/pages/catalog/ui/TopicNavigation";
 
-/** The newest release that added patterns, linked under the search field. */
-const LATEST_ADDITIONS = latestAdditions();
 const QUERY_PARAM = "q";
 const CATEGORY_PARAM = "category";
 /** `?code=1` keeps only patterns that offer implementation files. */
@@ -423,20 +420,15 @@ export function CatalogPage() {
               </button>
             ))}
           </p>
-          {LATEST_ADDITIONS ? (
-            <p className="mt-3 text-center text-caption">
-              <Link to="/new" className={`${textLinkClassName} text-graphite hover:text-ink`}>
-                {messages.whatsNew.catalogLink(
-                  LATEST_ADDITIONS.version,
-                  LATEST_ADDITIONS.patterns.length,
-                )}
-              </Link>
-              <span aria-hidden="true" className="text-graphite">
-                {" "}
-                ›
-              </span>
-            </p>
-          ) : null}
+          <p className="mt-3 text-center text-caption">
+            <Link to="/new" className={`${textLinkClassName} text-graphite hover:text-ink`}>
+              {messages.whatsNew.catalogLink}
+            </Link>
+            <span aria-hidden="true" className="text-graphite">
+              {" "}
+              ›
+            </span>
+          </p>
           <p className="mt-2 text-center text-caption">
             <Link to="/problems" className={`${textLinkClassName} text-graphite hover:text-ink`}>
               {messages.problems.catalogLink}

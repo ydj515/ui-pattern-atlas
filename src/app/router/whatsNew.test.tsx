@@ -59,7 +59,7 @@ describe("new patterns page", () => {
   it("is linked from the catalog under the search field", async () => {
     const user = userEvent.setup();
     const router = renderIn("ko", "/");
-    await user.click(screen.getByRole("link", { name: "v1.4.1에서 새 패턴 26개" }));
+    await user.click(screen.getByRole("link", { name: "릴리스별 새 패턴 보기" }));
     expect(router.state.location.pathname).toBe("/new");
   });
 });

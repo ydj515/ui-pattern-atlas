@@ -4,12 +4,7 @@ import { resolve } from "node:path";
 import { describe, expect, it } from "vitest";
 
 import { findPatternBySlug } from "@/entities/pattern/catalog";
-import {
-  latestAdditions,
-  PATTERN_RELEASES,
-  releaseUrl,
-  resolveReleases,
-} from "@/entities/pattern/catalog/releases";
+import { PATTERN_RELEASES, releaseUrl, resolveReleases } from "@/entities/pattern/catalog/releases";
 
 const ROOT_DIR = resolve(import.meta.dirname, "../../../..");
 const CHANGELOG = readFileSync(resolve(ROOT_DIR, "CHANGELOG.md"), "utf8");
@@ -76,8 +71,6 @@ describe("pattern releases", () => {
       [],
       ["modal-dialog"],
     ]);
-    expect(latestAdditions(resolved)?.version).toBe("9.0.0");
-    expect(latestAdditions(resolveReleases([]))).toBeUndefined();
   });
 
   it("links each release to its GitHub release", () => {

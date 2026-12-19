@@ -89,10 +89,3 @@ export function resolveReleases(
     }),
   }));
 }
-
-/** The newest release that added patterns, for the link on the catalog. */
-export function latestAdditions(
-  releases: readonly ResolvedRelease[] = resolveReleases(),
-): ResolvedRelease | undefined {
-  return releases.find((release) => release.patterns.length > 0);
-}

@@ -146,8 +146,10 @@ Shared chrome primitives live in `src/shared/ui/primitives/`.
   `graphite`, and a one-line definition. Entries that ship implementation files end with an
   "Includes code" line in `micro` `graphite`. No shadow; hover underlines the headword and darkens
   the field. A star and a compare `icon` button sit at the right of the headword, outside the
-  card link and never over the thumbnail; each is filled in `ink` when on. The compare button
-  dims (`aria-disabled`, with a title saying why) once three patterns are picked.
+  card link and never over the thumbnail; each is filled in `ink` when on. The compare icon is
+  two opposed arrows (⇄), not two bars, which read as pause; when on they sit in `paper` on an
+  `ink` rounded square. The compare button dims (`aria-disabled`, with a title saying why) once
+  three patterns are picked.
 - **Saved patterns**: `/saved` lists the patterns saved on this device and the ones viewed most
   recently, as pattern cards under ruled sections. The header links to it with a star `icon`
   button (the site menu on small screens). A pattern page shows a bordered "Save" toggle with a
@@ -164,8 +166,8 @@ Shared chrome primitives live in `src/shared/ui/primitives/`.
 - **New patterns**: `/new` has one ruled section per release, newest first: the version in
   `title` weight with its date in `caption` `graphite`, the count and an external "release notes"
   text link on the right, then the release's pattern cards, or one `body-sm` `graphite` line when
-  it added none. Under the catalog search suggestions, a centred `caption` text link names the
-  newest release with additions; the site menu on small screens links the page too.
+  it added none. Under the catalog search suggestions, a centred `caption` text link opens the
+  page by release; the site menu on small screens links the page too.
 - **Problem finder**: `/problems` has a labelled `textarea` in the search input style
   (`rounded-input`, `rule-strong` border, ink border and ring on focus), a `caption` `graphite`
   line saying the text is not stored, a `primary` "Find candidates" button, and example problems as
@@ -181,12 +183,7 @@ Shared chrome primitives live in `src/shared/ui/primitives/`.
   implementation files under a bordered "Download files" button (download icon, `caption`) with
   a `graphite` line naming the files and the zip; concept entries have no code tab. The section list on the right starts
   with the preview, and "similar patterns" (up to three from the same topic) sit under it; on
-  narrow screens they close the page as one line. Above the stage, a segmented radio group
-  (Mobile 375, Tablet 768, Desktop 1280, Full) in a `rule` outline marks the chosen size with
-  `marker`, and a `caption` line says the width in use. A fixed size shows the demo on its own
-  (`/demo/:slug`) in a frame of that width, in a `field` box of the stage's height with a
-  `rule-strong` frame border; a frame wider than the box scrolls sideways inside it, starting
-  centred.
+  narrow screens they close the page as one line.
 - **Copy page**: split button below the definition on phones and right of the headword on wider screens (`rule-strong` border,
   `rounded-control`, graphite text with a `field` hover). The main half copies the page as
   Markdown for LLMs; the chevron opens a menu (`rounded-surface`, `shadow-overlay`) with the same

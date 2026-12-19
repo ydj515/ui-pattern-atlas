@@ -2,20 +2,27 @@ import { useCompareSelection } from "@/features/compare-patterns/model/useCompar
 import { useMessages } from "@/shared/i18n/messages";
 import { buttonClassName } from "@/shared/ui/primitives/Button";
 
-/** Two columns side by side; filled when the pattern is picked. */
+/**
+ * Two arrows pointing at each other's side, the usual mark for "compare". Once the pattern is
+ * picked they sit on a filled square, as the favourite star fills when saved.
+ */
 export function CompareIcon({ filled }: { readonly filled: boolean }) {
   return (
     <svg
       viewBox="0 0 20 20"
       aria-hidden="true"
       className="size-5 shrink-0"
-      fill={filled ? "currentColor" : "none"}
+      fill="none"
       stroke="currentColor"
       strokeWidth="1.5"
+      strokeLinecap="round"
       strokeLinejoin="round"
     >
-      <rect x="2.75" y="3.75" width="5.5" height="12.5" rx="1" />
-      <rect x="11.75" y="3.75" width="5.5" height="12.5" rx="1" />
+      {filled ? <rect x="1" y="1" width="18" height="18" rx="4" fill="currentColor" /> : null}
+      <g className={filled ? "stroke-paper" : undefined}>
+        <path d="M4.5 7h11m-3-3 3 3-3 3" />
+        <path d="M15.5 13h-11m3-3-3 3 3 3" />
+      </g>
     </svg>
   );
 }
