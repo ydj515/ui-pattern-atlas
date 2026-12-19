@@ -5,63 +5,90 @@ version's section below ([`release.yml`](.github/workflows/release.yml)).
 
 ## 1.4.3 - 2026-12-19
 
+Release notes:
+[English](https://github.com/ydj515/ui-pattern-atlas/blob/main/docs/release-notes-v1.4.3.md) ·
+[한국어](https://github.com/ydj515/ui-pattern-atlas/blob/main/docs/release-notes-v1.4.3.ko.md)
+
 ### Added
 
-- A New patterns page (`/new`) lists the patterns each release added, newest first, with the
-  release date and a link to its GitHub release. Patterns that only moved topic are left out, and
-  the catalog links the newest additions under the search field.
-- "Download files" in a pattern's code tab saves its component, usage example and a README (React
-  19, TypeScript and Tailwind CSS v4 setup, in the page language) as one `<slug>.zip`. The files
-  import each other with `./` and compile without Atlas path aliases; if a file fails to load,
-  nothing is downloaded and copying each file still works.
-- Live demos can be shown at mobile (375px), tablet (768px) or desktop (1280px) width, or the
-  page's full width. Fixed sizes run the demo on its own in a frame of that width, so its media
-  queries and overlays behave as in a window of the same size; a frame wider than the screen
-  scrolls sideways inside the stage.
-- "Pause thumbnails" in the catalog stops every looping thumbnail on its representative frame
-  and plays them again. The choice is remembered on this device, applies to thumbnails that
-  appear later, and works when storage is blocked; with reduced motion set on the device,
-  thumbnails stay still.
 - The catalog can show only patterns with implementation code ("Patterns with code only"). The
   filter keeps the search and category, lives in the address (`?code=1`), and offers to turn
   itself off when nothing matches. Cards that include code say so, using the same rule as MCP
-  `get_pattern_source`.
+  `get_pattern_source`
+  ([#89](https://github.com/ydj515/ui-pattern-atlas/issues/89)).
 - Patterns can be saved from their card or page with a star, and `/saved` lists them with the
   patterns viewed most recently. The lists stay on this device (`localStorage`), with no
   sign-in, and Korean and English pages share them. Broken or blocked storage leaves the site
-  usable.
+  usable
+  ([#87](https://github.com/ydj515/ui-pattern-atlas/issues/87)).
 - Any two or three patterns can be compared side by side (`/side-by-side?patterns=a,b,c`):
   description, live preview, when to use and avoid, accessibility and code, in the order picked.
   Pick them from catalog cards, pattern pages or the comparison page itself; a tray keeps the
   picks while browsing. The address restores the picks and drops unknown, repeated or extra
-  patterns with a note. Written comparison guides stay at their addresses and link to it.
+  patterns with a note. Written comparison guides stay at their addresses and link to it
+  ([#88](https://github.com/ydj515/ui-pattern-atlas/issues/88)).
+- Live demos can be shown at mobile (375px), tablet (768px) or desktop (1280px) width, or the
+  page's full width. Fixed sizes run the demo on its own in a frame of that width, so its media
+  queries and overlays behave as in a window of the same size; a frame wider than the screen
+  scrolls sideways inside the stage
+  ([#90](https://github.com/ydj515/ui-pattern-atlas/issues/90)).
+- "Pause thumbnails" in the catalog stops every looping thumbnail on its representative frame
+  and plays them again. The choice is remembered on this device, applies to thumbnails that
+  appear later, and works when storage is blocked; with reduced motion set on the device,
+  thumbnails stay still
+  ([#91](https://github.com/ydj515/ui-pattern-atlas/issues/91)).
+- A New patterns page (`/new`) lists the patterns each release added, newest first, with the
+  release date and a link to its GitHub release. Patterns that only moved topic are left out, and
+  the catalog links the newest additions under the search field
+  ([#92](https://github.com/ydj515/ui-pattern-atlas/issues/92)).
+- "Download files" in a pattern's code tab saves its component, usage example and a README (React
+  19, TypeScript and Tailwind CSS v4 setup, in the page language) as one `<slug>.zip`. The files
+  import each other with `./` and compile without Atlas path aliases; if a file fails to load,
+  nothing is downloaded and copying each file still works
+  ([#93](https://github.com/ydj515/ui-pattern-atlas/issues/93)).
 
 ## 1.4.2 - 2026-12-19
+
+Release notes:
+[English](https://github.com/ydj515/ui-pattern-atlas/blob/main/docs/release-notes-v1.4.2.md) ·
+[한국어](https://github.com/ydj515/ui-pattern-atlas/blob/main/docs/release-notes-v1.4.2.ko.md)
 
 ### Fixed
 
 - A live demo that fails to load now says so instead of leaving a blank, busy stage, and offers
   Try again; Start over retries it too. When a retry fails as well, it suggests reloading the
-  page.
+  page
+  ([#82](https://github.com/ydj515/ui-pattern-atlas/issues/82)).
 - Usage files now import their component from the same folder (`./DropdownMenu` instead of
   Atlas's `@/shared/ui/patterns/...` path), so the component and usage files work side by side
   once copied. The code tab, the Markdown page copy and the MCP `get_pattern_source` tool all
-  hand out the same files.
+  hand out the same files
+  ([#80](https://github.com/ydj515/ui-pattern-atlas/issues/80),
+  [#96](https://github.com/ydj515/ui-pattern-atlas/issues/96)).
 - The roadmap and comparison guide searches now live in the address (`?q=`), like the catalog
   search: going back from a detail page, reloading or opening a shared link shows the same
-  search, and the roadmap keeps its topic alongside it. Typing adds no history entries.
+  search, and the roadmap keeps its topic alongside it. Typing adds no history entries
+  ([#83](https://github.com/ydj515/ui-pattern-atlas/issues/83)).
 - Searching for a pattern's slug, such as `before-after-slider`, now shows that pattern first in
-  the catalog search, the command palette and MCP `search_patterns`.
+  the catalog search, the command palette and MCP `search_patterns`
+  ([#84](https://github.com/ydj515/ui-pattern-atlas/issues/84)).
 - In a page copied as Markdown, Alternatives links between a concept and a component now point
-  at the target's own address (`/patterns/…` or `/concepts/…`), keeping `/en/` on English pages.
+  at the target's own address (`/patterns/…` or `/concepts/…`), keeping `/en/` on English pages
+  ([#85](https://github.com/ydj515/ui-pattern-atlas/issues/85)).
 - Searching everything in the catalog now lists the user flow guides whose name, question or
   steps match, next to patterns and comparisons, so a flow's title finds it without switching to
   the User flows tab. Flow search also ignores spacing and case, and matches each word anywhere
-  in the flow.
+  in the flow
+  ([#81](https://github.com/ydj515/ui-pattern-atlas/issues/81)).
 - `pnpm run dev`, `test` and `build` no longer warn that the Vite config imports a file without
-  its extension, which the upcoming native config loader would not support.
+  its extension, which the upcoming native config loader would not support
+  ([#99](https://github.com/ydj515/ui-pattern-atlas/issues/99)).
 
 ## 1.4.1 - 2026-12-18
+
+Release notes:
+[English](https://github.com/ydj515/ui-pattern-atlas/blob/main/docs/release-notes-v1.4.1.md) ·
+[한국어](https://github.com/ydj515/ui-pattern-atlas/blob/main/docs/release-notes-v1.4.1.ko.md)
 
 ### Added
 
@@ -71,17 +98,20 @@ version's section below ([`release.yml`](.github/workflows/release.yml)).
   in-cell data bars. Motion adds scroll-linked zoom, stacking cards, scroll-linked background
   colour, scroll-driven video scrubbing, card flip, chart morph, floating cards and filter reflow,
   and text motion the scroll-linked text fill. Also new: card stack hover, snap to grid, group by
-  drag and drop, the resizable widget and the two-tier sidebar.
+  drag and drop, the resizable widget and the two-tier sidebar
+  ([#73](https://github.com/ydj515/ui-pattern-atlas/pull/73)).
 
 ### Changed
 
 - 13 patterns move to the topic that fits them. The seat map, time slots, stay availability and
   fare calendar go to Booking; social sign-in to Sign-up and sign-in; the four permission patterns
   to Settings and permissions; the splash screen to Loading; the interactive transcript to Media
-  playback; the divider to Layout; and the receipt summary to Orders and payment.
+  playback; the divider to Layout; and the receipt summary to Orders and payment
+  ([#74](https://github.com/ydj515/ui-pattern-atlas/pull/74)).
 - 8 more patterns move: the streak and achievement badge to Events and rewards, split bill to
   Money and verification, undo to Risky actions and undo, bulk actions to Lists and tables, scroll
-  shadows to Indicators, and the Ken Burns effect and ripple to Transitions and motion.
+  shadows to Indicators, and the Ken Burns effect and ripple to Transitions and motion
+  ([#75](https://github.com/ydj515/ui-pattern-atlas/pull/75)).
 
 ## 1.4.0 - 2026-12-18
 
