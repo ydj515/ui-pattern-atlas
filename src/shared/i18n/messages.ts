@@ -1953,7 +1953,7 @@ const ko = {
     contents: (fileNames: string, archive: string) =>
       `${fileNames}, README.md를 ${archive} 하나로 받아요.`,
     failed:
-      "파일을 불러오지 못해 묶음을 만들지 못했어요. 다시 눌러 주세요. 파일별 복사는 그대로 쓸 수 있어요.",
+      "파일을 불러오지 못해 묶음을 만들지 못했어요. 다시 눌러 주세요. 불러온 파일은 탭에서 따로 복사할 수 있어요.",
   },
   copyPage: {
     idle: "페이지 복사",
@@ -3998,7 +3998,7 @@ const en: Messages = {
     contents: (fileNames: string, archive: string) =>
       `${fileNames} and README.md in one ${archive}.`,
     failed:
-      "Couldn't load the files, so nothing was downloaded. Try again; copying each file still works.",
+      "Couldn't load the files, so nothing was downloaded. Try again, or copy the files that loaded from their tabs.",
   },
   copyPage: {
     idle: "Copy page",

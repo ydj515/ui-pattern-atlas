@@ -3,6 +3,13 @@
 Notable changes in each release. Pushing a version tag creates its GitHub release from that
 version's section below ([`release.yml`](.github/workflows/release.yml)).
 
+## Unreleased
+
+### Fixed
+
+- When "Download files" cannot load a file, its message no longer says every file can still be
+  copied: the files that loaded can, and the one that failed needs another try.
+
 ## 1.4.3 - 2026-12-19
 
 ### Added
