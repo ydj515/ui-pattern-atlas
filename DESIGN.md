@@ -163,11 +163,6 @@ Shared chrome primitives live in `src/shared/ui/primitives/`.
   cards with their number and a remove button, then ruled sections for description, preview,
   when to use, when not to use, accessibility and code. Each section repeats the patterns in the
   chosen order under a `caption` name, in columns from `md` up and stacked below it.
-- **New patterns**: `/new` has one ruled section per release, newest first: the version in
-  `title` weight with its date in `caption` `graphite`, the count and an external "release notes"
-  text link on the right, then the release's pattern cards, or one `body-sm` `graphite` line when
-  it added none. Under the catalog search suggestions, a centred `caption` text link opens the
-  page by release; the site menu on small screens links the page too.
 - **Problem finder**: `/problems` has a labelled `textarea` in the search input style
   (`rounded-input`, `rule-strong` border, ink border and ring on focus), a `caption` `graphite`
   line saying the text is not stored, a `primary` "Find candidates" button, and example problems as

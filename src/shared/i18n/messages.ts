@@ -1884,16 +1884,6 @@ const ko = {
     fromGuide: "두 패턴 직접 비교하기",
     fromIndex: "원하는 패턴을 골라 직접 비교하기",
   },
-  whatsNew: {
-    title: "새로 추가된 패턴",
-    intro: "릴리스마다 새로 들어온 패턴이에요. 다른 주제로 옮기기만 한 패턴은 넣지 않았어요.",
-    release: (version: string) => `v${version}`,
-    count: (value: number) => `새 패턴 ${value}개`,
-    none: "이 릴리스에는 새 패턴이 없어요.",
-    releaseNotes: (version: string) => `v${version} 릴리스 노트`,
-    allReleases: "GitHub의 모든 릴리스",
-    catalogLink: "릴리스별 새 패턴 보기",
-  },
   problems: {
     title: "문제로 패턴 찾기",
     intro:
@@ -3956,17 +3946,6 @@ const en: Messages = {
     compareNow: "Compare",
     fromGuide: "Compare these two patterns side by side",
     fromIndex: "Choose your own patterns to compare",
-  },
-  whatsNew: {
-    title: "New patterns",
-    intro:
-      "The patterns each release added. Patterns that only moved to another topic are not listed.",
-    release: (version: string) => `v${version}`,
-    count: (value: number) => `${count(value, "new pattern", "new patterns")}`,
-    none: "This release added no patterns.",
-    releaseNotes: (version: string) => `v${version} release notes`,
-    allReleases: "All releases on GitHub",
-    catalogLink: "New patterns by release",
   },
   problems: {
     title: "Find patterns by problem",
