@@ -1830,6 +1830,11 @@ const ko = {
     demo: "데모",
     /** Shown only where the demos are in another language than the page. */
     demoLanguageNote: null as string | null,
+    codeOnly: "구현 코드 있는 패턴만",
+    codeIncluded: "구현 코드 포함",
+    noCodeMatch:
+      "구현 코드가 있는 패턴 중에는 없어요. 코드 필터를 끄면 개념과 비교 항목도 볼 수 있어요.",
+    showWithoutCode: "코드 필터 끄기",
   },
   saved: {
     title: "저장한 패턴",
@@ -3802,6 +3807,11 @@ const en: Messages = {
     comparisonGuides: "Comparison guides",
     demo: "Demo",
     demoLanguageNote: "Thumbnails and demos show Korean UI copy.",
+    codeOnly: "Patterns with code only",
+    codeIncluded: "Includes code",
+    noCodeMatch:
+      "No pattern with code matches. Turn off the code filter to see concepts and comparisons too.",
+    showWithoutCode: "Turn off the code filter",
   },
   saved: {
     title: "Saved patterns",

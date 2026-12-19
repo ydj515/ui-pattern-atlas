@@ -130,7 +130,9 @@ Shared chrome primitives live in `src/shared/ui/primitives/`.
   name. Only the selected tab has a `marker` background. While browsing, a topic index sits in
   a left column on wide screens: every topic on the page with its count, the current one on a
   `field` background with a `marker` dot, and the full topic index at the end. Narrower
-  screens show the current topic and a "choose a topic" select under the tabs instead. During search, the index and picker filter ranked results by topic and show matching counts. Detail breadcrumbs link to both the parent category and the
+  screens show the current topic and a "choose a topic" select under the tabs instead. Under the
+  bar, the result count sits beside a "Patterns with code only" toggle (`rule` border, `marker`
+  background when on) that keeps the query and tab; the flows tab has no toggle. During search, the index and picker filter ranked results by topic and show matching counts. Detail breadcrumbs link to both the parent category and the
   specific topic (small screens drop the first step); a separate return link restores the
   catalog query and filters.
 - **Search input**: `rounded-input`, `rule-strong` border, ink border and ring on focus. The
@@ -138,9 +140,10 @@ Shared chrome primitives live in `src/shared/ui/primitives/`.
 - **Pattern card**: outlined with `rule` in `rounded-surface`, darkening to `rule-strong` on
   hover. The looping thumbnail fills the top on `field`; under a rule, a semibold headword with the
   English term on the next line in `graphite`, an optional `service · scene` example line in `caption`
-  `graphite`, and a one-line definition. No shadow; hover underlines the headword and darkens the
-  field. A star `icon` button sits at the right of the headword, outside the card link and never
-  over the thumbnail; it is filled in `ink` when the pattern is saved.
+  `graphite`, and a one-line definition. Entries that ship implementation files end with an
+  "Includes code" line in `micro` `graphite`. No shadow; hover underlines the headword and darkens
+  the field. A star `icon` button sits at the right of the headword, outside the card link and
+  never over the thumbnail; it is filled in `ink` when the pattern is saved.
 - **Saved patterns**: `/saved` lists the patterns saved on this device and the ones viewed most
   recently, as pattern cards under ruled sections. The header links to it with a star `icon`
   button (the site menu on small screens). A pattern page shows a bordered "Save" toggle with a

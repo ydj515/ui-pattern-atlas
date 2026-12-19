@@ -6,6 +6,7 @@ import { useMessages } from "@/shared/i18n/messages";
 import { Highlight } from "@/shared/ui/Highlight";
 
 import {
+  hasCopyReadySource,
   patternHeadword,
   patternPath,
   patternSecondaryName,
@@ -85,6 +86,9 @@ export function PatternCard({
         >
           <Highlight text={pattern.summary} query={query} />
         </p>
+        {hasCopyReadySource(pattern) ? (
+          <p className="mt-2 text-micro text-graphite">{messages.catalog.codeIncluded}</p>
+        ) : null}
         {matchHint ? (
           <p className="mt-2 truncate text-micro text-graphite">
             <span className="mr-1 font-medium">{messages.search.matchedBy}</span>{" "}
