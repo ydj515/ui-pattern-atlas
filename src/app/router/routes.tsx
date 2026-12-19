@@ -2,6 +2,7 @@ import { isRouteErrorResponse, Link, useRouteError, type RouteObject } from "rea
 
 import { RootLayout } from "@/app/layout/RootLayout";
 import { CatalogPage } from "@/pages/catalog/ui/CatalogPage";
+import { DemoFramePage } from "@/pages/demo-frame/ui/DemoFramePage";
 import { NotFoundPage } from "@/pages/not-found/ui/NotFoundPage";
 import { PatternDetailPage } from "@/pages/pattern-detail/ui/PatternDetailPage";
 import { RoadmapPage } from "@/pages/roadmap/ui/RoadmapPage";
@@ -31,6 +32,8 @@ function RouteErrorPage() {
 }
 
 export const routes: RouteObject[] = [
+  // A demo on its own, without the site's header and footer, for the viewport frames.
+  { path: "/demo/:slug", element: <DemoFramePage />, errorElement: <RouteErrorPage /> },
   {
     path: "/",
     element: <RootLayout />,

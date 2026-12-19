@@ -7,6 +7,10 @@ version's section below ([`release.yml`](.github/workflows/release.yml)).
 
 ### Added
 
+- Live demos can be shown at mobile (375px), tablet (768px) or desktop (1280px) width, or the
+  page's full width. Fixed sizes run the demo on its own in a frame of that width, so its media
+  queries and overlays behave as in a window of the same size; a frame wider than the screen
+  scrolls sideways inside the stage.
 - "Pause thumbnails" in the catalog stops every looping thumbnail on its representative frame
   and plays them again. The choice is remembered on this device, applies to thumbnails that
   appear later, and works when storage is blocked; with reduced motion set on the device,
