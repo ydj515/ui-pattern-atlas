@@ -145,12 +145,22 @@ Shared chrome primitives live in `src/shared/ui/primitives/`.
   English term on the next line in `graphite`, an optional `service · scene` example line in `caption`
   `graphite`, and a one-line definition. Entries that ship implementation files end with an
   "Includes code" line in `micro` `graphite`. No shadow; hover underlines the headword and darkens
-  the field. A star `icon` button sits at the right of the headword, outside the card link and
-  never over the thumbnail; it is filled in `ink` when the pattern is saved.
+  the field. A star and a compare `icon` button sit at the right of the headword, outside the
+  card link and never over the thumbnail; each is filled in `ink` when on. The compare button
+  dims (`aria-disabled`, with a title saying why) once three patterns are picked.
 - **Saved patterns**: `/saved` lists the patterns saved on this device and the ones viewed most
   recently, as pattern cards under ruled sections. The header links to it with a star `icon`
   button (the site menu on small screens). A pattern page shows a bordered "Save" toggle with a
-  star beside the copy button.
+  star beside the copy button, and a "Compare" toggle in the same style.
+- **Compare tray**: once a pattern is picked for comparison, a `paper` panel with a
+  `rule-strong` border and `shadow-overlay` floats at the bottom (centred on wide screens, left of
+  the back-to-top button on small ones): the count and "Clear all" / "Compare" on one line, the
+  picks as `field` chips with a remove button on a second line that scrolls sideways. It is
+  hidden on the comparison page.
+- **Side-by-side comparison** (`/side-by-side?patterns=a,b,c`): the chosen patterns as `field`
+  cards with their number and a remove button, then ruled sections for description, preview,
+  when to use, when not to use, accessibility and code. Each section repeats the patterns in the
+  chosen order under a `caption` name, in columns from `md` up and stacked below it.
 - **Demo area**: on a detail page, "Preview" and "Code" tabs (ink underline on the selected
   one) over the demo stage, with "start over" at the right of the row. The code tab holds the
   implementation files; concept entries have no code tab. The section list on the right starts

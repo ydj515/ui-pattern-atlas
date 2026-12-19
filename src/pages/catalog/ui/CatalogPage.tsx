@@ -46,6 +46,7 @@ import {
 import { roadmapEntryMatcher } from "@/features/search-patterns/model/searchRoadmap";
 import { CategoryFilter } from "@/features/search-patterns/ui/CategoryFilter";
 import { SearchField, SearchJumpButton } from "@/features/search-patterns/ui/SearchField";
+import { CompareToggle } from "@/features/compare-patterns/ui/CompareToggle";
 import { FavoriteButton } from "@/features/save-patterns/ui/FavoriteButton";
 import { ThumbnailMotionToggle } from "@/features/thumbnail-motion/ui/ThumbnailMotionToggle";
 import { useLocale } from "@/shared/i18n/locale";
@@ -149,7 +150,10 @@ function PatternGrid({ label, patterns, query, returnSearch }: PatternGridProps)
               matchHint={matchHint}
               returnSearch={returnSearch}
               action={
-                <FavoriteButton slug={pattern.slug} name={patternHeadword(pattern, locale)} />
+                <div className="flex">
+                  <FavoriteButton slug={pattern.slug} name={patternHeadword(pattern, locale)} />
+                  <CompareToggle slug={pattern.slug} name={patternHeadword(pattern, locale)} />
+                </div>
               }
             />
           </li>

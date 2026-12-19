@@ -33,9 +33,9 @@ export interface PatternCardProps {
   /** Catalog search string to restore when the user comes back from the detail page. */
   readonly returnSearch?: string;
   /**
-   * A control for this entry, such as a save button. It sits beside the headword as a sibling of
-   * the card link, so each is reached and announced on its own, and it never covers the looping
-   * thumbnail.
+   * Up to two icon controls for this entry, such as save and compare. They sit beside the
+   * headword as siblings of the card link, so each is reached and announced on its own, and they
+   * never cover the looping thumbnail.
    */
   readonly action?: ReactNode;
 }
@@ -58,7 +58,7 @@ export function PatternCard({
     <Link to={patternPath(pattern)} state={{ returnSearch }} className={catalogCardClassName}>
       <ThumbnailFrame load={pattern.loadThumbnail} />
       <div className={catalogCardBodyClassName}>
-        <h3 className={action ? "flex flex-col pr-10" : "flex flex-col"}>
+        <h3 className={action ? "flex flex-col pr-20" : "flex flex-col"}>
           <span className={catalogCardHeadwordClassName}>
             <Highlight text={patternHeadword(pattern, locale)} query={query} />
           </span>

@@ -23,6 +23,11 @@ version's section below ([`release.yml`](.github/workflows/release.yml)).
   patterns viewed most recently. The lists stay on this device (`localStorage`), with no
   sign-in, and Korean and English pages share them. Broken or blocked storage leaves the site
   usable.
+- Any two or three patterns can be compared side by side (`/side-by-side?patterns=a,b,c`):
+  description, live preview, when to use and avoid, accessibility and code, in the order picked.
+  Pick them from catalog cards, pattern pages or the comparison page itself; a tray keeps the
+  picks while browsing. The address restores the picks and drops unknown, repeated or extra
+  patterns with a note. Written comparison guides stay at their addresses and link to it.
 
 ## 1.4.2 - 2026-12-19
 
