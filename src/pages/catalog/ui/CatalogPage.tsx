@@ -1,5 +1,5 @@
-import { useCallback, useLayoutEffect, useRef, useState } from "react";
-import { Link, useLocation, useNavigationType, useSearchParams } from "react-router";
+import { useCallback, useLayoutEffect, useRef } from "react";
+import { Link } from "react-router";
 
 import {
   CATALOG_TABS,
@@ -47,6 +47,7 @@ import { CategoryFilter } from "@/features/search-patterns/ui/CategoryFilter";
 import { SearchField, SearchJumpButton } from "@/features/search-patterns/ui/SearchField";
 import { useLocale } from "@/shared/i18n/locale";
 import { useMessages } from "@/shared/i18n/messages";
+import { useUrlSearchText } from "@/shared/lib/useUrlSearchText";
 import { useCurrentSection } from "@/shared/lib/useCurrentSection";
 import { Highlight } from "@/shared/ui/Highlight";
 import { Button } from "@/shared/ui/primitives/Button";
@@ -240,22 +241,7 @@ export function CatalogPage() {
   const messages = useMessages();
   const headingRef = useRef<HTMLHeadingElement>(null);
   const searchInputRef = useRef<HTMLInputElement>(null);
-  const [searchParams, setSearchParams] = useSearchParams();
-  const location = useLocation();
-  const navigationType = useNavigationType();
-  const urlText = searchParams.get(QUERY_PARAM) ?? "";
-
-  // The router commits URL changes inside a React transition, so a value read back from the
-  // URL lags one render behind the input. React then restores the stale value after each input
-  // event, which breaks Korean IME composition. The input therefore owns `text`, and the URL
-  // follows it. Our own writes are REPLACE navigations; any other navigation (link, back/forward)
-  // is an outside change and resets the text from the URL.
-  const [text, setText] = useState(urlText);
-  const [syncedLocationKey, setSyncedLocationKey] = useState(location.key);
-  if (location.key !== syncedLocationKey) {
-    setSyncedLocationKey(location.key);
-    if (navigationType !== "REPLACE") setText(urlText);
-  }
+  const { text, update: updateText, searchParams } = useUrlSearchText(QUERY_PARAM);
   const {
     category,
     section: selectedSection,
@@ -317,20 +303,11 @@ export function CatalogPage() {
       : [];
 
   function updateParams(next: { text?: string; category?: string }) {
-    if (next.text !== undefined) setText(next.text);
-    setSearchParams(
-      (current) => {
-        const params = new URLSearchParams(current);
-        const nextText = next.text ?? text;
-        const nextCategory = next.category ?? category;
-        if (nextText) params.set(QUERY_PARAM, nextText);
-        else params.delete(QUERY_PARAM);
-        if (nextCategory === "all") params.delete(CATEGORY_PARAM);
-        else params.set(CATEGORY_PARAM, nextCategory);
-        return params;
-      },
-      { replace: true },
-    );
+    const nextCategory = next.category ?? category;
+    updateText(next.text ?? text, (params) => {
+      if (nextCategory === "all") params.delete(CATEGORY_PARAM);
+      else params.set(CATEGORY_PARAM, nextCategory);
+    });
   }
 
   const topicLinks = groups

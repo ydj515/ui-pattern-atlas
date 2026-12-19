@@ -3,6 +3,14 @@
 Notable changes in each release. Pushing a version tag creates its GitHub release from that
 version's section below ([`release.yml`](.github/workflows/release.yml)).
 
+## Unreleased
+
+### Fixed
+
+- The roadmap and comparison guide searches now live in the address (`?q=`), like the catalog
+  search: going back from a detail page, reloading or opening a shared link shows the same
+  search, and the roadmap keeps its topic alongside it. Typing adds no history entries.
+
 ## 1.4.1 - 2026-12-18
 
 ### Added

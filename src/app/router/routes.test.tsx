@@ -786,6 +786,66 @@ describe("roadmap and comparison", () => {
     ]);
   });
 
+  it("keeps the roadmap search and topic in the URL across a detail page round trip", async () => {
+    const router = createMemoryRouter(routes, {
+      initialEntries: ["/", "/roadmap"],
+      initialIndex: 1,
+    });
+    render(<RouterProvider router={router} />);
+    const search = () => screen.getByRole("searchbox", { name: "로드맵 검색" });
+    await userEvent.type(search(), "모달");
+    expect(router.state.location.search).toBe(`?q=${encodeURIComponent("모달")}`);
+
+    await userEvent.selectOptions(screen.getByRole("combobox", { name: "주제" }), "overlay");
+    expect(new URLSearchParams(router.state.location.search).get("q")).toBe("모달");
+    expect(new URLSearchParams(router.state.location.search).get("category")).toBe("overlay");
+    const results = screen.getAllByRole("link").filter((link) => link.closest("section"));
+    expect(results.length).toBeGreaterThan(0);
+
+    await userEvent.click(results[0]!);
+    expect(router.state.location.pathname).not.toBe("/roadmap");
+    await act(() => router.navigate(-1));
+    expect(search()).toHaveValue("모달");
+    expect(screen.getByRole("combobox", { name: "주제" })).toHaveValue("overlay");
+    expect(screen.getAllByRole("link").filter((link) => link.closest("section"))).toHaveLength(
+      results.length,
+    );
+
+    await userEvent.clear(search());
+    expect(router.state.location.search).toBe("?category=overlay");
+    // Typing and picking a topic replaced the entry, so back leaves the roadmap.
+    await act(() => router.navigate(-1));
+    expect(router.state.location.pathname).toBe("/");
+  });
+
+  it("opens the roadmap search from a shared address", () => {
+    renderAt(`/roadmap?q=${encodeURIComponent("모달")}`);
+    expect(screen.getByRole("searchbox", { name: "로드맵 검색" })).toHaveValue("모달");
+  });
+
+  it("keeps the comparison search in the URL across a comparison round trip", async () => {
+    const router = createMemoryRouter(routes, {
+      initialEntries: ["/", "/compare"],
+      initialIndex: 1,
+    });
+    render(<RouterProvider router={router} />);
+    const search = () => screen.getByRole("searchbox", { name: "비교쌍 검색" });
+    await userEvent.type(search(), "모달");
+    expect(router.state.location.search).toBe(`?q=${encodeURIComponent("모달")}`);
+    const count = screen.getByRole("status").textContent;
+
+    await userEvent.click(screen.getByRole("link", { name: /^모달 · 바텀시트/ }));
+    expect(router.state.location.pathname).toBe("/compare/modal-dialog-bottom-sheet");
+    await act(() => router.navigate(-1));
+    expect(search()).toHaveValue("모달");
+    expect(screen.getByRole("status")).toHaveTextContent(count ?? "");
+
+    await act(() => router.navigate(-1));
+    expect(router.state.location.pathname).toBe("/");
+    await act(() => router.navigate(`/compare?q=${encodeURIComponent("토스트")}`));
+    expect(search()).toHaveValue("토스트");
+  });
+
   it("includes comparison guides and index-only topics in the full index", async () => {
     renderAt("/roadmap");
     const topics = screen.getByRole("combobox", { name: "주제" });
