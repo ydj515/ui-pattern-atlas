@@ -152,7 +152,12 @@ Shared chrome primitives live in `src/shared/ui/primitives/`.
   one) over the demo stage, with "start over" at the right of the row. The code tab holds the
   implementation files; concept entries have no code tab. The section list on the right starts
   with the preview, and "similar patterns" (up to three from the same topic) sit under it; on
-  narrow screens they close the page as one line.
+  narrow screens they close the page as one line. Above the stage, a segmented radio group
+  (Mobile 375, Tablet 768, Desktop 1280, Full) in a `rule` outline marks the chosen size with
+  `marker`, and a `caption` line says the width in use. A fixed size shows the demo on its own
+  (`/demo/:slug`) in a frame of that width, in a `field` box of the stage's height with a
+  `rule-strong` frame border; a frame wider than the box scrolls sideways inside it, starting
+  centred.
 - **Copy page**: split button below the definition on phones and right of the headword on wider screens (`rule-strong` border,
   `rounded-control`, graphite text with a `field` hover). The main half copies the page as
   Markdown for LLMs; the chevron opens a menu (`rounded-surface`, `shadow-overlay`) with the same
