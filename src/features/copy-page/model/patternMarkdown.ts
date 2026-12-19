@@ -1,5 +1,5 @@
 import { findPatternBySlug } from "@/entities/pattern/catalog";
-import type { Pattern, PatternGuide } from "@/entities/pattern/model/pattern";
+import { patternPath, type Pattern, type PatternGuide } from "@/entities/pattern/model/pattern";
 import type { Locale } from "@/shared/i18n/locale";
 
 export interface LoadedSource {
@@ -36,9 +36,13 @@ export function canonicalUrl(pageUrl: string): string {
   return page.toString();
 }
 
-/** URL of another pattern's page, resolved next to the current page URL. */
-function siblingPageUrl(pageUrl: string, slug: string): string {
-  return new URL(slug, canonicalUrl(pageUrl)).toString();
+/**
+ * A path from the site root, such as `/patterns/tabs`, resolved under the language of a page one
+ * folder down (`/patterns/<slug>`, `/concepts/<slug>`, `/guides/<slug>`), so English pages keep
+ * `/en/` and the origin stays the page's own.
+ */
+export function siteUrl(pageUrl: string, path: string): string {
+  return new URL(`../${path.replace(/^\//, "")}`, canonicalUrl(pageUrl)).toString();
 }
 
 /**
@@ -91,7 +95,7 @@ export function buildPatternMarkdown(
       guide.alternatives.map((alternative) => {
         const target = alternative.slug ? findPatternBySlug(alternative.slug) : undefined;
         const name = target
-          ? `[${alternative.name}](${siblingPageUrl(pageUrl, target.slug)})`
+          ? `[${alternative.name}](${siteUrl(pageUrl, patternPath(target))})`
           : alternative.name;
         return `${name}: ${alternative.reason}`;
       }),
