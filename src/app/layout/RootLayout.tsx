@@ -4,6 +4,8 @@ import { Link, Outlet, ScrollRestoration, useLocation, useMatch } from "react-ro
 import { findPatternBySlug } from "@/entities/pattern/catalog";
 import { catalogCategoryHref } from "@/entities/pattern/catalog/roadmap";
 import { CompareTray } from "@/features/compare-patterns/ui/CompareTray";
+// Applies the stored "Pause thumbnails" choice before any page with thumbnails renders.
+import "@/features/thumbnail-motion/model/useThumbnailMotion";
 import { useTheme } from "@/features/switch-theme/model/useTheme";
 import { PatternCommandPalette } from "@/features/search-patterns/ui/PatternCommandPalette";
 import { LanguageSwitcher } from "@/features/switch-language/ui/LanguageSwitcher";

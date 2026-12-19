@@ -11,6 +11,10 @@ version's section below ([`release.yml`](.github/workflows/release.yml)).
   page's full width. Fixed sizes run the demo on its own in a frame of that width, so its media
   queries and overlays behave as in a window of the same size; a frame wider than the screen
   scrolls sideways inside the stage.
+- "Pause thumbnails" in the catalog stops every looping thumbnail on its representative frame
+  and plays them again. The choice is remembered on this device, applies to thumbnails that
+  appear later, and works when storage is blocked; with reduced motion set on the device,
+  thumbnails stay still.
 - The catalog can show only patterns with implementation code ("Patterns with code only"). The
   filter keeps the search and category, lives in the address (`?code=1`), and offers to turn
   itself off when nothing matches. Cards that include code say so, using the same rule as MCP
