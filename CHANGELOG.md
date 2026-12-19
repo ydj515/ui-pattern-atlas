@@ -7,6 +7,10 @@ version's section below ([`release.yml`](.github/workflows/release.yml)).
 
 ### Added
 
+- "Download files" in a pattern's code tab saves its component, usage example and a README (React
+  19, TypeScript and Tailwind CSS v4 setup, in the page language) as one `<slug>.zip`. The files
+  import each other with `./` and compile without Atlas path aliases; if a file fails to load,
+  nothing is downloaded and copying each file still works.
 - Live demos can be shown at mobile (375px), tablet (768px) or desktop (1280px) width, or the
   page's full width. Fixed sizes run the demo on its own in a frame of that width, so its media
   queries and overlays behave as in a window of the same size; a frame wider than the screen

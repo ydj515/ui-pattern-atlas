@@ -150,7 +150,8 @@ Shared chrome primitives live in `src/shared/ui/primitives/`.
   star beside the copy button.
 - **Demo area**: on a detail page, "Preview" and "Code" tabs (ink underline on the selected
   one) over the demo stage, with "start over" at the right of the row. The code tab holds the
-  implementation files; concept entries have no code tab. The section list on the right starts
+  implementation files under a bordered "Download files" button (download icon, `caption`) with
+  a `graphite` line naming the files and the zip; concept entries have no code tab. The section list on the right starts
   with the preview, and "similar patterns" (up to three from the same topic) sit under it; on
   narrow screens they close the page as one line. Above the stage, a segmented radio group
   (Mobile 375, Tablet 768, Desktop 1280, Full) in a `rule` outline marks the chosen size with
