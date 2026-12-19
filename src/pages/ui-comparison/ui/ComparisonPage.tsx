@@ -21,7 +21,7 @@ import {
   roadmapEntryText,
 } from "@/entities/pattern/i18n/catalogText";
 import { patternHeadword } from "@/entities/pattern/model/pattern";
-import { normalizeSearchText } from "@/features/search-patterns/model/searchPatterns";
+import { normalizeSearchText } from "@/shared/lib/searchText";
 import { roadmapEntryMatcher } from "@/features/search-patterns/model/searchRoadmap";
 import { NotFoundView } from "@/shared/ui/feedback/NotFoundView";
 import { CatalogBreadcrumb } from "@/entities/pattern/ui/CatalogBreadcrumb";

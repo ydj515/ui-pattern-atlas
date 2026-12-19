@@ -7,11 +7,11 @@ import { loadCatalogText, localizedPatterns } from "@/entities/pattern/i18n/cata
 import { SEARCH_ALIASES } from "@/features/search-patterns/model/searchAliases";
 import { SEARCH_DOMAINS } from "@/features/search-patterns/model/searchDomains";
 import {
-  normalizeSearchText,
   patternMatchHint,
   searchPartialPatterns,
   searchPatterns,
 } from "@/features/search-patterns/model/searchPatterns";
+import { normalizeSearchText } from "@/shared/lib/searchText";
 
 function slugsFor(
   text: string,
