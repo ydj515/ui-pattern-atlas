@@ -14,12 +14,10 @@ import {
 import {
   fallbackToken,
   matchesSearchField,
-  normalizeSearchText,
   patternSearchAliases,
-  toSearchField,
-  type SearchField,
 } from "@/features/search-patterns/model/searchPatterns";
 import type { Locale } from "@/shared/i18n/locale";
+import { normalizeSearchText, toSearchField, type SearchField } from "@/shared/lib/searchText";
 
 /** Search-only aliases for comparison sides that do not correspond to a standalone pattern. */
 const COMPARISON_SEARCH_ALIASES: Readonly<Record<string, readonly string[]>> = {

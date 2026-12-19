@@ -1,4 +1,4 @@
-import { normalizeSearchText } from "@/features/search-patterns/model/searchPatterns";
+import { normalizeSearchText } from "@/shared/lib/searchText";
 import type { Messages } from "@/shared/i18n/messages";
 
 /** The user flow guides, in the order the index lists them. */

@@ -16,6 +16,13 @@ import {
   REVIEW_STEPS,
   type AuditFocus,
 } from "@/server/mcp/prompts";
+import {
+  containsAsciiWord,
+  isShortAsciiTerm,
+  normalizeSearchText,
+  toSearchField,
+  type SearchField,
+} from "@/shared/lib/searchText";
 
 export interface ToolContext {
   readonly catalog: McpCatalog;
@@ -89,17 +96,6 @@ function json(value: unknown): ToolResult {
 }
 
 /**
- * Same folding as the site search: "바텀 시트", "바텀시트" and "Bottom-Sheet" compare equal, and
- * so do "확대·축소" and "확대축소" or "What's New" and "whats new".
- */
-function normalize(value: string): string {
-  return value
-    .normalize("NFC")
-    .toLowerCase()
-    .replace(/[\s\-_·'’]+/g, "");
-}
-
-/**
  * Words every page description has. Left in, "결제 페이지" would rank pagination next to the
  * payment patterns. They still join their neighbour, so "첫 화면" and "페이지 번호" find the
  * patterns with those names.
@@ -143,7 +139,7 @@ function tokenize(query: string): string[] {
     ...new Set(
       query
         .split(SPLIT_WORDS)
-        .map(normalize)
+        .map(normalizeSearchText)
         .filter((word) => word && !STOP_WORDS.has(word)),
     ),
   ];
@@ -156,7 +152,7 @@ interface QueryTerms {
 }
 
 function queryTerms(query: string): QueryTerms {
-  const all = query.split(SPLIT_WORDS).map(normalize).filter(Boolean);
+  const all = query.split(SPLIT_WORDS).map(normalizeSearchText).filter(Boolean);
   const pairs = all.slice(1).map((word, index) => `${all[index]}${word}`);
   return { words: tokenize(query), pairs: [...new Set(pairs)] };
 }
@@ -214,34 +210,15 @@ const ANCHOR_SCORE = SCORE.domainContains;
 /** A name or alias this short would match inside too many unrelated words. */
 const MIN_TERM_IN_WORD_LENGTH = 2;
 
-/** Short Latin words such as "AI", "OTT" or "UI", matched only as whole words. */
-const SHORT_ASCII = /^[a-z0-9]{1,3}$/;
-
-/** Folded text for matching, and the lowercased original for word boundaries. */
-interface SearchField {
-  readonly normalized: string;
-  readonly raw: string;
-}
-
-function toField(value: string): SearchField {
-  return { normalized: normalize(value), raw: value.normalize("NFC").toLowerCase() };
-}
-
-function hasAsciiWord(raw: string, word: string): boolean {
-  let index = raw.indexOf(word);
-  while (index !== -1) {
-    const before = raw.charCodeAt(index - 1);
-    const after = raw.charCodeAt(index + word.length);
-    const isAlphaNum = (code: number) => (code >= 97 && code <= 122) || (code >= 48 && code <= 57);
-    if (!isAlphaNum(before) && !isAlphaNum(after)) return true;
-    index = raw.indexOf(word, index + 1);
-  }
-  return false;
-}
-
-/** Like the site search, "ott" does not match inside "bottom" and "ai" not inside "trail". */
+/**
+ * Like the site search, "ott" does not match inside "bottom" and "ai" not inside "trail". Short
+ * Latin words are always whole words here, three letters included: a sentence is finished text,
+ * not a word still being typed.
+ */
 function fieldContains(field: SearchField, word: string): boolean {
-  return SHORT_ASCII.test(word) ? hasAsciiWord(field.raw, word) : field.normalized.includes(word);
+  return isShortAsciiTerm(word)
+    ? containsAsciiWord(field.raw, word)
+    : field.normalized.includes(word);
 }
 
 /**
@@ -251,7 +228,7 @@ function fieldContains(field: SearchField, word: string): boolean {
 function wordContainsTerm(word: string, field: SearchField): boolean {
   const term = field.normalized;
   if (term.length < MIN_TERM_IN_WORD_LENGTH) return false;
-  return SHORT_ASCII.test(term) ? hasAsciiWord(word, term) : word.includes(term);
+  return isShortAsciiTerm(term) ? containsAsciiWord(word, term) : word.includes(term);
 }
 
 interface SearchFields {
@@ -272,17 +249,19 @@ function searchFields(pattern: CatalogPattern, catalog: McpCatalog): SearchField
   const cached = fieldsCache.get(pattern);
   if (cached) return cached;
   const topic = catalog.topics.find((candidate) => candidate.id === pattern.topic);
-  const both = (text: Bilingual) => toField(`${text.ko} ${text.en}`);
+  const both = (text: Bilingual) => toSearchField(`${text.ko} ${text.en}`);
   const fields: SearchFields = {
-    slug: normalize(pattern.slug),
-    names: [pattern.name.ko, pattern.name.en].map(toField),
-    aliases: pattern.aliases.map(toField),
-    primaryDomains: pattern.domains.primary.map(toField),
-    domains: pattern.domains.secondary.map(toField),
+    slug: normalizeSearchText(pattern.slug),
+    names: [pattern.name.ko, pattern.name.en].map(toSearchField),
+    aliases: pattern.aliases.map(toSearchField),
+    primaryDomains: pattern.domains.primary.map(toSearchField),
+    domains: pattern.domains.secondary.map(toSearchField),
     summary: both(pattern.summary),
-    whenToUse: toField([...pattern.guide.ko.whenToUse, ...pattern.guide.en.whenToUse].join(" ")),
+    whenToUse: toSearchField(
+      [...pattern.guide.ko.whenToUse, ...pattern.guide.en.whenToUse].join(" "),
+    ),
     description: both(pattern.description),
-    meta: [...pattern.tags, ...(topic ? [topic.name.ko, topic.name.en] : [])].map(toField),
+    meta: [...pattern.tags, ...(topic ? [topic.name.ko, topic.name.en] : [])].map(toSearchField),
   };
   fieldsCache.set(pattern, fields);
   return fields;
@@ -315,7 +294,7 @@ function scoreWord(fields: SearchFields, word: string, aroundTerms = true): numb
   if (
     fields.names.some(
       (name) =>
-        name.normalized.startsWith(word) && (!SHORT_ASCII.test(word) || fieldContains(name, word)),
+        name.normalized.startsWith(word) && (!isShortAsciiTerm(word) || fieldContains(name, word)),
     )
   )
     return SCORE.namePrefix;
@@ -909,7 +888,7 @@ function guidesFor(
     return word.length >= 2 ? [stem ?? word] : [];
   });
   const texts = catalog.guides.map((guide) =>
-    normalize(
+    normalizeSearchText(
       [
         ...[guide.title, guide.entry].flatMap((value) => [value.ko, value.en]),
         ...guide.steps.ko,
@@ -1151,7 +1130,7 @@ const listComparisons: ToolDefinition = {
       context.catalog.comparisons
         .filter((comparison) => {
           if (words.length === 0) return true;
-          const haystack = normalize(
+          const haystack = normalizeSearchText(
             [
               comparison.title.ko,
               comparison.title.en,

@@ -5,6 +5,13 @@ import type { Pattern } from "@/entities/pattern/model/pattern";
 import { SEARCH_ALIASES } from "@/features/search-patterns/model/searchAliases";
 import { patternDomainTerms } from "@/features/search-patterns/model/searchDomains";
 import type { Locale } from "@/shared/i18n/locale";
+import {
+  containsAsciiWord,
+  isShortAsciiTerm,
+  normalizeSearchText,
+  toSearchField,
+  type SearchField,
+} from "@/shared/lib/searchText";
 
 export type CategoryFilter = PatternCategoryId | "all" | "status";
 
@@ -18,11 +25,6 @@ export function matchesCategory(pattern: Pattern, category: CategoryFilter): boo
 export interface PatternQuery {
   readonly text: string;
   readonly category: CategoryFilter;
-}
-
-export interface SearchField {
-  readonly normalized: string;
-  readonly raw: string;
 }
 
 const SCORE = {
@@ -43,56 +45,24 @@ const SCORE = {
 } as const;
 
 const FALLBACK_PENALTY = 5;
-const SHORT_ASCII = /^[a-z0-9]{1,3}$/;
-
-/**
- * Lowercases and strips whitespace, hyphens, underscores, middle dots and apostrophes so that
- * "바텀 시트", "바텀시트", "Bottom-Sheet", "확대·축소" and "What's New" compare equal.
- */
-export function normalizeSearchText(value: string): string {
-  return value
-    .normalize("NFC")
-    .toLowerCase()
-    .replace(/[\s\-_·'’]+/g, "");
-}
-
-export function toSearchField(value: string): SearchField {
-  return {
-    normalized: normalizeSearchText(value),
-    raw: value.normalize("NFC").toLowerCase(),
-  };
-}
-
-function isAsciiAlphaNum(code: number): boolean {
-  return (code >= 97 && code <= 122) || (code >= 48 && code <= 57);
-}
-
-function matchesAsciiBoundary(raw: string, token: string, wholeWord: boolean): boolean {
-  let index = raw.indexOf(token);
-  while (index !== -1) {
-    const startOk = index === 0 || !isAsciiAlphaNum(raw.charCodeAt(index - 1));
-    const endIndex = index + token.length;
-    const endOk =
-      !wholeWord || endIndex === raw.length || !isAsciiAlphaNum(raw.charCodeAt(endIndex));
-    if (startOk && endOk) return true;
-    index = raw.indexOf(token, index + 1);
-  }
-  return false;
-}
 
 /**
  * Matches a normalized token against a field. Short ASCII acronyms (1-3 chars, e.g. "AI",
  * "OTT", "LLM", "OTP", "CTA") require ASCII word boundaries so they do not match unrelated
  * words like "Tailwind", "bottom", or "bell menu".
+ *
+ * Unlike MCP, a three-letter token only needs a word start unless `strictShortAscii`: the site
+ * searches as you type, so "tab" already finds "tabs". MCP reads finished sentences and always
+ * asks for the whole word.
  */
 export function matchesSearchField(
   field: SearchField,
   token: string,
   strictShortAscii = false,
 ): boolean {
-  if (!SHORT_ASCII.test(token)) return field.normalized.includes(token);
+  if (!isShortAsciiTerm(token)) return field.normalized.includes(token);
   const wholeWord = strictShortAscii || token.length <= 2;
-  return matchesAsciiBoundary(field.raw, token, wholeWord);
+  return containsAsciiWord(field.raw, token, wholeWord);
 }
 
 /**
