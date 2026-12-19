@@ -47,7 +47,9 @@ import {
 import { roadmapEntryMatcher } from "@/features/search-patterns/model/searchRoadmap";
 import { CategoryFilter } from "@/features/search-patterns/ui/CategoryFilter";
 import { SearchField, SearchJumpButton } from "@/features/search-patterns/ui/SearchField";
+import { CompareToggle } from "@/features/compare-patterns/ui/CompareToggle";
 import { FavoriteButton } from "@/features/save-patterns/ui/FavoriteButton";
+import { ThumbnailMotionToggle } from "@/features/thumbnail-motion/ui/ThumbnailMotionToggle";
 import { useLocale } from "@/shared/i18n/locale";
 import { useMessages } from "@/shared/i18n/messages";
 import { useUrlSearchText } from "@/shared/lib/useUrlSearchText";
@@ -151,7 +153,10 @@ function PatternGrid({ label, patterns, query, returnSearch }: PatternGridProps)
               matchHint={matchHint}
               returnSearch={returnSearch}
               action={
-                <FavoriteButton slug={pattern.slug} name={patternHeadword(pattern, locale)} />
+                <div className="flex">
+                  <FavoriteButton slug={pattern.slug} name={patternHeadword(pattern, locale)} />
+                  <CompareToggle slug={pattern.slug} name={patternHeadword(pattern, locale)} />
+                </div>
               }
             />
           </li>
@@ -512,13 +517,16 @@ export function CatalogPage() {
               {messages.catalog.status(total, demoCount)}
             </p>
             {onFlows ? null : (
-              <Button
-                aria-pressed={codeOnly}
-                onClick={() => updateParams({ code: !codeOnly })}
-                className="ml-auto min-h-9 border border-rule px-3 aria-pressed:border-transparent aria-pressed:bg-marker aria-pressed:text-marker-ink"
-              >
-                {messages.catalog.codeOnly}
-              </Button>
+              <div className="ml-auto flex flex-wrap items-center gap-2">
+                <ThumbnailMotionToggle />
+                <Button
+                  aria-pressed={codeOnly}
+                  onClick={() => updateParams({ code: !codeOnly })}
+                  className="min-h-9 border border-rule px-3 aria-pressed:border-transparent aria-pressed:bg-marker aria-pressed:text-marker-ink"
+                >
+                  {messages.catalog.codeOnly}
+                </Button>
+              </div>
             )}
           </div>
 

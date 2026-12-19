@@ -2,6 +2,7 @@ import { localizePattern } from "@/entities/pattern/i18n/catalogText";
 import { RELEASES_URL, releaseUrl, resolveReleases } from "@/entities/pattern/catalog/releases";
 import { patternHeadword } from "@/entities/pattern/model/pattern";
 import { PatternCard } from "@/entities/pattern/ui/PatternCard";
+import { CompareToggle } from "@/features/compare-patterns/ui/CompareToggle";
 import { FavoriteButton } from "@/features/save-patterns/ui/FavoriteButton";
 import { useLocale, type Locale } from "@/shared/i18n/locale";
 import { useMessages } from "@/shared/i18n/messages";
@@ -79,10 +80,16 @@ export function WhatsNewPage() {
                     <PatternCard
                       pattern={pattern}
                       action={
-                        <FavoriteButton
-                          slug={pattern.slug}
-                          name={patternHeadword(pattern, locale)}
-                        />
+                        <div className="flex">
+                          <FavoriteButton
+                            slug={pattern.slug}
+                            name={patternHeadword(pattern, locale)}
+                          />
+                          <CompareToggle
+                            slug={pattern.slug}
+                            name={patternHeadword(pattern, locale)}
+                          />
+                        </div>
                       }
                     />
                   </li>

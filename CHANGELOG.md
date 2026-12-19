@@ -14,6 +14,10 @@ version's section below ([`release.yml`](.github/workflows/release.yml)).
   page's full width. Fixed sizes run the demo on its own in a frame of that width, so its media
   queries and overlays behave as in a window of the same size; a frame wider than the screen
   scrolls sideways inside the stage.
+- "Pause thumbnails" in the catalog stops every looping thumbnail on its representative frame
+  and plays them again. The choice is remembered on this device, applies to thumbnails that
+  appear later, and works when storage is blocked; with reduced motion set on the device,
+  thumbnails stay still.
 - The catalog can show only patterns with implementation code ("Patterns with code only"). The
   filter keeps the search and category, lives in the address (`?code=1`), and offers to turn
   itself off when nothing matches. Cards that include code say so, using the same rule as MCP
@@ -22,6 +26,11 @@ version's section below ([`release.yml`](.github/workflows/release.yml)).
   patterns viewed most recently. The lists stay on this device (`localStorage`), with no
   sign-in, and Korean and English pages share them. Broken or blocked storage leaves the site
   usable.
+- Any two or three patterns can be compared side by side (`/side-by-side?patterns=a,b,c`):
+  description, live preview, when to use and avoid, accessibility and code, in the order picked.
+  Pick them from catalog cards, pattern pages or the comparison page itself; a tray keeps the
+  picks while browsing. The address restores the picks and drops unknown, repeated or extra
+  patterns with a note. Written comparison guides stay at their addresses and link to it.
 
 ## 1.4.2 - 2026-12-19
 

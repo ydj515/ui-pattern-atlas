@@ -5,6 +5,7 @@ import { localizePattern } from "@/entities/pattern/i18n/catalogText";
 import { patternHeadword, type Pattern } from "@/entities/pattern/model/pattern";
 import { PatternCard } from "@/entities/pattern/ui/PatternCard";
 import { useSavedPatterns } from "@/features/save-patterns/model/useSavedPatterns";
+import { CompareToggle } from "@/features/compare-patterns/ui/CompareToggle";
 import { FavoriteButton } from "@/features/save-patterns/ui/FavoriteButton";
 import { useLocale } from "@/shared/i18n/locale";
 import { useMessages } from "@/shared/i18n/messages";
@@ -21,7 +22,12 @@ function SavedGrid({ label, patterns }: { readonly label: string; readonly patte
         <li key={pattern.slug}>
           <PatternCard
             pattern={pattern}
-            action={<FavoriteButton slug={pattern.slug} name={patternHeadword(pattern, locale)} />}
+            action={
+              <div className="flex">
+                <FavoriteButton slug={pattern.slug} name={patternHeadword(pattern, locale)} />
+                <CompareToggle slug={pattern.slug} name={patternHeadword(pattern, locale)} />
+              </div>
+            }
           />
         </li>
       ))}

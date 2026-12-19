@@ -10,6 +10,7 @@ import {
   type RoadmapEntry,
 } from "@/entities/pattern/catalog/roadmap";
 import { findPatternByTerm } from "@/entities/pattern/catalog/roadmapLinks";
+import { COMPARE_PATH, compareHref } from "@/features/compare-patterns/model/compareSelection";
 import type { ComparisonBreakdown } from "@/entities/pattern/catalog/comparisons/comparisonBreakdowns";
 import {
   comparisonBreakdown,
@@ -77,6 +78,11 @@ function ComparisonIndex() {
       />
       <h1 className="mt-8 text-display font-semibold">{messages.comparison.title}</h1>
       <p className="mt-3 text-lead text-graphite">{messages.comparison.lead}</p>
+      <p className="mt-3 text-body">
+        <Link to={COMPARE_PATH} className={textLinkClassName}>
+          {messages.sideBySide.fromIndex}
+        </Link>
+      </p>
       <label className="mt-8 grid max-w-search gap-1 text-caption">
         {messages.comparison.search}
         <input
@@ -222,6 +228,7 @@ function Breakdown({
     .map(findPatternByTerm)
     .map((pattern, index, all) => (all.indexOf(pattern) === index ? pattern : undefined));
   const picks = [breakdown.summary.first, breakdown.summary.second];
+  const linked = patterns.filter((pattern) => pattern !== undefined);
   return (
     <>
       <section aria-labelledby="comparison-shared" className="mt-10 border-t border-rule pt-6">
@@ -318,6 +325,16 @@ function Breakdown({
             );
           })}
         </ul>
+        {linked.length === 2 ? (
+          <p className="mt-4 text-body">
+            <Link
+              to={compareHref(linked.map((pattern) => pattern.slug))}
+              className={textLinkClassName}
+            >
+              {messages.sideBySide.fromGuide}
+            </Link>
+          </p>
+        ) : null}
       </section>
     </>
   );
