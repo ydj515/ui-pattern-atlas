@@ -49,6 +49,23 @@ export const SEARCH_CASES: readonly SearchCase[] = [
     expected: ["sticky-action-bar"],
     regression: true,
   },
+  // The problem #86 starts from, and the same in English.
+  {
+    query: "회원가입 화면에 입력할 내용이 너무 많아서 중간에 이탈해요",
+    category: "sentence",
+    language: "ko",
+    kind: "all",
+    expected: ["multi-step-form", "progressive-disclosure"],
+    regression: true,
+  },
+  {
+    query: "Too many fields on the sign-up form, so people quit halfway",
+    category: "sentence",
+    language: "en",
+    kind: "all",
+    expected: ["multi-step-form", "progressive-disclosure"],
+    regression: true,
+  },
   {
     query: "선택지를 줄이고 싶어",
     category: "sentence",

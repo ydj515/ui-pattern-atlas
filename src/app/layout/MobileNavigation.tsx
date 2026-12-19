@@ -86,6 +86,10 @@ export function MobileNavigation({
           {messages.nav.allTopics}
           <span aria-hidden="true">›</span>
         </NavLink>
+        <NavLink to="/problems" end className={linkClassName} onClick={closeAndFocus}>
+          {messages.problems.title}
+          <span aria-hidden="true">›</span>
+        </NavLink>
         <NavLink to="/new" end className={linkClassName} onClick={closeAndFocus}>
           {messages.whatsNew.title}
           <span aria-hidden="true">›</span>

@@ -145,7 +145,17 @@
   "number-stepper": ["quantity input", "stepper", "counter", "spin button"],
   "input-mask": ["masked input", "formatter", "phone number format", "card number input"],
   "tag-input": ["tags", "chips input", "token field", "keyword input"],
-  "multi-step-form": ["wizard", "stepper form", "step form", "checkout steps"],
+  "multi-step-form": [
+    "wizard",
+    "stepper form",
+    "step form",
+    "checkout steps",
+    "many fields",
+    "long form",
+    "form abandonment",
+    "quit halfway",
+    "give up"
+  ],
   "floating-label": ["float label", "material input", "animated label"],
   "inline-edit": ["click to edit", "edit in place", "inline title edit"],
   "formatting-toolbar": ["bubble menu", "rich text toolbar", "selection toolbar"],
@@ -653,7 +663,9 @@
     "advanced options",
     "hide unused options",
     "conditional options",
-    "reveal on demand"
+    "reveal on demand",
+    "many fields",
+    "ask later"
   ],
   "goal-gradient-effect": ["Nike Run Club", "goal gradient", "stamp card", "progress motivation"],
   "variable-reward": ["TikTok", "variable ratio", "unpredictable reward"],

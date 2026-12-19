@@ -15,6 +15,12 @@ export function normalizeSearchText(value: string): string {
     .replace(/[\s\-_·'’]+/g, "");
 }
 
+/**
+ * What separates the words of a sentence: spaces, quotes and punctuation, including the
+ * Korean and Japanese ones. A hyphen stays inside a word, so "sign-up" is one word.
+ */
+export const WORD_SEPARATORS = /[\s,.;:!?/()[\]{}"'·・、。]+/;
+
 /** Folded text for matching, and the lowercased original for word boundaries. */
 export interface SearchField {
   readonly normalized: string;

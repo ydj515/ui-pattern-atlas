@@ -16,12 +16,14 @@ import {
   REVIEW_STEPS,
   type AuditFocus,
 } from "@/server/mcp/prompts";
+import type { RecommendResult } from "@/shared/api/recommendations";
 import {
   containsAsciiWord,
   isShortAsciiTerm,
   normalizeSearchText,
   toSearchField,
   type SearchField,
+  WORD_SEPARATORS,
 } from "@/shared/lib/searchText";
 
 export interface ToolContext {
@@ -131,14 +133,12 @@ const STOP_WORDS = new Set([
   "ux",
 ]);
 
-const SPLIT_WORDS = /[\s,.;:!?/()[\]{}"'·・、。]+/;
-
 /** Splits free text, including a whole page description, into search words. */
 function tokenize(query: string): string[] {
   return [
     ...new Set(
       query
-        .split(SPLIT_WORDS)
+        .split(WORD_SEPARATORS)
         .map(normalizeSearchText)
         .filter((word) => word && !STOP_WORDS.has(word)),
     ),
@@ -152,7 +152,7 @@ interface QueryTerms {
 }
 
 function queryTerms(query: string): QueryTerms {
-  const all = query.split(SPLIT_WORDS).map(normalizeSearchText).filter(Boolean);
+  const all = query.split(WORD_SEPARATORS).map(normalizeSearchText).filter(Boolean);
   const pairs = all.slice(1).map((word, index) => `${all[index]}${word}`);
   return { words: tokenize(query), pairs: [...new Set(pairs)] };
 }
@@ -984,7 +984,7 @@ const recommendPatterns: ToolDefinition = {
           "No catalog pattern matched this problem. Say so instead of stretching one, or ask " +
           "which region or task it is about and search again with those words.",
         rules: RECOMMEND_RULES,
-      });
+      } satisfies RecommendResult);
 
     const guides = guidesFor(context.catalog, candidates, problem);
     const comparisons = comparisonsFor(context.catalog, candidates);
@@ -1041,7 +1041,7 @@ const recommendPatterns: ToolDefinition = {
       questions: [...new Set(questions)].slice(0, MAX_RECOMMEND_QUESTIONS),
       rules: RECOMMEND_RULES,
       ...(ranking.weak ? { hint: WEAK_HINT } : {}),
-    });
+    } satisfies RecommendResult);
   },
 };
 
