@@ -727,6 +727,14 @@ describe("header search (⌘K)", () => {
     expect(router.state.location.pathname).toBe("/patterns/modal-dialog");
   });
 
+  it("opens the pattern whose slug is typed into the command palette", async () => {
+    const router = renderAt("/patterns/toast");
+    await userEvent.keyboard("{Meta>}k{/Meta}");
+    await userEvent.type(screen.getByRole("combobox"), "before-after-slider");
+    await userEvent.keyboard("{Enter}");
+    expect(router.state.location.pathname).toBe("/patterns/before-after-slider");
+  });
+
   it("says when nothing matches", async () => {
     renderAt("/patterns/toast");
     await userEvent.keyboard("{Meta>}k{/Meta}");

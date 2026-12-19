@@ -17,6 +17,8 @@ version's section below ([`release.yml`](.github/workflows/release.yml)).
 - The roadmap and comparison guide searches now live in the address (`?q=`), like the catalog
   search: going back from a detail page, reloading or opening a shared link shows the same
   search, and the roadmap keeps its topic alongside it. Typing adds no history entries.
+- Searching for a pattern's slug, such as `before-after-slider`, now shows that pattern first in
+  the catalog search, the command palette and MCP `search_patterns`.
 - Searching everything in the catalog now lists the user flow guides whose name, question or
   steps match, next to patterns and comparisons, so a flow's title finds it without switching to
   the User flows tab. Flow search also ignores spacing and case, and matches each word anywhere
