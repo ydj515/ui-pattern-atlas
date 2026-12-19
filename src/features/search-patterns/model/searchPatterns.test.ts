@@ -73,6 +73,26 @@ describe("searchPatterns", () => {
     }
   });
 
+  it("ranks the pattern whose slug is typed first, for every pattern on both pages", async () => {
+    await loadCatalogText("en");
+    for (const locale of ["ko", "en"] as const) {
+      const patterns = localizedPatterns(locale);
+      const misses = PATTERNS.filter(
+        ({ slug }) => searchPatterns(patterns, { text: slug, category: "all" })[0]?.slug !== slug,
+      ).map(({ slug }) => slug);
+      expect(misses, locale).toEqual([]);
+    }
+  });
+
+  it("finds slugs that no name or alias spells, and ranks an exact slug above a same-named alias", () => {
+    expect(slugsFor("before-after-slider")[0]).toBe("before-after-slider");
+    expect(slugsFor("two-by-two-matrix")[0]).toBe("two-by-two-matrix");
+    expect(slugsFor("popup")[0]).toBe("popup");
+    expect(slugsFor("stepper")[0]).toBe("stepper");
+    // Part of a slug still matches, as part of a name does.
+    expect(slugsFor("two-by-two")).toContain("two-by-two-matrix");
+  });
+
   it("matches a multi-word name typed with or without spaces", () => {
     expect(slugsFor("modal dialog")[0]).toBe("modal-dialog");
     expect(slugsFor("emptystate")[0]).toBe("empty-state");

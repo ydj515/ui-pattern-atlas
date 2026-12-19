@@ -72,3 +72,20 @@ describe("search_patterns evaluation set", () => {
     );
   });
 });
+
+describe("search_patterns with a slug", () => {
+  it("ranks the pattern whose slug is the query first, for every pattern", async () => {
+    const misses: string[] = [];
+    for (const pattern of catalog.patterns) {
+      const outcome = await search({
+        query: pattern.slug,
+        language: "en",
+        kind: pattern.kind,
+        category: "name",
+        expected: [pattern.slug],
+      });
+      if (outcome.slugs[0] !== pattern.slug) misses.push(`${pattern.slug} -> ${outcome.slugs[0]}`);
+    }
+    expect(misses).toEqual([]);
+  }, 60_000);
+});

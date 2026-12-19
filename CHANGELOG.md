@@ -3,6 +3,13 @@
 Notable changes in each release. Pushing a version tag creates its GitHub release from that
 version's section below ([`release.yml`](.github/workflows/release.yml)).
 
+## Unreleased
+
+### Fixed
+
+- Searching for a pattern's slug, such as `before-after-slider`, now shows that pattern first in
+  the catalog search, the command palette and MCP `search_patterns`.
+
 ## 1.4.1 - 2026-12-18
 
 ### Added

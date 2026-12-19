@@ -188,6 +188,8 @@ function withoutParticle(word: string): string | null {
 const SINGLE_HANGUL = /^[가-힣]$/;
 
 const SCORE = {
+  /** A slug copied from a link or an earlier result names exactly one pattern. */
+  exactSlug: 120,
   exactName: 100,
   namePrefix: 80,
   exactAlias: 70,
@@ -253,6 +255,7 @@ function wordContainsTerm(word: string, field: SearchField): boolean {
 }
 
 interface SearchFields {
+  readonly slug: string;
   readonly names: readonly SearchField[];
   readonly aliases: readonly SearchField[];
   readonly primaryDomains: readonly SearchField[];
@@ -271,6 +274,7 @@ function searchFields(pattern: CatalogPattern, catalog: McpCatalog): SearchField
   const topic = catalog.topics.find((candidate) => candidate.id === pattern.topic);
   const both = (text: Bilingual) => toField(`${text.ko} ${text.en}`);
   const fields: SearchFields = {
+    slug: normalize(pattern.slug),
     names: [pattern.name.ko, pattern.name.en].map(toField),
     aliases: pattern.aliases.map(toField),
     primaryDomains: pattern.domains.primary.map(toField),
@@ -284,8 +288,11 @@ function searchFields(pattern: CatalogPattern, catalog: McpCatalog): SearchField
   return fields;
 }
 
-/** A whole name or alias, the only match a single syllable or a joined pair of words gets. */
+/**
+ * A whole slug, name or alias, the only match a single syllable or a joined pair of words gets.
+ */
 function scoreExact(fields: SearchFields, word: string): number {
+  if (fields.slug === word) return SCORE.exactSlug;
   if (fields.names.some((field) => field.normalized === word)) return SCORE.exactName;
   if (fields.aliases.some((field) => field.normalized === word)) return SCORE.exactAlias;
   return 0;
@@ -303,6 +310,7 @@ function scoreWord(fields: SearchFields, word: string, aroundTerms = true): numb
     list.some((field) => fieldContains(field, word));
   const around = (list: readonly SearchField[]) =>
     aroundTerms && list.some((field) => wordContainsTerm(word, field));
+  if (fields.slug === word) return SCORE.exactSlug;
   if (exact(fields.names)) return SCORE.exactName;
   if (
     fields.names.some(
