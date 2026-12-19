@@ -1,5 +1,4 @@
-import { useState } from "react";
-import { Link, useSearchParams } from "react-router";
+import { Link } from "react-router";
 
 import {
   CATALOG_SECTIONS,
@@ -15,6 +14,7 @@ import { roadmapEntryMatcher } from "@/features/search-patterns/model/searchRoad
 import { CatalogBreadcrumb } from "@/entities/pattern/ui/CatalogBreadcrumb";
 import { useLocale } from "@/shared/i18n/locale";
 import { useMessages } from "@/shared/i18n/messages";
+import { useUrlSearchText } from "@/shared/lib/useUrlSearchText";
 import { textLinkClassName } from "@/shared/ui/primitives/textLink";
 
 const topicGroups = [...CATALOG_SECTIONS, { id: "other" as const }]
@@ -27,17 +27,11 @@ const topicGroups = [...CATALOG_SECTIONS, { id: "other" as const }]
   .filter((section) => section.topics.length > 0);
 
 export function RoadmapPage() {
-  const [params] = useSearchParams();
-  return <TopicIndex key={params.get("q") ?? ""} initialQuery={params.get("q") ?? ""} />;
-}
-
-function TopicIndex({ initialQuery }: { readonly initialQuery: string }) {
   const locale = useLocale();
   const messages = useMessages();
-  const [params, setParams] = useSearchParams();
+  const { text: query, update: setQuery, searchParams: params } = useUrlSearchText();
   const selectedTopic = ROADMAP_TOPICS.find((topic) => topic.id === params.get("category"));
   const category = selectedTopic?.id ?? "";
-  const [query, setQuery] = useState(initialQuery);
   const matches = roadmapEntryMatcher(query, locale);
   const sections = ROADMAP_TOPICS.filter((topic) => !category || topic.id === category)
     .map((topic) => ({
@@ -61,11 +55,16 @@ function TopicIndex({ initialQuery }: { readonly initialQuery: string }) {
           {messages.roadmap.topic}
           <select
             value={category}
-            onChange={(event) =>
-              setParams(event.target.value ? { category: event.target.value } : {}, {
-                replace: true,
-              })
-            }
+            onChange={(event) => {
+              const next = event.target.value;
+              setQuery(query, {
+                edit: (current) => {
+                  if (next) current.set("category", next);
+                  else current.delete("category");
+                },
+                resetScroll: true,
+              });
+            }}
             className="min-h-11 w-full rounded-input border border-rule-strong bg-paper px-3 text-body"
           >
             <option value="">{messages.roadmap.allTopics}</option>

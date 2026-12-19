@@ -14,6 +14,11 @@ version's section below ([`release.yml`](.github/workflows/release.yml)).
   Atlas's `@/shared/ui/patterns/...` path), so the component and usage files work side by side
   once copied. The code tab, the Markdown page copy and the MCP `get_pattern_source` tool all
   hand out the same files.
+- The roadmap and comparison guide searches now live in the address (`?q=`), like the catalog
+  search: going back from a detail page, reloading or opening a shared link shows the same
+  search, and the roadmap keeps its topic alongside it. Typing adds no history entries.
+- Searching for a pattern's slug, such as `before-after-slider`, now shows that pattern first in
+  the catalog search, the command palette and MCP `search_patterns`.
 - In a page copied as Markdown, Alternatives links between a concept and a component now point
   at the target's own address (`/patterns/…` or `/concepts/…`), keeping `/en/` on English pages.
 
