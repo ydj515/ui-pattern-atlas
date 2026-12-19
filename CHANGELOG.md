@@ -19,6 +19,8 @@ version's section below ([`release.yml`](.github/workflows/release.yml)).
   search, and the roadmap keeps its topic alongside it. Typing adds no history entries.
 - Searching for a pattern's slug, such as `before-after-slider`, now shows that pattern first in
   the catalog search, the command palette and MCP `search_patterns`.
+- In a page copied as Markdown, Alternatives links between a concept and a component now point
+  at the target's own address (`/patterns/…` or `/concepts/…`), keeping `/en/` on English pages.
 
 ## 1.4.1 - 2026-12-18
 

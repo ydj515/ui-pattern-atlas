@@ -1,4 +1,4 @@
-import { canonicalUrl } from "@/features/copy-page/model/patternMarkdown";
+import { canonicalUrl, siteUrl } from "@/features/copy-page/model/patternMarkdown";
 
 /** What a user flow guide shows at the moment it is copied, with the page's own headings. */
 export interface GuidePage {
@@ -30,12 +30,6 @@ export interface GuidePage {
     /** Related patterns, with paths from the site root such as `/patterns/tabs`. */
     readonly related: readonly { readonly name: string; readonly path: string }[];
   };
-}
-
-/** A path from the site root, resolved under the page's language, e.g. `/en/patterns/tabs`. */
-function siteUrl(pageUrl: string, path: string): string {
-  // Guide pages sit one folder down (`/guides/<slug>`), so `..` is the language root.
-  return new URL(`../${path.replace(/^\//, "")}`, canonicalUrl(pageUrl)).toString();
 }
 
 /**
