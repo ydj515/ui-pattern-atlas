@@ -7,6 +7,9 @@ version's section below ([`release.yml`](.github/workflows/release.yml)).
 
 ### Fixed
 
+- A live demo that fails to load now says so instead of leaving a blank, busy stage, and offers
+  Try again; Start over retries it too. When a retry fails as well, it suggests reloading the
+  page.
 - The roadmap and comparison guide searches now live in the address (`?q=`), like the catalog
   search: going back from a detail page, reloading or opening a shared link shows the same
   search, and the roadmap keeps its topic alongside it. Typing adds no history entries.
