@@ -148,6 +148,11 @@ Shared chrome primitives live in `src/shared/ui/primitives/`.
   recently, as pattern cards under ruled sections. The header links to it with a star `icon`
   button (the site menu on small screens). A pattern page shows a bordered "Save" toggle with a
   star beside the copy button.
+- **New patterns**: `/new` has one ruled section per release, newest first: the version in
+  `title` weight with its date in `caption` `graphite`, the count and an external "release notes"
+  text link on the right, then the release's pattern cards, or one `body-sm` `graphite` line when
+  it added none. Under the catalog search suggestions, a centred `caption` text link names the
+  newest release with additions; the site menu on small screens links the page too.
 - **Demo area**: on a detail page, "Preview" and "Code" tabs (ink underline on the selected
   one) over the demo stage, with "start over" at the right of the row. The code tab holds the
   implementation files; concept entries have no code tab. The section list on the right starts

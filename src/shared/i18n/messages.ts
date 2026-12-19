@@ -1849,6 +1849,16 @@ const ko = {
     pageToggle: "즐겨찾기",
     browse: "패턴 둘러보기",
   },
+  whatsNew: {
+    title: "새로 추가된 패턴",
+    intro: "릴리스마다 새로 들어온 패턴이에요. 다른 주제로 옮기기만 한 패턴은 넣지 않았어요.",
+    release: (version: string) => `v${version}`,
+    count: (value: number) => `새 패턴 ${value}개`,
+    none: "이 릴리스에는 새 패턴이 없어요.",
+    releaseNotes: (version: string) => `v${version} 릴리스 노트`,
+    allReleases: "GitHub의 모든 릴리스",
+    catalogLink: (version: string, value: number) => `v${version}에서 새 패턴 ${value}개`,
+  },
   entryStatus: {
     comparisonDemo: "비교 가이드 · 데모",
     comparison: "비교 가이드",
@@ -3836,6 +3846,18 @@ const en: Messages = {
     cardToggle: (name: string) => `Save ${name}`,
     pageToggle: "Save",
     browse: "Browse patterns",
+  },
+  whatsNew: {
+    title: "New patterns",
+    intro:
+      "The patterns each release added. Patterns that only moved to another topic are not listed.",
+    release: (version: string) => `v${version}`,
+    count: (value: number) => `${count(value, "new pattern", "new patterns")}`,
+    none: "This release added no patterns.",
+    releaseNotes: (version: string) => `v${version} release notes`,
+    allReleases: "All releases on GitHub",
+    catalogLink: (version: string, value: number) =>
+      `${count(value, "new pattern", "new patterns")} in v${version}`,
   },
   entryStatus: {
     comparisonDemo: "Comparison guide · Demo",

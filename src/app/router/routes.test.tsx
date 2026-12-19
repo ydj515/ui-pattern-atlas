@@ -685,6 +685,7 @@ describe("mobile header navigation", () => {
     const menu = within(navigation);
     expect(menu.getAllByRole("link")).toEqual([
       menu.getByRole("link", { name: "전체 주제 보기" }),
+      menu.getByRole("link", { name: "새로 추가된 패턴" }),
       menu.getByRole("link", { name: "저장한 패턴" }),
       menu.getByRole("link", { name: "GitHub" }),
     ]);

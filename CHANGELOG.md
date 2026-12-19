@@ -7,6 +7,9 @@ version's section below ([`release.yml`](.github/workflows/release.yml)).
 
 ### Added
 
+- A New patterns page (`/new`) lists the patterns each release added, newest first, with the
+  release date and a link to its GitHub release. Patterns that only moved topic are left out, and
+  the catalog links the newest additions under the search field.
 - Live demos can be shown at mobile (375px), tablet (768px) or desktop (1280px) width, or the
   page's full width. Fixed sizes run the demo on its own in a frame of that width, so its media
   queries and overlays behave as in a window of the same size; a frame wider than the screen
