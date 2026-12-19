@@ -110,6 +110,35 @@ describe("saved patterns store", () => {
     expect(store.getSnapshot()).toEqual({ favorites: ["tabs"], recent: ["toast"] });
   });
 
+  it("keeps another tab's change made while nothing was listening", () => {
+    const store = createSavedPatternsStore(isKnown);
+    const unsubscribe = store.subscribe(() => {});
+    store.toggleFavorite("tabs");
+    unsubscribe();
+    // Another tab saves a pattern while this one shows a page without saved patterns.
+    window.localStorage.setItem(FAVORITES_STORAGE_KEY, '["toast","tabs"]');
+    const listener = vi.fn();
+    const resubscribe = store.subscribe(listener);
+    expect(store.getSnapshot().favorites).toEqual(["toast", "tabs"]);
+    // The next change starts from the stored list, so the other tab's favorite stays.
+    store.toggleFavorite("modal-dialog");
+    expect(store.getSnapshot().favorites).toEqual(["modal-dialog", "toast", "tabs"]);
+    expect(JSON.parse(window.localStorage.getItem(FAVORITES_STORAGE_KEY) ?? "")).toEqual([
+      "modal-dialog",
+      "toast",
+      "tabs",
+    ]);
+    resubscribe();
+  });
+
+  it("starts each change from what is stored now", () => {
+    const store = createSavedPatternsStore(isKnown);
+    store.recordVisit("tabs");
+    window.localStorage.setItem(RECENT_STORAGE_KEY, '["toast","tabs"]');
+    store.recordVisit("modal-dialog");
+    expect(store.getSnapshot().recent).toEqual(["modal-dialog", "toast", "tabs"]);
+  });
+
   it("follows a change made in another tab", () => {
     const store = createSavedPatternsStore(isKnown);
     const listener = vi.fn();

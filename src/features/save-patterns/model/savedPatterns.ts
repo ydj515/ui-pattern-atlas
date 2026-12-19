@@ -41,13 +41,17 @@ export function moveToFront(slugs: readonly string[], slug: string, limit = Infi
   return [slug, ...slugs.filter((other) => other !== slug)].slice(0, limit);
 }
 
-function readList(key: string, isKnown: (slug: string) => boolean): string[] {
+/** The stored list, or `undefined` when storage is blocked (privacy settings, sandboxed frames). */
+function readList(key: string, isKnown: (slug: string) => boolean): string[] | undefined {
   try {
     return parseSlugList(window.localStorage.getItem(key), isKnown);
   } catch {
-    // Storage is blocked (privacy settings, sandboxed frames); start with an empty list.
-    return [];
+    return undefined;
   }
+}
+
+function sameList(a: readonly string[], b: readonly string[]): boolean {
+  return a.length === b.length && a.every((slug, index) => slug === b[index]);
 }
 
 function writeList(key: string, slugs: readonly string[]): void {
@@ -60,21 +64,36 @@ function writeList(key: string, slugs: readonly string[]): void {
 
 /**
  * The lists as one external store for `useSyncExternalStore`. Each change publishes a new
- * snapshot object, and another tab's change arrives through the `storage` event.
+ * snapshot object, and another tab's change arrives through the `storage` event. Storage stays
+ * the source of truth: every change starts from what is stored now, and the store reads it again
+ * when a page starts listening, so a change another tab made while nothing listened is kept.
  */
 export function createSavedPatternsStore(isKnown: (slug: string) => boolean) {
   const listeners = new Set<() => void>();
   let snapshot: SavedPatterns | undefined;
 
+  /** What is stored now; a blocked storage keeps the lists of this visit. */
   function read(): SavedPatterns {
     return {
-      favorites: readList(FAVORITES_STORAGE_KEY, isKnown),
-      recent: readList(RECENT_STORAGE_KEY, isKnown),
+      favorites: readList(FAVORITES_STORAGE_KEY, isKnown) ?? snapshot?.favorites ?? [],
+      recent: readList(RECENT_STORAGE_KEY, isKnown) ?? snapshot?.recent ?? [],
     };
   }
 
   function current(): SavedPatterns {
     snapshot ??= read();
+    return snapshot;
+  }
+
+  /** Reads storage again and keeps the snapshot object when nothing changed. */
+  function refresh(): SavedPatterns {
+    const next = read();
+    if (
+      snapshot === undefined ||
+      !sameList(next.favorites, snapshot.favorites) ||
+      !sameList(next.recent, snapshot.recent)
+    )
+      snapshot = next;
     return snapshot;
   }
 
@@ -88,22 +107,30 @@ export function createSavedPatternsStore(isKnown: (slug: string) => boolean) {
       event.key === null ||
       event.key === FAVORITES_STORAGE_KEY ||
       event.key === RECENT_STORAGE_KEY
-    )
-      publish(read());
+    ) {
+      const before = snapshot;
+      const next = refresh();
+      if (next !== before) publish(next);
+    }
   }
 
   return {
     getSnapshot: current,
     subscribe(listener: () => void) {
       listeners.add(listener);
-      if (listeners.size === 1) window.addEventListener("storage", onStorage);
+      if (listeners.size === 1) {
+        window.addEventListener("storage", onStorage);
+        // Nothing listened before: another tab may have changed the lists meanwhile.
+        // useSyncExternalStore reads the snapshot again right after subscribing.
+        refresh();
+      }
       return () => {
         listeners.delete(listener);
         if (listeners.size === 0) window.removeEventListener("storage", onStorage);
       };
     },
     toggleFavorite(slug: string) {
-      const { favorites, recent } = current();
+      const { favorites, recent } = refresh();
       const next = favorites.includes(slug)
         ? favorites.filter((other) => other !== slug)
         : moveToFront(favorites, slug);
@@ -112,19 +139,25 @@ export function createSavedPatternsStore(isKnown: (slug: string) => boolean) {
     },
     recordVisit(slug: string) {
       if (!isKnown(slug)) return;
-      const { favorites, recent } = current();
-      if (recent[0] === slug) return;
+      const before = snapshot;
+      const stored = refresh();
+      const { favorites, recent } = stored;
+      if (recent[0] === slug) {
+        if (stored !== before) publish(stored);
+        return;
+      }
       const next = moveToFront(recent, slug, RECENT_LIMIT);
       writeList(RECENT_STORAGE_KEY, next);
       publish({ favorites, recent: next });
     },
     clearRecent() {
       writeList(RECENT_STORAGE_KEY, []);
-      publish({ favorites: current().favorites, recent: [] });
+      publish({ favorites: refresh().favorites, recent: [] });
     },
     /** Reads storage again, e.g. after something else changed it in this tab. */
     reload() {
-      publish(read());
+      snapshot = undefined;
+      publish(current());
     },
   };
 }
