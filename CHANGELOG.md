@@ -3,6 +3,13 @@
 Notable changes in each release. Pushing a version tag creates its GitHub release from that
 version's section below ([`release.yml`](.github/workflows/release.yml)).
 
+## Unreleased
+
+### Fixed
+
+- `pnpm run dev`, `test` and `build` no longer warn that the Vite config imports a file without
+  its extension, which the upcoming native config loader would not support.
+
 ## 1.4.1 - 2026-12-18
 
 ### Added
