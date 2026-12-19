@@ -69,6 +69,9 @@ describe("loadPatternMarkdown", () => {
     expect(markdown).toContain(
       `: ${pattern.kind === "concept" ? "" : pattern.sources[0]?.fileName}`,
     );
+    // The usage file imports the component beside it, as it works once copied.
+    expect(markdown).toContain('from "./Tabs";');
+    expect(markdown).not.toContain('from "@/');
   });
 
   it("skips implementation files for a concept entry", async () => {

@@ -87,6 +87,12 @@ describe("MCP catalog snapshot", () => {
     expect(sources.map((entry) => entry.slug)).toEqual(components.map((pattern) => pattern.slug));
     const toast = parseCatalogSources(sources.find((entry) => entry.slug === "toast"));
     expect(toast.files[0]?.code).toContain("export function");
+    // get_pattern_source hands out the files as they work once copied into one folder.
+    for (const entry of sources) {
+      for (const file of entry.files) {
+        expect(file.code, `${entry.slug}/${file.fileName}`).not.toMatch(/from\s*["']@\//);
+      }
+    }
   });
 
   it("rejects a snapshot that is not the catalog", () => {
