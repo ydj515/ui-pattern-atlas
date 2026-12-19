@@ -19,7 +19,9 @@ export function CompareIcon({ filled }: { readonly filled: boolean }) {
       strokeLinejoin="round"
     >
       {filled ? <rect x="1" y="1" width="18" height="18" rx="4" fill="currentColor" /> : null}
-      <g className={filled ? "stroke-paper" : undefined}>
+      {/* Forced colours paint the square in the system text colour; Canvas keeps the arrows
+          readable on it in any contrast theme. */}
+      <g className={filled ? "stroke-paper forced-colors:stroke-[Canvas]" : undefined}>
         <path d="M4.5 7h11m-3-3 3 3-3 3" />
         <path d="M15.5 13h-11m3-3-3 3 3 3" />
       </g>
