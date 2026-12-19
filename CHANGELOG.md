@@ -3,6 +3,13 @@
 Notable changes in each release. Pushing a version tag creates its GitHub release from that
 version's section below ([`release.yml`](.github/workflows/release.yml)).
 
+## Unreleased
+
+### Fixed
+
+- In a page copied as Markdown, Alternatives links between a concept and a component now point
+  at the target's own address (`/patterns/…` or `/concepts/…`), keeping `/en/` on English pages.
+
 ## 1.4.1 - 2026-12-18
 
 ### Added
