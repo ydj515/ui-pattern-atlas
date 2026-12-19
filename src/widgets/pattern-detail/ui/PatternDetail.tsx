@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useEffect, useRef, type ReactNode } from "react";
 import { Link, useLocation } from "react-router";
 
 import { findPatternBySlug, PATTERNS } from "@/entities/pattern/catalog";
@@ -6,15 +6,15 @@ import {
   patternHeadword,
   patternPath,
   patternSecondaryName,
-  type GuideLoader,
   type Pattern,
-  type PatternGuide,
 } from "@/entities/pattern/model/pattern";
 
 import { localizePattern } from "@/entities/pattern/i18n/catalogText";
+import { usePatternGuide } from "@/entities/pattern/model/usePatternGuide";
 import { CopyPageButton } from "@/features/copy-page/ui/CopyPageButton";
 import { savedPatternsStore } from "@/features/save-patterns/model/useSavedPatterns";
 import { FavoriteButton } from "@/features/save-patterns/ui/FavoriteButton";
+import { CompareToggle } from "@/features/compare-patterns/ui/CompareToggle";
 import { DemoPanel } from "@/widgets/pattern-detail/ui/DemoPanel";
 import { useLocale, type Locale } from "@/shared/i18n/locale";
 import { useMessages } from "@/shared/i18n/messages";
@@ -97,7 +97,8 @@ const markers = {
   },
 } as const;
 
-function GuidanceList({
+/** Guidance items with a check (do) or a cross (don't) in front of each. */
+export function GuidanceList({
   items,
   tone,
 }: {
@@ -130,53 +131,6 @@ function EntryLine({ term, children }: { readonly term: string; readonly childre
       <dd className="text-ink/80">{children}</dd>
     </div>
   );
-}
-
-const guides = new Map<GuideLoader, PatternGuide>();
-
-type GuideState =
-  | { readonly status: "ready"; readonly guide: PatternGuide }
-  | { readonly status: "loading" | "failed"; readonly guide?: never };
-
-/** Loads an entry's guidance once per page; pages seen before render it right away. */
-function usePatternGuide(load: GuideLoader): GuideState & { readonly retry: () => void } {
-  const [attempt, setAttempt] = useState(0);
-  const [state, setState] = useState<GuideState & { readonly load: GuideLoader }>(() => {
-    const guide = guides.get(load);
-    return guide ? { load, status: "ready", guide } : { load, status: "loading" };
-  });
-
-  useEffect(() => {
-    if (guides.has(load)) return;
-    let active = true;
-    load().then(
-      (guide) => {
-        guides.set(load, guide);
-        if (active) setState({ load, status: "ready", guide });
-      },
-      () => {
-        if (active) setState({ load, status: "failed" });
-      },
-    );
-    return () => {
-      active = false;
-    };
-  }, [load, attempt]);
-
-  const cached = guides.get(load);
-  const current: GuideState =
-    state.load === load
-      ? state
-      : cached
-        ? { status: "ready", guide: cached }
-        : { status: "loading" };
-  return {
-    ...current,
-    retry: () => {
-      setState({ load, status: "loading" });
-      setAttempt((count) => count + 1);
-    },
-  };
 }
 
 /** Full guidance page for a single pattern, laid out like a dictionary entry. */
@@ -221,6 +175,11 @@ export function PatternDetail({ pattern }: { readonly pattern: Pattern }) {
             <p className="text-lead sm:col-span-2 sm:row-start-2">{pattern.description}</p>
             <div className="flex flex-wrap items-start gap-2 justify-self-start sm:col-start-2 sm:row-start-1 sm:justify-self-end">
               <FavoriteButton
+                slug={pattern.slug}
+                name={patternHeadword(pattern, locale)}
+                variant="page"
+              />
+              <CompareToggle
                 slug={pattern.slug}
                 name={patternHeadword(pattern, locale)}
                 variant="page"
