@@ -16,6 +16,7 @@ export function sitemapPaths(): readonly string[] {
     "/",
     "/compare",
     "/roadmap",
+    "/new",
     ...GUIDES.map((guide) => guide.path),
     ...PATTERNS.map(patternPath),
     ...(COMPARISON_TOPIC?.entries ?? []).map((entry) => `/compare/${comparisonSlug(entry)}`),
