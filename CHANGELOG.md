@@ -17,6 +17,8 @@ version's section below ([`release.yml`](.github/workflows/release.yml)).
 - The roadmap and comparison guide searches now live in the address (`?q=`), like the catalog
   search: going back from a detail page, reloading or opening a shared link shows the same
   search, and the roadmap keeps its topic alongside it. Typing adds no history entries.
+- Searching for a pattern's slug, such as `before-after-slider`, now shows that pattern first in
+  the catalog search, the command palette and MCP `search_patterns`.
 
 ## 1.4.1 - 2026-12-18
 
