@@ -72,6 +72,33 @@
 .thumb-co-ct-all {
   animation-name: thumb-co-ct-all;
 }
+.thumb-co-ct-t0 {
+  animation-name: thumb-co-ct-t0;
+}
+.thumb-co-ct-t1 {
+  animation-name: thumb-co-ct-t1;
+}
+.thumb-co-ct-t2 {
+  animation-name: thumb-co-ct-t2;
+}
+.thumb-co-ct-btn0 {
+  animation-name: thumb-co-ct-btn0;
+}
+.thumb-co-ct-btn1 {
+  animation-name: thumb-co-ct-btn1;
+}
+.thumb-co-ct-q0 {
+  animation-name: thumb-co-ct-q0;
+}
+.thumb-co-ct-q1 {
+  animation-name: thumb-co-ct-q1;
+}
+.thumb-co-ct-tp0 {
+  animation-name: thumb-co-ct-tp0;
+}
+.thumb-co-ct-tp1 {
+  animation-name: thumb-co-ct-tp1;
+}
 .thumb-co-cs-cursor {
   animation-name: thumb-co-cs-cursor;
 }
@@ -138,6 +165,33 @@
 .thumb-co-oc-b {
   animation-name: thumb-co-oc-b;
 }
+.thumb-co-oc-amt0 {
+  animation-name: thumb-co-oc-amt0;
+}
+.thumb-co-oc-amt1 {
+  animation-name: thumb-co-oc-amt1;
+}
+.thumb-co-oc-amt2 {
+  animation-name: thumb-co-oc-amt2;
+}
+.thumb-co-oc-back0 {
+  animation-name: thumb-co-oc-back0;
+}
+.thumb-co-oc-back1 {
+  animation-name: thumb-co-oc-back1;
+}
+.thumb-co-oc-back2 {
+  animation-name: thumb-co-oc-back2;
+}
+.thumb-co-oc-ref0 {
+  animation-name: thumb-co-oc-ref0;
+}
+.thumb-co-oc-ref1 {
+  animation-name: thumb-co-oc-ref1;
+}
+.thumb-co-oc-ref2 {
+  animation-name: thumb-co-oc-ref2;
+}
 
 /* Cart: leave 캔버스 백 out, add a 행주; only selected lines count. */
 
@@ -196,6 +250,141 @@
   97%,
   100% {
     opacity: 1;
+  }
+}
+
+@keyframes thumb-co-ct-t0 {
+  0%,
+  19% {
+    opacity: 1;
+  }
+  20%,
+  96% {
+    opacity: 0;
+  }
+  97%,
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes thumb-co-ct-t1 {
+  0%,
+  19% {
+    opacity: 0;
+  }
+  20%,
+  49% {
+    opacity: 1;
+  }
+  50%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes thumb-co-ct-t2 {
+  0%,
+  49% {
+    opacity: 0;
+  }
+  50%,
+  96% {
+    opacity: 1;
+  }
+  97%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes thumb-co-ct-btn0 {
+  0%,
+  19% {
+    opacity: 1;
+  }
+  20%,
+  96% {
+    opacity: 0;
+  }
+  97%,
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes thumb-co-ct-btn1 {
+  0%,
+  19% {
+    opacity: 0;
+  }
+  20%,
+  96% {
+    opacity: 1;
+  }
+  97%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes thumb-co-ct-q0 {
+  0%,
+  49% {
+    opacity: 1;
+  }
+  50%,
+  96% {
+    opacity: 0;
+  }
+  97%,
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes thumb-co-ct-q1 {
+  0%,
+  49% {
+    opacity: 0;
+  }
+  50%,
+  96% {
+    opacity: 1;
+  }
+  97%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes thumb-co-ct-tp0 {
+  0%,
+  49% {
+    opacity: 1;
+  }
+  50%,
+  96% {
+    opacity: 0;
+  }
+  97%,
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes thumb-co-ct-tp1 {
+  0%,
+  49% {
+    opacity: 0;
+  }
+  50%,
+  96% {
+    opacity: 1;
+  }
+  97%,
+  100% {
+    opacity: 0;
   }
 }
 
@@ -590,6 +779,141 @@
 }
 
 @keyframes thumb-co-oc-b {
+  0%,
+  47% {
+    opacity: 0;
+  }
+  48%,
+  96% {
+    opacity: 1;
+  }
+  97%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes thumb-co-oc-amt0 {
+  0%,
+  19% {
+    opacity: 1;
+  }
+  20%,
+  96% {
+    opacity: 0;
+  }
+  97%,
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes thumb-co-oc-amt1 {
+  0%,
+  19% {
+    opacity: 0;
+  }
+  20%,
+  47% {
+    opacity: 1;
+  }
+  48%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes thumb-co-oc-amt2 {
+  0%,
+  47% {
+    opacity: 0;
+  }
+  48%,
+  96% {
+    opacity: 1;
+  }
+  97%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes thumb-co-oc-back0 {
+  0%,
+  19% {
+    opacity: 1;
+  }
+  20%,
+  96% {
+    opacity: 0;
+  }
+  97%,
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes thumb-co-oc-back1 {
+  0%,
+  19% {
+    opacity: 0;
+  }
+  20%,
+  47% {
+    opacity: 1;
+  }
+  48%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes thumb-co-oc-back2 {
+  0%,
+  47% {
+    opacity: 0;
+  }
+  48%,
+  96% {
+    opacity: 1;
+  }
+  97%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes thumb-co-oc-ref0 {
+  0%,
+  19% {
+    opacity: 1;
+  }
+  20%,
+  96% {
+    opacity: 0;
+  }
+  97%,
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes thumb-co-oc-ref1 {
+  0%,
+  19% {
+    opacity: 0;
+  }
+  20%,
+  47% {
+    opacity: 1;
+  }
+  48%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes thumb-co-oc-ref2 {
   0%,
   47% {
     opacity: 0;

@@ -65,10 +65,11 @@ function vocabulary(sources: readonly string[]): Vocabulary {
 
 /**
  * Whether the sources can produce this class or keyframes name: literally, from a prefix
- * passed as a prop and completed with a suffix (`${motion}-from`), or from a template.
+ * passed as a prop and completed with a suffix (`${motion}-from`) or an index
+ * (`${motion}${index}`), or from a template.
  */
 function canProduce({ tokens, templatePrefixes }: Vocabulary, name: string): boolean {
-  if (tokens.has(name)) return true;
+  if (tokens.has(name) || tokens.has(name.replace(/\d+$/, ""))) return true;
   for (let cut = name.lastIndexOf("-"); cut > 7; cut = name.lastIndexOf("-", cut - 1)) {
     if (tokens.has(name.slice(0, cut)) || tokens.has(name.slice(0, cut + 1))) return true;
   }
