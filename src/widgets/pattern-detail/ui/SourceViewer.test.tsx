@@ -64,4 +64,23 @@ describe("SourceViewer", () => {
     );
     expect(load).toHaveBeenCalledTimes(2);
   });
+
+  it("shows and copies a usage file that imports the component beside it", async () => {
+    const { findPatternBySlug } = await import("@/entities/pattern/catalog");
+    const pattern = findPatternBySlug("dropdown-menu");
+    if (!pattern || pattern.kind === "concept") throw new Error("dropdown-menu has no sources");
+    const user = userEvent.setup();
+    const { SourceViewer } = await import("@/widgets/pattern-detail/ui/SourceViewer");
+    render(<SourceViewer sources={pattern.sources} />);
+
+    await user.click(screen.getByRole("tab", { name: "Usage · DropdownMenuDemo.tsx" }));
+    const block = screen.getByLabelText("DropdownMenuDemo.tsx 소스 코드");
+    await waitFor(() => expect(block).toHaveTextContent('from "./DropdownMenu"'));
+    await user.click(screen.getByRole("button", { name: "DropdownMenuDemo.tsx 코드 복사" }));
+
+    const copied = await navigator.clipboard.readText();
+    expect(copied).toContain('import { DropdownMenu } from "./DropdownMenu";');
+    expect(copied).not.toContain("@/");
+    expect(block.textContent?.replaceAll("\n", "")).toBe(copied.trimEnd().replaceAll("\n", ""));
+  });
 });
