@@ -1,50 +1,55 @@
-import { useEffect, useState } from "react";
+import { useEffect, useSyncExternalStore } from "react";
 
 import type { GuideLoader, PatternGuide } from "@/entities/pattern/model/pattern";
-
-const guides = new Map<GuideLoader, PatternGuide>();
 
 type GuideState =
   | { readonly status: "ready"; readonly guide: PatternGuide }
   | { readonly status: "loading" | "failed"; readonly guide?: never };
 
+/**
+ * One load per entry for the whole page, shared by every component that shows its guidance (the
+ * comparison page shows three sections of each pattern's guide). A retry from any of them
+ * updates all of them, and pages seen before render the guidance right away.
+ */
+const guides = new Map<GuideLoader, GuideState>();
+const listeners = new Set<() => void>();
+
+function subscribe(listener: () => void) {
+  listeners.add(listener);
+  return () => {
+    listeners.delete(listener);
+  };
+}
+
+function settle(load: GuideLoader, state: GuideState) {
+  guides.set(load, state);
+  for (const listener of listeners) listener();
+}
+
+function start(load: GuideLoader) {
+  if (guides.get(load)?.status === "loading") return;
+  settle(load, { status: "loading" });
+  load().then(
+    (guide) => settle(load, { status: "ready", guide }),
+    () => settle(load, { status: "failed" }),
+  );
+}
+
+const LOADING: GuideState = { status: "loading" };
+
 /** Loads an entry's guidance once per page; pages seen before render it right away. */
 export function usePatternGuide(load: GuideLoader): GuideState & { readonly retry: () => void } {
-  const [attempt, setAttempt] = useState(0);
-  const [state, setState] = useState<GuideState & { readonly load: GuideLoader }>(() => {
-    const guide = guides.get(load);
-    return guide ? { load, status: "ready", guide } : { load, status: "loading" };
-  });
+  const state = useSyncExternalStore(
+    subscribe,
+    () => guides.get(load) ?? LOADING,
+    () => LOADING,
+  );
 
+  // Opening an entry loads its guidance, and tries again if an earlier visit failed.
   useEffect(() => {
-    if (guides.has(load)) return;
-    let active = true;
-    load().then(
-      (guide) => {
-        guides.set(load, guide);
-        if (active) setState({ load, status: "ready", guide });
-      },
-      () => {
-        if (active) setState({ load, status: "failed" });
-      },
-    );
-    return () => {
-      active = false;
-    };
-  }, [load, attempt]);
+    const current = guides.get(load);
+    if (current === undefined || current.status === "failed") start(load);
+  }, [load]);
 
-  const cached = guides.get(load);
-  const current: GuideState =
-    state.load === load
-      ? state
-      : cached
-        ? { status: "ready", guide: cached }
-        : { status: "loading" };
-  return {
-    ...current,
-    retry: () => {
-      setState({ load, status: "loading" });
-      setAttempt((count) => count + 1);
-    },
-  };
+  return { ...state, retry: () => start(load) };
 }

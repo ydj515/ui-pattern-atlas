@@ -131,6 +131,15 @@ describe("comparing chosen patterns side by side", () => {
     expect(screen.queryByRole("list", { name: "고른 패턴" })).toBeNull();
   });
 
+  it("removes the last pattern for good, even with picks remembered from browsing", async () => {
+    const user = userEvent.setup();
+    const router = renderIn("ko", "/side-by-side?patterns=modal-dialog");
+    await user.click(screen.getByRole("button", { name: "모달 다이얼로그 빼기" }));
+    expect(router.state.location.search).toBe("");
+    expect(screen.queryByRole("list", { name: "고른 패턴" })).toBeNull();
+    expect(compareSelectionStore.getSnapshot()).toEqual([]);
+  });
+
   it("points concept entries, which have no code, to their page", () => {
     renderIn("ko", "/side-by-side?patterns=chunky,modal-dialog");
     const code = within(screen.getByRole("region", { name: "구현 코드" }));

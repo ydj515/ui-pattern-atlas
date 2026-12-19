@@ -83,9 +83,14 @@ export function SideBySidePage() {
   });
   const dropped = droppedFrom(location.state);
 
-  function show(next: readonly string[], state?: { readonly dropped: Dropped }) {
+  /**
+   * Shows other picks. The stored picks change first: an address without picks restores the
+   * stored ones, so removing the last pattern must not bring it back.
+   */
+  function show(next: readonly string[]) {
+    compareSelectionStore.replace(next);
     const search = compareSearch(next);
-    void navigate({ search: search ? `?${search}` : "" }, { replace: true, state });
+    void navigate({ search: search ? `?${search}` : "" }, { replace: true });
   }
 
   // Keep only what the page shows in the address, and say what was left out.
@@ -157,13 +162,7 @@ export function SideBySidePage() {
           </select>
         </label>
         {slugs.length > 0 ? (
-          <Button
-            className="min-h-11"
-            onClick={() => {
-              compareSelectionStore.clear();
-              show([]);
-            }}
-          >
+          <Button className="min-h-11" onClick={() => show([])}>
             {messages.sideBySide.clear}
           </Button>
         ) : null}
