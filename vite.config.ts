@@ -127,6 +127,10 @@ export default defineConfig({
           environment: "jsdom",
           setupFiles: ["./src/test/setup.ts"],
           css: false,
+          // Router tests render the whole catalog (about 700 cards) in jsdom: under a second
+          // locally, but past the default 5 s on a busy CI runner with coverage on. A real hang
+          // still fails, just later.
+          testTimeout: 20_000,
           exclude: [...configDefaults.exclude, "**/*.browser.test.{ts,tsx}"],
         },
       },
