@@ -3,6 +3,7 @@ import { describe, expect, it } from "vitest";
 import { GUIDE_RULES } from "@/entities/flow-guide/model/guideRules";
 import type { AnyGuideRules } from "@/entities/flow-guide/model/rules";
 import { PATTERNS } from "@/entities/pattern/catalog";
+import { hasCopyReadySource } from "@/entities/pattern/model/pattern";
 import { buildMcpCatalog, buildMcpSources } from "@/server/mcp/buildCatalog";
 import { SEARCH_ALIASES } from "@/features/search-patterns/model/searchAliases";
 import { parseCatalogSources, parseMcpCatalog } from "@/server/mcp/catalogSchema";
@@ -85,6 +86,17 @@ describe("MCP catalog snapshot", () => {
     const sources = await buildMcpSources();
     const components = PATTERNS.filter((pattern) => pattern.kind !== "concept");
     expect(sources.map((entry) => entry.slug)).toEqual(components.map((pattern) => pattern.slug));
+    // The catalog's code filter and card label offer exactly the entries MCP has source for.
+    expect(PATTERNS.filter(hasCopyReadySource).map((pattern) => pattern.slug)).toEqual(
+      sources.map((entry) => entry.slug),
+    );
+    const catalog = await buildMcpCatalog();
+    for (const pattern of catalog.patterns) {
+      const entry = PATTERNS.find(({ slug }) => slug === pattern.slug);
+      expect(pattern.sourceFiles.length > 0, pattern.slug).toBe(
+        entry !== undefined && hasCopyReadySource(entry),
+      );
+    }
     const toast = parseCatalogSources(sources.find((entry) => entry.slug === "toast"));
     expect(toast.files[0]?.code).toContain("export function");
     // get_pattern_source hands out the files as they work once copied into one folder.

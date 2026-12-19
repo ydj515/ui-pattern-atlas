@@ -3,6 +3,15 @@
 Notable changes in each release. Pushing a version tag creates its GitHub release from that
 version's section below ([`release.yml`](.github/workflows/release.yml)).
 
+## Unreleased
+
+### Added
+
+- The catalog can show only patterns with implementation code ("Patterns with code only"). The
+  filter keeps the search and category, lives in the address (`?code=1`), and offers to turn
+  itself off when nothing matches. Cards that include code say so, using the same rule as MCP
+  `get_pattern_source`.
+
 ## 1.4.2 - 2026-12-19
 
 ### Fixed
