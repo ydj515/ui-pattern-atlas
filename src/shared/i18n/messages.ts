@@ -1856,6 +1856,9 @@ const ko = {
     previous: (name: string) => `이전 패턴: ${name}`,
     next: (name: string) => `다음 패턴: ${name}`,
     resetDemo: "처음부터",
+    previewFailed: "미리보기를 불러오지 못했어요.",
+    previewReloadHint: "다시 시도해도 안 되면 페이지를 새로고침해 주세요.",
+    reloadPage: "새로고침",
     demoLanguageNote: null as string | null,
   },
   source: {
@@ -3812,6 +3815,9 @@ const en: Messages = {
     previous: (name: string) => `Previous pattern: ${name}`,
     next: (name: string) => `Next pattern: ${name}`,
     resetDemo: "Reset demo",
+    previewFailed: "Couldn't load the preview.",
+    previewReloadHint: "If trying again doesn't help, reload the page.",
+    reloadPage: "Reload page",
     demoLanguageNote: "The demo uses Korean UI copy.",
   },
   source: {
