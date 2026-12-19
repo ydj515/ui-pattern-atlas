@@ -3,6 +3,7 @@ import { useHref, useLocation } from "react-router";
 
 import { patternHeadword, type Pattern } from "@/entities/pattern/model/pattern";
 import { useLocale } from "@/shared/i18n/locale";
+import { DownloadBundleButton } from "@/features/download-bundle/ui/DownloadBundleButton";
 import { useMessages } from "@/shared/i18n/messages";
 import { PatternPreview, ResetDemoButton } from "@/widgets/pattern-detail/ui/PatternPreview";
 import { SourceViewer } from "@/widgets/pattern-detail/ui/SourceViewer";
@@ -210,6 +211,9 @@ export function DemoPanel({ pattern }: { readonly pattern: Pattern }) {
         >
           {codeOpened ? (
             <>
+              <div className="mb-3">
+                <DownloadBundleButton pattern={pattern} sources={sources} />
+              </div>
               <SourceViewer sources={sources} />
               <p className="mt-3 text-caption text-graphite">
                 {messages.detail.implementationNote}

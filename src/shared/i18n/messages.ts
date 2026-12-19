@@ -1947,6 +1947,14 @@ const ko = {
     copyFailed: "복사 실패",
     copyFile: (fileName: string) => `${fileName} 코드 복사`,
   },
+  bundle: {
+    download: "파일 묶음 받기",
+    preparing: "묶는 중",
+    contents: (fileNames: string, archive: string) =>
+      `${fileNames}, README.md를 ${archive} 하나로 받아요.`,
+    failed:
+      "파일을 불러오지 못해 묶음을 만들지 못했어요. 다시 눌러 주세요. 파일별 복사는 그대로 쓸 수 있어요.",
+  },
   copyPage: {
     idle: "페이지 복사",
     loading: "복사 중",
@@ -3983,6 +3991,14 @@ const en: Messages = {
     copied: "Copied",
     copyFailed: "Copy failed",
     copyFile: (fileName: string) => `Copy ${fileName} code`,
+  },
+  bundle: {
+    download: "Download files",
+    preparing: "Bundling",
+    contents: (fileNames: string, archive: string) =>
+      `${fileNames} and README.md in one ${archive}.`,
+    failed:
+      "Couldn't load the files, so nothing was downloaded. Try again; copying each file still works.",
   },
   copyPage: {
     idle: "Copy page",
