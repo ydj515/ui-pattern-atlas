@@ -67,7 +67,6 @@ export function ThumbnailFrame({ load }: { readonly load?: ThumbnailLoader }) {
     <div
       ref={ref}
       aria-hidden="true"
-      data-thumbnail-frame=""
       className="@container grid aspect-[3/2] place-items-center bg-field transition-colors group-hover:bg-field-hover motion-reduce:transition-none"
     >
       {near && Thumbnail ? <Thumbnail /> : null}

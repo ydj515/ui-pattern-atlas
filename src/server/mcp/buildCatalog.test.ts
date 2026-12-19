@@ -86,7 +86,7 @@ describe("MCP catalog snapshot", () => {
     const sources = await buildMcpSources();
     const components = PATTERNS.filter((pattern) => pattern.kind !== "concept");
     expect(sources.map((entry) => entry.slug)).toEqual(components.map((pattern) => pattern.slug));
-    // The catalog's code filter and card label offer exactly the entries MCP has source for.
+    // The catalog's card label marks exactly the entries MCP has source for.
     expect(PATTERNS.filter(hasCopyReadySource).map((pattern) => pattern.slug)).toEqual(
       sources.map((entry) => entry.slug),
     );

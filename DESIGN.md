@@ -130,12 +130,7 @@ Shared chrome primitives live in `src/shared/ui/primitives/`.
   name. Only the selected tab has a `marker` background. While browsing, a topic index sits in
   a left column on wide screens: every topic on the page with its count, the current one on a
   `field` background with a `marker` dot, and the full topic index at the end. Narrower
-  screens show the current topic and a "choose a topic" select under the tabs instead. Under the
-  bar, the result count sits beside a "Pause thumbnails" toggle (pause icon) and a "Patterns
-  with code only" toggle (`rule` border, `marker` background when on); the code toggle keeps the
-  query and tab, and the flows tab has neither. Paused thumbnails show the same representative
-  frame as reduced motion; when the device asks for reduced motion the pause toggle shows on and
-  dimmed, with a title saying why. During search, the index and picker filter ranked results by topic and show matching counts. Detail breadcrumbs link to both the parent category and the
+  screens show the current topic and a "choose a topic" select under the tabs instead. During search, the index and picker filter ranked results by topic and show matching counts. Detail breadcrumbs link to both the parent category and the
   specific topic (small screens drop the first step); a separate return link restores the
   catalog query and filters.
 - **Search input**: `rounded-input`, `rule-strong` border, ink border and ring on focus. The

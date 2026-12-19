@@ -43331,12 +43331,6 @@
   }
 }
 
-/* "Pause thumbnails" in the catalog (features/thumbnail-motion) holds every loop on the same
-   representative frame, including Tailwind animations such as animate-spin. */
-:root[data-thumbnail-motion="paused"] [data-thumbnail-frame] * {
-  animation: none !important;
-}
-
 .thumb-ux-doherty-cursor {
   animation-name: thumb-ux-doherty-cursor;
 }

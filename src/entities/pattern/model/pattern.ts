@@ -115,7 +115,8 @@ export function patternSecondaryName(pattern: Pick<Pattern, "name">, locale: Loc
 
 /**
  * Whether an entry offers implementation files to copy. Component patterns do; concept entries
- * only show a demo. The catalog's code filter and MCP `get_pattern_source` use the same test.
+ * only show a demo. The catalog cards' "Includes code" line and MCP `get_pattern_source` use the
+ * same test.
  */
 export function hasCopyReadySource(pattern: Pick<Pattern, "sources">): boolean {
   return (pattern.sources?.length ?? 0) > 0;

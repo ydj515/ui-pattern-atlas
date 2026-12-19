@@ -26,7 +26,6 @@ import {
   type RoadmapEntryStatus,
 } from "@/entities/pattern/catalog/roadmapLinks";
 import {
-  hasCopyReadySource,
   patternHeadword,
   patternSecondaryName,
   type Pattern,
@@ -48,7 +47,6 @@ import { CategoryFilter } from "@/features/search-patterns/ui/CategoryFilter";
 import { SearchField, SearchJumpButton } from "@/features/search-patterns/ui/SearchField";
 import { CompareToggle } from "@/features/compare-patterns/ui/CompareToggle";
 import { FavoriteButton } from "@/features/save-patterns/ui/FavoriteButton";
-import { ThumbnailMotionToggle } from "@/features/thumbnail-motion/ui/ThumbnailMotionToggle";
 import { useLocale } from "@/shared/i18n/locale";
 import { useMessages } from "@/shared/i18n/messages";
 import { useUrlSearchText } from "@/shared/lib/useUrlSearchText";
@@ -70,8 +68,6 @@ import {
 
 const QUERY_PARAM = "q";
 const CATEGORY_PARAM = "category";
-/** `?code=1` keeps only patterns that offer implementation files. */
-const CODE_PARAM = "code";
 
 interface CatalogReference {
   readonly topic: RoadmapTopic;
@@ -93,31 +89,22 @@ const TOPICS = ROADMAP_TOPICS.map((topic) => ({
 
 /**
  * Entries under each category tab while browsing: demos plus roadmap and comparison entries,
- * and under the flows tab its guides. With the code filter on, only patterns that offer
- * implementation files count.
+ * and under the flows tab its guides.
  */
-function countTabs(codeOnly: boolean): Readonly<Record<string, number>> {
-  return Object.fromEntries(
-    CATALOG_TABS.map(({ id }) => [
-      id,
-      id === FLOWS_TAB
-        ? GUIDES.length
-        : TOPICS.filter((topic) => id === "all" || topic.section?.id === id).reduce(
-            (sum, topic) =>
-              sum +
-              PATTERNS.filter(
-                (pattern) =>
-                  pattern.category === topic.id && (!codeOnly || hasCopyReadySource(pattern)),
-              ).length +
-              (codeOnly ? 0 : topic.references.length),
-            0,
-          ),
-    ]),
-  );
-}
-
-const TAB_COUNTS = countTabs(false);
-const CODE_TAB_COUNTS = countTabs(true);
+const TAB_COUNTS: Readonly<Record<string, number>> = Object.fromEntries(
+  CATALOG_TABS.map(({ id }) => [
+    id,
+    id === FLOWS_TAB
+      ? GUIDES.length
+      : TOPICS.filter((topic) => id === "all" || topic.section?.id === id).reduce(
+          (sum, topic) =>
+            sum +
+            PATTERNS.filter((pattern) => pattern.category === topic.id).length +
+            topic.references.length,
+          0,
+        ),
+  ]),
+);
 
 const GRID_CLASS_NAME = "grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3";
 
@@ -272,9 +259,6 @@ export function CatalogPage() {
   const isBrowsing = !trimmedText;
   const selectedTopic = ROADMAP_TOPICS.find((topic) => topic.id === category);
   const onFlows = activeTab === FLOWS_TAB;
-  // Flows are not patterns, so the code filter stays in the address but does not apply there.
-  const codeRequested = searchParams.get(CODE_PARAM) === "1";
-  const codeOnly = codeRequested && !onFlows;
   const currentScopeLabel = selectedTopic
     ? topicName(selectedTopic, locale)
     : selectedSection
@@ -294,15 +278,11 @@ export function CatalogPage() {
   });
   const returnSearch = searchParams.toString() ? `?${searchParams.toString()}` : "";
   const allLocalizedPatterns = localizedPatterns(locale);
-  const patternMatches = searchPatterns(allLocalizedPatterns, { text, category: "all" }).filter(
-    (pattern) => !codeOnly || hasCopyReadySource(pattern),
-  );
+  const patternMatches = searchPatterns(allLocalizedPatterns, { text, category: "all" });
   const matchesReference = roadmapEntryMatcher(text, locale);
   const groups = visibleTopics.map((topic) => {
     const patterns = patternMatches.filter((pattern) => pattern.category === topic.id);
-    const references = codeOnly
-      ? []
-      : topic.references.filter(({ entry }) => matchesReference(topic, entry));
+    const references = topic.references.filter(({ entry }) => matchesReference(topic, entry));
     return { topic, patterns, references, count: patterns.length + references.length };
   });
   const resultGroups =
@@ -315,29 +295,22 @@ export function CatalogPage() {
   const otherReferences = related.filter(({ topic }) => topic.kind !== "비교");
   const flows = searchGuides(text, messages);
   // Searching everything lists the matching flows beside patterns and comparisons.
-  const flowMatches = !onFlows && !codeOnly && !isBrowsing && category === "all" ? flows : [];
+  const flowMatches = !onFlows && !isBrowsing && category === "all" ? flows : [];
   const total = onFlows ? flows.length : results.length + related.length + flowMatches.length;
   const demoCount = onFlows
     ? flows.length
     : results.length + related.filter(({ hasDemo }) => hasDemo).length + flowMatches.length;
   const partialResults =
     total === 0 && trimmedText && !currentScopeLabel
-      ? searchPartialPatterns(
-          codeOnly ? allLocalizedPatterns.filter(hasCopyReadySource) : allLocalizedPatterns,
-          { text, category: "all" },
-          6,
-        )
+      ? searchPartialPatterns(allLocalizedPatterns, { text, category: "all" }, 6)
       : [];
 
-  function updateParams(next: { text?: string; category?: string; code?: boolean }) {
+  function updateParams(next: { text?: string; category?: string }) {
     const nextCategory = next.category ?? category;
-    const nextCode = next.code ?? codeRequested;
     updateText(next.text ?? text, {
       edit: (params) => {
         if (nextCategory === "all") params.delete(CATEGORY_PARAM);
         else params.set(CATEGORY_PARAM, nextCategory);
-        if (nextCode) params.set(CODE_PARAM, "1");
-        else params.delete(CODE_PARAM);
       },
       // Typing keeps the page where it is; another category starts from the top.
       resetScroll: nextCategory !== category,
@@ -463,7 +436,7 @@ export function CatalogPage() {
               <div className="flex min-w-0 max-w-full flex-1 items-center justify-between gap-1">
                 <CategoryFilter
                   value={activeTab}
-                  counts={codeOnly ? CODE_TAB_COUNTS : TAB_COUNTS}
+                  counts={TAB_COUNTS}
                   onValueChange={(value) => updateParams({ category: value })}
                 />
                 <SearchJumpButton inputRef={searchInputRef} />
@@ -488,30 +461,14 @@ export function CatalogPage() {
             ) : null}
           </nav>
 
-          <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2">
-            <p
-              role="status"
-              className={
-                isBrowsing && category === "all" && !codeOnly
-                  ? "sr-only"
-                  : "text-caption text-graphite"
-              }
-            >
-              {messages.catalog.status(total, demoCount)}
-            </p>
-            {onFlows ? null : (
-              <div className="ml-auto flex flex-wrap items-center gap-2">
-                <ThumbnailMotionToggle />
-                <Button
-                  aria-pressed={codeOnly}
-                  onClick={() => updateParams({ code: !codeOnly })}
-                  className="min-h-9 border border-rule px-3 aria-pressed:border-transparent aria-pressed:bg-marker aria-pressed:text-marker-ink"
-                >
-                  {messages.catalog.codeOnly}
-                </Button>
-              </div>
-            )}
-          </div>
+          <p
+            role="status"
+            className={
+              isBrowsing && category === "all" ? "sr-only" : "mt-4 text-caption text-graphite"
+            }
+          >
+            {messages.catalog.status(total, demoCount)}
+          </p>
 
           {total === 0 ? (
             <div className="py-20">
@@ -521,27 +478,12 @@ export function CatalogPage() {
                   : messages.catalog.emptyCategory}
               </p>
               <p className="mt-2 text-graphite">
-                {codeOnly
-                  ? messages.catalog.noCodeMatch
-                  : trimmedText && currentScopeLabel
-                    ? messages.catalog.emptyInScope(currentScopeLabel)
-                    : messages.catalog.tryOtherWords}
+                {trimmedText && currentScopeLabel
+                  ? messages.catalog.emptyInScope(currentScopeLabel)
+                  : messages.catalog.tryOtherWords}
               </p>
               <div className="mt-6 flex flex-wrap items-center gap-2">
-                {codeOnly ? (
-                  <>
-                    <Button variant="primary" onClick={() => updateParams({ code: false })}>
-                      {messages.catalog.showWithoutCode}
-                    </Button>
-                    <Button
-                      variant="quiet"
-                      className="px-3 py-2"
-                      onClick={() => updateParams({ text: "", category: "all", code: false })}
-                    >
-                      {messages.catalog.showAll}
-                    </Button>
-                  </>
-                ) : trimmedText && currentScopeLabel ? (
+                {trimmedText && currentScopeLabel ? (
                   <>
                     <Button
                       variant="primary"
@@ -553,7 +495,7 @@ export function CatalogPage() {
                     <Button
                       variant="quiet"
                       className="px-3 py-2"
-                      onClick={() => updateParams({ text: "", category: "all", code: false })}
+                      onClick={() => updateParams({ text: "", category: "all" })}
                     >
                       {messages.catalog.showAll}
                     </Button>
@@ -561,7 +503,7 @@ export function CatalogPage() {
                 ) : (
                   <Button
                     variant="primary"
-                    onClick={() => updateParams({ text: "", category: "all", code: false })}
+                    onClick={() => updateParams({ text: "", category: "all" })}
                   >
                     {messages.catalog.showAll}
                   </Button>
