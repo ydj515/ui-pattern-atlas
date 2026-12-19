@@ -1,0 +1,1053 @@
+/* Loops for the thumbnails of patterns in the "auth" category. */
+
+/* Social sign-in: Google로 계속하기 → 연결하는 중, the rest wait → 가입을 마쳤어요. */
+.thumb-si-cursor {
+  animation-name: thumb-si-cursor;
+}
+.thumb-si-form {
+  animation-name: thumb-si-form;
+}
+.thumb-si-wait {
+  animation-name: thumb-si-wait;
+}
+.thumb-si-label {
+  animation-name: thumb-si-label;
+}
+.thumb-si-pending {
+  animation-name: thumb-si-pending;
+}
+.thumb-si-done {
+  animation-name: thumb-si-done;
+}
+@keyframes thumb-si-cursor {
+  0% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+  6% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  14%,
+  20% {
+    transform: translate(88px, 34px);
+  }
+  34% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  40%,
+  100% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+}
+@keyframes thumb-si-form {
+  0%,
+  40% {
+    opacity: 1;
+  }
+  41%,
+  96% {
+    opacity: 0;
+  }
+  97%,
+  100% {
+    opacity: 1;
+  }
+}
+@keyframes thumb-si-done {
+  0%,
+  40% {
+    opacity: 0;
+  }
+  41%,
+  94% {
+    opacity: 1;
+  }
+  95%,
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes thumb-si-label {
+  0%,
+  20% {
+    opacity: 1;
+  }
+  21%,
+  96% {
+    opacity: 0;
+  }
+  97%,
+  100% {
+    opacity: 1;
+  }
+}
+@keyframes thumb-si-pending {
+  0%,
+  20% {
+    opacity: 0;
+  }
+  21%,
+  40% {
+    opacity: 1;
+  }
+  41%,
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes thumb-si-wait {
+  0%,
+  20% {
+    opacity: 1;
+  }
+  21%,
+  40% {
+    opacity: 0.5;
+  }
+  41%,
+  100% {
+    opacity: 1;
+  }
+}
+
+/* Situations: sign-up and login (thumb-auth-). */
+.thumb-auth-lf-cursor {
+  animation-name: thumb-auth-lf-cursor;
+}
+.thumb-auth-lf-email {
+  animation-name: thumb-auth-lf-email;
+}
+.thumb-auth-lf-pw {
+  animation-name: thumb-auth-lf-pw;
+}
+.thumb-auth-lf-bad {
+  animation-name: thumb-auth-lf-bad;
+}
+.thumb-auth-sf-cursor {
+  animation-name: thumb-auth-sf-cursor;
+}
+.thumb-auth-sf-email {
+  animation-name: thumb-auth-sf-email;
+}
+.thumb-auth-sf-taken {
+  animation-name: thumb-auth-sf-taken;
+}
+.thumb-auth-sf-pw {
+  animation-name: thumb-auth-sf-pw;
+}
+.thumb-auth-sf-rule-from {
+  animation-name: thumb-auth-sf-rule-from;
+}
+.thumb-auth-sf-rule-to {
+  animation-name: thumb-auth-sf-rule-to;
+}
+.thumb-auth-ev-cursor {
+  animation-name: thumb-auth-ev-cursor;
+}
+.thumb-auth-ev-ready {
+  animation-name: thumb-auth-ev-ready;
+}
+.thumb-auth-ev-w0 {
+  animation-name: thumb-auth-ev-w0;
+}
+.thumb-auth-ev-w1 {
+  animation-name: thumb-auth-ev-w1;
+}
+.thumb-auth-ev-w2 {
+  animation-name: thumb-auth-ev-w2;
+}
+.thumb-auth-ev-sent {
+  animation-name: thumb-auth-ev-sent;
+}
+.thumb-auth-pr-cursor {
+  animation-name: thumb-auth-pr-cursor;
+}
+.thumb-auth-pr-form {
+  animation-name: thumb-auth-pr-form;
+}
+.thumb-auth-pr-sent {
+  animation-name: thumb-auth-pr-sent;
+}
+.thumb-auth-pr-email-from {
+  animation-name: thumb-auth-pr-email-from;
+}
+.thumb-auth-pr-email-to {
+  animation-name: thumb-auth-pr-email-to;
+}
+.thumb-auth-tf-cursor {
+  animation-name: thumb-auth-tf-cursor;
+}
+.thumb-auth-tf-c0 {
+  animation-name: thumb-auth-tf-c0;
+}
+.thumb-auth-tf-c1 {
+  animation-name: thumb-auth-tf-c1;
+}
+.thumb-auth-tf-c2 {
+  animation-name: thumb-auth-tf-c2;
+}
+.thumb-auth-tf-bad {
+  animation-name: thumb-auth-tf-bad;
+}
+.thumb-auth-tf-form {
+  animation-name: thumb-auth-tf-form;
+}
+.thumb-auth-tf-done {
+  animation-name: thumb-auth-tf-done;
+}
+.thumb-auth-ad-cursor {
+  animation-name: thumb-auth-ad-cursor;
+}
+.thumb-auth-ad-typed {
+  animation-name: thumb-auth-ad-typed;
+}
+.thumb-auth-ad-lock {
+  animation-name: thumb-auth-ad-lock;
+}
+.thumb-auth-ad-form {
+  animation-name: thumb-auth-ad-form;
+}
+.thumb-auth-ad-done {
+  animation-name: thumb-auth-ad-done;
+}
+
+/* Login form: type both fields, 로그인 → one message for either field. */
+
+@keyframes thumb-auth-lf-cursor {
+  0% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+  6% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  8%,
+  12% {
+    transform: translate(70px, 41px);
+  }
+  20%,
+  24% {
+    transform: translate(70px, 63px);
+  }
+  34%,
+  40% {
+    transform: translate(89px, 85px);
+  }
+  54% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  60%,
+  100% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+}
+
+@keyframes thumb-auth-lf-email {
+  0%,
+  11% {
+    opacity: 0;
+  }
+  12%,
+  96% {
+    opacity: 1;
+  }
+  97%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes thumb-auth-lf-pw {
+  0%,
+  23% {
+    opacity: 0;
+  }
+  24%,
+  96% {
+    opacity: 1;
+  }
+  97%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes thumb-auth-lf-bad {
+  0%,
+  39% {
+    opacity: 0;
+  }
+  40%,
+  96% {
+    opacity: 1;
+  }
+  97%,
+  100% {
+    opacity: 0;
+  }
+}
+
+/* Signup form: a taken email shows on leaving the field; rules tick off. */
+
+@keyframes thumb-auth-sf-cursor {
+  0% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+  6% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  8%,
+  12% {
+    transform: translate(70px, 40px);
+  }
+  24%,
+  30% {
+    transform: translate(70px, 66px);
+  }
+  50%,
+  56% {
+    transform: translate(89px, 98px);
+  }
+  70% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  76%,
+  100% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+}
+
+@keyframes thumb-auth-sf-email {
+  0%,
+  11% {
+    opacity: 0;
+  }
+  12%,
+  96% {
+    opacity: 1;
+  }
+  97%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes thumb-auth-sf-taken {
+  0%,
+  29% {
+    opacity: 0;
+  }
+  30%,
+  96% {
+    opacity: 1;
+  }
+  97%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes thumb-auth-sf-pw {
+  0%,
+  35% {
+    opacity: 0;
+  }
+  36%,
+  96% {
+    opacity: 1;
+  }
+  97%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes thumb-auth-sf-rule-from {
+  0%,
+  39% {
+    opacity: 1;
+  }
+  40%,
+  96% {
+    opacity: 0;
+  }
+  97%,
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes thumb-auth-sf-rule-to {
+  0%,
+  39% {
+    opacity: 0;
+  }
+  40%,
+  96% {
+    opacity: 1;
+  }
+  97%,
+  100% {
+    opacity: 0;
+  }
+}
+
+/* Email verification: resend, then a counted cooldown. */
+
+@keyframes thumb-auth-ev-cursor {
+  0% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+  6% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  16%,
+  22% {
+    transform: translate(89px, 55px);
+  }
+  36% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  42%,
+  100% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+}
+
+@keyframes thumb-auth-ev-ready {
+  0%,
+  21% {
+    opacity: 1;
+  }
+  22%,
+  96% {
+    opacity: 0;
+  }
+  97%,
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes thumb-auth-ev-w0 {
+  0%,
+  21% {
+    opacity: 0;
+  }
+  22%,
+  46% {
+    opacity: 1;
+  }
+  47%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes thumb-auth-ev-w1 {
+  0%,
+  46% {
+    opacity: 0;
+  }
+  47%,
+  71% {
+    opacity: 1;
+  }
+  72%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes thumb-auth-ev-w2 {
+  0%,
+  71% {
+    opacity: 0;
+  }
+  72%,
+  96% {
+    opacity: 1;
+  }
+  97%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes thumb-auth-ev-sent {
+  0%,
+  21% {
+    opacity: 0;
+  }
+  22%,
+  96% {
+    opacity: 1;
+  }
+  97%,
+  100% {
+    opacity: 0;
+  }
+}
+
+/* Password reset: the confirmation is the same for any address. */
+
+@keyframes thumb-auth-pr-cursor {
+  0% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+  6% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  8%,
+  12% {
+    transform: translate(70px, 52px);
+  }
+  28%,
+  34% {
+    transform: translate(89px, 70px);
+  }
+  48% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  54%,
+  100% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+}
+
+@keyframes thumb-auth-pr-form {
+  0%,
+  33% {
+    opacity: 1;
+  }
+  34%,
+  96% {
+    opacity: 0;
+  }
+  97%,
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes thumb-auth-pr-sent {
+  0%,
+  33% {
+    opacity: 0;
+  }
+  34%,
+  96% {
+    opacity: 1;
+  }
+  97%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes thumb-auth-pr-email-from {
+  0%,
+  13% {
+    opacity: 1;
+  }
+  14%,
+  96% {
+    opacity: 0;
+  }
+  97%,
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes thumb-auth-pr-email-to {
+  0%,
+  13% {
+    opacity: 0;
+  }
+  14%,
+  96% {
+    opacity: 1;
+  }
+  97%,
+  100% {
+    opacity: 0;
+  }
+}
+
+/* Two-factor: a wrong code counts the tries left; the right one signs in. */
+
+@keyframes thumb-auth-tf-cursor {
+  0% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+  6% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  8%,
+  12% {
+    transform: translate(70px, 51px);
+  }
+  22%,
+  28% {
+    transform: translate(89px, 74px);
+  }
+  40%,
+  44% {
+    transform: translate(70px, 51px);
+  }
+  60%,
+  66% {
+    transform: translate(89px, 74px);
+  }
+  80% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  86%,
+  100% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+}
+
+@keyframes thumb-auth-tf-c0 {
+  0%,
+  13% {
+    opacity: 1;
+  }
+  14%,
+  96% {
+    opacity: 0;
+  }
+  97%,
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes thumb-auth-tf-c1 {
+  0%,
+  13% {
+    opacity: 0;
+  }
+  14%,
+  45% {
+    opacity: 1;
+  }
+  46%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes thumb-auth-tf-c2 {
+  0%,
+  45% {
+    opacity: 0;
+  }
+  46%,
+  96% {
+    opacity: 1;
+  }
+  97%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes thumb-auth-tf-bad {
+  0%,
+  27% {
+    opacity: 0;
+  }
+  28%,
+  45% {
+    opacity: 1;
+  }
+  46%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes thumb-auth-tf-form {
+  0%,
+  65% {
+    opacity: 1;
+  }
+  66%,
+  96% {
+    opacity: 0;
+  }
+  97%,
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes thumb-auth-tf-done {
+  0%,
+  65% {
+    opacity: 0;
+  }
+  66%,
+  96% {
+    opacity: 1;
+  }
+  97%,
+  100% {
+    opacity: 0;
+  }
+}
+
+/* Account deletion: typing 탈퇴 unlocks the button; the result says how to undo. */
+
+@keyframes thumb-auth-ad-cursor {
+  0% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+  6% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  10%,
+  14% {
+    transform: translate(70px, 67px);
+  }
+  36%,
+  42% {
+    transform: translate(89px, 81px);
+  }
+  56% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  62%,
+  100% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+}
+
+@keyframes thumb-auth-ad-typed {
+  0%,
+  17% {
+    opacity: 0;
+  }
+  18%,
+  96% {
+    opacity: 1;
+  }
+  97%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes thumb-auth-ad-lock {
+  0%,
+  21% {
+    opacity: 1;
+  }
+  22%,
+  96% {
+    opacity: 0;
+  }
+  97%,
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes thumb-auth-ad-form {
+  0%,
+  41% {
+    opacity: 1;
+  }
+  42%,
+  96% {
+    opacity: 0;
+  }
+  97%,
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes thumb-auth-ad-done {
+  0%,
+  41% {
+    opacity: 0;
+  }
+  42%,
+  96% {
+    opacity: 1;
+  }
+  97%,
+  100% {
+    opacity: 0;
+  }
+}
+
+/* Passkey login: click 패스키로 로그인 → authenticated card. */
+.thumb-passkey-cursor {
+  animation-name: thumb-passkey-cursor;
+}
+.thumb-passkey-idle {
+  animation-name: thumb-passkey-idle;
+}
+.thumb-passkey-done {
+  animation-name: thumb-passkey-done;
+}
+@keyframes thumb-passkey-cursor {
+  0% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+  6% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  20% {
+    transform: translate(88px, 50px) scale(1);
+  }
+  23% {
+    transform: translate(88px, 50px) scale(0.75);
+  }
+  26% {
+    transform: translate(88px, 50px) scale(1);
+  }
+  42% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  48%,
+  100% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+}
+@keyframes thumb-passkey-idle {
+  0%,
+  24% {
+    opacity: 1;
+  }
+  26%,
+  92% {
+    opacity: 0;
+  }
+  94%,
+  100% {
+    opacity: 1;
+  }
+}
+@keyframes thumb-passkey-done {
+  0%,
+  24% {
+    opacity: 0;
+  }
+  26%,
+  92% {
+    opacity: 1;
+  }
+  94%,
+  100% {
+    opacity: 0;
+  }
+}
+
+/* Magic link: click 로그인 링크 받기 → 메일함을 확인해 주세요. */
+.thumb-mlink-cursor {
+  animation-name: thumb-mlink-cursor;
+}
+.thumb-mlink-form {
+  animation-name: thumb-mlink-form;
+}
+.thumb-mlink-sent {
+  animation-name: thumb-mlink-sent;
+}
+@keyframes thumb-mlink-cursor {
+  0% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+  6% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  20% {
+    transform: translate(88px, 68px) scale(1);
+  }
+  23% {
+    transform: translate(88px, 68px) scale(0.75);
+  }
+  26% {
+    transform: translate(88px, 68px) scale(1);
+  }
+  42% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  48%,
+  100% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+}
+@keyframes thumb-mlink-form {
+  0%,
+  24% {
+    opacity: 1;
+  }
+  26%,
+  92% {
+    opacity: 0;
+  }
+  94%,
+  100% {
+    opacity: 1;
+  }
+}
+@keyframes thumb-mlink-sent {
+  0%,
+  24% {
+    opacity: 0;
+  }
+  26%,
+  92% {
+    opacity: 1;
+  }
+  94%,
+  100% {
+    opacity: 0;
+  }
+}
+
+/* Active sessions: click 로그아웃 on Windows PC → row fades and status appears. */
+.thumb-asess-cursor {
+  animation-name: thumb-asess-cursor;
+}
+.thumb-asess-row {
+  animation-name: thumb-asess-row;
+}
+.thumb-asess-done {
+  animation-name: thumb-asess-done;
+}
+@keyframes thumb-asess-cursor {
+  0% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+  6% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  20% {
+    transform: translate(144px, 78px) scale(1);
+  }
+  23% {
+    transform: translate(144px, 78px) scale(0.75);
+  }
+  26% {
+    transform: translate(144px, 78px) scale(1);
+  }
+  42% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  48%,
+  100% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+}
+@keyframes thumb-asess-row {
+  0%,
+  24% {
+    opacity: 1;
+  }
+  26%,
+  92% {
+    opacity: 0;
+  }
+  94%,
+  100% {
+    opacity: 1;
+  }
+}
+@keyframes thumb-asess-done {
+  0%,
+  24% {
+    opacity: 0;
+  }
+  26%,
+  92% {
+    opacity: 1;
+  }
+  94%,
+  100% {
+    opacity: 0;
+  }
+}
+.thumb-t-account-deletion {
+  --thumb-loop: 5.8s;
+  --thumb-delay: 0s;
+}
+.thumb-t-active-sessions {
+  --thumb-loop: 4.8s;
+  --thumb-delay: 0.45s;
+}
+.thumb-t-email-verification {
+  --thumb-loop: 6.2s;
+  --thumb-delay: 0.2s;
+}
+.thumb-t-login-form {
+  --thumb-loop: 7.4s;
+  --thumb-delay: 0.7s;
+}
+.thumb-t-magic-link {
+  --thumb-loop: 5.27s;
+  --thumb-delay: 0.1s;
+}
+.thumb-t-passkey-login {
+  --thumb-loop: 5.73s;
+  --thumb-delay: 0.55s;
+}
+.thumb-t-password-reset {
+  --thumb-loop: 6.2s;
+  --thumb-delay: 0.3s;
+}
+.thumb-t-signup-form {
+  --thumb-loop: 7s;
+  --thumb-delay: 0.85s;
+}
+.thumb-t-two-factor-auth {
+  --thumb-loop: 6.6s;
+  --thumb-delay: 0.15s;
+}
+.thumb-t-social-sign-in {
+  --thumb-loop: 6.44s;
+  --thumb-delay: 0.15s;
+}

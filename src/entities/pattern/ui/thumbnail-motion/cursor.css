@@ -1,0 +1,718 @@
+/* Loops for the thumbnails of patterns in the "cursor" category. */
+
+/* Magnetic button: it leans toward the pointer, then 문의하기 is pressed. */
+
+.thumb-xmg-cursor {
+  animation-name: thumb-xmg-cursor;
+}
+@keyframes thumb-xmg-cursor {
+  0% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+  6% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  18% {
+    transform: translate(116px, 40px);
+  }
+  34% {
+    transform: translate(66px, 74px);
+  }
+  50% {
+    transform: translate(90px, 59px) scale(1);
+  }
+  52% {
+    transform: translate(90px, 59px) scale(0.75);
+  }
+  54% {
+    transform: translate(90px, 59px) scale(1);
+  }
+  86% {
+    opacity: 1;
+    transform: translate(90px, 59px);
+  }
+  96%,
+  100% {
+    opacity: 0;
+    transform: translate(90px, 59px);
+  }
+}
+
+.thumb-xmg-button {
+  animation-name: thumb-xmg-button;
+}
+@keyframes thumb-xmg-button {
+  0%,
+  8% {
+    transform: none;
+  }
+  18% {
+    transform: translate(10px, -6px);
+  }
+  34% {
+    transform: translate(-8px, 6px);
+  }
+  50%,
+  86% {
+    transform: none;
+  }
+  100% {
+    transform: none;
+  }
+}
+
+.thumb-xmg-status {
+  animation-name: thumb-xmg-status;
+}
+@keyframes thumb-xmg-status {
+  0% {
+    opacity: 0;
+  }
+  53% {
+    opacity: 0;
+  }
+  55% {
+    opacity: 1;
+  }
+  92% {
+    opacity: 1;
+  }
+  94% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+/* Image trail: the pointer leaves pictures that fade out. */
+
+.thumb-xit-cursor {
+  animation-name: thumb-xit-cursor;
+}
+@keyframes thumb-xit-cursor {
+  0% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+  6% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  14% {
+    transform: translate(27px, 79px);
+  }
+  24% {
+    transform: translate(59px, 65px);
+  }
+  34% {
+    transform: translate(91px, 53px);
+  }
+  44% {
+    transform: translate(123px, 41px);
+  }
+  54% {
+    transform: translate(150px, 28px);
+  }
+  86% {
+    opacity: 1;
+    transform: translate(150px, 28px);
+  }
+  96%,
+  100% {
+    opacity: 0;
+    transform: translate(150px, 28px);
+  }
+}
+
+.thumb-xit-0 {
+  animation-name: thumb-xit-0;
+}
+@keyframes thumb-xit-0 {
+  0%,
+  14% {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+  17%,
+  34% {
+    opacity: 1;
+    transform: none;
+  }
+  46%,
+  100% {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+}
+
+.thumb-xit-1 {
+  animation-name: thumb-xit-1;
+}
+@keyframes thumb-xit-1 {
+  0%,
+  24% {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+  27%,
+  44% {
+    opacity: 1;
+    transform: none;
+  }
+  56%,
+  100% {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+}
+
+.thumb-xit-2 {
+  animation-name: thumb-xit-2;
+}
+@keyframes thumb-xit-2 {
+  0%,
+  34% {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+  37%,
+  54% {
+    opacity: 1;
+    transform: none;
+  }
+  66%,
+  100% {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+}
+
+.thumb-xit-3 {
+  animation-name: thumb-xit-3;
+}
+@keyframes thumb-xit-3 {
+  0%,
+  44% {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+  47%,
+  64% {
+    opacity: 1;
+    transform: none;
+  }
+  76%,
+  100% {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+}
+
+/* Hover reveal: 브랜딩, then 웹사이트, shows its picture beside the pointer. */
+
+.thumb-xhr-cursor {
+  animation-name: thumb-xhr-cursor;
+}
+@keyframes thumb-xhr-cursor {
+  0% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+  6% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  18% {
+    transform: translate(70px, 24px);
+  }
+  40% {
+    transform: translate(70px, 24px);
+  }
+  48% {
+    transform: translate(84px, 57px);
+  }
+  78% {
+    transform: translate(84px, 57px);
+  }
+  86% {
+    opacity: 1;
+    transform: translate(84px, 57px);
+  }
+  96%,
+  100% {
+    opacity: 0;
+    transform: translate(84px, 57px);
+  }
+}
+
+.thumb-xhr-first {
+  animation-name: thumb-xhr-first;
+}
+@keyframes thumb-xhr-first {
+  0% {
+    opacity: 0;
+  }
+  16% {
+    opacity: 0;
+  }
+  18% {
+    opacity: 1;
+  }
+  42% {
+    opacity: 1;
+  }
+  44% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+.thumb-xhr-second {
+  animation-name: thumb-xhr-second;
+}
+@keyframes thumb-xhr-second {
+  0% {
+    opacity: 0;
+  }
+  44% {
+    opacity: 0;
+  }
+  46% {
+    opacity: 1;
+  }
+  82% {
+    opacity: 1;
+  }
+  84% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+.thumb-xhr-row-one {
+  animation-name: thumb-xhr-row-one;
+}
+@keyframes thumb-xhr-row-one {
+  0%,
+  42% {
+    opacity: 1;
+  }
+  46%,
+  82% {
+    opacity: 0.6;
+  }
+  86%,
+  100% {
+    opacity: 1;
+  }
+}
+
+.thumb-xhr-row-two {
+  animation-name: thumb-xhr-row-two;
+}
+@keyframes thumb-xhr-row-two {
+  0%,
+  14% {
+    opacity: 1;
+  }
+  18%,
+  42% {
+    opacity: 0.6;
+  }
+  46%,
+  100% {
+    opacity: 1;
+  }
+}
+
+.thumb-xhr-row-three {
+  animation-name: thumb-xhr-row-three;
+}
+@keyframes thumb-xhr-row-three {
+  0%,
+  14% {
+    opacity: 1;
+  }
+  18%,
+  82% {
+    opacity: 0.6;
+  }
+  86%,
+  100% {
+    opacity: 1;
+  }
+}
+
+/* Blend cursor: the circle crosses the words. */
+
+.thumb-xbc-cursor {
+  animation-name: thumb-xbc-cursor;
+}
+@keyframes thumb-xbc-cursor {
+  0% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+  6% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  20% {
+    transform: translate(50px, 48px);
+  }
+  44% {
+    transform: translate(126px, 48px);
+  }
+  68% {
+    transform: translate(64px, 48px);
+  }
+  80% {
+    transform: translate(64px, 48px);
+  }
+  86% {
+    opacity: 1;
+    transform: translate(64px, 48px);
+  }
+  96%,
+  100% {
+    opacity: 0;
+    transform: translate(64px, 48px);
+  }
+}
+
+.thumb-xbc-circle {
+  animation-name: thumb-xbc-circle;
+}
+@keyframes thumb-xbc-circle {
+  0%,
+  8% {
+    transform: translate(150px, 104px);
+    opacity: 0;
+  }
+  12% {
+    opacity: 1;
+  }
+  20% {
+    transform: translate(50px, 48px);
+  }
+  44% {
+    transform: translate(126px, 48px);
+  }
+  68%,
+  86% {
+    transform: translate(64px, 48px);
+    opacity: 1;
+  }
+  96%,
+  100% {
+    transform: translate(64px, 48px);
+    opacity: 0;
+  }
+}
+
+/* Spotlight: the light follows the pointer. */
+
+.thumb-xsl-cursor {
+  animation-name: thumb-xsl-cursor;
+}
+@keyframes thumb-xsl-cursor {
+  0% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+  6% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  20% {
+    transform: translate(40px, 50px);
+  }
+  48% {
+    transform: translate(136px, 54px);
+  }
+  72% {
+    transform: translate(88px, 50px);
+  }
+  80% {
+    transform: translate(88px, 50px);
+  }
+  86% {
+    opacity: 1;
+    transform: translate(88px, 50px);
+  }
+  96%,
+  100% {
+    opacity: 0;
+    transform: translate(88px, 50px);
+  }
+}
+
+.thumb-xsl-light {
+  animation-name: thumb-xsl-light;
+}
+@keyframes thumb-xsl-light {
+  0%,
+  8% {
+    transform: translate(88px, 52px);
+  }
+  20% {
+    transform: translate(40px, 50px);
+  }
+  48% {
+    transform: translate(136px, 54px);
+  }
+  72%,
+  100% {
+    transform: translate(88px, 52px);
+  }
+}
+
+/* Tilt card: it leans toward the pointer at two corners. */
+
+.thumb-xtc-cursor {
+  animation-name: thumb-xtc-cursor;
+}
+@keyframes thumb-xtc-cursor {
+  0% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+  6% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  20% {
+    transform: translate(46px, 32px);
+  }
+  50% {
+    transform: translate(130px, 80px);
+  }
+  72% {
+    transform: translate(130px, 80px);
+  }
+  86% {
+    opacity: 1;
+    transform: translate(130px, 80px);
+  }
+  96%,
+  100% {
+    opacity: 0;
+    transform: translate(130px, 80px);
+  }
+}
+
+.thumb-xtc-card {
+  animation-name: thumb-xtc-card;
+}
+@keyframes thumb-xtc-card {
+  0%,
+  8% {
+    transform: none;
+  }
+  20%,
+  26% {
+    transform: rotateX(10deg) rotateY(-10deg);
+  }
+  50%,
+  78% {
+    transform: rotateX(-10deg) rotateY(10deg);
+  }
+  92%,
+  100% {
+    transform: none;
+  }
+}
+
+/* Cursor label: 재생 follows the pointer over 커피 내리기, and a click plays it. */
+
+.thumb-xcl-cursor {
+  animation-name: thumb-xcl-cursor;
+}
+@keyframes thumb-xcl-cursor {
+  0% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+  6% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  20% {
+    transform: translate(108px, 28px);
+  }
+  44% {
+    transform: translate(126px, 40px) scale(1);
+  }
+  46% {
+    transform: translate(126px, 40px) scale(0.75);
+  }
+  48% {
+    transform: translate(126px, 40px) scale(1);
+  }
+  86% {
+    opacity: 1;
+    transform: translate(126px, 40px);
+  }
+  96%,
+  100% {
+    opacity: 0;
+    transform: translate(126px, 40px);
+  }
+}
+
+.thumb-xcl-label {
+  animation-name: thumb-xcl-label;
+}
+@keyframes thumb-xcl-label {
+  0%,
+  16% {
+    transform: translate(118px, 36px);
+    opacity: 0;
+  }
+  20% {
+    transform: translate(118px, 36px);
+    opacity: 1;
+  }
+  44%,
+  84% {
+    transform: translate(136px, 48px);
+    opacity: 1;
+  }
+  92%,
+  100% {
+    transform: translate(136px, 48px);
+    opacity: 0;
+  }
+}
+
+.thumb-xcl-status {
+  animation-name: thumb-xcl-status;
+}
+@keyframes thumb-xcl-status {
+  0% {
+    opacity: 0;
+  }
+  48% {
+    opacity: 0;
+  }
+  50% {
+    opacity: 1;
+  }
+  92% {
+    opacity: 1;
+  }
+  94% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+/* Cursor trail: the tail follows the pointer, each dot a little later. */
+
+.thumb-xct-cursor {
+  animation-name: thumb-xct-cursor;
+}
+@keyframes thumb-xct-cursor {
+  0% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+  6% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  14% {
+    transform: translate(26px, 86px);
+  }
+  30% {
+    transform: translate(62px, 42px);
+  }
+  46% {
+    transform: translate(112px, 72px);
+  }
+  62% {
+    transform: translate(148px, 34px);
+  }
+  86% {
+    opacity: 1;
+    transform: translate(148px, 34px);
+  }
+  96%,
+  100% {
+    opacity: 0;
+    transform: translate(148px, 34px);
+  }
+}
+
+.thumb-xct-dot {
+  transform: translate(112px, 72px);
+  opacity: 0.7;
+  animation-name: thumb-xct-dot;
+}
+@keyframes thumb-xct-dot {
+  0%,
+  6% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+  14% {
+    opacity: 0.7;
+    transform: translate(26px, 86px);
+  }
+  30% {
+    transform: translate(62px, 42px);
+  }
+  46% {
+    transform: translate(112px, 72px);
+  }
+  62% {
+    opacity: 0.7;
+    transform: translate(148px, 34px);
+  }
+  70%,
+  100% {
+    opacity: 0;
+    transform: translate(148px, 34px);
+  }
+}
+.thumb-t-blend-cursor {
+  --thumb-loop: 4.8s;
+  --thumb-delay: 0s;
+}
+.thumb-t-cursor-label {
+  --thumb-loop: 6.2s;
+  --thumb-delay: 0.45s;
+}
+.thumb-t-cursor-trail {
+  --thumb-loop: 4.97s;
+  --thumb-delay: 0.2s;
+}
+.thumb-t-hover-reveal {
+  --thumb-loop: 6.03s;
+  --thumb-delay: 0.7s;
+}
+.thumb-t-image-trail {
+  --thumb-loop: 5.15s;
+  --thumb-delay: 0.1s;
+}
+.thumb-t-magnetic-button {
+  --thumb-loop: 5.85s;
+  --thumb-delay: 0.55s;
+}
+.thumb-t-spotlight {
+  --thumb-loop: 5.67s;
+  --thumb-delay: 0.85s;
+}
+.thumb-t-tilt-card {
+  --thumb-loop: 5.5s;
+  --thumb-delay: 0.15s;
+}

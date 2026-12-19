@@ -1,0 +1,383 @@
+/* Loops used by thumbnails in more than one category. */
+
+.thumb-price-before {
+  opacity: 0;
+  animation-name: thumb-price-before;
+}
+.thumb-price-picked {
+  animation-name: thumb-price-picked;
+}
+@keyframes thumb-price-before {
+  0%,
+  19%,
+  95%,
+  100% {
+    opacity: 1;
+  }
+  20%,
+  94% {
+    opacity: 0;
+  }
+}
+@keyframes thumb-price-picked {
+  0%,
+  19%,
+  95%,
+  100% {
+    opacity: 0;
+  }
+  20%,
+  94% {
+    opacity: 1;
+  }
+}
+.thumb-ds-spin,
+.thumb-lo-spin {
+  animation-name: thumb-loading-spin;
+  animation-duration: 0.9s;
+  animation-timing-function: linear;
+}
+@keyframes thumb-loading-spin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+/* Discrete workflow frames share a clock with the cursor inside each frame. */
+@keyframes thumb-sequence-2 {
+  0% {
+    opacity: 1;
+  }
+  50.000000%,
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes thumb-sequence-3 {
+  0% {
+    opacity: 1;
+  }
+  33.333333%,
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes thumb-sequence-4 {
+  0% {
+    opacity: 1;
+  }
+  25.000000%,
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes thumb-sequence-5 {
+  0% {
+    opacity: 1;
+  }
+  20%,
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes thumb-sequence-9 {
+  0% {
+    opacity: 1;
+  }
+  11.111111%,
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes thumb-sequence-7 {
+  0% {
+    opacity: 1;
+  }
+  14.285714%,
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes thumb-sequence-6 {
+  0% {
+    opacity: 1;
+  }
+  16.666667%,
+  100% {
+    opacity: 0;
+  }
+}
+
+.thumb-sequence-pointer {
+  animation-name: thumb-sequence-pointer;
+  animation-duration: 1.55s;
+}
+@keyframes thumb-sequence-pointer {
+  0% {
+    opacity: 0;
+    transform: translate(8px, 8px);
+  }
+  25%,
+  78% {
+    opacity: 1;
+    transform: translate(0, 0);
+  }
+  90%,
+  100% {
+    opacity: 0;
+    transform: translate(0, 0);
+  }
+}
+
+/* Service example toggles for the 8 UX law & cognitive bias entries. */
+.thumb-prox-cursor,
+.thumb-creg-cursor,
+.thumb-siml-cursor,
+.thumb-halo-cursor,
+.thumb-bandw-cursor {
+  animation-name: thumb-ux-toggle-cursor;
+}
+.thumb-prox-a,
+.thumb-creg-a,
+.thumb-siml-a,
+.thumb-halo-a,
+.thumb-bandw-a {
+  animation-name: thumb-ux-toggle-a;
+}
+.thumb-prox-b,
+.thumb-creg-b,
+.thumb-siml-b,
+.thumb-halo-b,
+.thumb-bandw-b {
+  animation-name: thumb-ux-toggle-b;
+}
+.thumb-serp-a,
+.thumb-post-a,
+.thumb-statq-a {
+  animation-name: thumb-ux-step-a;
+}
+.thumb-serp-b,
+.thumb-post-b,
+.thumb-statq-b {
+  animation-name: thumb-ux-step-b;
+}
+@keyframes thumb-ux-toggle-cursor {
+  0% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+  6% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  18% {
+    transform: translate(52px, 34px) scale(1);
+  }
+  21% {
+    transform: translate(52px, 34px) scale(0.75);
+  }
+  24% {
+    transform: translate(52px, 34px) scale(1);
+  }
+  52% {
+    transform: translate(122px, 34px) scale(1);
+  }
+  55% {
+    transform: translate(122px, 34px) scale(0.75);
+  }
+  58% {
+    transform: translate(122px, 34px) scale(1);
+  }
+  72% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  78%,
+  100% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+}
+@keyframes thumb-ux-toggle-a {
+  0%,
+  21% {
+    opacity: 0;
+  }
+  23%,
+  55% {
+    opacity: 1;
+  }
+  57%,
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes thumb-ux-toggle-b {
+  0%,
+  21% {
+    opacity: 1;
+  }
+  23%,
+  55% {
+    opacity: 0;
+  }
+  57%,
+  100% {
+    opacity: 1;
+  }
+}
+@keyframes thumb-ux-step-a {
+  0%,
+  23% {
+    opacity: 1;
+  }
+  25%,
+  92% {
+    opacity: 0;
+  }
+  94%,
+  100% {
+    opacity: 1;
+  }
+}
+@keyframes thumb-ux-step-b {
+  0%,
+  23% {
+    opacity: 0;
+  }
+  25%,
+  92% {
+    opacity: 1;
+  }
+  94%,
+  100% {
+    opacity: 0;
+  }
+}
+
+/* Spacing: 알맞게 → 좁게 → 넓게 → 알맞게. Shared by every spacing thumbnail. */
+
+.thumb-xsp-cursor {
+  animation-name: thumb-xsp-cursor;
+}
+@keyframes thumb-xsp-cursor {
+  0% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+  6% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  18% {
+    transform: translate(34px, 13px) scale(1);
+  }
+  20% {
+    transform: translate(34px, 13px) scale(0.75);
+  }
+  22% {
+    transform: translate(34px, 13px) scale(1);
+  }
+  42% {
+    transform: translate(141px, 13px) scale(1);
+  }
+  44% {
+    transform: translate(141px, 13px) scale(0.75);
+  }
+  46% {
+    transform: translate(141px, 13px) scale(1);
+  }
+  66% {
+    transform: translate(88px, 13px) scale(1);
+  }
+  68% {
+    transform: translate(88px, 13px) scale(0.75);
+  }
+  70% {
+    transform: translate(88px, 13px) scale(1);
+  }
+  86% {
+    opacity: 1;
+    transform: translate(88px, 13px);
+  }
+  96%,
+  100% {
+    opacity: 0;
+    transform: translate(88px, 13px);
+  }
+}
+
+.thumb-xsp-fit {
+  animation-name: thumb-xsp-fit;
+}
+@keyframes thumb-xsp-fit {
+  0% {
+    opacity: 1;
+  }
+  20% {
+    opacity: 1;
+  }
+  22% {
+    opacity: 0;
+  }
+  68% {
+    opacity: 0;
+  }
+  70% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+.thumb-xsp-tight {
+  animation-name: thumb-xsp-tight;
+}
+@keyframes thumb-xsp-tight {
+  0% {
+    opacity: 0;
+  }
+  20% {
+    opacity: 0;
+  }
+  22% {
+    opacity: 1;
+  }
+  44% {
+    opacity: 1;
+  }
+  46% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+.thumb-xsp-wide {
+  animation-name: thumb-xsp-wide;
+}
+@keyframes thumb-xsp-wide {
+  0% {
+    opacity: 0;
+  }
+  44% {
+    opacity: 0;
+  }
+  46% {
+    opacity: 1;
+  }
+  68% {
+    opacity: 1;
+  }
+  70% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 0;
+  }
+}

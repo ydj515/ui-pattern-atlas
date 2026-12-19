@@ -20,7 +20,7 @@ import { ThumbCursor, ThumbStage } from "@/entities/pattern/ui/ThumbStage";
  * Catalog thumbnails for the comparison guides. Each one replays its comparison demo in
  * two mini panels: the same situation, the same copy, the left action first and then the
  * right one. Coordinates are px on the 176×112 stage; keyframes live in
- * thumbnail-motion.css under the thumb-cmp- prefix.
+ * thumbnail-motion/comparisons.css under the thumb-cmp- prefix.
  */
 
 function SwitchCheckbox() {

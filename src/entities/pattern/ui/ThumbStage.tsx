@@ -3,7 +3,7 @@ import type { ReactNode } from "react";
 /**
  * "Mini screen" every catalog thumbnail draws into.
  *
- * Thumbnails lay out a 176×112 px stage. The looping keyframes in `thumbnail-motion.css` use
+ * Thumbnails lay out a 176×112 px stage. The looping keyframes in `thumbnail-motion/` use
  * the same px coordinates, so keep element positions and cursor targets in sync.
  *
  * The stage is enlarged with `zoom`, not a transform: zoom lays the stage out at its real size,

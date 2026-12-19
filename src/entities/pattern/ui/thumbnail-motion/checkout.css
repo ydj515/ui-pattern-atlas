@@ -1,0 +1,1422 @@
+/* Loops for the thumbnails of patterns in the "checkout" category. */
+
+/* Receipt summary: the total first; 품목 3개 opens the lines and pushes the sums down. */
+.thumb-receipt-summary-cursor {
+  animation-name: thumb-receipt-summary-cursor;
+}
+.thumb-rs-items {
+  animation-name: thumb-rs-items;
+}
+.thumb-rs-sum {
+  animation-name: thumb-rs-sum;
+}
+@keyframes thumb-receipt-summary-cursor {
+  0% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+  6% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  14%,
+  20% {
+    transform: translate(88px, 40px);
+  }
+  34% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  40%,
+  100% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+}
+@keyframes thumb-rs-items {
+  0%,
+  20% {
+    opacity: 0;
+  }
+  21%,
+  94% {
+    opacity: 1;
+  }
+  95%,
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes thumb-rs-sum {
+  0%,
+  20% {
+    transform: translateY(-29px);
+  }
+  26%,
+  94% {
+    transform: translateY(0);
+  }
+  98%,
+  100% {
+    transform: translateY(-29px);
+  }
+}
+
+/* Situations: order and payment (thumb-co-). */
+.thumb-co-ct-cursor {
+  animation-name: thumb-co-ct-cursor;
+}
+.thumb-co-ct-bag {
+  animation-name: thumb-co-ct-bag;
+}
+.thumb-co-ct-all {
+  animation-name: thumb-co-ct-all;
+}
+.thumb-co-cs-cursor {
+  animation-name: thumb-co-cs-cursor;
+}
+.thumb-co-cs-agree {
+  animation-name: thumb-co-cs-agree;
+}
+.thumb-co-cs-lock {
+  animation-name: thumb-co-cs-lock;
+}
+.thumb-co-cs-paid {
+  animation-name: thumb-co-cs-paid;
+}
+.thumb-co-af-cursor {
+  animation-name: thumb-co-af-cursor;
+}
+.thumb-co-af-list {
+  animation-name: thumb-co-af-list;
+}
+.thumb-co-af-picked {
+  animation-name: thumb-co-af-picked;
+}
+.thumb-co-af-detail {
+  animation-name: thumb-co-af-detail;
+}
+.thumb-co-af-q-from {
+  animation-name: thumb-co-af-q-from;
+}
+.thumb-co-af-q-to {
+  animation-name: thumb-co-af-q-to;
+}
+.thumb-co-pm-cursor {
+  animation-name: thumb-co-pm-cursor;
+}
+.thumb-co-pm-card {
+  animation-name: thumb-co-pm-card;
+}
+.thumb-co-pm-easy {
+  animation-name: thumb-co-pm-easy;
+}
+.thumb-co-pm-inst {
+  animation-name: thumb-co-pm-inst;
+}
+.thumb-co-pm-s-from {
+  animation-name: thumb-co-pm-s-from;
+}
+.thumb-co-pm-s-to {
+  animation-name: thumb-co-pm-s-to;
+}
+.thumb-co-ot-cursor {
+  animation-name: thumb-co-ot-cursor;
+}
+.thumb-co-ot-next {
+  animation-name: thumb-co-ot-next;
+}
+.thumb-co-ot-copied {
+  animation-name: thumb-co-ot-copied;
+}
+.thumb-co-oc-cursor {
+  animation-name: thumb-co-oc-cursor;
+}
+.thumb-co-oc-a {
+  animation-name: thumb-co-oc-a;
+}
+.thumb-co-oc-b {
+  animation-name: thumb-co-oc-b;
+}
+
+/* Cart: leave 캔버스 백 out, add a 행주; only selected lines count. */
+
+@keyframes thumb-co-ct-cursor {
+  0% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+  6% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  14%,
+  20% {
+    transform: translate(25px, 52px);
+  }
+  44%,
+  50% {
+    transform: translate(155px, 67px);
+  }
+  64% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  70%,
+  100% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+}
+
+@keyframes thumb-co-ct-bag {
+  0%,
+  19% {
+    opacity: 1;
+  }
+  20%,
+  96% {
+    opacity: 0;
+  }
+  97%,
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes thumb-co-ct-all {
+  0%,
+  19% {
+    opacity: 1;
+  }
+  20%,
+  96% {
+    opacity: 0;
+  }
+  97%,
+  100% {
+    opacity: 1;
+  }
+}
+
+/* Checkout summary: the pay button waits for the agreement. */
+
+@keyframes thumb-co-cs-cursor {
+  0% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+  6% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  14%,
+  20% {
+    transform: translate(25px, 77px);
+  }
+  36%,
+  42% {
+    transform: translate(89px, 89px);
+  }
+  56% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  62%,
+  100% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+}
+
+@keyframes thumb-co-cs-agree {
+  0%,
+  19% {
+    opacity: 0;
+  }
+  20%,
+  96% {
+    opacity: 1;
+  }
+  97%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes thumb-co-cs-lock {
+  0%,
+  19% {
+    opacity: 1;
+  }
+  20%,
+  96% {
+    opacity: 0;
+  }
+  97%,
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes thumb-co-cs-paid {
+  0%,
+  41% {
+    opacity: 0;
+  }
+  42%,
+  96% {
+    opacity: 1;
+  }
+  97%,
+  100% {
+    opacity: 0;
+  }
+}
+
+/* Address form: search 서울숲, pick, then type only the detail. */
+
+@keyframes thumb-co-af-cursor {
+  0% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+  6% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  8%,
+  12% {
+    transform: translate(77px, 40px);
+  }
+  20%,
+  26% {
+    transform: translate(146px, 40px);
+  }
+  40%,
+  46% {
+    transform: translate(89px, 57px);
+  }
+  60% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  66%,
+  100% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+}
+
+@keyframes thumb-co-af-list {
+  0%,
+  25% {
+    opacity: 0;
+  }
+  26%,
+  45% {
+    opacity: 1;
+  }
+  46%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes thumb-co-af-picked {
+  0%,
+  45% {
+    opacity: 0;
+  }
+  46%,
+  96% {
+    opacity: 1;
+  }
+  97%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes thumb-co-af-detail {
+  0%,
+  55% {
+    opacity: 0;
+  }
+  56%,
+  96% {
+    opacity: 1;
+  }
+  97%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes thumb-co-af-q-from {
+  0%,
+  13% {
+    opacity: 1;
+  }
+  14%,
+  96% {
+    opacity: 0;
+  }
+  97%,
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes thumb-co-af-q-to {
+  0%,
+  13% {
+    opacity: 0;
+  }
+  14%,
+  96% {
+    opacity: 1;
+  }
+  97%,
+  100% {
+    opacity: 0;
+  }
+}
+
+/* Payment method: the card reveals instalments inside it. */
+
+@keyframes thumb-co-pm-cursor {
+  0% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+  6% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  14%,
+  20% {
+    transform: translate(50px, 28px);
+  }
+  34% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  40%,
+  100% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+}
+
+@keyframes thumb-co-pm-card {
+  0%,
+  19% {
+    opacity: 0;
+  }
+  20%,
+  96% {
+    opacity: 1;
+  }
+  97%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes thumb-co-pm-easy {
+  0%,
+  19% {
+    opacity: 1;
+  }
+  20%,
+  96% {
+    opacity: 0;
+  }
+  97%,
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes thumb-co-pm-inst {
+  0%,
+  19% {
+    opacity: 0;
+  }
+  20%,
+  96% {
+    opacity: 1;
+  }
+  97%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes thumb-co-pm-s-from {
+  0%,
+  19% {
+    opacity: 1;
+  }
+  20%,
+  96% {
+    opacity: 0;
+  }
+  97%,
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes thumb-co-pm-s-to {
+  0%,
+  19% {
+    opacity: 0;
+  }
+  20%,
+  96% {
+    opacity: 1;
+  }
+  97%,
+  100% {
+    opacity: 0;
+  }
+}
+
+/* Order tracking: the next step lights up; the number copies. */
+
+@keyframes thumb-co-ot-cursor {
+  0% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+  6% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  16%,
+  22% {
+    transform: translate(43px, 93px);
+  }
+  44%,
+  50% {
+    transform: translate(140px, 28px);
+  }
+  64% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  70%,
+  100% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+}
+
+@keyframes thumb-co-ot-next {
+  0%,
+  21% {
+    opacity: 0;
+  }
+  22%,
+  96% {
+    opacity: 1;
+  }
+  97%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes thumb-co-ot-copied {
+  0%,
+  49% {
+    opacity: 0;
+  }
+  50%,
+  96% {
+    opacity: 1;
+  }
+  97%,
+  100% {
+    opacity: 0;
+  }
+}
+
+/* Order cancellation: the refund follows the chosen items and the coupon rule. */
+
+@keyframes thumb-co-oc-cursor {
+  0% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+  6% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  14%,
+  20% {
+    transform: translate(25px, 38px);
+  }
+  42%,
+  48% {
+    transform: translate(25px, 47px);
+  }
+  62% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  68%,
+  100% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+}
+
+@keyframes thumb-co-oc-a {
+  0%,
+  19% {
+    opacity: 0;
+  }
+  20%,
+  96% {
+    opacity: 1;
+  }
+  97%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes thumb-co-oc-b {
+  0%,
+  47% {
+    opacity: 0;
+  }
+  48%,
+  96% {
+    opacity: 1;
+  }
+  97%,
+  100% {
+    opacity: 0;
+  }
+}
+
+/* Product variant selector: 흰색 260, then 검정 releases the sold-out 260. */
+.thumb-vari {
+  --thumb-loop: 6s;
+}
+.thumb-vari-cursor {
+  animation-name: thumb-vari-cursor;
+}
+.thumb-vari-white {
+  animation-name: thumb-vari-white;
+}
+.thumb-vari-black {
+  animation-name: thumb-vari-black;
+}
+.thumb-vari-picked {
+  animation-name: thumb-vari-picked;
+}
+.thumb-vari-buy {
+  animation-name: thumb-vari-buy;
+}
+.thumb-vari-idle {
+  animation-name: thumb-vari-idle;
+}
+@keyframes thumb-vari-cursor {
+  0% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+  5% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  12% {
+    transform: translate(67.5px, 65px);
+  }
+  14% {
+    transform: translate(67.5px, 65px) scale(0.75);
+  }
+  16% {
+    transform: translate(67.5px, 65px);
+  }
+  34% {
+    transform: translate(32px, 39px);
+  }
+  36% {
+    transform: translate(32px, 39px) scale(0.75);
+  }
+  38% {
+    transform: translate(32px, 39px);
+  }
+  60% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  68% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+}
+@keyframes thumb-vari-white {
+  0% {
+    opacity: 1;
+  }
+  38% {
+    opacity: 1;
+  }
+  39% {
+    opacity: 0;
+  }
+  95% {
+    opacity: 0;
+  }
+  96% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+@keyframes thumb-vari-black {
+  0% {
+    opacity: 0;
+  }
+  37.5% {
+    opacity: 0;
+  }
+  38.5% {
+    opacity: 1;
+  }
+  93% {
+    opacity: 1;
+  }
+  94% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes thumb-vari-picked {
+  0% {
+    opacity: 0;
+  }
+  15.5% {
+    opacity: 0;
+  }
+  16.5% {
+    opacity: 1;
+  }
+  38% {
+    opacity: 1;
+  }
+  39% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes thumb-vari-buy {
+  0% {
+    opacity: 0;
+  }
+  15.5% {
+    opacity: 0;
+  }
+  16.5% {
+    opacity: 1;
+  }
+  38% {
+    opacity: 1;
+  }
+  39% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes thumb-vari-idle {
+  0% {
+    opacity: 1;
+  }
+  16% {
+    opacity: 1;
+  }
+  17% {
+    opacity: 0;
+  }
+  37.5% {
+    opacity: 0;
+  }
+  38.5% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+/* Pickup store finder: raise 머그컵 to 2; 성수점 shows the shortage on pin and card but stays chosen. */
+.thumb-pick {
+  --thumb-loop: 5.2s;
+}
+.thumb-pick-cursor {
+  animation-name: thumb-pick-cursor;
+}
+.thumb-pick-before {
+  animation-name: thumb-pick-before;
+}
+.thumb-pick-after {
+  animation-name: thumb-pick-after;
+}
+@keyframes thumb-pick-cursor {
+  0% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+  6% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  20% {
+    transform: translate(164px, 28px);
+  }
+  23% {
+    transform: translate(164px, 28px) scale(0.75);
+  }
+  26% {
+    transform: translate(164px, 28px);
+  }
+  56% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  64% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+}
+@keyframes thumb-pick-before {
+  0% {
+    opacity: 1;
+  }
+  26% {
+    opacity: 1;
+  }
+  27% {
+    opacity: 0;
+  }
+  95% {
+    opacity: 0;
+  }
+  96% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+@keyframes thumb-pick-after {
+  0% {
+    opacity: 0;
+  }
+  25.5% {
+    opacity: 0;
+  }
+  26.5% {
+    opacity: 1;
+  }
+  93% {
+    opacity: 1;
+  }
+  94% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+/* Subscribe and save: choose 정기 배송, then switch 2주 to 4주. */
+.thumb-sub {
+  --thumb-loop: 7s;
+}
+.thumb-sub-cursor {
+  animation-name: thumb-sub-cursor;
+}
+.thumb-sub-once {
+  animation-name: thumb-sub-once;
+}
+.thumb-sub-subscribed {
+  animation-name: thumb-sub-subscribed;
+}
+.thumb-sub-w2 {
+  animation-name: thumb-sub-w2;
+}
+.thumb-sub-w4 {
+  animation-name: thumb-sub-w4;
+}
+@keyframes thumb-sub-cursor {
+  0% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+  5% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  12% {
+    transform: translate(100px, 34px);
+  }
+  14% {
+    transform: translate(100px, 34px) scale(0.75);
+  }
+  16% {
+    transform: translate(100px, 34px);
+  }
+  40% {
+    transform: translate(65.5px, 49.5px);
+  }
+  42% {
+    transform: translate(65.5px, 49.5px) scale(0.75);
+  }
+  44% {
+    transform: translate(65.5px, 49.5px);
+  }
+  66% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  74% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+}
+@keyframes thumb-sub-once {
+  0% {
+    opacity: 1;
+  }
+  15% {
+    opacity: 1;
+  }
+  16% {
+    opacity: 0;
+  }
+  95% {
+    opacity: 0;
+  }
+  96% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+@keyframes thumb-sub-subscribed {
+  0% {
+    opacity: 0;
+  }
+  14.5% {
+    opacity: 0;
+  }
+  15.5% {
+    opacity: 1;
+  }
+  93% {
+    opacity: 1;
+  }
+  94% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes thumb-sub-w2 {
+  0% {
+    opacity: 0;
+  }
+  15% {
+    opacity: 0;
+  }
+  15.5% {
+    opacity: 1;
+  }
+  43% {
+    opacity: 1;
+  }
+  43.5% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes thumb-sub-w4 {
+  0% {
+    opacity: 0;
+  }
+  43% {
+    opacity: 0;
+  }
+  43.5% {
+    opacity: 1;
+  }
+  93% {
+    opacity: 1;
+  }
+  93.5% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+/* Return and exchange: tick 러닝화, pick 280, then switch the reason from size to defect. */
+.thumb-return {
+  --thumb-loop: 8s;
+}
+.thumb-return-cursor {
+  animation-name: thumb-return-cursor;
+}
+.thumb-return-check {
+  animation-name: thumb-return-check;
+}
+.thumb-return-price {
+  animation-name: thumb-return-price;
+}
+.thumb-return-size {
+  animation-name: thumb-return-size;
+}
+.thumb-return-size280 {
+  animation-name: thumb-return-size280;
+}
+.thumb-return-r0 {
+  animation-name: thumb-return-r0;
+}
+.thumb-return-r1 {
+  animation-name: thumb-return-r1;
+}
+.thumb-return-r2 {
+  animation-name: thumb-return-r2;
+}
+.thumb-return-s0 {
+  animation-name: thumb-return-s0;
+}
+.thumb-return-s1 {
+  animation-name: thumb-return-s1;
+}
+.thumb-return-s2 {
+  animation-name: thumb-return-s2;
+}
+.thumb-return-s3 {
+  animation-name: thumb-return-s3;
+}
+.thumb-return-b0 {
+  animation-name: thumb-return-b0;
+}
+.thumb-return-b1 {
+  animation-name: thumb-return-b1;
+}
+.thumb-return-b2 {
+  animation-name: thumb-return-b2;
+}
+@keyframes thumb-return-cursor {
+  0% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+  5% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  8% {
+    transform: translate(14.5px, 19.5px);
+  }
+  10% {
+    transform: translate(14.5px, 19.5px) scale(0.75);
+  }
+  12% {
+    transform: translate(14.5px, 19.5px);
+  }
+  20% {
+    transform: translate(152px, 19.5px);
+  }
+  22% {
+    transform: translate(152px, 19.5px) scale(0.75);
+  }
+  24% {
+    transform: translate(152px, 19.5px);
+  }
+  34% {
+    transform: translate(110px, 61.5px);
+  }
+  36% {
+    transform: translate(110px, 61.5px) scale(0.75);
+  }
+  38% {
+    transform: translate(110px, 61.5px);
+  }
+  56% {
+    transform: translate(110px, 61.5px);
+  }
+  58% {
+    transform: translate(110px, 61.5px) scale(0.75);
+  }
+  60% {
+    transform: translate(110px, 61.5px);
+  }
+  76% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  84% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+}
+@keyframes thumb-return-check {
+  0% {
+    opacity: 0;
+  }
+  10% {
+    opacity: 0;
+  }
+  10.5% {
+    opacity: 1;
+  }
+  93% {
+    opacity: 1;
+  }
+  93.5% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes thumb-return-price {
+  0% {
+    opacity: 1;
+  }
+  10% {
+    opacity: 1;
+  }
+  10.5% {
+    opacity: 0;
+  }
+  95.5% {
+    opacity: 0;
+  }
+  96% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+@keyframes thumb-return-size {
+  0% {
+    opacity: 0;
+  }
+  10% {
+    opacity: 0;
+  }
+  10.5% {
+    opacity: 1;
+  }
+  22% {
+    opacity: 1;
+  }
+  22.5% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes thumb-return-size280 {
+  0% {
+    opacity: 0;
+  }
+  22% {
+    opacity: 0;
+  }
+  22.5% {
+    opacity: 1;
+  }
+  93% {
+    opacity: 1;
+  }
+  93.5% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes thumb-return-r0 {
+  0% {
+    opacity: 1;
+  }
+  36% {
+    opacity: 1;
+  }
+  36.5% {
+    opacity: 0;
+  }
+  95.5% {
+    opacity: 0;
+  }
+  96% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+@keyframes thumb-return-r1 {
+  0% {
+    opacity: 0;
+  }
+  36% {
+    opacity: 0;
+  }
+  36.5% {
+    opacity: 1;
+  }
+  58% {
+    opacity: 1;
+  }
+  58.5% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes thumb-return-r2 {
+  0% {
+    opacity: 0;
+  }
+  58% {
+    opacity: 0;
+  }
+  58.5% {
+    opacity: 1;
+  }
+  93% {
+    opacity: 1;
+  }
+  93.5% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes thumb-return-s0 {
+  0% {
+    opacity: 1;
+  }
+  10% {
+    opacity: 1;
+  }
+  10.5% {
+    opacity: 0;
+  }
+  95.5% {
+    opacity: 0;
+  }
+  96% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+@keyframes thumb-return-s1 {
+  0% {
+    opacity: 0;
+  }
+  10% {
+    opacity: 0;
+  }
+  10.5% {
+    opacity: 1;
+  }
+  36% {
+    opacity: 1;
+  }
+  36.5% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes thumb-return-s2 {
+  0% {
+    opacity: 0;
+  }
+  36% {
+    opacity: 0;
+  }
+  36.5% {
+    opacity: 1;
+  }
+  58% {
+    opacity: 1;
+  }
+  58.5% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes thumb-return-s3 {
+  0% {
+    opacity: 0;
+  }
+  58% {
+    opacity: 0;
+  }
+  58.5% {
+    opacity: 1;
+  }
+  93% {
+    opacity: 1;
+  }
+  93.5% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes thumb-return-b0 {
+  0% {
+    opacity: 1;
+  }
+  10% {
+    opacity: 1;
+  }
+  10.5% {
+    opacity: 0;
+  }
+  95.5% {
+    opacity: 0;
+  }
+  96% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+@keyframes thumb-return-b1 {
+  0% {
+    opacity: 0;
+  }
+  10% {
+    opacity: 0;
+  }
+  10.5% {
+    opacity: 1;
+  }
+  36% {
+    opacity: 1;
+  }
+  36.5% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes thumb-return-b2 {
+  0% {
+    opacity: 0;
+  }
+  36% {
+    opacity: 0;
+  }
+  36.5% {
+    opacity: 1;
+  }
+  93% {
+    opacity: 1;
+  }
+  93.5% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+.thumb-t-address-form {
+  --thumb-loop: 5.8s;
+  --thumb-delay: 0s;
+}
+.thumb-t-cart {
+  --thumb-loop: 4.8s;
+  --thumb-delay: 0.45s;
+}
+.thumb-t-checkout-summary {
+  --thumb-loop: 6.2s;
+  --thumb-delay: 0.2s;
+}
+.thumb-t-order-cancellation {
+  --thumb-loop: 5.5s;
+  --thumb-delay: 0.7s;
+}
+.thumb-t-order-tracking {
+  --thumb-loop: 7.4s;
+  --thumb-delay: 0.1s;
+}
+.thumb-t-payment-method {
+  --thumb-loop: 6.33s;
+  --thumb-delay: 0.55s;
+}
+.thumb-t-pickup-store-finder {
+  --thumb-loop: 6.87s;
+  --thumb-delay: 0.3s;
+}
+.thumb-t-product-variant-selector {
+  --thumb-delay: 0.85s;
+}
+.thumb-t-return-exchange {
+  --thumb-delay: 0.15s;
+}
+.thumb-t-subscribe-and-save {
+  --thumb-delay: 0.35s;
+}
+.thumb-t-receipt-summary {
+  --thumb-loop: 4.8s;
+  --thumb-delay: 0.1s;
+}

@@ -1,0 +1,1677 @@
+/* Loops for the thumbnails of patterns in the "booking" category. */
+
+/* Time slots: pick 11:00 → the button names it → booked. */
+.thumb-ts-cursor {
+  animation-name: thumb-ts-cursor;
+}
+.thumb-ts-picked {
+  animation-name: thumb-ts-picked;
+}
+.thumb-ts-booked {
+  animation-name: thumb-ts-booked;
+}
+@keyframes thumb-ts-cursor {
+  0% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+  6% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  14%,
+  24% {
+    transform: translate(135px, 23px);
+  }
+  46%,
+  58% {
+    transform: translate(88px, 70px);
+  }
+  72% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  78%,
+  100% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+}
+@keyframes thumb-ts-picked {
+  0%,
+  23% {
+    opacity: 0;
+  }
+  24%,
+  95% {
+    opacity: 1;
+  }
+  96%,
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes thumb-ts-booked {
+  0%,
+  57% {
+    opacity: 0;
+  }
+  58%,
+  95% {
+    opacity: 1;
+  }
+  96%,
+  100% {
+    opacity: 0;
+  }
+}
+
+/* Seat map: pick C4, then C5, then cancel C4. */
+.thumb-seat {
+  --thumb-loop: 6s;
+}
+.thumb-seat-cursor {
+  animation-name: thumb-seat-cursor;
+}
+.thumb-seat-c4 {
+  animation-name: thumb-seat-c4;
+}
+.thumb-seat-c5 {
+  animation-name: thumb-seat-c5;
+}
+.thumb-seat-s0 {
+  animation-name: thumb-seat-s0;
+}
+.thumb-seat-s1 {
+  animation-name: thumb-seat-s1;
+}
+.thumb-seat-s2 {
+  animation-name: thumb-seat-s2;
+}
+.thumb-seat-s3 {
+  animation-name: thumb-seat-s3;
+}
+@keyframes thumb-seat-cursor {
+  0% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+  5% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  16% {
+    transform: translate(84.5px, 51px);
+  }
+  18% {
+    transform: translate(84.5px, 51px) scale(0.75);
+  }
+  20% {
+    transform: translate(84.5px, 51px);
+  }
+  34% {
+    transform: translate(101.5px, 51px);
+  }
+  36% {
+    transform: translate(101.5px, 51px) scale(0.75);
+  }
+  38% {
+    transform: translate(101.5px, 51px);
+  }
+  54% {
+    transform: translate(84.5px, 51px);
+  }
+  56% {
+    transform: translate(84.5px, 51px) scale(0.75);
+  }
+  58% {
+    transform: translate(84.5px, 51px);
+  }
+  74% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  82% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+}
+@keyframes thumb-seat-c4 {
+  0% {
+    opacity: 0;
+  }
+  19.5% {
+    opacity: 0;
+  }
+  20.5% {
+    opacity: 1;
+  }
+  57.5% {
+    opacity: 1;
+  }
+  58.5% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes thumb-seat-c5 {
+  0% {
+    opacity: 0;
+  }
+  37.5% {
+    opacity: 0;
+  }
+  38.5% {
+    opacity: 1;
+  }
+  93% {
+    opacity: 1;
+  }
+  94% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes thumb-seat-s0 {
+  0% {
+    opacity: 1;
+  }
+  20% {
+    opacity: 1;
+  }
+  21% {
+    opacity: 0;
+  }
+  95% {
+    opacity: 0;
+  }
+  96% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+@keyframes thumb-seat-s1 {
+  0% {
+    opacity: 0;
+  }
+  19.5% {
+    opacity: 0;
+  }
+  20.5% {
+    opacity: 1;
+  }
+  38% {
+    opacity: 1;
+  }
+  39% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes thumb-seat-s2 {
+  0% {
+    opacity: 0;
+  }
+  37.5% {
+    opacity: 0;
+  }
+  38.5% {
+    opacity: 1;
+  }
+  57.5% {
+    opacity: 1;
+  }
+  58.5% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes thumb-seat-s3 {
+  0% {
+    opacity: 0;
+  }
+  57% {
+    opacity: 0;
+  }
+  58% {
+    opacity: 1;
+  }
+  93% {
+    opacity: 1;
+  }
+  94% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+/* Fare calendar: compare Friday 12.8만 with Saturday 8.4만, then pick Saturday. */
+.thumb-fare {
+  --thumb-loop: 6s;
+}
+.thumb-fare-cursor {
+  animation-name: thumb-fare-cursor;
+}
+.thumb-fare-hfri {
+  animation-name: thumb-fare-hfri;
+}
+.thumb-fare-hsat {
+  animation-name: thumb-fare-hsat;
+}
+.thumb-fare-sel {
+  animation-name: thumb-fare-sel;
+}
+.thumb-fare-s0 {
+  animation-name: thumb-fare-s0;
+}
+.thumb-fare-s1 {
+  animation-name: thumb-fare-s1;
+}
+@keyframes thumb-fare-cursor {
+  0% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+  5% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  16% {
+    transform: translate(109px, 43px);
+  }
+  28% {
+    transform: translate(109px, 43px);
+  }
+  32% {
+    transform: translate(131px, 43px);
+  }
+  38% {
+    transform: translate(131px, 43px);
+  }
+  40% {
+    transform: translate(131px, 43px) scale(0.75);
+  }
+  42% {
+    transform: translate(131px, 43px);
+  }
+  66% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  74% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+}
+@keyframes thumb-fare-hfri {
+  0% {
+    opacity: 0;
+  }
+  16% {
+    opacity: 0;
+  }
+  17% {
+    opacity: 1;
+  }
+  29% {
+    opacity: 1;
+  }
+  30% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes thumb-fare-hsat {
+  0% {
+    opacity: 0;
+  }
+  31.5% {
+    opacity: 0;
+  }
+  32.5% {
+    opacity: 1;
+  }
+  42% {
+    opacity: 1;
+  }
+  43% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes thumb-fare-sel {
+  0% {
+    opacity: 0;
+  }
+  41.5% {
+    opacity: 0;
+  }
+  42.5% {
+    opacity: 1;
+  }
+  93% {
+    opacity: 1;
+  }
+  94% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes thumb-fare-s0 {
+  0% {
+    opacity: 1;
+  }
+  42% {
+    opacity: 1;
+  }
+  43% {
+    opacity: 0;
+  }
+  95% {
+    opacity: 0;
+  }
+  96% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+@keyframes thumb-fare-s1 {
+  0% {
+    opacity: 0;
+  }
+  41.5% {
+    opacity: 0;
+  }
+  42.5% {
+    opacity: 1;
+  }
+  93% {
+    opacity: 1;
+  }
+  94% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+/* Stay availability: check in Friday; only Saturday stays open because Saturday night is sold out. */
+.thumb-stay {
+  --thumb-loop: 6s;
+}
+.thumb-stay-cursor {
+  animation-name: thumb-stay-cursor;
+}
+.thumb-stay-dim {
+  animation-name: thumb-stay-dim;
+}
+.thumb-stay-ci {
+  animation-name: thumb-stay-ci;
+}
+.thumb-stay-co {
+  animation-name: thumb-stay-co;
+}
+.thumb-stay-s0 {
+  animation-name: thumb-stay-s0;
+}
+.thumb-stay-s1 {
+  animation-name: thumb-stay-s1;
+}
+.thumb-stay-s2 {
+  animation-name: thumb-stay-s2;
+}
+@keyframes thumb-stay-cursor {
+  0% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+  5% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  16% {
+    transform: translate(109px, 34px);
+  }
+  18% {
+    transform: translate(109px, 34px) scale(0.75);
+  }
+  20% {
+    transform: translate(109px, 34px);
+  }
+  28% {
+    transform: translate(120px, 50px);
+  }
+  36% {
+    transform: translate(131px, 34px);
+  }
+  38% {
+    transform: translate(131px, 34px) scale(0.75);
+  }
+  40% {
+    transform: translate(131px, 34px);
+  }
+  62% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  70% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+}
+@keyframes thumb-stay-dim {
+  0% {
+    opacity: 0;
+  }
+  19.5% {
+    opacity: 0;
+  }
+  20.5% {
+    opacity: 1;
+  }
+  40% {
+    opacity: 1;
+  }
+  41% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes thumb-stay-ci {
+  0% {
+    opacity: 0;
+  }
+  19.5% {
+    opacity: 0;
+  }
+  20.5% {
+    opacity: 1;
+  }
+  93% {
+    opacity: 1;
+  }
+  94% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes thumb-stay-co {
+  0% {
+    opacity: 0;
+  }
+  39.5% {
+    opacity: 0;
+  }
+  40.5% {
+    opacity: 1;
+  }
+  93% {
+    opacity: 1;
+  }
+  94% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes thumb-stay-s0 {
+  0% {
+    opacity: 1;
+  }
+  20% {
+    opacity: 1;
+  }
+  21% {
+    opacity: 0;
+  }
+  95% {
+    opacity: 0;
+  }
+  96% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+@keyframes thumb-stay-s1 {
+  0% {
+    opacity: 0;
+  }
+  19.5% {
+    opacity: 0;
+  }
+  20.5% {
+    opacity: 1;
+  }
+  40% {
+    opacity: 1;
+  }
+  41% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes thumb-stay-s2 {
+  0% {
+    opacity: 0;
+  }
+  39.5% {
+    opacity: 0;
+  }
+  40.5% {
+    opacity: 1;
+  }
+  93% {
+    opacity: 1;
+  }
+  94% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+/* Service booking: switch 커트 to 염색; 지수 stays, 14:00 is released, 16:00 is suggested. */
+.thumb-book {
+  --thumb-loop: 6s;
+}
+.thumb-book-cursor {
+  animation-name: thumb-book-cursor;
+}
+.thumb-book-before {
+  animation-name: thumb-book-before;
+}
+.thumb-book-after {
+  animation-name: thumb-book-after;
+}
+@keyframes thumb-book-cursor {
+  0% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+  5% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  22% {
+    transform: translate(59px, 22px);
+  }
+  30% {
+    transform: translate(59px, 22px);
+  }
+  32% {
+    transform: translate(59px, 22px) scale(0.75);
+  }
+  34% {
+    transform: translate(59px, 22px);
+  }
+  58% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  66% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+}
+@keyframes thumb-book-before {
+  0% {
+    opacity: 1;
+  }
+  34% {
+    opacity: 1;
+  }
+  35% {
+    opacity: 0;
+  }
+  95% {
+    opacity: 0;
+  }
+  96% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+@keyframes thumb-book-after {
+  0% {
+    opacity: 0;
+  }
+  33.5% {
+    opacity: 0;
+  }
+  34.5% {
+    opacity: 1;
+  }
+  93% {
+    opacity: 1;
+  }
+  94% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+/* Reschedule: pick 12 토 and 11:00, see the change line, then confirm. */
+.thumb-resched {
+  --thumb-loop: 8s;
+}
+.thumb-resched-cursor {
+  animation-name: thumb-resched-cursor;
+}
+.thumb-resched-fri {
+  animation-name: thumb-resched-fri;
+}
+.thumb-resched-sat {
+  animation-name: thumb-resched-sat;
+}
+.thumb-resched-pick {
+  animation-name: thumb-resched-pick;
+}
+.thumb-resched-moved {
+  animation-name: thumb-resched-moved;
+}
+.thumb-resched-idle {
+  animation-name: thumb-resched-idle;
+}
+.thumb-resched-off {
+  animation-name: thumb-resched-off;
+}
+.thumb-resched-was {
+  animation-name: thumb-resched-was;
+}
+.thumb-resched-now {
+  animation-name: thumb-resched-now;
+}
+@keyframes thumb-resched-cursor {
+  0% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+  5% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  12% {
+    transform: translate(67px, 30.5px);
+  }
+  14% {
+    transform: translate(67px, 30.5px) scale(0.75);
+  }
+  16% {
+    transform: translate(67px, 30.5px);
+  }
+  30% {
+    transform: translate(88px, 48.5px);
+  }
+  32% {
+    transform: translate(88px, 48.5px) scale(0.75);
+  }
+  34% {
+    transform: translate(88px, 48.5px);
+  }
+  52% {
+    transform: translate(88px, 94px);
+  }
+  54% {
+    transform: translate(88px, 94px) scale(0.75);
+  }
+  56% {
+    transform: translate(88px, 94px);
+  }
+  74% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  82% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+}
+@keyframes thumb-resched-fri {
+  0% {
+    opacity: 1;
+  }
+  15% {
+    opacity: 1;
+  }
+  15.5% {
+    opacity: 0;
+  }
+  95.5% {
+    opacity: 0;
+  }
+  96% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+@keyframes thumb-resched-sat {
+  0% {
+    opacity: 0;
+  }
+  15% {
+    opacity: 0;
+  }
+  15.5% {
+    opacity: 1;
+  }
+  93% {
+    opacity: 1;
+  }
+  93.5% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes thumb-resched-pick {
+  0% {
+    opacity: 0;
+  }
+  33% {
+    opacity: 0;
+  }
+  33.5% {
+    opacity: 1;
+  }
+  57% {
+    opacity: 1;
+  }
+  57.5% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes thumb-resched-moved {
+  0% {
+    opacity: 0;
+  }
+  57% {
+    opacity: 0;
+  }
+  57.5% {
+    opacity: 1;
+  }
+  93% {
+    opacity: 1;
+  }
+  93.5% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes thumb-resched-idle {
+  0% {
+    opacity: 1;
+  }
+  33% {
+    opacity: 1;
+  }
+  33.5% {
+    opacity: 0;
+  }
+  95.5% {
+    opacity: 0;
+  }
+  96% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+@keyframes thumb-resched-off {
+  0% {
+    opacity: 1;
+  }
+  33% {
+    opacity: 1;
+  }
+  33.5% {
+    opacity: 0;
+  }
+  57% {
+    opacity: 0;
+  }
+  57.5% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+@keyframes thumb-resched-was {
+  0% {
+    opacity: 1;
+  }
+  57% {
+    opacity: 1;
+  }
+  57.5% {
+    opacity: 0;
+  }
+  95.5% {
+    opacity: 0;
+  }
+  96% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+@keyframes thumb-resched-now {
+  0% {
+    opacity: 0;
+  }
+  57% {
+    opacity: 0;
+  }
+  57.5% {
+    opacity: 1;
+  }
+  93% {
+    opacity: 1;
+  }
+  93.5% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+/* Waitlist: 2 seats, join the 12월 19일 waitlist, then leave it. */
+.thumb-wait {
+  --thumb-loop: 8s;
+}
+.thumb-wait-cursor {
+  animation-name: thumb-wait-cursor;
+}
+.thumb-wait-form {
+  animation-name: thumb-wait-form;
+}
+.thumb-wait-joined {
+  animation-name: thumb-wait-joined;
+}
+.thumb-wait-one {
+  animation-name: thumb-wait-one;
+}
+.thumb-wait-two {
+  animation-name: thumb-wait-two;
+}
+.thumb-wait-left {
+  animation-name: thumb-wait-left;
+}
+@keyframes thumb-wait-cursor {
+  0% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+  5% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  10% {
+    transform: translate(160px, 63px);
+  }
+  12% {
+    transform: translate(160px, 63px) scale(0.75);
+  }
+  14% {
+    transform: translate(160px, 63px);
+  }
+  24% {
+    transform: translate(88px, 79px);
+  }
+  26% {
+    transform: translate(88px, 79px) scale(0.75);
+  }
+  28% {
+    transform: translate(88px, 79px);
+  }
+  54% {
+    transform: translate(24px, 62.5px);
+  }
+  56% {
+    transform: translate(24px, 62.5px) scale(0.75);
+  }
+  58% {
+    transform: translate(24px, 62.5px);
+  }
+  76% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  84% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+}
+@keyframes thumb-wait-form {
+  0% {
+    opacity: 1;
+  }
+  28% {
+    opacity: 1;
+  }
+  29% {
+    opacity: 0;
+  }
+  57.5% {
+    opacity: 0;
+  }
+  58.5% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+@keyframes thumb-wait-joined {
+  0% {
+    opacity: 0;
+  }
+  27.5% {
+    opacity: 0;
+  }
+  28.5% {
+    opacity: 1;
+  }
+  58% {
+    opacity: 1;
+  }
+  59% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes thumb-wait-one {
+  0% {
+    opacity: 1;
+  }
+  13% {
+    opacity: 1;
+  }
+  13.5% {
+    opacity: 0;
+  }
+  95.5% {
+    opacity: 0;
+  }
+  96% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+@keyframes thumb-wait-two {
+  0% {
+    opacity: 0;
+  }
+  13% {
+    opacity: 0;
+  }
+  13.5% {
+    opacity: 1;
+  }
+  93% {
+    opacity: 1;
+  }
+  93.5% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes thumb-wait-left {
+  0% {
+    opacity: 0;
+  }
+  57.5% {
+    opacity: 0;
+  }
+  58.5% {
+    opacity: 1;
+  }
+  93% {
+    opacity: 1;
+  }
+  94% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+/* Guest selector: 인원 opens the counts, + adds a child and the summary follows. */
+.thumb-guest-cursor {
+  animation-name: thumb-guest-cursor;
+}
+@keyframes thumb-guest-cursor {
+  0% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+  6% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  14% {
+    transform: translate(100px, 18px) scale(1);
+  }
+  16% {
+    transform: translate(100px, 18px) scale(0.75);
+  }
+  18% {
+    transform: translate(100px, 18px) scale(1);
+  }
+  28% {
+    transform: translate(100px, 18px) scale(1);
+  }
+  42% {
+    transform: translate(141px, 69px) scale(1);
+  }
+  44% {
+    transform: translate(141px, 69px) scale(0.75);
+  }
+  46% {
+    transform: translate(141px, 69px) scale(1);
+  }
+  86% {
+    opacity: 1;
+    transform: translate(141px, 69px);
+  }
+  96%,
+  100% {
+    opacity: 0;
+    transform: translate(141px, 69px);
+  }
+}
+.thumb-guest-panel {
+  animation-name: thumb-guest-panel;
+}
+@keyframes thumb-guest-panel {
+  0%,
+  14% {
+    opacity: 0;
+  }
+  16%,
+  94% {
+    opacity: 1;
+  }
+  96%,
+  100% {
+    opacity: 0;
+  }
+}
+.thumb-guest-c0 {
+  animation-name: thumb-guest-c0;
+}
+@keyframes thumb-guest-c0 {
+  0%,
+  42% {
+    opacity: 1;
+  }
+  44%,
+  94% {
+    opacity: 0;
+  }
+  96%,
+  100% {
+    opacity: 1;
+  }
+}
+.thumb-guest-c1 {
+  animation-name: thumb-guest-c1;
+}
+@keyframes thumb-guest-c1 {
+  0%,
+  42% {
+    opacity: 0;
+  }
+  44%,
+  94% {
+    opacity: 1;
+  }
+  96%,
+  100% {
+    opacity: 0;
+  }
+}
+.thumb-guest-sum1 {
+  animation-name: thumb-guest-sum1;
+}
+@keyframes thumb-guest-sum1 {
+  0%,
+  42% {
+    opacity: 1;
+  }
+  44%,
+  94% {
+    opacity: 0;
+  }
+  96%,
+  100% {
+    opacity: 1;
+  }
+}
+.thumb-guest-sum2 {
+  animation-name: thumb-guest-sum2;
+}
+@keyframes thumb-guest-sum2 {
+  0%,
+  42% {
+    opacity: 0;
+  }
+  44%,
+  94% {
+    opacity: 1;
+  }
+  96%,
+  100% {
+    opacity: 0;
+  }
+}
+
+/* Stay search bar: each choice moves on to the next segment, then 검색 finds stays. */
+.thumb-stay-search-cursor {
+  animation-name: thumb-stay-search-cursor;
+}
+@keyframes thumb-stay-search-cursor {
+  0% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+  6% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  12% {
+    transform: translate(32px, 22px) scale(1);
+  }
+  14% {
+    transform: translate(32px, 22px) scale(0.75);
+  }
+  16% {
+    transform: translate(32px, 22px) scale(1);
+  }
+  17% {
+    transform: translate(32px, 22px) scale(1);
+  }
+  26% {
+    transform: translate(27px, 54px) scale(1);
+  }
+  28% {
+    transform: translate(27px, 54px) scale(0.75);
+  }
+  30% {
+    transform: translate(27px, 54px) scale(1);
+  }
+  31% {
+    transform: translate(27px, 54px) scale(1);
+  }
+  40% {
+    transform: translate(44px, 54px) scale(1);
+  }
+  42% {
+    transform: translate(44px, 54px) scale(0.75);
+  }
+  44% {
+    transform: translate(44px, 54px) scale(1);
+  }
+  45% {
+    transform: translate(44px, 54px) scale(1);
+  }
+  54% {
+    transform: translate(52px, 54px) scale(1);
+  }
+  56% {
+    transform: translate(52px, 54px) scale(0.75);
+  }
+  58% {
+    transform: translate(52px, 54px) scale(1);
+  }
+  59% {
+    transform: translate(52px, 54px) scale(1);
+  }
+  68% {
+    transform: translate(158px, 22px) scale(1);
+  }
+  70% {
+    transform: translate(158px, 22px) scale(0.75);
+  }
+  72% {
+    transform: translate(158px, 22px) scale(1);
+  }
+  86% {
+    opacity: 1;
+    transform: translate(158px, 22px);
+  }
+  96%,
+  100% {
+    opacity: 0;
+    transform: translate(158px, 22px);
+  }
+}
+.thumb-stay-on-place {
+  animation-name: thumb-stay-on-place;
+}
+@keyframes thumb-stay-on-place {
+  0%,
+  12% {
+    opacity: 0;
+  }
+  14%,
+  26% {
+    opacity: 1;
+  }
+  28%,
+  100% {
+    opacity: 0;
+  }
+}
+.thumb-stay-panel-place {
+  animation-name: thumb-stay-panel-place;
+}
+@keyframes thumb-stay-panel-place {
+  0%,
+  12% {
+    opacity: 0;
+  }
+  14%,
+  26% {
+    opacity: 1;
+  }
+  28%,
+  100% {
+    opacity: 0;
+  }
+}
+.thumb-stay-ph-place {
+  animation-name: thumb-stay-ph-place;
+}
+@keyframes thumb-stay-ph-place {
+  0%,
+  26% {
+    opacity: 1;
+  }
+  28%,
+  94% {
+    opacity: 0;
+  }
+  96%,
+  100% {
+    opacity: 1;
+  }
+}
+.thumb-stay-val-place {
+  animation-name: thumb-stay-val-place;
+}
+@keyframes thumb-stay-val-place {
+  0%,
+  26% {
+    opacity: 0;
+  }
+  28%,
+  94% {
+    opacity: 1;
+  }
+  96%,
+  100% {
+    opacity: 0;
+  }
+}
+.thumb-stay-on-dates {
+  animation-name: thumb-stay-on-dates;
+}
+@keyframes thumb-stay-on-dates {
+  0%,
+  26% {
+    opacity: 0;
+  }
+  28%,
+  40% {
+    opacity: 1;
+  }
+  42%,
+  100% {
+    opacity: 0;
+  }
+}
+.thumb-stay-panel-dates {
+  animation-name: thumb-stay-panel-dates;
+}
+@keyframes thumb-stay-panel-dates {
+  0%,
+  26% {
+    opacity: 0;
+  }
+  28%,
+  40% {
+    opacity: 1;
+  }
+  42%,
+  100% {
+    opacity: 0;
+  }
+}
+.thumb-stay-ph-dates {
+  animation-name: thumb-stay-ph-dates;
+}
+@keyframes thumb-stay-ph-dates {
+  0%,
+  40% {
+    opacity: 1;
+  }
+  42%,
+  94% {
+    opacity: 0;
+  }
+  96%,
+  100% {
+    opacity: 1;
+  }
+}
+.thumb-stay-val-dates {
+  animation-name: thumb-stay-val-dates;
+}
+@keyframes thumb-stay-val-dates {
+  0%,
+  40% {
+    opacity: 0;
+  }
+  42%,
+  94% {
+    opacity: 1;
+  }
+  96%,
+  100% {
+    opacity: 0;
+  }
+}
+.thumb-stay-on-guests {
+  animation-name: thumb-stay-on-guests;
+}
+@keyframes thumb-stay-on-guests {
+  0%,
+  40% {
+    opacity: 0;
+  }
+  42%,
+  54% {
+    opacity: 1;
+  }
+  56%,
+  100% {
+    opacity: 0;
+  }
+}
+.thumb-stay-panel-guests {
+  animation-name: thumb-stay-panel-guests;
+}
+@keyframes thumb-stay-panel-guests {
+  0%,
+  40% {
+    opacity: 0;
+  }
+  42%,
+  54% {
+    opacity: 1;
+  }
+  56%,
+  100% {
+    opacity: 0;
+  }
+}
+.thumb-stay-ph-guests {
+  animation-name: thumb-stay-ph-guests;
+}
+@keyframes thumb-stay-ph-guests {
+  0%,
+  54% {
+    opacity: 1;
+  }
+  56%,
+  94% {
+    opacity: 0;
+  }
+  96%,
+  100% {
+    opacity: 1;
+  }
+}
+.thumb-stay-val-guests {
+  animation-name: thumb-stay-val-guests;
+}
+@keyframes thumb-stay-val-guests {
+  0%,
+  54% {
+    opacity: 0;
+  }
+  56%,
+  94% {
+    opacity: 1;
+  }
+  96%,
+  100% {
+    opacity: 0;
+  }
+}
+.thumb-stay-found {
+  animation-name: thumb-stay-found;
+}
+@keyframes thumb-stay-found {
+  0%,
+  68% {
+    opacity: 0;
+  }
+  70%,
+  94% {
+    opacity: 1;
+  }
+  96%,
+  100% {
+    opacity: 0;
+  }
+}
+
+/* Booking confirmation: 복사 copies the number, 캘린더에 추가 downloads the stay. */
+.thumb-bookok-cursor {
+  animation-name: thumb-bookok-cursor;
+}
+@keyframes thumb-bookok-cursor {
+  0% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+  6% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  20% {
+    transform: translate(142px, 27px) scale(1);
+  }
+  22% {
+    transform: translate(142px, 27px) scale(0.75);
+  }
+  24% {
+    transform: translate(142px, 27px) scale(1);
+  }
+  36% {
+    transform: translate(142px, 27px) scale(1);
+  }
+  50% {
+    transform: translate(89px, 93px) scale(1);
+  }
+  52% {
+    transform: translate(89px, 93px) scale(0.75);
+  }
+  54% {
+    transform: translate(89px, 93px) scale(1);
+  }
+  86% {
+    opacity: 1;
+    transform: translate(89px, 93px);
+  }
+  96%,
+  100% {
+    opacity: 0;
+    transform: translate(89px, 93px);
+  }
+}
+.thumb-bookok-copy {
+  animation-name: thumb-bookok-copy;
+}
+@keyframes thumb-bookok-copy {
+  0%,
+  20% {
+    opacity: 1;
+  }
+  22%,
+  94% {
+    opacity: 0;
+  }
+  96%,
+  100% {
+    opacity: 1;
+  }
+}
+.thumb-bookok-copied {
+  animation-name: thumb-bookok-copied;
+}
+@keyframes thumb-bookok-copied {
+  0%,
+  20% {
+    opacity: 0;
+  }
+  22%,
+  94% {
+    opacity: 1;
+  }
+  96%,
+  100% {
+    opacity: 0;
+  }
+}
+.thumb-bookok-saved {
+  animation-name: thumb-bookok-saved;
+}
+@keyframes thumb-bookok-saved {
+  0%,
+  50% {
+    opacity: 0;
+  }
+  52%,
+  94% {
+    opacity: 1;
+  }
+  96%,
+  100% {
+    opacity: 0;
+  }
+}
+.thumb-t-booking-confirmation {
+  --thumb-loop: 5.5s;
+  --thumb-delay: 0s;
+}
+.thumb-t-guest-selector {
+  --thumb-loop: 5.8s;
+  --thumb-delay: 0.45s;
+}
+.thumb-t-stay-search-bar {
+  --thumb-loop: 7.4s;
+  --thumb-delay: 0.2s;
+}
+.thumb-t-reschedule {
+  --thumb-delay: 0.7s;
+}
+.thumb-t-service-booking {
+  --thumb-delay: 0.1s;
+}
+.thumb-t-waitlist {
+  --thumb-delay: 0.55s;
+}
+.thumb-t-time-slots {
+  --thumb-loop: 5.5s;
+  --thumb-delay: 0.05s;
+}
+.thumb-t-fare-calendar {
+  --thumb-delay: 0.25s;
+}
+.thumb-t-seat-map {
+  --thumb-delay: 0.75s;
+}
+.thumb-t-stay-availability {
+  --thumb-delay: 0.4s;
+}

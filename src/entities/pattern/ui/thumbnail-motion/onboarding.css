@@ -1,0 +1,788 @@
+/* Loops for the thumbnails of patterns in the "onboarding" category. */
+
+/* Onboarding carousel: 다음 → 다음 → 시작하기 → 가계부를 시작했어요. */
+.thumb-oc-cursor {
+  animation-name: thumb-oc-cursor;
+}
+.thumb-oc-s0 {
+  animation-name: thumb-oc-s0;
+}
+.thumb-oc-s1 {
+  animation-name: thumb-oc-s1;
+}
+.thumb-oc-s2 {
+  animation-name: thumb-oc-s2;
+}
+.thumb-oc-next {
+  animation-name: thumb-oc-next;
+}
+.thumb-oc-start {
+  animation-name: thumb-oc-start;
+}
+.thumb-oc-done {
+  animation-name: thumb-oc-done;
+}
+@keyframes thumb-oc-cursor {
+  0% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+  6% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  14%,
+  20% {
+    transform: translate(110px, 97px);
+  }
+  36%,
+  42% {
+    transform: translate(110px, 97px);
+  }
+  58%,
+  64% {
+    transform: translate(110px, 97px);
+  }
+  78% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  84%,
+  100% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+}
+@keyframes thumb-oc-s0 {
+  0%,
+  21% {
+    opacity: 1;
+  }
+  22%,
+  96% {
+    opacity: 0;
+  }
+  97%,
+  100% {
+    opacity: 1;
+  }
+}
+@keyframes thumb-oc-s1 {
+  0%,
+  21% {
+    opacity: 0;
+  }
+  22%,
+  43% {
+    opacity: 1;
+  }
+  44%,
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes thumb-oc-s2 {
+  0%,
+  43% {
+    opacity: 0;
+  }
+  44%,
+  65% {
+    opacity: 1;
+  }
+  66%,
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes thumb-oc-next {
+  0%,
+  43% {
+    opacity: 1;
+  }
+  44%,
+  96% {
+    opacity: 0;
+  }
+  97%,
+  100% {
+    opacity: 1;
+  }
+}
+@keyframes thumb-oc-start {
+  0%,
+  43% {
+    opacity: 0;
+  }
+  44%,
+  65% {
+    opacity: 1;
+  }
+  66%,
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes thumb-oc-done {
+  0%,
+  65% {
+    opacity: 0;
+  }
+  66%,
+  96% {
+    opacity: 1;
+  }
+  97%,
+  100% {
+    opacity: 0;
+  }
+}
+/* Coach mark: the tip points at + → 확인 → 다시 보기 brings it back. */
+.thumb-coach-mark-cursor {
+  animation-name: thumb-coach-mark-cursor;
+}
+.thumb-cm-on {
+  animation-name: thumb-cm-on;
+}
+.thumb-cm-again {
+  animation-name: thumb-cm-again;
+}
+@keyframes thumb-coach-mark-cursor {
+  0% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+  6% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  30%,
+  36% {
+    transform: translate(70px, 54px);
+  }
+  66%,
+  72% {
+    transform: translate(60px, 97px);
+  }
+  86% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  92%,
+  100% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+}
+@keyframes thumb-cm-on {
+  0%,
+  36% {
+    opacity: 1;
+  }
+  37%,
+  72% {
+    opacity: 0;
+  }
+  73%,
+  100% {
+    opacity: 1;
+  }
+}
+@keyframes thumb-cm-again {
+  0%,
+  36% {
+    opacity: 0;
+  }
+  37%,
+  72% {
+    opacity: 1;
+  }
+  73%,
+  100% {
+    opacity: 0;
+  }
+}
+/* Product tour: 둘러보기 시작 → 검색 → 필터 → 내보내기 → 둘러보기를 마쳤어요. */
+.thumb-pt2-cursor {
+  animation-name: thumb-pt2-cursor;
+}
+.thumb-pt2-s0 {
+  animation-name: thumb-pt2-s0;
+}
+.thumb-pt2-s1 {
+  animation-name: thumb-pt2-s1;
+}
+.thumb-pt2-s2 {
+  animation-name: thumb-pt2-s2;
+}
+.thumb-pt2-done {
+  animation-name: thumb-pt2-done;
+}
+@keyframes thumb-pt2-cursor {
+  0% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+  6% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  8%,
+  12% {
+    transform: translate(34px, 96px);
+  }
+  30%,
+  35% {
+    transform: translate(79px, 62px);
+  }
+  54%,
+  59% {
+    transform: translate(107px, 62px);
+  }
+  76%,
+  81% {
+    transform: translate(90px, 62px);
+  }
+  95% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  101%,
+  100% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+}
+@keyframes thumb-pt2-s0 {
+  0%,
+  12% {
+    opacity: 0;
+  }
+  13%,
+  35% {
+    opacity: 1;
+  }
+  36%,
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes thumb-pt2-s1 {
+  0%,
+  35% {
+    opacity: 0;
+  }
+  36%,
+  59% {
+    opacity: 1;
+  }
+  60%,
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes thumb-pt2-s2 {
+  0%,
+  59% {
+    opacity: 0;
+  }
+  60%,
+  81% {
+    opacity: 1;
+  }
+  82%,
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes thumb-pt2-done {
+  0%,
+  81% {
+    opacity: 0;
+  }
+  82%,
+  96% {
+    opacity: 1;
+  }
+  97%,
+  100% {
+    opacity: 0;
+  }
+}
+/* Setup checklist: 초대 → 팀원 초대하기 is checked off and the bar fills to 2 / 4. */
+.thumb-sc-cursor {
+  animation-name: thumb-sc-cursor;
+}
+.thumb-sc-before {
+  animation-name: thumb-sc-before;
+}
+.thumb-sc-after {
+  animation-name: thumb-sc-after;
+}
+.thumb-sc-fill {
+  animation-name: thumb-sc-fill;
+}
+@keyframes thumb-sc-cursor {
+  0% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+  6% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  20%,
+  26% {
+    transform: translate(144px, 60px);
+  }
+  40% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  46%,
+  100% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+}
+@keyframes thumb-sc-before {
+  0%,
+  25% {
+    opacity: 1;
+  }
+  26%,
+  96% {
+    opacity: 0;
+  }
+  97%,
+  100% {
+    opacity: 1;
+  }
+}
+@keyframes thumb-sc-after {
+  0%,
+  25% {
+    opacity: 0;
+  }
+  26%,
+  96% {
+    opacity: 1;
+  }
+  97%,
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes thumb-sc-fill {
+  0%,
+  26% {
+    transform: scaleX(0.25);
+  }
+  34%,
+  94% {
+    transform: scaleX(0.5);
+  }
+  98%,
+  100% {
+    transform: scaleX(0.25);
+  }
+}
+/* Welcome screen: 환영 화면 열기 → 환영해요 → 시작하기 → 시작했어요. */
+.thumb-ws-cursor {
+  animation-name: thumb-ws-cursor;
+}
+.thumb-ws-dialog {
+  animation-name: thumb-ws-dialog;
+}
+.thumb-ws-result {
+  animation-name: thumb-ws-result;
+}
+@keyframes thumb-ws-cursor {
+  0% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+  6% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  10%,
+  16% {
+    transform: translate(88px, 36px);
+  }
+  40%,
+  46% {
+    transform: translate(88px, 70px);
+  }
+  60% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  66%,
+  100% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+}
+@keyframes thumb-ws-dialog {
+  0%,
+  16% {
+    opacity: 0;
+  }
+  17%,
+  46% {
+    opacity: 1;
+  }
+  47%,
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes thumb-ws-result {
+  0%,
+  46% {
+    opacity: 0;
+  }
+  47%,
+  94% {
+    opacity: 1;
+  }
+  95%,
+  100% {
+    opacity: 0;
+  }
+}
+/* What's new: 확인 closes the update note; 새 소식 opens it again. */
+.thumb-wn-cursor {
+  animation-name: thumb-wn-cursor;
+}
+.thumb-wn-open {
+  animation-name: thumb-wn-open;
+}
+@keyframes thumb-wn-cursor {
+  0% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+  6% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  26%,
+  32% {
+    transform: translate(88px, 97px);
+  }
+  46%,
+  52% {
+    transform: translate(119px, 10px);
+  }
+  66% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  72%,
+  100% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+}
+@keyframes thumb-wn-open {
+  0%,
+  32% {
+    opacity: 1;
+  }
+  33%,
+  52% {
+    opacity: 0;
+  }
+  53%,
+  100% {
+    opacity: 1;
+  }
+}
+/* Terms agreement: tick both 필수 items → 전체 동의 is mixed → 다음 → 다음 단계로 넘어가요. */
+.thumb-terms-agreement-cursor {
+  animation-name: thumb-terms-agreement-cursor;
+}
+.thumb-ta-c1 {
+  animation-name: thumb-ta-c1;
+}
+.thumb-ta-c2 {
+  animation-name: thumb-ta-c2;
+}
+.thumb-ta-mixed {
+  animation-name: thumb-ta-mixed;
+}
+.thumb-ta-ready {
+  animation-name: thumb-ta-ready;
+}
+.thumb-ta-status {
+  animation-name: thumb-ta-status;
+}
+@keyframes thumb-terms-agreement-cursor {
+  0% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+  6% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  12%,
+  16% {
+    transform: translate(41.5px, 41.5px);
+  }
+  26%,
+  30% {
+    transform: translate(41.5px, 53.5px);
+  }
+  46%,
+  52% {
+    transform: translate(88px, 82.5px);
+  }
+  66% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  72%,
+  100% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+}
+@keyframes thumb-ta-c1 {
+  0%,
+  15% {
+    opacity: 0;
+  }
+  16%,
+  94% {
+    opacity: 1;
+  }
+  95%,
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes thumb-ta-mixed {
+  0%,
+  15% {
+    opacity: 0;
+  }
+  16%,
+  94% {
+    opacity: 1;
+  }
+  95%,
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes thumb-ta-c2 {
+  0%,
+  29% {
+    opacity: 0;
+  }
+  30%,
+  94% {
+    opacity: 1;
+  }
+  95%,
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes thumb-ta-ready {
+  0%,
+  29% {
+    opacity: 0;
+  }
+  30%,
+  94% {
+    opacity: 1;
+  }
+  95%,
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes thumb-ta-status {
+  0%,
+  51% {
+    opacity: 0;
+  }
+  52%,
+  94% {
+    opacity: 1;
+  }
+  95%,
+  100% {
+    opacity: 0;
+  }
+}
+/* Profile setup: type 하늘 → the avatar takes 하 → 완료 → 하늘 님, 반가워요. */
+.thumb-ps-cursor {
+  animation-name: thumb-ps-cursor;
+}
+.thumb-ps-form {
+  animation-name: thumb-ps-form;
+}
+.thumb-ps-t0 {
+  animation-name: thumb-ps-t0;
+}
+.thumb-ps-t1 {
+  animation-name: thumb-ps-t1;
+}
+.thumb-ps-t2 {
+  animation-name: thumb-ps-t2;
+}
+.thumb-ps-done {
+  animation-name: thumb-ps-done;
+}
+@keyframes thumb-ps-cursor {
+  0% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+  6% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  10%,
+  14% {
+    transform: translate(88px, 70px);
+  }
+  36%,
+  42% {
+    transform: translate(133px, 96px);
+  }
+  56% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  62%,
+  100% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+}
+@keyframes thumb-ps-t0 {
+  0%,
+  17% {
+    opacity: 1;
+  }
+  18%,
+  96% {
+    opacity: 0;
+  }
+  97%,
+  100% {
+    opacity: 1;
+  }
+}
+@keyframes thumb-ps-t1 {
+  0%,
+  17% {
+    opacity: 0;
+  }
+  18%,
+  23% {
+    opacity: 1;
+  }
+  24%,
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes thumb-ps-t2 {
+  0%,
+  23% {
+    opacity: 0;
+  }
+  24%,
+  96% {
+    opacity: 1;
+  }
+  97%,
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes thumb-ps-form {
+  0%,
+  42% {
+    opacity: 1;
+  }
+  43%,
+  96% {
+    opacity: 0;
+  }
+  97%,
+  100% {
+    opacity: 1;
+  }
+}
+@keyframes thumb-ps-done {
+  0%,
+  42% {
+    opacity: 0;
+  }
+  43%,
+  94% {
+    opacity: 1;
+  }
+  95%,
+  100% {
+    opacity: 0;
+  }
+}
+
+.thumb-ps-av {
+  animation-name: thumb-ps-av;
+}
+@keyframes thumb-ps-av {
+  0%,
+  17% {
+    opacity: 0;
+  }
+  18%,
+  96% {
+    opacity: 1;
+  }
+  97%,
+  100% {
+    opacity: 0;
+  }
+}
+.thumb-t-coach-mark {
+  --thumb-loop: 4.8s;
+  --thumb-delay: 0s;
+}
+.thumb-t-onboarding-carousel {
+  --thumb-loop: 7.4s;
+  --thumb-delay: 0.2s;
+}
+.thumb-t-product-tour {
+  --thumb-loop: 6s;
+  --thumb-delay: 0.55s;
+}
+.thumb-t-profile-setup {
+  --thumb-loop: 6.12s;
+  --thumb-delay: 0.3s;
+}
+.thumb-t-setup-checklist {
+  --thumb-loop: 7.08s;
+  --thumb-delay: 0.85s;
+}
+.thumb-t-terms-agreement {
+  --thumb-loop: 6.76s;
+  --thumb-delay: 0.9s;
+}
+.thumb-t-welcome-screen {
+  --thumb-loop: 5.4s;
+  --thumb-delay: 0.05s;
+}
+.thumb-t-whats-new {
+  --thumb-loop: 5.6s;
+  --thumb-delay: 0.5s;
+}

@@ -1,0 +1,1314 @@
+/* Loops for the thumbnails of patterns in the "indicator" category. */
+
+/* Badge: 담기 → 4, 120개 → 99+. */
+.thumb-bdg-cursor {
+  animation-name: thumb-bdg-cursor;
+}
+.thumb-bdg-3 {
+  animation-name: thumb-bdg-3;
+}
+.thumb-bdg-4 {
+  animation-name: thumb-bdg-4;
+}
+.thumb-bdg-99 {
+  animation-name: thumb-bdg-99;
+}
+@keyframes thumb-bdg-cursor {
+  0% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+  6% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  14%,
+  24% {
+    transform: translate(83px, 72px);
+  }
+  44%,
+  54% {
+    transform: translate(112px, 72px);
+  }
+  68% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  74%,
+  100% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+}
+@keyframes thumb-bdg-3 {
+  0%,
+  23% {
+    opacity: 1;
+  }
+  24%,
+  96% {
+    opacity: 0;
+  }
+  97%,
+  100% {
+    opacity: 1;
+  }
+}
+@keyframes thumb-bdg-4 {
+  0%,
+  23% {
+    opacity: 0;
+  }
+  24%,
+  53% {
+    opacity: 1;
+  }
+  54%,
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes thumb-bdg-99 {
+  0%,
+  53% {
+    opacity: 0;
+  }
+  54%,
+  96% {
+    opacity: 1;
+  }
+  97%,
+  100% {
+    opacity: 0;
+  }
+}
+/* Status dot: 새로 고침 → the statuses change. */
+.thumb-sd-cursor {
+  animation-name: thumb-sd-cursor;
+}
+.thumb-sd-before {
+  animation-name: thumb-sd-before;
+}
+.thumb-sd-after {
+  animation-name: thumb-sd-after;
+}
+@keyframes thumb-sd-cursor {
+  0% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+  6% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  18%,
+  30% {
+    transform: translate(88px, 71px);
+  }
+  44% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  50%,
+  100% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+}
+@keyframes thumb-sd-before {
+  0%,
+  29% {
+    opacity: 1;
+  }
+  30%,
+  96% {
+    opacity: 0;
+  }
+  97%,
+  100% {
+    opacity: 1;
+  }
+}
+@keyframes thumb-sd-after {
+  0%,
+  29% {
+    opacity: 0;
+  }
+  30%,
+  96% {
+    opacity: 1;
+  }
+  97%,
+  100% {
+    opacity: 0;
+  }
+}
+/* Tag: remove 접근성. */
+.thumb-tg-cursor {
+  animation-name: thumb-tg-cursor;
+}
+.thumb-tg-gone {
+  animation-name: thumb-tg-gone;
+}
+.thumb-tg-shift {
+  animation-name: thumb-tg-shift;
+}
+.thumb-tg-undo {
+  animation-name: thumb-tg-undo;
+}
+@keyframes thumb-tg-cursor {
+  0% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+  6% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  16%,
+  30% {
+    transform: translate(91px, 44px);
+  }
+  44% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  50%,
+  100% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+}
+@keyframes thumb-tg-gone {
+  0%,
+  29% {
+    opacity: 1;
+  }
+  30%,
+  96% {
+    opacity: 0;
+  }
+  97%,
+  100% {
+    opacity: 1;
+  }
+}
+@keyframes thumb-tg-shift {
+  0%,
+  29% {
+    transform: translateX(0);
+  }
+  33%,
+  96% {
+    transform: translateX(-34px);
+  }
+  98%,
+  100% {
+    transform: translateX(0);
+  }
+}
+@keyframes thumb-tg-undo {
+  0%,
+  31% {
+    opacity: 0;
+  }
+  32%,
+  96% {
+    opacity: 1;
+  }
+  97%,
+  100% {
+    opacity: 0;
+  }
+}
+/* Avatar: the photo fails → the initial shows. */
+.thumb-av-cursor {
+  animation-name: thumb-av-cursor;
+}
+.thumb-av-photo {
+  animation-name: thumb-av-photo;
+}
+.thumb-av-fallback {
+  animation-name: thumb-av-fallback;
+}
+@keyframes thumb-av-cursor {
+  0% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+  6% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  16%,
+  30% {
+    transform: translate(88px, 73px);
+  }
+  44% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  50%,
+  100% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+}
+@keyframes thumb-av-photo {
+  0%,
+  29% {
+    opacity: 1;
+  }
+  30%,
+  96% {
+    opacity: 0;
+  }
+  97%,
+  100% {
+    opacity: 1;
+  }
+}
+@keyframes thumb-av-fallback {
+  0%,
+  29% {
+    opacity: 0;
+  }
+  30%,
+  96% {
+    opacity: 1;
+  }
+  97%,
+  100% {
+    opacity: 0;
+  }
+}
+/* Avatar group: add a person → +3. */
+.thumb-ag-cursor {
+  animation-name: thumb-ag-cursor;
+}
+.thumb-ag-before {
+  animation-name: thumb-ag-before;
+}
+.thumb-ag-after {
+  animation-name: thumb-ag-after;
+}
+@keyframes thumb-ag-cursor {
+  0% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+  6% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  16%,
+  30% {
+    transform: translate(150px, 50px);
+  }
+  44% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  50%,
+  100% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+}
+@keyframes thumb-ag-before {
+  0%,
+  29% {
+    opacity: 1;
+  }
+  30%,
+  96% {
+    opacity: 0;
+  }
+  97%,
+  100% {
+    opacity: 1;
+  }
+}
+@keyframes thumb-ag-after {
+  0%,
+  29% {
+    opacity: 0;
+  }
+  30%,
+  96% {
+    opacity: 1;
+  }
+  97%,
+  100% {
+    opacity: 0;
+  }
+}
+/* Page indicator: 다음 three times; the wide dot follows. */
+.thumb-pi-cursor {
+  animation-name: thumb-pi-cursor;
+}
+.thumb-pi-next {
+  animation-name: thumb-pi-next;
+}
+.thumb-pi-p0 {
+  animation-name: thumb-pi-p0;
+}
+.thumb-pi-p1 {
+  animation-name: thumb-pi-p1;
+}
+.thumb-pi-p2 {
+  animation-name: thumb-pi-p2;
+}
+.thumb-pi-p3 {
+  animation-name: thumb-pi-p3;
+}
+@keyframes thumb-pi-cursor {
+  0% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+  6% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  14%,
+  68% {
+    transform: translate(88px, 91px);
+  }
+  82% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  88%,
+  100% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+}
+@keyframes thumb-pi-next {
+  0%,
+  69% {
+    opacity: 1;
+  }
+  70%,
+  96% {
+    opacity: 0;
+  }
+  97%,
+  100% {
+    opacity: 1;
+  }
+}
+@keyframes thumb-pi-p0 {
+  0%,
+  21% {
+    opacity: 1;
+  }
+  22%,
+  96% {
+    opacity: 0;
+  }
+  97%,
+  100% {
+    opacity: 1;
+  }
+}
+@keyframes thumb-pi-p1 {
+  0%,
+  21% {
+    opacity: 0;
+  }
+  22%,
+  45% {
+    opacity: 1;
+  }
+  46%,
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes thumb-pi-p2 {
+  0%,
+  45% {
+    opacity: 0;
+  }
+  46%,
+  69% {
+    opacity: 1;
+  }
+  70%,
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes thumb-pi-p3 {
+  0%,
+  69% {
+    opacity: 0;
+  }
+  70%,
+  96% {
+    opacity: 1;
+  }
+  97%,
+  100% {
+    opacity: 0;
+  }
+}
+/* Unread indicator: open the first mail. */
+.thumb-un-cursor {
+  animation-name: thumb-un-cursor;
+}
+.thumb-un-new {
+  animation-name: thumb-un-new;
+}
+@keyframes thumb-un-cursor {
+  0% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+  6% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  16%,
+  30% {
+    transform: translate(70px, 23px);
+  }
+  44% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  50%,
+  100% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+}
+@keyframes thumb-un-new {
+  0%,
+  29% {
+    opacity: 1;
+  }
+  30%,
+  96% {
+    opacity: 0;
+  }
+  97%,
+  100% {
+    opacity: 1;
+  }
+}
+/* Presence: 내 상태 → 자리 비움. */
+.thumb-pr-cursor {
+  animation-name: thumb-pr-cursor;
+}
+.thumb-pr-online {
+  animation-name: thumb-pr-online;
+}
+.thumb-pr-away {
+  animation-name: thumb-pr-away;
+}
+@keyframes thumb-pr-cursor {
+  0% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+  6% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  16%,
+  36% {
+    transform: translate(124px, 79px);
+  }
+  50% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  56%,
+  100% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+}
+@keyframes thumb-pr-online {
+  0%,
+  35% {
+    opacity: 1;
+  }
+  36%,
+  96% {
+    opacity: 0;
+  }
+  97%,
+  100% {
+    opacity: 1;
+  }
+}
+@keyframes thumb-pr-away {
+  0%,
+  35% {
+    opacity: 0;
+  }
+  36%,
+  96% {
+    opacity: 1;
+  }
+  97%,
+  100% {
+    opacity: 0;
+  }
+}
+/* Feature dot: open 보고서 → the dot goes away. */
+.thumb-fd-cursor {
+  animation-name: thumb-fd-cursor;
+}
+.thumb-fd-before {
+  animation-name: thumb-fd-before;
+}
+.thumb-fd-after {
+  animation-name: thumb-fd-after;
+}
+@keyframes thumb-fd-cursor {
+  0% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+  6% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  16%,
+  30% {
+    transform: translate(50px, 41px);
+  }
+  44% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  50%,
+  100% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+}
+@keyframes thumb-fd-before {
+  0%,
+  29% {
+    opacity: 1;
+  }
+  30%,
+  96% {
+    opacity: 0;
+  }
+  97%,
+  100% {
+    opacity: 1;
+  }
+}
+@keyframes thumb-fd-after {
+  0%,
+  29% {
+    opacity: 0;
+  }
+  30%,
+  96% {
+    opacity: 1;
+  }
+  97%,
+  100% {
+    opacity: 0;
+  }
+}
+/* Scroll progress: the bar fills as the article scrolls. */
+.thumb-scp-cursor {
+  animation-name: thumb-scp-cursor;
+}
+.thumb-scp-text {
+  animation-name: thumb-scp-text;
+}
+.thumb-scp-bar,
+.thumb-scp-text {
+  animation-timing-function: linear;
+}
+.thumb-scp-bar {
+  animation-name: thumb-scp-bar;
+}
+@keyframes thumb-scp-cursor {
+  0% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+  6% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  10% {
+    transform: translate(88px, 70px);
+  }
+  45% {
+    transform: translate(88px, 62px);
+  }
+  80% {
+    transform: translate(88px, 70px);
+  }
+  94% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  100%,
+  100% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+}
+@keyframes thumb-scp-text {
+  0%,
+  10% {
+    transform: translateY(0);
+  }
+  80%,
+  92% {
+    transform: translateY(-91px);
+  }
+  98%,
+  100% {
+    transform: translateY(0);
+  }
+}
+@keyframes thumb-scp-bar {
+  0%,
+  10% {
+    transform: scaleX(0);
+  }
+  80%,
+  92% {
+    transform: scaleX(1);
+  }
+  98%,
+  100% {
+    transform: scaleX(0);
+  }
+}
+/* Password strength meter: typing raises it from 약함 to 아주 강함. */
+.thumb-pwm-cursor {
+  animation-name: thumb-pwm-cursor;
+}
+.thumb-pwm-s0 {
+  animation-name: thumb-pwm-s0;
+}
+.thumb-pwm-s1 {
+  animation-name: thumb-pwm-s1;
+}
+.thumb-pwm-s2 {
+  animation-name: thumb-pwm-s2;
+}
+.thumb-pwm-s3 {
+  animation-name: thumb-pwm-s3;
+}
+@keyframes thumb-pwm-cursor {
+  0% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+  6% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  8%,
+  14% {
+    transform: translate(60px, 32px);
+  }
+  28% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  34%,
+  100% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+}
+@keyframes thumb-pwm-s0 {
+  0%,
+  17% {
+    opacity: 0;
+  }
+  18%,
+  35% {
+    opacity: 1;
+  }
+  36%,
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes thumb-pwm-s1 {
+  0%,
+  35% {
+    opacity: 0;
+  }
+  36%,
+  53% {
+    opacity: 1;
+  }
+  54%,
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes thumb-pwm-s2 {
+  0%,
+  53% {
+    opacity: 0;
+  }
+  54%,
+  71% {
+    opacity: 1;
+  }
+  72%,
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes thumb-pwm-s3 {
+  0%,
+  71% {
+    opacity: 0;
+  }
+  72%,
+  96% {
+    opacity: 1;
+  }
+  97%,
+  100% {
+    opacity: 0;
+  }
+}
+
+/* Scroll shadows: bottom shade at the start, both halfway, only the top shade at the end. */
+.thumb-shadow-cursor {
+  animation-name: thumb-shadow-cursor;
+}
+.thumb-shadow-list {
+  animation-name: thumb-shadow-list;
+}
+.thumb-shadow-bar {
+  animation-name: thumb-shadow-bar;
+}
+.thumb-shadow-top {
+  animation-name: thumb-shadow-top;
+}
+.thumb-shadow-bottom {
+  animation-name: thumb-shadow-bottom;
+}
+@keyframes thumb-shadow-cursor {
+  0% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+  10% {
+    opacity: 1;
+    transform: translate(120px, 58px);
+  }
+  18% {
+    transform: translate(120px, 58px);
+  }
+  22% {
+    transform: translate(120px, 61px);
+  }
+  26% {
+    transform: translate(120px, 58px);
+  }
+  46% {
+    transform: translate(120px, 58px);
+  }
+  50% {
+    transform: translate(120px, 61px);
+  }
+  54% {
+    transform: translate(120px, 58px);
+  }
+  80% {
+    opacity: 1;
+    transform: translate(120px, 58px);
+  }
+  88% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+}
+@keyframes thumb-shadow-list {
+  0% {
+    transform: translateY(20px);
+  }
+  18% {
+    transform: translateY(20px);
+  }
+  32% {
+    transform: translateY(0px);
+  }
+  46% {
+    transform: translateY(0px);
+  }
+  60% {
+    transform: translateY(-20px);
+  }
+  88% {
+    transform: translateY(-20px);
+  }
+  94% {
+    transform: translateY(20px);
+  }
+  100% {
+    transform: translateY(20px);
+  }
+}
+@keyframes thumb-shadow-bar {
+  0% {
+    transform: translateY(-14px);
+  }
+  18% {
+    transform: translateY(-14px);
+  }
+  32% {
+    transform: translateY(0px);
+  }
+  46% {
+    transform: translateY(0px);
+  }
+  60% {
+    transform: translateY(14px);
+  }
+  88% {
+    transform: translateY(14px);
+  }
+  94% {
+    transform: translateY(-14px);
+  }
+  100% {
+    transform: translateY(-14px);
+  }
+}
+@keyframes thumb-shadow-top {
+  0% {
+    opacity: 0;
+  }
+  20% {
+    opacity: 0;
+  }
+  24% {
+    opacity: 1;
+  }
+  88% {
+    opacity: 1;
+  }
+  92% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes thumb-shadow-bottom {
+  0% {
+    opacity: 1;
+  }
+  56% {
+    opacity: 1;
+  }
+  60% {
+    opacity: 0;
+  }
+  90% {
+    opacity: 0;
+  }
+  94% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+/* Notification dot: opening the bell clears the dot, a new notification brings it back. */
+.thumb-xnd-cursor {
+  animation-name: thumb-xnd-cursor;
+}
+@keyframes thumb-xnd-cursor {
+  0% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+  6% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  22% {
+    transform: translate(88px, 40px) scale(1);
+  }
+  24% {
+    transform: translate(88px, 40px) scale(0.75);
+  }
+  26%,
+  42% {
+    transform: translate(88px, 40px) scale(1);
+  }
+  56% {
+    transform: translate(88px, 78px) scale(1);
+  }
+  58% {
+    transform: translate(88px, 78px) scale(0.75);
+  }
+  60% {
+    transform: translate(88px, 78px) scale(1);
+  }
+  86% {
+    opacity: 1;
+    transform: translate(88px, 78px);
+  }
+  96%,
+  100% {
+    opacity: 0;
+    transform: translate(88px, 78px);
+  }
+}
+.thumb-xnd-dot {
+  animation-name: thumb-xnd-dot;
+}
+@keyframes thumb-xnd-dot {
+  0%,
+  24% {
+    opacity: 1;
+  }
+  26%,
+  58% {
+    opacity: 0;
+  }
+  60%,
+  100% {
+    opacity: 1;
+  }
+}
+
+/* Kbd: pressing ⌘ B makes the note bold, pressing it again undoes it. */
+.thumb-kbd-key {
+  animation-name: thumb-kbd-key;
+}
+@keyframes thumb-kbd-key {
+  0%,
+  22% {
+    transform: translateY(0);
+    background-color: #fff;
+    border-bottom-width: 2px;
+  }
+  24%,
+  28% {
+    transform: translateY(1px);
+    background-color: #f1f5f9;
+    border-bottom-width: 1px;
+  }
+  30%,
+  58% {
+    transform: translateY(0);
+    background-color: #fff;
+    border-bottom-width: 2px;
+  }
+  60%,
+  64% {
+    transform: translateY(1px);
+    background-color: #f1f5f9;
+    border-bottom-width: 1px;
+  }
+  66%,
+  100% {
+    transform: translateY(0);
+    background-color: #fff;
+    border-bottom-width: 2px;
+  }
+}
+.thumb-kbd-button {
+  animation-name: thumb-kbd-button;
+}
+@keyframes thumb-kbd-button {
+  0%,
+  24% {
+    background-color: #fff;
+  }
+  26%,
+  60% {
+    background-color: #f1f5f9;
+  }
+  62%,
+  100% {
+    background-color: #fff;
+  }
+}
+.thumb-kbd-bold {
+  animation-name: thumb-kbd-bold;
+}
+@keyframes thumb-kbd-bold {
+  0%,
+  24% {
+    opacity: 0;
+  }
+  26%,
+  60% {
+    opacity: 1;
+  }
+  62%,
+  100% {
+    opacity: 0;
+  }
+}
+
+/* Relative time: tapping 5분 전 shows the exact time, tapping again goes back. */
+.thumb-reltime-cursor {
+  animation-name: thumb-reltime-cursor;
+}
+@keyframes thumb-reltime-cursor {
+  0% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+  6% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  22% {
+    transform: translate(153px, 53px) scale(1);
+  }
+  24% {
+    transform: translate(153px, 53px) scale(0.75);
+  }
+  26% {
+    transform: translate(153px, 53px) scale(1);
+  }
+  44% {
+    transform: translate(153px, 53px) scale(1);
+  }
+  58% {
+    transform: translate(153px, 53px) scale(1);
+  }
+  60% {
+    transform: translate(153px, 53px) scale(0.75);
+  }
+  62% {
+    transform: translate(153px, 53px) scale(1);
+  }
+  86% {
+    opacity: 1;
+    transform: translate(153px, 53px);
+  }
+  96%,
+  100% {
+    opacity: 0;
+    transform: translate(153px, 53px);
+  }
+}
+.thumb-reltime-relative {
+  animation-name: thumb-reltime-relative;
+}
+@keyframes thumb-reltime-relative {
+  0%,
+  24% {
+    opacity: 1;
+  }
+  26%,
+  60% {
+    opacity: 0;
+  }
+  62%,
+  100% {
+    opacity: 1;
+  }
+}
+.thumb-reltime-exact {
+  animation-name: thumb-reltime-exact;
+}
+@keyframes thumb-reltime-exact {
+  0%,
+  24% {
+    opacity: 0;
+  }
+  26%,
+  60% {
+    opacity: 1;
+  }
+  62%,
+  100% {
+    opacity: 0;
+  }
+}
+
+/* Meter: 사진 올리기 fills the storage to 18GB and turns it red, 휴지통 비우기 frees it. */
+.thumb-meter-cursor {
+  animation-name: thumb-meter-cursor;
+}
+@keyframes thumb-meter-cursor {
+  0% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+  6% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  22% {
+    transform: translate(41px, 70px) scale(1);
+  }
+  24% {
+    transform: translate(41px, 70px) scale(0.75);
+  }
+  26% {
+    transform: translate(41px, 70px) scale(1);
+  }
+  44% {
+    transform: translate(41px, 70px) scale(1);
+  }
+  58% {
+    transform: translate(101px, 70px) scale(1);
+  }
+  60% {
+    transform: translate(101px, 70px) scale(0.75);
+  }
+  62% {
+    transform: translate(101px, 70px) scale(1);
+  }
+  86% {
+    opacity: 1;
+    transform: translate(101px, 70px);
+  }
+  96%,
+  100% {
+    opacity: 0;
+    transform: translate(101px, 70px);
+  }
+}
+.thumb-meter-fill {
+  animation-name: thumb-meter-fill;
+}
+@keyframes thumb-meter-fill {
+  0%,
+  24% {
+    width: 101px;
+    background-color: #2563eb;
+  }
+  26%,
+  60% {
+    width: 130px;
+    background-color: #e11d48;
+  }
+  62%,
+  100% {
+    width: 101px;
+    background-color: #2563eb;
+  }
+}
+.thumb-meter-low {
+  animation-name: thumb-meter-low;
+}
+@keyframes thumb-meter-low {
+  0%,
+  24% {
+    opacity: 1;
+  }
+  26%,
+  60% {
+    opacity: 0;
+  }
+  62%,
+  100% {
+    opacity: 1;
+  }
+}
+.thumb-meter-high {
+  animation-name: thumb-meter-high;
+}
+@keyframes thumb-meter-high {
+  0%,
+  24% {
+    opacity: 0;
+  }
+  26%,
+  60% {
+    opacity: 1;
+  }
+  62%,
+  100% {
+    opacity: 0;
+  }
+}
+.thumb-t-badge-notification-dot {
+  --thumb-loop: 5.1s;
+  --thumb-delay: 0.3s;
+}
+.thumb-t-avatar {
+  --thumb-loop: 4.8s;
+  --thumb-delay: 0s;
+}
+.thumb-t-avatar-group {
+  --thumb-loop: 5.8s;
+  --thumb-delay: 0.45s;
+}
+.thumb-t-badge {
+  --thumb-loop: 6.2s;
+  --thumb-delay: 0.2s;
+}
+.thumb-t-feature-dot {
+  --thumb-loop: 7.4s;
+  --thumb-delay: 0.1s;
+}
+.thumb-t-kbd {
+  --thumb-loop: 6.06s;
+  --thumb-delay: 0.55s;
+}
+.thumb-t-meter {
+  --thumb-loop: 6.2s;
+  --thumb-delay: 0.3s;
+}
+.thumb-t-notification-dot {
+  --thumb-loop: 5.08s;
+  --thumb-delay: 0.85s;
+}
+.thumb-t-page-indicator {
+  --thumb-loop: 5.92s;
+  --thumb-delay: 0.15s;
+}
+.thumb-t-password-strength-meter {
+  --thumb-loop: 5.22s;
+  --thumb-delay: 0.6s;
+}
+.thumb-t-presence {
+  --thumb-loop: 7s;
+  --thumb-delay: 0.35s;
+}
+.thumb-t-relative-time {
+  --thumb-loop: 5.78s;
+  --thumb-delay: 0.9s;
+}
+.thumb-t-scroll-progress {
+  --thumb-loop: 5.36s;
+  --thumb-delay: 0.05s;
+}
+.thumb-t-status-dot {
+  --thumb-loop: 6.6s;
+  --thumb-delay: 0.5s;
+}
+.thumb-t-tag {
+  --thumb-loop: 5.64s;
+  --thumb-delay: 0.25s;
+}
+.thumb-t-unread-indicator {
+  --thumb-loop: 5.5s;
+  --thumb-delay: 0.75s;
+}
+.thumb-t-scroll-shadows {
+  --thumb-loop: 6.51s;
+  --thumb-delay: 0.4s;
+}

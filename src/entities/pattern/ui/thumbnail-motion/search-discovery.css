@@ -1,0 +1,1670 @@
+/* Loops for the thumbnails of patterns in the "search-discovery" category. */
+
+/* Expand the store cluster, select the bookshop, then zoom back to the overview. */
+@keyframes thumb-map-camera {
+  0%,
+  18%,
+  91%,
+  100% {
+    transform: translate(0, 0) scale(1);
+  }
+  30%,
+  79% {
+    transform: var(--map-view);
+  }
+}
+@keyframes thumb-map-pin {
+  0%,
+  18%,
+  91%,
+  100% {
+    transform: var(--map-start);
+    opacity: 0;
+  }
+  30%,
+  79% {
+    transform: var(--map-end);
+    opacity: 1;
+  }
+}
+@keyframes thumb-map-cluster {
+  0%,
+  18%,
+  91%,
+  100% {
+    opacity: 1;
+  }
+  30%,
+  79% {
+    opacity: 0;
+  }
+}
+@keyframes thumb-map-back {
+  0%,
+  18%,
+  91%,
+  100% {
+    opacity: 0.4;
+  }
+  30%,
+  79% {
+    opacity: 1;
+  }
+}
+@keyframes thumb-map-count {
+  0%,
+  22%,
+  51%,
+  100% {
+    opacity: 0;
+  }
+  30%,
+  49% {
+    opacity: 1;
+  }
+}
+@keyframes thumb-map-selection {
+  0%,
+  49%,
+  81%,
+  100% {
+    opacity: 0;
+  }
+  51%,
+  79% {
+    opacity: 1;
+  }
+}
+@keyframes thumb-map-pointer {
+  0%,
+  5%,
+  99%,
+  100% {
+    opacity: 0;
+    transform: translate(100px, 67px);
+  }
+  14%,
+  22% {
+    opacity: 1;
+    transform: translate(90px, 57px);
+  }
+  43%,
+  53% {
+    opacity: 1;
+    transform: translate(35px, 46px);
+  }
+  72%,
+  81% {
+    opacity: 1;
+    transform: translate(148px, 13px);
+  }
+  87% {
+    opacity: 0;
+    transform: translate(148px, 13px);
+  }
+}
+
+/* Search suggestions: type 린넨 → completions in bold → 린넨 바지 → its results. */
+
+.thumb-sgs-cursor {
+  animation-name: thumb-sgs-cursor;
+}
+
+.thumb-sgs-t0 {
+  animation-name: thumb-sgs-t0;
+}
+
+.thumb-sgs-t1 {
+  animation-name: thumb-sgs-t1;
+}
+
+.thumb-sgs-t2 {
+  animation-name: thumb-sgs-t2;
+}
+
+.thumb-sgs-t3 {
+  animation-name: thumb-sgs-t3;
+}
+
+.thumb-sgs-list {
+  animation-name: thumb-sgs-list;
+}
+
+.thumb-sgs-l1 {
+  animation-name: thumb-sgs-l1;
+}
+
+.thumb-sgs-l2 {
+  animation-name: thumb-sgs-l2;
+}
+
+.thumb-sgs-done {
+  animation-name: thumb-sgs-done;
+}
+
+@keyframes thumb-sgs-cursor {
+  0% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+  6% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  6%,
+  11% {
+    transform: translate(70px, 21px);
+  }
+  40%,
+  47% {
+    transform: translate(40px, 65px);
+  }
+  61% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  67%,
+  100% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+}
+
+@keyframes thumb-sgs-t0 {
+  0%,
+  11% {
+    opacity: 1;
+  }
+  12%,
+  96% {
+    opacity: 0;
+  }
+  97%,
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes thumb-sgs-t1 {
+  0%,
+  11% {
+    opacity: 0;
+  }
+  12%,
+  17% {
+    opacity: 1;
+  }
+  18%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes thumb-sgs-t2 {
+  0%,
+  17% {
+    opacity: 0;
+  }
+  18%,
+  47% {
+    opacity: 1;
+  }
+  48%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes thumb-sgs-t3 {
+  0%,
+  47% {
+    opacity: 0;
+  }
+  48%,
+  96% {
+    opacity: 1;
+  }
+  97%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes thumb-sgs-list {
+  0%,
+  11% {
+    opacity: 0;
+  }
+  12%,
+  47% {
+    opacity: 1;
+  }
+  48%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes thumb-sgs-l1 {
+  0%,
+  17% {
+    opacity: 1;
+  }
+  18%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes thumb-sgs-l2 {
+  0%,
+  17% {
+    opacity: 0;
+  }
+  18%,
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes thumb-sgs-done {
+  0%,
+  47% {
+    opacity: 0;
+  }
+  48%,
+  96% {
+    opacity: 1;
+  }
+  97%,
+  100% {
+    opacity: 0;
+  }
+}
+
+/* Recent searches: delete 캔버스 백 → tap 린넨 셔츠 to search it again. */
+
+.thumb-srs-cursor {
+  animation-name: thumb-srs-cursor;
+}
+
+.thumb-srs-empty {
+  animation-name: thumb-srs-empty;
+}
+
+.thumb-srs-filled {
+  animation-name: thumb-srs-filled;
+}
+
+.thumb-srs-gone {
+  animation-name: thumb-srs-gone;
+}
+
+.thumb-srs-up {
+  animation-name: thumb-srs-up;
+}
+
+@keyframes thumb-srs-cursor {
+  0% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+  6% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  18%,
+  24% {
+    transform: translate(152px, 65px);
+  }
+  42%,
+  48% {
+    transform: translate(38px, 53px);
+  }
+  62% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  68%,
+  100% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+}
+
+@keyframes thumb-srs-empty {
+  0%,
+  47% {
+    opacity: 1;
+  }
+  48%,
+  96% {
+    opacity: 0;
+  }
+  97%,
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes thumb-srs-filled {
+  0%,
+  47% {
+    opacity: 0;
+  }
+  48%,
+  96% {
+    opacity: 1;
+  }
+  97%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes thumb-srs-gone {
+  0%,
+  23% {
+    opacity: 1;
+  }
+  24%,
+  96% {
+    opacity: 0;
+  }
+  97%,
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes thumb-srs-up {
+  0%,
+  23% {
+    transform: translateY(0);
+  }
+  27%,
+  96% {
+    transform: translateY(-12px);
+  }
+  99%,
+  100% {
+    transform: translateY(0);
+  }
+}
+
+/* Trending searches: 지금 → 이번 주 changes the ranks and the counting period together. */
+
+.thumb-str-cursor {
+  animation-name: thumb-str-cursor;
+}
+
+.thumb-str-a {
+  animation-name: thumb-str-a;
+}
+
+.thumb-str-b {
+  animation-name: thumb-str-b;
+}
+
+.thumb-str-pill {
+  animation-name: thumb-str-pill;
+}
+
+@keyframes thumb-str-cursor {
+  0% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+  6% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  14%,
+  20% {
+    transform: translate(121px, 21px);
+  }
+  34% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  40%,
+  100% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+}
+
+@keyframes thumb-str-a {
+  0%,
+  19% {
+    opacity: 1;
+  }
+  20%,
+  96% {
+    opacity: 0;
+  }
+  97%,
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes thumb-str-b {
+  0%,
+  19% {
+    opacity: 0;
+  }
+  20%,
+  96% {
+    opacity: 1;
+  }
+  97%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes thumb-str-pill {
+  0%,
+  19% {
+    transform: translateX(0);
+  }
+  23%,
+  96% {
+    transform: translateX(66px);
+  }
+  99%,
+  100% {
+    transform: translateX(0);
+  }
+}
+
+/* Search filters: 흰색 → 결과 4개, 3만 원 이하 → 결과 2개, applied filters as chips. */
+
+.thumb-sfl-cursor {
+  animation-name: thumb-sfl-cursor;
+}
+
+.thumb-sfl-white {
+  animation-name: thumb-sfl-white;
+}
+
+.thumb-sfl-price {
+  animation-name: thumb-sfl-price;
+}
+
+.thumb-sfl-s0 {
+  animation-name: thumb-sfl-s0;
+}
+
+.thumb-sfl-s1 {
+  animation-name: thumb-sfl-s1;
+}
+
+.thumb-sfl-s2 {
+  animation-name: thumb-sfl-s2;
+}
+
+@keyframes thumb-sfl-cursor {
+  0% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+  6% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  14%,
+  20% {
+    transform: translate(33px, 61px);
+  }
+  38%,
+  44% {
+    transform: translate(42px, 40px);
+  }
+  58% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  64%,
+  100% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+}
+
+@keyframes thumb-sfl-white {
+  0%,
+  19% {
+    opacity: 0;
+  }
+  20%,
+  96% {
+    opacity: 1;
+  }
+  97%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes thumb-sfl-price {
+  0%,
+  43% {
+    opacity: 0;
+  }
+  44%,
+  96% {
+    opacity: 1;
+  }
+  97%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes thumb-sfl-s0 {
+  0%,
+  19% {
+    opacity: 1;
+  }
+  20%,
+  96% {
+    opacity: 0;
+  }
+  97%,
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes thumb-sfl-s1 {
+  0%,
+  19% {
+    opacity: 0;
+  }
+  20%,
+  43% {
+    opacity: 1;
+  }
+  44%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes thumb-sfl-s2 {
+  0%,
+  43% {
+    opacity: 0;
+  }
+  44%,
+  96% {
+    opacity: 1;
+  }
+  97%,
+  100% {
+    opacity: 0;
+  }
+}
+
+/* Search sort: 추천순 → menu → 낮은 가격순, and the list reorders by price. */
+
+.thumb-sst-cursor {
+  animation-name: thumb-sst-cursor;
+}
+
+.thumb-sst-a {
+  animation-name: thumb-sst-a;
+}
+
+.thumb-sst-b {
+  animation-name: thumb-sst-b;
+}
+
+.thumb-sst-menu {
+  animation-name: thumb-sst-menu;
+}
+
+.thumb-sst-r0 {
+  animation-name: thumb-sst-r0;
+}
+
+.thumb-sst-r1 {
+  animation-name: thumb-sst-r1;
+}
+
+.thumb-sst-r2 {
+  animation-name: thumb-sst-r2;
+}
+
+.thumb-sst-r3 {
+  animation-name: thumb-sst-r3;
+}
+
+@keyframes thumb-sst-cursor {
+  0% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+  6% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  14%,
+  20% {
+    transform: translate(134px, 21px);
+  }
+  34%,
+  40% {
+    transform: translate(125px, 47px);
+  }
+  54% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  60%,
+  100% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+}
+
+@keyframes thumb-sst-a {
+  0%,
+  39% {
+    opacity: 1;
+  }
+  40%,
+  96% {
+    opacity: 0;
+  }
+  97%,
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes thumb-sst-b {
+  0%,
+  39% {
+    opacity: 0;
+  }
+  40%,
+  96% {
+    opacity: 1;
+  }
+  97%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes thumb-sst-menu {
+  0%,
+  19% {
+    opacity: 0;
+  }
+  20%,
+  39% {
+    opacity: 1;
+  }
+  40%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes thumb-sst-r0 {
+  0%,
+  39% {
+    transform: translateY(0);
+  }
+  43%,
+  96% {
+    transform: translateY(14px);
+  }
+  99%,
+  100% {
+    transform: translateY(0);
+  }
+}
+
+@keyframes thumb-sst-r1 {
+  0%,
+  39% {
+    transform: translateY(0);
+  }
+  43%,
+  96% {
+    transform: translateY(14px);
+  }
+  99%,
+  100% {
+    transform: translateY(0);
+  }
+}
+
+@keyframes thumb-sst-r2 {
+  0%,
+  39% {
+    transform: translateY(0);
+  }
+  43%,
+  96% {
+    transform: translateY(14px);
+  }
+  99%,
+  100% {
+    transform: translateY(0);
+  }
+}
+
+@keyframes thumb-sst-r3 {
+  0%,
+  39% {
+    transform: translateY(0);
+  }
+  43%,
+  96% {
+    transform: translateY(-42px);
+  }
+  99%,
+  100% {
+    transform: translateY(0);
+  }
+}
+
+/* Search term highlight: 린넨 marked → type 셔츠 → both words marked in the results. */
+
+.thumb-shl-cursor {
+  animation-name: thumb-shl-cursor;
+}
+
+.thumb-shl-s0 {
+  animation-name: thumb-shl-s0;
+}
+
+.thumb-shl-s1 {
+  animation-name: thumb-shl-s1;
+}
+
+.thumb-shl-s2 {
+  animation-name: thumb-shl-s2;
+}
+
+@keyframes thumb-shl-cursor {
+  0% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+  6% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  14%,
+  20% {
+    transform: translate(70px, 20px);
+  }
+  34% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  40%,
+  100% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+}
+
+@keyframes thumb-shl-s0 {
+  0%,
+  27% {
+    opacity: 1;
+  }
+  28%,
+  96% {
+    opacity: 0;
+  }
+  97%,
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes thumb-shl-s1 {
+  0%,
+  27% {
+    opacity: 0;
+  }
+  28%,
+  37% {
+    opacity: 1;
+  }
+  38%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes thumb-shl-s2 {
+  0%,
+  37% {
+    opacity: 0;
+  }
+  38%,
+  96% {
+    opacity: 1;
+  }
+  97%,
+  100% {
+    opacity: 0;
+  }
+}
+
+/* Search scope tabs: 린넨 stays; 브랜드, then 기획전 narrow the results. */
+
+.thumb-sscope-cursor {
+  animation-name: thumb-sscope-cursor;
+}
+
+.thumb-sscope-s0 {
+  animation-name: thumb-sscope-s0;
+}
+
+.thumb-sscope-s1 {
+  animation-name: thumb-sscope-s1;
+}
+
+.thumb-sscope-s2 {
+  animation-name: thumb-sscope-s2;
+}
+
+@keyframes thumb-sscope-cursor {
+  0% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+  6% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  14%,
+  20% {
+    transform: translate(100px, 40px);
+  }
+  38%,
+  44% {
+    transform: translate(136px, 40px);
+  }
+  58% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  64%,
+  100% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+}
+
+@keyframes thumb-sscope-s0 {
+  0%,
+  19% {
+    opacity: 1;
+  }
+  20%,
+  96% {
+    opacity: 0;
+  }
+  97%,
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes thumb-sscope-s1 {
+  0%,
+  19% {
+    opacity: 0;
+  }
+  20%,
+  43% {
+    opacity: 1;
+  }
+  44%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes thumb-sscope-s2 {
+  0%,
+  43% {
+    opacity: 0;
+  }
+  44%,
+  96% {
+    opacity: 1;
+  }
+  97%,
+  100% {
+    opacity: 0;
+  }
+}
+
+/* Rule builder: add 서울 거주, add 최근 30일 구매, switch to 하나 이상 충족 (12 → 6 → 3 → 8명). */
+.thumb-rule {
+  --thumb-loop: 9s;
+}
+.thumb-rule-cursor {
+  animation-name: thumb-rule-cursor;
+}
+.thumb-rule-menu1 {
+  animation-name: thumb-rule-menu1;
+}
+.thumb-rule-hover1 {
+  animation-name: thumb-rule-hover1;
+}
+.thumb-rule-menu2 {
+  animation-name: thumb-rule-menu2;
+}
+.thumb-rule-hover2 {
+  animation-name: thumb-rule-hover2;
+}
+.thumb-rule-chip1 {
+  animation-name: thumb-rule-chip1;
+}
+.thumb-rule-chip2 {
+  animation-name: thumb-rule-chip2;
+}
+.thumb-rule-and {
+  animation-name: thumb-rule-and;
+}
+.thumb-rule-or {
+  animation-name: thumb-rule-or;
+}
+.thumb-rule-mode-all {
+  animation-name: thumb-rule-mode-all;
+}
+.thumb-rule-mode-any {
+  animation-name: thumb-rule-mode-any;
+}
+.thumb-rule-n12 {
+  animation-name: thumb-rule-n12;
+}
+.thumb-rule-n6 {
+  animation-name: thumb-rule-n6;
+}
+.thumb-rule-n3 {
+  animation-name: thumb-rule-n3;
+}
+.thumb-rule-n8 {
+  animation-name: thumb-rule-n8;
+}
+@keyframes thumb-rule-cursor {
+  0% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+  4% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  12% {
+    transform: translate(28px, 64px);
+  }
+  14% {
+    transform: translate(28px, 64px) scale(0.75);
+  }
+  16% {
+    transform: translate(28px, 64px);
+  }
+  24% {
+    transform: translate(28px, 77.5px);
+  }
+  26% {
+    transform: translate(28px, 77.5px) scale(0.75);
+  }
+  28% {
+    transform: translate(28px, 77.5px);
+  }
+  36% {
+    transform: translate(28px, 64px);
+  }
+  38% {
+    transform: translate(28px, 64px) scale(0.75);
+  }
+  40% {
+    transform: translate(28px, 64px);
+  }
+  48% {
+    transform: translate(36px, 77.5px);
+  }
+  50% {
+    transform: translate(36px, 77.5px) scale(0.75);
+  }
+  52% {
+    transform: translate(36px, 77.5px);
+  }
+  62% {
+    transform: translate(71px, 30.5px);
+  }
+  64% {
+    transform: translate(71px, 30.5px) scale(0.75);
+  }
+  66% {
+    transform: translate(71px, 30.5px);
+  }
+  80% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  86% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+}
+@keyframes thumb-rule-menu1 {
+  0% {
+    opacity: 0;
+  }
+  15.5% {
+    opacity: 0;
+  }
+  16.5% {
+    opacity: 1;
+  }
+  28% {
+    opacity: 1;
+  }
+  29% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes thumb-rule-hover1 {
+  0% {
+    opacity: 0;
+  }
+  21% {
+    opacity: 0;
+  }
+  22% {
+    opacity: 1;
+  }
+  28% {
+    opacity: 1;
+  }
+  29% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes thumb-rule-menu2 {
+  0% {
+    opacity: 0;
+  }
+  39.5% {
+    opacity: 0;
+  }
+  40.5% {
+    opacity: 1;
+  }
+  52% {
+    opacity: 1;
+  }
+  53% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes thumb-rule-hover2 {
+  0% {
+    opacity: 0;
+  }
+  45% {
+    opacity: 0;
+  }
+  46% {
+    opacity: 1;
+  }
+  52% {
+    opacity: 1;
+  }
+  53% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes thumb-rule-chip1 {
+  0% {
+    opacity: 0;
+  }
+  27.5% {
+    opacity: 0;
+  }
+  28.5% {
+    opacity: 1;
+  }
+  93% {
+    opacity: 1;
+  }
+  94% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes thumb-rule-chip2 {
+  0% {
+    opacity: 0;
+  }
+  51.5% {
+    opacity: 0;
+  }
+  52.5% {
+    opacity: 1;
+  }
+  93% {
+    opacity: 1;
+  }
+  94% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes thumb-rule-and {
+  0% {
+    opacity: 0;
+  }
+  51.5% {
+    opacity: 0;
+  }
+  52.5% {
+    opacity: 1;
+  }
+  66% {
+    opacity: 1;
+  }
+  67% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes thumb-rule-or {
+  0% {
+    opacity: 0;
+  }
+  65.5% {
+    opacity: 0;
+  }
+  66.5% {
+    opacity: 1;
+  }
+  93% {
+    opacity: 1;
+  }
+  94% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes thumb-rule-mode-all {
+  0% {
+    opacity: 1;
+  }
+  66% {
+    opacity: 1;
+  }
+  67% {
+    opacity: 0;
+  }
+  95% {
+    opacity: 0;
+  }
+  96% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+@keyframes thumb-rule-mode-any {
+  0% {
+    opacity: 0;
+  }
+  65.5% {
+    opacity: 0;
+  }
+  66.5% {
+    opacity: 1;
+  }
+  93% {
+    opacity: 1;
+  }
+  94% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes thumb-rule-n12 {
+  0% {
+    opacity: 1;
+  }
+  28% {
+    opacity: 1;
+  }
+  29% {
+    opacity: 0;
+  }
+  95% {
+    opacity: 0;
+  }
+  96% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+@keyframes thumb-rule-n6 {
+  0% {
+    opacity: 0;
+  }
+  27.5% {
+    opacity: 0;
+  }
+  28.5% {
+    opacity: 1;
+  }
+  52% {
+    opacity: 1;
+  }
+  53% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes thumb-rule-n3 {
+  0% {
+    opacity: 0;
+  }
+  51.5% {
+    opacity: 0;
+  }
+  52.5% {
+    opacity: 1;
+  }
+  66% {
+    opacity: 1;
+  }
+  67% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes thumb-rule-n8 {
+  0% {
+    opacity: 0;
+  }
+  65.5% {
+    opacity: 0;
+  }
+  66.5% {
+    opacity: 1;
+  }
+  93% {
+    opacity: 1;
+  }
+  94% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+/* Search this area: drag the map, results stay until 이 지역 검색 swaps pins, count and list. */
+.thumb-area {
+  --thumb-loop: 7s;
+}
+.thumb-area-cursor {
+  animation-name: thumb-area-cursor;
+}
+.thumb-area-world {
+  animation-name: thumb-area-world;
+}
+.thumb-area-button {
+  animation-name: thumb-area-button;
+}
+.thumb-area-before {
+  animation-name: thumb-area-before;
+}
+.thumb-area-after {
+  animation-name: thumb-area-after;
+}
+@keyframes thumb-area-cursor {
+  0% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+  5% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  14% {
+    transform: translate(150px, 50px);
+  }
+  16% {
+    transform: translate(150px, 50px) scale(0.75);
+  }
+  36% {
+    transform: translate(10px, 50px) scale(0.75);
+  }
+  38% {
+    transform: translate(10px, 50px);
+  }
+  46% {
+    transform: translate(88px, 23px);
+  }
+  48% {
+    transform: translate(88px, 23px) scale(0.75);
+  }
+  50% {
+    transform: translate(88px, 23px);
+  }
+  70% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  78% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+}
+@keyframes thumb-area-world {
+  0% {
+    transform: translateX(0px);
+  }
+  16% {
+    transform: translateX(0px);
+  }
+  36% {
+    transform: translateX(-140px);
+  }
+  93% {
+    transform: translateX(-140px);
+  }
+  97% {
+    transform: translateX(0px);
+  }
+  100% {
+    transform: translateX(0px);
+  }
+}
+@keyframes thumb-area-button {
+  0% {
+    opacity: 0;
+  }
+  21% {
+    opacity: 0;
+  }
+  22% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 1;
+  }
+  51% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes thumb-area-before {
+  0% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 1;
+  }
+  51% {
+    opacity: 0;
+  }
+  95% {
+    opacity: 0;
+  }
+  96% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+@keyframes thumb-area-after {
+  0% {
+    opacity: 0;
+  }
+  49.5% {
+    opacity: 0;
+  }
+  50.5% {
+    opacity: 1;
+  }
+  93% {
+    opacity: 1;
+  }
+  94% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+/* Recently viewed: each opened product joins the strip, last one first. */
+.thumb-xrv-cursor {
+  animation-name: thumb-xrv-cursor;
+}
+@keyframes thumb-xrv-cursor {
+  0% {
+    opacity: 0;
+    transform: translate(150px, 104px);
+  }
+  6% {
+    opacity: 1;
+    transform: translate(150px, 104px);
+  }
+  18% {
+    transform: translate(34px, 24px) scale(1);
+  }
+  20% {
+    transform: translate(34px, 24px) scale(0.75);
+  }
+  22%,
+  36% {
+    opacity: 1;
+    transform: translate(34px, 24px) scale(1);
+  }
+  48% {
+    transform: translate(142px, 24px) scale(1);
+  }
+  50% {
+    transform: translate(142px, 24px) scale(0.75);
+  }
+  52%,
+  88% {
+    opacity: 1;
+    transform: translate(142px, 24px) scale(1);
+  }
+  96%,
+  100% {
+    opacity: 0;
+    transform: translate(142px, 24px);
+  }
+}
+.thumb-xrv-none {
+  animation-name: thumb-xrv-none;
+}
+@keyframes thumb-xrv-none {
+  0% {
+    opacity: 1;
+  }
+  20% {
+    opacity: 1;
+  }
+  22% {
+    opacity: 0;
+  }
+  96% {
+    opacity: 0;
+  }
+  98% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+.thumb-xrv-some {
+  animation-name: thumb-xrv-some;
+}
+@keyframes thumb-xrv-some {
+  0% {
+    opacity: 0;
+  }
+  20% {
+    opacity: 0;
+  }
+  22% {
+    opacity: 1;
+  }
+  96% {
+    opacity: 1;
+  }
+  98% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+.thumb-xrv-one {
+  animation-name: thumb-xrv-one;
+}
+@keyframes thumb-xrv-one {
+  0% {
+    opacity: 0;
+  }
+  20% {
+    opacity: 0;
+  }
+  22% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 1;
+  }
+  52% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+.thumb-xrv-two {
+  animation-name: thumb-xrv-two;
+}
+@keyframes thumb-xrv-two {
+  0% {
+    opacity: 0;
+  }
+  50% {
+    opacity: 0;
+  }
+  52% {
+    opacity: 1;
+  }
+  96% {
+    opacity: 1;
+  }
+  98% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+.thumb-t-recently-viewed-wishlist {
+  --thumb-loop: 6.44s;
+  --thumb-delay: 0.6s;
+}
+.thumb-t-recent-searches {
+  --thumb-loop: 5.8s;
+  --thumb-delay: 0s;
+}
+.thumb-t-recently-viewed {
+  --thumb-loop: 7.4s;
+  --thumb-delay: 0.45s;
+}
+.thumb-t-search-filters {
+  --thumb-loop: 4.8s;
+  --thumb-delay: 0.2s;
+}
+.thumb-t-search-scope-tabs {
+  --thumb-loop: 6.2s;
+  --thumb-delay: 0.7s;
+}
+.thumb-t-search-sort {
+  --thumb-loop: 6.33s;
+  --thumb-delay: 0.1s;
+}
+.thumb-t-search-suggestions {
+  --thumb-loop: 6.87s;
+  --thumb-delay: 0.55s;
+}
+.thumb-t-search-term-highlight {
+  --thumb-loop: 5.27s;
+  --thumb-delay: 0.3s;
+}
+.thumb-t-trending-searches {
+  --thumb-loop: 5.73s;
+  --thumb-delay: 0.85s;
+}
+.thumb-t-rule-builder {
+  --thumb-delay: 0.15s;
+}
+.thumb-t-search-this-area {
+  --thumb-delay: 0.6s;
+}

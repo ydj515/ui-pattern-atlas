@@ -1,0 +1,30 @@
+/* Loops for the thumbnails of patterns in the "spacing" category. */
+
+.thumb-t-container-width {
+  --thumb-loop: 4.8s;
+  --thumb-delay: 0s;
+}
+.thumb-t-gutter {
+  --thumb-loop: 6.2s;
+  --thumb-delay: 0.45s;
+}
+.thumb-t-letter-spacing {
+  --thumb-loop: 5.03s;
+  --thumb-delay: 0.2s;
+}
+.thumb-t-line-height {
+  --thumb-loop: 5.97s;
+  --thumb-delay: 0.7s;
+}
+.thumb-t-margin {
+  --thumb-loop: 5.27s;
+  --thumb-delay: 0.1s;
+}
+.thumb-t-padding {
+  --thumb-loop: 5.73s;
+  --thumb-delay: 0.55s;
+}
+.thumb-t-section-spacing {
+  --thumb-loop: 5.5s;
+  --thumb-delay: 0.3s;
+}

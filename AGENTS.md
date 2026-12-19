@@ -88,7 +88,10 @@ component in `src/shared/ui/patterns/<slug>/`.
   the same state rules, and the same order of user actions. Shorten nothing silently;
   if the copy is too long for the thumbnail, shorten it in the demo too.
 - When the demo changes (copy, flow, or state rules), update the thumbnail and its
-  keyframes in `src/entities/pattern/ui/thumbnail-motion.css` in the same change.
+  keyframes in `src/entities/pattern/ui/thumbnail-motion/<category>.css` in the same change.
+  Each pattern's loops go in the file of its `category`, loops several categories reuse in
+  `shared.css`; `thumbnail-motion.test.ts` fails on a loop in the wrong file or one no
+  thumbnail uses.
 - In UX psychology entries (UX 법칙, 인지 편향, 습관과 동기, 가격의 심리), the right side of
   the service toggle and of the comparison is the recommended design that takes the principle
   into account, whether it uses the principle or guards against it; the left side is the screen
