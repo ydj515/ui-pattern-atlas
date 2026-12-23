@@ -22,6 +22,7 @@ function RouteErrorPage() {
 
   return (
     <div role="alert" className="mx-auto max-w-page px-4 py-24 sm:px-6">
+      <title>{`${messages.error.title} · UI Pattern Atlas`}</title>
       <h1 className="text-title font-medium">{messages.error.title}</h1>
       <p className="mt-3 text-caption text-graphite">{message}</p>
       <Link to="/" className={`mt-6 inline-block text-caption ${textLinkClassName}`}>

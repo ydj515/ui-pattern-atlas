@@ -11,7 +11,7 @@
  */
 import { localizeIndexHtmlForEnglish } from "@/app/englishIndexHtml";
 import { setPageHead, type PageHead } from "@/app/pageHead";
-import { canonicalUrl } from "@/app/sitemap";
+import { canonicalUrl, pageUrl } from "@/app/sitemap";
 import { PATTERNS } from "@/entities/pattern/catalog";
 import { COMPARISON_TOPIC, comparisonSlug } from "@/entities/pattern/catalog/roadmap";
 import {
@@ -63,7 +63,7 @@ function staticPages(locale: Locale): readonly StaticPage[] {
       description: messages.sideBySide.lead,
     },
     // The old guide index; the app sends it on to the catalog's user flow tab.
-    { path: "/guides", title: messages.guides.series },
+    { path: "/guides", title: messages.guides.series, description: messages.guides.intro },
     ...GUIDES.map((guide) => {
       const copy = messages[guide.messages];
       return {
@@ -104,6 +104,8 @@ function pageHead(page: StaticPage, locale: Locale): PageHead {
   return {
     ...(page.title ? { title: `${page.title} · UI Pattern Atlas` } : {}),
     ...(page.description ? { description: page.description } : {}),
+    // The not-found page answers any address, so it names none.
+    url: canonical || (page.path ? pageUrl(page.path, locale) : null),
     // Pages outside the sitemap have no canonical address and stay out of search results.
     ...(canonical ? { canonical } : { noindex: true }),
   };

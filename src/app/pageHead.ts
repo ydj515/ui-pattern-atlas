@@ -13,6 +13,8 @@ const STATIC_HEAD = "data-static-head";
 export interface PageHead {
   readonly title?: string;
   readonly description?: string;
+  /** The address link previews name (`og:url`); `null` removes the tag. */
+  readonly url?: string | null;
   readonly canonical?: string;
   readonly noindex?: boolean;
 }
@@ -73,9 +75,12 @@ export function setPageHead(html: string, head: PageHead): string {
     result = setMeta(result, "property", "og:description", head.description);
     result = setMeta(result, "name", "twitter:description", head.description);
   }
+  if (head.url) result = setMeta(result, "property", "og:url", head.url);
+  if (head.url === null) {
+    result = replaceOnce(result, /\s*<meta\s+property="og:url"[^>]*>/, () => "", "meta og:url");
+  }
   const added: string[] = [];
   if (head.canonical) {
-    result = setMeta(result, "property", "og:url", head.canonical);
     added.push(`<link rel="canonical" href="${escapeAttribute(head.canonical)}" ${STATIC_HEAD} />`);
   }
   if (head.noindex) added.push(`<meta name="robots" content="noindex" ${STATIC_HEAD} />`);

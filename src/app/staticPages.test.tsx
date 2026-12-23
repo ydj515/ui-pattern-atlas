@@ -1,9 +1,9 @@
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 
-import { cleanup, render, waitFor } from "@testing-library/react";
+import { act, cleanup, render, screen, waitFor } from "@testing-library/react";
 import { createMemoryRouter, RouterProvider } from "react-router";
-import { afterEach, describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 
 import { SITE_URL } from "@/app/englishIndexHtml";
 import { setPageHead } from "@/app/pageHead";
@@ -11,6 +11,7 @@ import { routes } from "@/app/router/routes";
 import { sitemapPaths } from "@/app/sitemap";
 import { renderStaticPages } from "@/app/staticPages";
 import { LocaleProvider, routerBasename, type Locale } from "@/shared/i18n/locale";
+import { MESSAGES } from "@/shared/i18n/messages";
 
 const INDEX_HTML = readFileSync(resolve(import.meta.dirname, "../../index.html"), "utf-8");
 const files = new Map(
@@ -32,6 +33,7 @@ const canonical = (doc: Document) =>
 
 afterEach(() => {
   cleanup();
+  vi.restoreAllMocks();
   document.head.replaceChildren();
 });
 
@@ -88,6 +90,9 @@ describe("static pages", () => {
       expect(meta(page(file), 'name="robots"'), file).toBe("noindex");
       expect(canonical(page(file)), file).toBeNull();
     }
+    expect(meta(page("saved.html"), 'property="og:url"')).toBe(`${SITE_URL}/saved`);
+    expect(meta(page("en/guides.html"), 'property="og:url"')).toBe(`${SITE_URL}/en/guides`);
+    expect(page("404.html").head.querySelector('meta[property="og:url"]')).toBeNull();
     expect(page("404.html").title).toBe("페이지를 찾을 수 없어요 · UI Pattern Atlas");
   });
 
@@ -101,6 +106,7 @@ describe("static pages", () => {
     ["ko", "/patterns/tabs"],
     ["ko", "/concepts/hicks-law"],
     ["ko", "/compare/toast-snackbar"],
+    ["ko", "/404"],
     ["en", "/"],
     ["en", "/guides/send-money"],
     ["en", "/patterns/tabs"],
@@ -129,8 +135,38 @@ describe("static pages", () => {
       expect(links.map((link) => link.getAttribute("href"))).toEqual(
         canonical(doc) ? [canonical(doc)] : [],
       );
+      const robots = [...document.head.querySelectorAll('meta[name="robots"]')];
+      expect(robots.map((tag) => tag.getAttribute("content"))).toEqual(
+        canonical(doc) ? [] : ["noindex"],
+      );
     },
   );
+
+  it("keeps a title when a page fails after the static one is gone", async () => {
+    vi.spyOn(console, "error").mockImplementation(() => {});
+    document.head.innerHTML = page("index.html").head.innerHTML;
+    const root = routes[0];
+    if (!root?.element || !root.errorElement) throw new Error("Root route has no error page");
+    const router = createMemoryRouter([
+      {
+        path: "/",
+        element: root.element,
+        errorElement: root.errorElement,
+        children: [
+          { index: true, element: <p>ready</p> },
+          { path: "broken", lazy: () => Promise.reject(new Error("chunk failed")) },
+        ],
+      },
+    ]);
+    render(<RouterProvider router={router} />);
+    await screen.findByText("ready");
+    expect(document.head.querySelector("title")).toBeNull();
+
+    await act(() => router.navigate("/broken"));
+
+    await screen.findByRole("alert");
+    expect(document.title).toBe(`${MESSAGES.ko.error.title} · UI Pattern Atlas`);
+  });
 });
 
 function fileFor(locale: Locale, path: string): string {
