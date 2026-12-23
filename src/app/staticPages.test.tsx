@@ -142,25 +142,46 @@ describe("static pages", () => {
     },
   );
 
-  it("leaves one title when the first page opened fails to load", async () => {
-    vi.spyOn(console, "error").mockImplementation(() => {});
-    document.head.innerHTML = page("guides/send-money.html").head.innerHTML;
-    const root = routes[0];
-    if (!root?.element || !root.errorElement) throw new Error("Root route has no error page");
-    const router = createMemoryRouter([
-      {
-        path: "/",
-        element: root.element,
-        errorElement: root.errorElement,
-        children: [{ index: true, lazy: () => Promise.reject(new Error("chunk failed")) }],
-      },
-    ]);
-    render(<RouterProvider router={router} />);
+  it.each([
+    ["guides/send-money.html", `${SITE_URL}/guides/send-money`, null],
+    ["guides.html", null, "noindex"],
+  ])(
+    "keeps the search settings of %s when it fails to load, until the app recovers",
+    async (file, address, robots) => {
+      vi.spyOn(console, "error").mockImplementation(() => {});
+      document.head.innerHTML = page(file).head.innerHTML;
+      const root = routes[0];
+      if (!root?.element || !root.errorElement) throw new Error("Root route has no error page");
+      const router = createMemoryRouter(
+        [
+          {
+            path: "/",
+            element: root.element,
+            errorElement: root.errorElement,
+            children: [
+              { index: true, element: <p>ready</p> },
+              { path: "broken", lazy: () => Promise.reject(new Error("chunk failed")) },
+            ],
+          },
+        ],
+        { initialEntries: ["/broken"] },
+      );
+      render(<RouterProvider router={router} />);
 
-    await screen.findByRole("alert");
-    const titles = [...document.head.querySelectorAll("title")].map((tag) => tag.textContent);
-    expect(titles).toEqual([`${MESSAGES.ko.error.title} · UI Pattern Atlas`]);
-  });
+      await screen.findByRole("alert");
+      const titles = [...document.head.querySelectorAll("title")].map((tag) => tag.textContent);
+      expect(titles).toEqual([`${MESSAGES.ko.error.title} · UI Pattern Atlas`]);
+      expect(canonical(document)).toBe(address);
+      expect(meta(document, 'name="robots"')).toBe(robots);
+
+      await act(() => router.navigate("/"));
+
+      await screen.findByText("ready");
+      expect(document.head.querySelectorAll("[data-static-head]")).toHaveLength(0);
+      expect(canonical(document)).toBe(`${SITE_URL}/`);
+      expect(meta(document, 'name="robots"')).toBeNull();
+    },
+  );
 
   it("keeps a title when a page fails after the static one is gone", async () => {
     vi.spyOn(console, "error").mockImplementation(() => {});

@@ -2,7 +2,7 @@ import { useEffect } from "react";
 import { isRouteErrorResponse, Link, useRouteError, type RouteObject } from "react-router";
 
 import { RootLayout } from "@/app/layout/RootLayout";
-import { removeStaticHead } from "@/app/pageHead";
+import { removeStaticTitle } from "@/app/pageHead";
 import { CatalogPage } from "@/pages/catalog/ui/CatalogPage";
 import { NotFoundPage } from "@/pages/not-found/ui/NotFoundPage";
 import { PatternDetailPage } from "@/pages/pattern-detail/ui/PatternDetailPage";
@@ -16,8 +16,8 @@ import { textLinkClassName } from "@/shared/ui/primitives/textLink";
 function RouteErrorPage() {
   const error = useRouteError();
   const messages = useMessages();
-  // When the first page fails, RootLayout never mounts to do this.
-  useEffect(removeStaticHead, []);
+  // When the first page fails, RootLayout never mounts to remove the static head.
+  useEffect(removeStaticTitle, []);
   const message = isRouteErrorResponse(error)
     ? `${error.status} ${error.statusText}`
     : error instanceof Error

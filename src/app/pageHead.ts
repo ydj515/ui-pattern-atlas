@@ -96,3 +96,12 @@ export function setPageHead(html: string, head: PageHead): string {
 export function removeStaticHead(): void {
   for (const tag of document.head.querySelectorAll(`[${STATIC_HEAD}]`)) tag.remove();
 }
+
+/**
+ * Removes only the static title, for the error view. The canonical link and robots tag still
+ * describe the address, so a page that fails to load once is neither dropped from search results
+ * nor, if it was kept out, let in.
+ */
+export function removeStaticTitle(): void {
+  document.head.querySelector(`title[${STATIC_HEAD}]`)?.remove();
+}
