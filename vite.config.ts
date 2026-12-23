@@ -1,5 +1,5 @@
-import { readdirSync, readFileSync } from "node:fs";
-import { join } from "node:path";
+import { mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
+import { dirname, join } from "node:path";
 import { fileURLToPath, URL } from "node:url";
 
 import tailwindcss from "@tailwindcss/vite";
@@ -10,8 +10,8 @@ import { configDefaults, defineConfig } from "vitest/config";
 
 // Types only: these modules load at build time through Vite's module runner, since the `@`
 // alias they use is defined by this file and cannot resolve while the config itself loads.
-import type * as EnglishIndexHtmlModule from "@/app/englishIndexHtml";
 import type * as SitemapModule from "@/app/sitemap";
+import type * as StaticPagesModule from "@/app/staticPages";
 
 const SRC = fileURLToPath(new URL("./src", import.meta.url));
 
@@ -25,27 +25,30 @@ async function loadSourceModule<T>(path: string): Promise<T> {
 }
 
 /**
- * Emits `en/index.html`, the built page with an English <head>, so link previews of English
- * addresses show English text and the English Open Graph image. Pages serves it for `/en/`,
- * and `public/_redirects` rewrites every deeper English route to it.
+ * Writes one HTML file per page and language, each with its own title, description and canonical
+ * link, plus a `404.html` per language (see `src/app/staticPages.ts`). Cloudflare Pages serves
+ * `patterns/tabs.html` at `/patterns/tabs`; because a `404.html` exists, it answers addresses
+ * without a file with that page and a 404 status. Files are written directly, not emitted, so
+ * the build log does not list thousands of them.
  */
-function englishIndexHtml(): Plugin {
+function staticPages(): Plugin {
   return {
-    name: "english-index-html",
+    name: "static-pages",
     apply: "build",
     enforce: "post",
-    async generateBundle(_options, bundle) {
+    async writeBundle({ dir }, bundle) {
       const page = bundle["index.html"];
-      if (page?.type !== "asset" || typeof page.source !== "string") {
-        this.error("english-index-html: built index.html not found");
+      if (!dir || page?.type !== "asset" || typeof page.source !== "string") {
+        this.error("static-pages: built index.html not found");
       }
-      const { localizeIndexHtmlForEnglish } =
-        await loadSourceModule<typeof EnglishIndexHtmlModule>("app/englishIndexHtml.ts");
-      this.emitFile({
-        type: "asset",
-        fileName: "en/index.html",
-        source: localizeIndexHtmlForEnglish(page.source),
-      });
+      const { renderStaticPages } =
+        await loadSourceModule<typeof StaticPagesModule>("app/staticPages.ts");
+      const files = renderStaticPages(page.source);
+      for (const folder of new Set(files.map(({ fileName }) => dirname(join(dir, fileName))))) {
+        mkdirSync(folder, { recursive: true });
+      }
+      for (const { fileName, source } of files) writeFileSync(join(dir, fileName), source);
+      this.info(`${files.length} HTML pages`);
     },
   };
 }
@@ -96,7 +99,7 @@ function thumbnailChunkName(moduleId: string): string | null {
 }
 
 export default defineConfig({
-  plugins: [react(), tailwindcss(), englishIndexHtml(), sitemap()],
+  plugins: [react(), tailwindcss(), staticPages(), sitemap()],
   build: {
     rolldownOptions: {
       output: {
