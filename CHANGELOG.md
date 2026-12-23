@@ -5,8 +5,16 @@ version's section below ([`release.yml`](.github/workflows/release.yml)).
 
 ## Unreleased
 
+### Added
+
+- Every page now has its own title, description and address in its HTML, in both languages, so a
+  shared link previews the pattern, comparison or user flow it opens instead of the site's
+  general text.
+
 ### Changed
 
+- Addresses that do not exist now answer with a 404 status. They used to answer 200 with the home
+  page's HTML.
 - The "Add to compare" icon is now two opposed arrows (⇄); the two bars it replaces looked like
   a pause button.
 

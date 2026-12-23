@@ -35,7 +35,8 @@ export function canonicalUrl(pathname: string, locale: Locale): string | undefin
   return knownPaths.has(path) ? pageUrl(path, locale) : undefined;
 }
 
-function pageUrl(path: string, locale: Locale): string {
+/** The full address of a path in one language. */
+export function pageUrl(path: string, locale: Locale): string {
   if (locale === "ko") return `${SITE_URL}${path}`;
   return `${SITE_URL}/en${path === "/" ? "/" : path}`;
 }

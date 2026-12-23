@@ -1,10 +1,12 @@
 /**
- * Builds the English entry page (`/en/index.html`) from the built Korean `index.html`.
+ * Builds the English page shell from the built Korean `index.html`; `staticPages.ts` then gives
+ * each English page its own title and description.
  *
  * Link previews read the static <head> without running scripts, so English addresses need
  * their own English title, description and Open Graph image. Everything else in the page
  * (scripts, styles, theme bootstrap) stays identical.
  */
+import { replaceOnce, setMeta, setTitle } from "@/app/pageHead";
 
 export const SITE_URL = "https://ui-pattern-atlas.pages.dev";
 
@@ -31,31 +33,12 @@ const META_CONTENT: ReadonlyArray<
   ["name", "twitter:image:alt", ENGLISH_IMAGE_ALT],
 ];
 
-function escapeAttribute(value: string): string {
-  return value.replace(/&/g, "&amp;").replace(/"/g, "&quot;");
-}
-
-function replaceOnce(html: string, pattern: RegExp, replacement: string, label: string): string {
-  if (!pattern.test(html)) throw new Error(`English index.html: ${label} not found in index.html`);
-  return html.replace(pattern, replacement);
-}
-
 /** Returns the English version of the built `index.html`. Throws if an expected tag is missing. */
 export function localizeIndexHtmlForEnglish(html: string): string {
-  let result = replaceOnce(html, /<html lang="ko">/, '<html lang="en">', "<html lang>");
-  result = replaceOnce(
-    result,
-    /<title>[^<]*<\/title>/,
-    `<title>${ENGLISH_TITLE}</title>`,
-    "<title>",
-  );
+  let result = replaceOnce(html, /<html lang="ko">/, () => '<html lang="en">', "<html lang>");
+  result = setTitle(result, ENGLISH_TITLE);
   for (const [attribute, key, value] of META_CONTENT) {
-    result = replaceOnce(
-      result,
-      new RegExp(`(<meta\\s+${attribute}="${key.replace(/[.:]/g, "\\$&")}"\\s+content=")[^"]*(")`),
-      `$1${escapeAttribute(value)}$2`,
-      `meta ${key}`,
-    );
+    result = setMeta(result, attribute, key, value);
   }
   return result;
 }

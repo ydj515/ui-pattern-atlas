@@ -14,6 +14,7 @@ import { buttonClassName } from "@/shared/ui/primitives/Button";
 import { textLinkClassName } from "@/shared/ui/primitives/textLink";
 
 import { MobileNavigation } from "@/app/layout/MobileNavigation";
+import { removeStaticHead } from "@/app/pageHead";
 import { canonicalUrl } from "@/app/sitemap";
 
 const REPOSITORY_URL = "https://github.com/ydj515/ui-pattern-atlas";
@@ -83,9 +84,9 @@ export function RootLayout() {
   const patternMatch = useMatch("/patterns/:slug");
   const conceptMatch = useMatch("/concepts/:slug");
   const detail = findPatternBySlug((patternMatch ?? conceptMatch)?.params.slug ?? "");
-  // Search engines run this page's script, so each page names its own address here; the static
-  // index.html has no canonical link, or every page would claim to be the home page.
+  // The built HTML names the address it was opened at; this one follows in-app navigation.
   const canonical = canonicalUrl(pathname, useLocale());
+  useEffect(removeStaticHead, []);
 
   return (
     <div className="site-layout flex min-h-dvh flex-col" data-header-hidden={headerHidden}>

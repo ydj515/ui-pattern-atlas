@@ -1,5 +1,0 @@
-# English pages share one built page with an English <head> (see englishIndexHtml in
-# vite.config.ts). Serve it for every English route so link previews show English text.
-# Rewrite to `/en/`, not `/en/index.html`: Pages redirects `.html` addresses, which silently
-# drops the rewrite (checked with `wrangler pages dev`).
-/en/* /en/ 200

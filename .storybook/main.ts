@@ -1,7 +1,7 @@
 import type { StorybookConfig } from "@storybook/react-vite";
 
 /** App-only build steps that need the site's index.html, which Storybook does not build. */
-const APP_ONLY_PLUGINS = new Set(["english-index-html"]);
+const APP_ONLY_PLUGINS = new Set(["static-pages"]);
 
 function isAppOnlyPlugin(plugin: unknown): boolean {
   return (

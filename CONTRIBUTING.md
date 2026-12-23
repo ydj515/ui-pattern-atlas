@@ -156,6 +156,22 @@ Merged changes deploy automatically: [`deploy-cloudflare.yml`](.github/workflows
 publishes `main` to <https://ui-pattern-atlas.pages.dev/>, so a pull request needs no deploy
 step. To check a production build locally, run `mise run preview`.
 
+The build writes one HTML file per page and language (`src/app/staticPages.ts`), each with its own
+title, description and canonical link, from the catalog and the site copy. New patterns,
+comparisons and user flow guides are included without extra work.
+
+A new route needs an entry there, because Cloudflare Pages answers an address without a file with
+`404.html` and a 404 status:
+
+- Add a page that search engines should list to `sitemapPaths()` (`src/app/sitemap.ts`) too.
+  Pages left out of it get `noindex` and no canonical link, as the personal pages (`/saved`,
+  `/side-by-side`) and the `/guides` redirect do on purpose.
+- `staticPages.test.tsx` fails when a fixed route or a sitemap address has no file. It cannot see
+  the addresses of a route with a parameter (`/authors/:name`), so generate a file for each one
+  and add those addresses to the sitemap.
+
+`mise run preview` does not return the 404 status; use `npx wrangler pages dev dist` to check it.
+
 ## Releases
 
 [`CHANGELOG.md`](CHANGELOG.md) lists the notable changes in each release. A pull request that

@@ -1,6 +1,8 @@
+import { useEffect } from "react";
 import { isRouteErrorResponse, Link, useRouteError, type RouteObject } from "react-router";
 
 import { RootLayout } from "@/app/layout/RootLayout";
+import { removeStaticTitle } from "@/app/pageHead";
 import { CatalogPage } from "@/pages/catalog/ui/CatalogPage";
 import { NotFoundPage } from "@/pages/not-found/ui/NotFoundPage";
 import { PatternDetailPage } from "@/pages/pattern-detail/ui/PatternDetailPage";
@@ -14,6 +16,8 @@ import { textLinkClassName } from "@/shared/ui/primitives/textLink";
 function RouteErrorPage() {
   const error = useRouteError();
   const messages = useMessages();
+  // When the first page fails, RootLayout never mounts to remove the static head.
+  useEffect(removeStaticTitle, []);
   const message = isRouteErrorResponse(error)
     ? `${error.status} ${error.statusText}`
     : error instanceof Error
@@ -22,6 +26,7 @@ function RouteErrorPage() {
 
   return (
     <div role="alert" className="mx-auto max-w-page px-4 py-24 sm:px-6">
+      <title>{`${messages.error.title} · UI Pattern Atlas`}</title>
       <h1 className="text-title font-medium">{messages.error.title}</h1>
       <p className="mt-3 text-caption text-graphite">{message}</p>
       <Link to="/" className={`mt-6 inline-block text-caption ${textLinkClassName}`}>
