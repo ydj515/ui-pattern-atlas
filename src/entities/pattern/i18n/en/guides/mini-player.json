@@ -23,7 +23,7 @@
   ],
   "accessibility": [
     "The mini player is a section named after the video's title.",
-    "Give expand, play and close their own readable names.",
+    "Give expand, play and close their own readable names, and include the visible video title in the expand button's name.",
     "It does not steal focus when it appears, and closing it stops playback."
   ]
 }

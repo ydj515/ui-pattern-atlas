@@ -17,6 +17,8 @@ export interface GridCell {
 export interface GridWidget extends GridCell {
   readonly id: string;
   readonly name: string;
+  /** What the widget shows, as text, e.g. "3°". Passed to `labels.widget` so it is read too. */
+  readonly value?: string;
   readonly content: ReactNode;
 }
 
@@ -26,7 +28,7 @@ export interface SnapGridLabels {
   readonly instructions: string;
   /** Names a cell; row and column are 1-based. */
   readonly cell: (row: number, column: number) => string;
-  readonly widget: (name: string, cell: string) => string;
+  readonly widget: (name: string, cell: string, value?: string) => string;
   readonly picked: (name: string, cell: string) => string;
   readonly over: (cell: string, occupant?: string) => string;
   readonly dropped: (name: string, cell: string) => string;
@@ -225,7 +227,7 @@ export function SnapGrid({ columns, rows, widgets, onMove, labels }: SnapGridPro
             <button
               key={widget.id}
               type="button"
-              aria-label={labels.widget(widget.name, cellName(widget))}
+              aria-label={labels.widget(widget.name, cellName(widget), widget.value)}
               aria-describedby={hintId}
               onPointerDown={(event) => handlePointerDown(event, widget)}
               onPointerMove={handlePointerMove}

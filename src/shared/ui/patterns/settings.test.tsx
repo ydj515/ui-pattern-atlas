@@ -30,6 +30,12 @@ describe("NotificationSettings", () => {
     render(<NotificationSettingsDemo />);
     expect(screen.getByRole("checkbox", { name: "주문·배송 앱 푸시" })).toBeDisabled();
     expect(screen.getByRole("checkbox", { name: "주문·배송 앱 푸시" })).toBeChecked();
+    expect(screen.getByRole("checkbox", { name: "주문·배송 앱 푸시" })).toHaveAccessibleDescription(
+      "주문·배송 앱 푸시는 필수 알림이라 끌 수 없어요",
+    );
+    expect(
+      screen.getByRole("checkbox", { name: "이벤트·혜택 앱 푸시" }),
+    ).not.toHaveAccessibleDescription();
     expect(screen.getByText("켜 둔 알림 3개")).toBeInTheDocument();
     await user.click(screen.getByRole("checkbox", { name: "이벤트·혜택 앱 푸시" }));
     expect(screen.getByText("켜 둔 알림 4개")).toBeInTheDocument();

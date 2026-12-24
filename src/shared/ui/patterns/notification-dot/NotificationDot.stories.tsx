@@ -7,10 +7,10 @@ const meta = {
   component: NotificationDot,
   args: { show: true, className: "absolute top-1 right-1" },
   decorators: [
-    (Story) => (
+    (Story, { args }) => (
       <button
         type="button"
-        aria-label="알림, 새 알림 있음"
+        aria-label={args.show ? "알림, 새 알림 있음" : "알림"}
         className="relative size-10 rounded-full bg-slate-100"
       >
         {Story()}
@@ -23,17 +23,4 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const New: Story = {};
-export const Read: Story = {
-  args: { show: false },
-  decorators: [
-    (Story) => (
-      <button
-        type="button"
-        aria-label="알림"
-        className="relative size-10 rounded-full bg-slate-100"
-      >
-        {Story()}
-      </button>
-    ),
-  ],
-};
+export const Read: Story = { args: { show: false } };

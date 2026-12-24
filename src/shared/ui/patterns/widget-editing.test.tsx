@@ -20,7 +20,7 @@ describe("SnapGrid", () => {
     const user = userEvent.setup();
     render(<SnapGridDemo />);
     const status = screen.getByRole("status");
-    screen.getByRole("button", { name: "날씨 위젯, 1행 1열" }).focus();
+    screen.getByRole("button", { name: "날씨 3° 위젯, 1행 1열" }).focus();
 
     await user.keyboard("{Enter}");
     expect(status).toHaveTextContent("날씨 집음, 1행 1열");
@@ -28,24 +28,24 @@ describe("SnapGrid", () => {
     expect(status).toHaveTextContent("2행 1열, 일정 있음");
     await user.keyboard("{Enter}");
     expect(status).toHaveTextContent("날씨 제자리 · 일정 칸이 차 있음");
-    expect(screen.getByRole("button", { name: "날씨 위젯, 1행 1열" })).toHaveFocus();
+    expect(screen.getByRole("button", { name: "날씨 3° 위젯, 1행 1열" })).toHaveFocus();
 
     await user.keyboard("{Enter}{ArrowDown}{ArrowRight}{ArrowRight}");
     expect(status).toHaveTextContent("2행 3열");
     await user.keyboard("{Enter}");
     expect(status).toHaveTextContent("날씨 → 2행 3열");
-    expect(screen.getByRole("button", { name: "날씨 위젯, 2행 3열" })).toHaveFocus();
+    expect(screen.getByRole("button", { name: "날씨 3° 위젯, 2행 3열" })).toHaveFocus();
 
     await user.keyboard("{Enter}{ArrowLeft}{Escape}");
     expect(status).toHaveTextContent("날씨 제자리");
-    expect(screen.getByRole("button", { name: "날씨 위젯, 2행 3열" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "날씨 3° 위젯, 2행 3열" })).toBeInTheDocument();
   });
 
   it("outlines the nearest cell while dragging and settles there on release", () => {
     const { container } = render(<SnapGridDemo />);
     const board = screen.getByRole("group", { name: "홈 화면" });
     vi.spyOn(board, "getBoundingClientRect").mockReturnValue(rect(0, 0, 320, 240));
-    const widget = screen.getByRole("button", { name: "걸음 위젯, 3행 4열" });
+    const widget = screen.getByRole("button", { name: "걸음 6,240 위젯, 3행 4열" });
 
     fireEvent.pointerDown(widget, { button: 0, clientX: 280, clientY: 200, pointerId: 1 });
     // 150px left and 75px up on 80px cells: two columns and one row away.
@@ -58,7 +58,7 @@ describe("SnapGrid", () => {
     fireEvent.pointerUp(widget, { clientX: 130, clientY: 125, pointerId: 1 });
     expect(container.querySelector("[data-snap-target]")).toBeNull();
     expect(screen.getByRole("status")).toHaveTextContent("걸음 → 2행 2열");
-    expect(screen.getByRole("button", { name: "걸음 위젯, 2행 2열" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "걸음 6,240 위젯, 2행 2열" })).toBeInTheDocument();
   });
 });
 

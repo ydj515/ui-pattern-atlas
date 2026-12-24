@@ -19,7 +19,7 @@ export function LongPressDemo() {
 
   return (
     <section className="w-full max-w-xs rounded-2xl bg-slate-50 p-4">
-      <LongPress label="메시지, 길게 눌러 더 보기" onLongPress={() => setOpen(true)}>
+      <LongPress hint="길게 눌러 더 보기" onLongPress={() => setOpen(true)}>
         <span className="block rounded-2xl rounded-bl-sm bg-white px-3 py-2 text-sm text-slate-900 shadow-sm transition-transform active:scale-95 motion-reduce:transition-none">
           내일 몇 시에 만나요?
         </span>

@@ -1,6 +1,7 @@
 export interface MiniPlayerLabels {
   readonly play: string;
   readonly pause: string;
+  /** The action only, e.g. "크게 보기". The title is added: "크게 보기: 성수동 골목 산책". */
   readonly expand: string;
   readonly close: string;
 }
@@ -41,7 +42,7 @@ export function MiniPlayer({
     >
       <button
         type="button"
-        aria-label={labels.expand}
+        aria-label={`${labels.expand}: ${title}`}
         onClick={onExpand}
         className="flex min-w-0 flex-1 items-center gap-2 rounded-md text-left hover:bg-slate-50"
       >
