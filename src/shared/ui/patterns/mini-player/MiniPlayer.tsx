@@ -1,7 +1,7 @@
 export interface MiniPlayerLabels {
   readonly play: string;
   readonly pause: string;
-  /** Read before the title, e.g. "크게 보기: 성수동 골목 산책". */
+  /** The action only, e.g. "크게 보기". The title is added: "크게 보기: 성수동 골목 산책". */
   readonly expand: string;
   readonly close: string;
 }
