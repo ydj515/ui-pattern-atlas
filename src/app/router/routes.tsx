@@ -1,4 +1,4 @@
-import { useEffect } from "react";
+import { useLayoutEffect } from "react";
 import { isRouteErrorResponse, Link, useRouteError, type RouteObject } from "react-router";
 
 import { RootLayout } from "@/app/layout/RootLayout";
@@ -17,7 +17,8 @@ function RouteErrorPage() {
   const error = useRouteError();
   const messages = useMessages();
   // When the first page fails, RootLayout never mounts to remove the static head.
-  useEffect(removeStaticTitle, []);
+  // A layout effect, so the page never has both titles once this view shows.
+  useLayoutEffect(removeStaticTitle, []);
   const message = isRouteErrorResponse(error)
     ? `${error.status} ${error.statusText}`
     : error instanceof Error
