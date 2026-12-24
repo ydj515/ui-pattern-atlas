@@ -61,10 +61,17 @@ describe("DragAndDrop", () => {
 });
 
 describe("LongPress", () => {
+  it("reads the message as the button's name and the hidden action as its description", () => {
+    render(<LongPressDemo />);
+    expect(
+      screen.getByRole("button", { name: "내일 몇 시에 만나요?" }),
+    ).toHaveAccessibleDescription("길게 눌러 더 보기");
+  });
+
   it("opens the menu after holding and focuses the first action", () => {
     vi.useFakeTimers();
     render(<LongPressDemo />);
-    const bubble = screen.getByRole("button", { name: "메시지, 길게 눌러 더 보기" });
+    const bubble = screen.getByRole("button", { name: "내일 몇 시에 만나요?" });
     fireEvent.pointerDown(bubble, { clientX: 10, clientY: 10 });
     act(() => vi.advanceTimersByTime(500));
     expect(screen.getByRole("menuitem", { name: "답장" })).toHaveFocus();
@@ -75,7 +82,7 @@ describe("LongPress", () => {
   it("cancels the hold when the finger moves and opens with Shift+F10", () => {
     vi.useFakeTimers();
     render(<LongPressDemo />);
-    const bubble = screen.getByRole("button", { name: "메시지, 길게 눌러 더 보기" });
+    const bubble = screen.getByRole("button", { name: "내일 몇 시에 만나요?" });
     fireEvent.pointerDown(bubble, { clientX: 10, clientY: 10 });
     fireEvent.pointerMove(bubble, { clientX: 10, clientY: 40 });
     act(() => vi.advanceTimersByTime(600));

@@ -23,7 +23,7 @@
   ],
   "accessibility": [
     "Right-click, Shift+F10, and the menu key open the same menu.",
-    "Add \"long press for more\" to the button name to signal hidden actions.",
+    "Keep the message itself as the button's name, and add \"long press for more\" as an aria-describedby description to signal hidden actions.",
     "When the menu opens, focus goes to the first item, and Esc closes it.",
     "Moving more than 8px cancels it, so it doesn't open by mistake while scrolling."
   ]

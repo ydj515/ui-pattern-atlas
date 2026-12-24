@@ -502,6 +502,8 @@ describe("media playback", () => {
     expect(screen.queryByRole("region", { name: "성수동 골목 산책" })).not.toBeInTheDocument();
     fireEvent.scroll(scroller, { target: { scrollTop: 300 } });
     expect(screen.getByRole("region", { name: "성수동 골목 산책" })).toBeInTheDocument();
+    // The visible title is part of the name, so voice control can use it.
+    expect(screen.getByRole("button", { name: "크게 보기: 성수동 골목 산책" })).toBeInTheDocument();
     await user.click(screen.getByRole("button", { name: "일시정지" }));
     expect(screen.getByText("일시정지됨")).toBeInTheDocument();
     await user.click(screen.getByRole("button", { name: "닫기" }));

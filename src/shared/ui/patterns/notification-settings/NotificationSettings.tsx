@@ -1,3 +1,5 @@
+import { useId } from "react";
+
 export interface NotificationTopic {
   readonly id: string;
   readonly label: string;
@@ -35,6 +37,8 @@ export function NotificationSettings({
   requiredNote = "필수 알림은 끌 수 없어요",
   checkboxLabel = (topic, channel) => `${topic} ${channel}`,
 }: NotificationSettingsProps) {
+  const noteId = useId();
+
   function toggle(key: string, on: boolean) {
     const next = new Set(enabled);
     if (on) next.add(key);
@@ -47,7 +51,7 @@ export function NotificationSettings({
         <caption className="mb-2 text-left font-semibold text-slate-900">{caption}</caption>
         <thead>
           <tr className="text-xs text-slate-500">
-            <th scope="col" className="font-normal" />
+            <td />
             {channels.map((channel) => (
               <th key={channel.id} scope="col" className="px-1 text-center font-normal">
                 {channel.label}
@@ -69,6 +73,7 @@ export function NotificationSettings({
                     <input
                       type="checkbox"
                       aria-label={checkboxLabel(topic.label, channel.label)}
+                      aria-describedby={required ? noteId : undefined}
                       checked={required || enabled.has(key)}
                       disabled={required}
                       onChange={(event) => toggle(key, event.target.checked)}
@@ -80,7 +85,9 @@ export function NotificationSettings({
           ))}
         </tbody>
       </table>
-      <p className="text-xs text-slate-500">{requiredNote}</p>
+      <p id={noteId} className="text-xs text-slate-500">
+        {requiredNote}
+      </p>
     </div>
   );
 }

@@ -32,6 +32,12 @@ version's section below ([`release.yml`](.github/workflows/release.yml)).
 - The mobile, tablet and desktop width switch above live demos, and the demo-only `/demo/:slug`
   pages behind it. Demos show at the page's width, as before 1.4.3.
 
+### Fixed
+
+- Screen readers now read the message in Long Press, the value each widget shows in Snap to Grid,
+  and why a required notice is locked in Notification Settings. Mini Player's expand button now
+  includes the video title in its name. In Long Press, the `label` prop is now `hint`.
+
 ## 1.4.4 - 2026-12-19
 
 Release notes:

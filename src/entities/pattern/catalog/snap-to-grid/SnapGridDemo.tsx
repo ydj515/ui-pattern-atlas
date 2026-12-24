@@ -39,7 +39,7 @@ export function SnapGridDemo() {
           board: "홈 화면",
           instructions: "Enter로 집고 방향키로 옮긴 뒤 Enter로 놓아요. Esc는 취소",
           cell: (row, column) => `${row}행 ${column}열`,
-          widget: (name, cell) => `${name} 위젯, ${cell}`,
+          widget: (name, cell, value) => `${value ? `${name} ${value}` : name} 위젯, ${cell}`,
           picked: (name, cell) => `${name} 집음, ${cell}`,
           over: (cell, occupant) => (occupant ? `${cell}, ${occupant} 있음` : cell),
           dropped: (name, cell) => `${name} → ${cell}`,
