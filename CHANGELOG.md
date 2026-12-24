@@ -3,7 +3,11 @@
 Notable changes in each release. Pushing a version tag creates its GitHub release from that
 version's section below ([`release.yml`](.github/workflows/release.yml)).
 
-## Unreleased
+## 1.4.5 - 2026-12-24
+
+Release notes:
+[English](https://github.com/ydj515/ui-pattern-atlas/blob/v1.4.5/docs/release-notes-v1.4.5.md) ·
+[한국어](https://github.com/ydj515/ui-pattern-atlas/blob/v1.4.5/docs/release-notes-v1.4.5.ko.md)
 
 ### Added
 
