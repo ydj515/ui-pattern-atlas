@@ -12,6 +12,7 @@ const meta = {
       <div className="w-72 space-y-2 rounded-xl border border-slate-200 p-4">
         <p className="text-sm font-semibold">프로필</p>
         <input
+          aria-label="이름"
           defaultValue="김하늘"
           className="w-full rounded-lg border border-slate-300 px-3 py-1.5 text-sm"
         />
