@@ -3,6 +3,8 @@
 Notable changes in each release. Pushing a version tag creates its GitHub release from that
 version's section below ([`release.yml`](.github/workflows/release.yml)).
 
+## Unreleased
+
 ## 1.4.5 - 2026-12-24
 
 Release notes:
@@ -29,8 +31,8 @@ Release notes:
 - The catalog's "Patterns with code only" filter and its `?code=1` address. Cards still say
   "Includes code" when a pattern ships implementation files.
 - Find patterns by problem (`/problems`), its links from the catalog and the site menu, and the
-  `/api/recommend` endpoint behind it. The catalog search finds the same candidates from a
-  problem's key words, and MCP `recommend_patterns` still takes whole sentences.
+  `/api/recommend` endpoint behind it. The catalog search can find patterns from a problem's key
+  words, and MCP `recommend_patterns` still takes whole sentences.
 - The New patterns page (`/new`) and its links from the catalog and the site menu. Release
   notes on GitHub list what each release added.
 - The mobile, tablet and desktop width switch above live demos, and the demo-only `/demo/:slug`

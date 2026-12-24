@@ -31,8 +31,8 @@ v1.4.5부터는 페이지마다 자기 제목, 설명, 주소를 가집니다. �
 
 ## 제거
 
-- 문제로 패턴 찾기(`/problems`)와 `/api/recommend`. 문제의 핵심 단어로 카탈로그를 검색하면 같은 후보가
-  나오고, 문장 전체는 MCP `recommend_patterns`가 계속 받습니다([#127](https://github.com/ydj515/ui-pattern-atlas/pull/127)).
+- 문제로 패턴 찾기(`/problems`)와 `/api/recommend`. 카탈로그에서 문제의 핵심 단어로 패턴을 찾을
+  수 있고, 문장 전체는 MCP `recommend_patterns`가 계속 받습니다([#127](https://github.com/ydj515/ui-pattern-atlas/pull/127)).
 - 새 패턴 페이지(`/new`). 릴리스마다 추가된 내용은 릴리스 노트에 있습니다([#127](https://github.com/ydj515/ui-pattern-atlas/pull/127)).
 - 카탈로그의 썸네일 멈춤과 구현 코드 있는 패턴만 보기 토글. 기기에서 동작 줄이기를 켜면 썸네일은 계속
   멈추고, 카드의 "구현 코드 포함" 표시도 그대로입니다([#128](https://github.com/ydj515/ui-pattern-atlas/pull/128)).

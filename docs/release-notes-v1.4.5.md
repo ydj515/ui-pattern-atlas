@@ -33,9 +33,9 @@ only the hint. The button's name now comes from its content.
 
 ## Removed
 
-- Find patterns by problem (`/problems`) and its `/api/recommend` endpoint. The catalog search finds
-  the same candidates from a problem's key words, and MCP `recommend_patterns` still takes whole
-  sentences ([#127](https://github.com/ydj515/ui-pattern-atlas/pull/127)).
+- Find patterns by problem (`/problems`) and its `/api/recommend` endpoint. The catalog search can
+  find patterns from a problem's key words, and MCP `recommend_patterns` still takes whole sentences
+  ([#127](https://github.com/ydj515/ui-pattern-atlas/pull/127)).
 - The New patterns page (`/new`). Release notes list what each release added
   ([#127](https://github.com/ydj515/ui-pattern-atlas/pull/127)).
 - The catalog's "Pause thumbnails" and "Patterns with code only" toggles. Thumbnails still stop when
