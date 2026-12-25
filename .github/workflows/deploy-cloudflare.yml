@@ -33,7 +33,7 @@ jobs:
         uses: actions/checkout@v7.0.1
 
       - name: Install toolchain from mise.toml
-        uses: jdx/mise-action@v5.6.1
+        uses: jdx/mise-action@v5.6.2
         with:
           version: 2026.11.9
           install: true
